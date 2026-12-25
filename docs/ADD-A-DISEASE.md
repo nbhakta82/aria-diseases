@@ -56,7 +56,7 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF.
 3. `plan_list.py`: the plans, from the tables. If the team has a list with IDs, `export_plans.py` reads it and `plan_list.py ALL --check` compares both.
 4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a start day that does not follow the course before it.
-5. `risk_tables.py` and `template.py` for the other pages. Every correction is in `corrections/` with its page and reason.
+5. `node scripts/trees.mjs` draws the decision trees (SVG, as ARIA's own). A test fails when they are out of date. Then `risk_tables.py` and `template.py` for the other pages. Every correction is in `corrections/` with its page and reason.
 6. `compare.py` if the team has a checked list: both directions, every difference is looked up.
 7. **A second, blind reading (rule R8).** Another person or agent gets only the guideline and a sample of plan codes. `second_reading.py` compares row by row. For the pages in words, a reader compares each page with the guideline. At least one reader is an AI model from another company, or a person: models of one company can share a blind spot.
 8. Statements that must stay true become tests, as in `tests/clinical.test.js`. Go through the list of known problems of the disease in the team's issue log, one test for each (`tests/lessons.test.js`).

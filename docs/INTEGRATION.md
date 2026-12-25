@@ -39,12 +39,14 @@ You can take the work in two ways. Both use the same documents.
 | 3 | `ALL` in the list that disables "Supportive Care" | PageMenu, L48671 | The tab leads nowhere |
 | 4 | `ALL` in the subtype list, as NBL | TreatmentPlan, L60595 | Every list on the page is empty |
 | 5 | `-E-` in the stratum look-up | TreatmentPlan, L60718 | Finding a stratum E plan by its ID breaks the page |
-| 6 | Decision trees for each stratum and backbone | hand-drawn SVG today | No tree. The Table View works |
+| 6 | Decision trees for each stratum, backbone and age group: use `content/ALL/trees/*.svg` | hand-drawn SVG today | No tree. The Table View works |
 | 7 | Cycle length in the printed calendar | L58637 | It always says 28 days |
+
+The SVG files are drawn with the measures and colors of ARIA's own trees: each plan box is a group with the plan ID, and the word "TCS" carries `data-modal`, so that they can be loaded like the trees of other diseases.
 
 ## Way B: the module
 
-1. Copy `src/disease/`, `content/`, `schemas/`, `scripts/check-content.mjs` and these tests: `clinical`, `lessons`, `engine` and `answer-key` (with `sources/ALL/answer-key.csv`). The other tests read the test site or this project's rules. Leave `src/host/` behind. Without Vite use `npm run build:lib` and import `dist-lib/disease-pages.js` and `.css`.
+1. Copy `src/disease/`, `content/`, `schemas/`, `scripts/check-content.mjs`, `scripts/trees.mjs` and these tests: `clinical`, `lessons`, `engine` and `answer-key` (with `sources/ALL/answer-key.csv`). The other tests read the test site or this project's rules. Leave `src/host/` behind. Without Vite use `npm run build:lib` and import `dist-lib/disease-pages.js` and `.css`.
 2. No new packages. Vue 3.5, Vue Router 4.5, Bootstrap 5.3 and Font Awesome 5 come from ARIA.
 3. Register it behind a feature flag:
 

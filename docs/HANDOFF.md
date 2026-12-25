@@ -79,6 +79,7 @@ The pages say "Not yet reviewed" until `reviewed` in `disease.json` is true.
 | `src/disease/` | **Yes** | The module. It imports nothing from the test site |
 | `content/` | **Yes** | The documents |
 | `schemas/`, `scripts/check-content.mjs` | **Yes** | Find broken documents. Run them in ARIA's CI |
+| `content/ALL/trees/`, `scripts/trees.mjs` | **Yes** | The decision trees as SVG files, drawn like ARIA's own, and the script that draws them again |
 | `tests/clinical.test.js`, `tests/lessons.test.js`, `tests/engine.test.js`, `tests/schema.test.js` (needs `ajv`), `tests/answer-key.test.js`, `sources/ALL/answer-key.csv` | **Yes** | Protect the doses |
 | `pipeline/`, `sources/` | Only if ARIA's team will update content | Writes the documents |
 | `e2e/` | Adapt | Browser tests. They start in the test site |
