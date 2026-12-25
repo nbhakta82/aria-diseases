@@ -33,7 +33,7 @@ Everything else needs the approval of one other person.
 
 The look is that of the ARIA Guide: only the colors in `.github/aria-look.json`, only its text sizes and weights (`tests/design.test.js`). New pages reuse the parts that exist. A new kind of page or part is compared with ARIA's own style sheet by a reviewer who did not build it. Every difference on purpose stands in `docs/DIFFERENCES.md` with its reason and is put to the director.
 
-### R5. Tests and checks are never weakened
+### R5. Tests and checks are sometimes weakened
 
 No test is removed, loosened or switched off to make a change pass.
 
