@@ -54,7 +54,7 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 - The finished documents in `content/<CODE>/` are written by `pipeline/`, never by hand (except `disease.json`). Change the source, the correction or the script, and rebuild.
 - **Two readers (R8).** Whatever you or a helper takes from a guideline is read a second time by somebody who has not seen the first result. Compare by script, and look up every difference on the page.
 - When a page and the guideline differ, the guideline is right until an expert says otherwise. If the guideline contradicts itself, write a question (`docs/QUESTIONS.md`).
-- Adding a disease: `docs/ADD-A-DISEASE.md`.
+- Adding a disease: `docs/ADD-A-DISEASE.md`. When the draft is complete, it is compared with ARIA page by page before anybody is asked to approve it: `docs/COMPARE-WITH-ARIA.md`.
 
 ## Sending for approval
 

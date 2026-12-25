@@ -1,5 +1,9 @@
 # Changes
 
+## Not yet released
+
+- Every new disease is compared with ARIA page by page before approval: [docs/COMPARE-WITH-ARIA.md](docs/COMPARE-WITH-ARIA.md). A check asks for the written record. Nothing changes on the pages.
+
 ## 0.1.1, December 2026
 
 Nothing changes for patients: plans, branches and doses are unchanged. Still not reviewed, not for clinical use.
