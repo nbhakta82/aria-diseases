@@ -21,3 +21,4 @@ export function calendarOf(course, length = parseInt(course.length, 10)) {
   const last = Math.max(length || 0, ...all)
   return { days: Array.from({ length: last - first + 1 }, (_, i) => first + i), lines }
 }
+// a line
