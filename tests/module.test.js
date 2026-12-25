@@ -2,7 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import form from '../src/host/review-form.json'
-import { stamp } from '../src/host/review.js'
+import { blank, report, stamp } from '../src/host/review.js'
 import { createDiseasePages } from '../src/disease/index.js'
 
 /* The module inside another application, as ARIA would use it. */
@@ -72,6 +72,14 @@ describe('the questions for experts', () => {
     const [q] = form.items
     expect(stamp(q)).toBe(stamp({ ...q }))
     expect(stamp({ ...q, now: `${q.now} not` })).not.toBe(stamp(q))
+  })
+  test('a question that already has an answer is not asked again in the file that is sent', () => {
+    const answers = Object.fromEntries(form.items.map((i) => [i.id, blank(i)]))
+    const sent = report(form, { name: 'A', role: 'Other' }, answers, new Date())
+    const settled = form.items.filter((i) => i.settled)
+    expect(settled.length).toBeGreaterThan(0)
+    expect(sent).toContain(`Answered: 0 of ${form.items.length - settled.length} open questions`)
+    expect(sent.split('Not answered: ')[1].split(', ')).not.toContain(String(settled[0].number))
   })
   test('numbers run on, names are unique, and every link leads to a plan', async () => {
     expect(form.items.map((i) => i.number)).toEqual(form.items.map((_, n) => n + 1))
