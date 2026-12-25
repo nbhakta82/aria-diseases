@@ -13,7 +13,8 @@ const pages = computed(() => {
   if (props.view === 'pre-evaluations') return preEvaluationPages(data.value.preEvaluations)
   return (props.view === 'surgery' ? surgeryPages(data.value.surgery) : radiotherapyPages(data.value.radiotherapy)).map((p) => ({ title: p.title, parts: [{ title: '', blocks: p.blocks }] }))
 })
-const number = (value, count) => Math.min(Math.max(Number(value) || 0, 0), count)
+// The address can be typed or cut off: only whole numbers that exist count
+const number = (value, count) => Math.min(Math.max(Math.trunc(Number(value)) || 0, 0), count)
 const open = computed(() => number(route.query.section, pages.value.length)) // 0: every part of the accordion is closed, as in ARIA
 const page = computed(() => pages.value[Math.max(open.value, 1) - 1])
 const tab = computed(() => Math.max(number(route.query.tab, page.value?.parts.length || 1), 1) - 1)

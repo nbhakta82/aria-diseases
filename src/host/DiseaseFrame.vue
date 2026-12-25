@@ -96,6 +96,12 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   color: #6c757d;
   line-height: 1;
 }
+@media (pointer: coarse) {
+  .disease-frame__info {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .disease-steps ol {
   display: flex;
   gap: 1px;

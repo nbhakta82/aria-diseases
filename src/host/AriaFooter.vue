@@ -13,9 +13,11 @@ const links = [
   { label: 'About ARIA Guide', href: 'https://aria.stjude.org/about' },
   { label: 'FAQ', href: 'https://aria.stjude.org/faq' },
   { label: 'Terms of Use and Medical Disclaimer', href: 'https://aria.stjude.org/terms-of-use' },
+  { label: 'Nondiscrimination Notice', href: 'https://global.stjude.org/en-us/nondiscrimination-notice.html' },
   { label: 'St. Jude Global', href: 'https://global.stjude.org' },
   { label: 'stjude.org', href: 'https://www.stjude.org' },
-  { label: 'together.stjude.org', href: 'https://together.stjude.org' }
+  { label: 'together.stjude.org', href: 'https://together.stjude.org' },
+  { label: 'Contacts and Support', href: 'https://aria.stjude.org/contact' }
 ]
 
 const feedbackUrl = computed(() => {
@@ -121,12 +123,12 @@ const feedbackUrl = computed(() => {
   color: #fff;
   text-decoration: underline;
 }
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
+  /* On a phone or tablet it would lie over buttons: there it stands at the top of the footer */
   .ag-feedback {
-    right: 0.5rem;
-    bottom: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    font-size: .9rem;
+    position: static;
+    display: inline-block;
+    margin-bottom: 1rem;
   }
 }
 .ag-footer__bottom .ag-footer__disclaimer,

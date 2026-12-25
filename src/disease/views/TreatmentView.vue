@@ -57,7 +57,7 @@ function find() {
   notFound.value = hit ? '' : typed.value.trim() ? `There is no plan ${typed.value.trim().toUpperCase()}. Example: ${rows.value[0]?.plan}.` : 'Type a plan ID.'
   if (hit) router.push({ name: 'disease-treatment', params: { cancer: route.params.cancer, id: hit.id } })
 }
-watch(() => route.params.id, () => { typed.value = ''; notFound.value = '' })
+watch(() => route.params.id, () => { typed.value = ''; notFound.value = ''; table.value = explain.value = definition.value = false })
 // After opening a plan or a course, the reader starts at its heading
 const content = ref(null)
 watch(() => [route.params.id, route.params.course, route.query.details], async () => { await nextTick(); const h = content.value?.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } if (content.value && content.value.getBoundingClientRect().top < 0) content.value.scrollIntoView() })

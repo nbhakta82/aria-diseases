@@ -133,10 +133,12 @@
 .ag-dis dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.75rem -.75rem -.75rem 0; background-size: 16px; }
 .ag-dis dialog::backdrop { background: #00000055; }
 .ag-dis dialog:focus, .ag-dis dialog:focus-visible { outline: none; }
+/* As Bootstrap does: the page behind an open window does not scroll */
+html:has(.ag-dis dialog[open]) { overflow: hidden; }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) {
   .ag-dis .form-control-sm, .ag-dis .form-select-sm { font-size: 1rem; min-height: 44px; }
-  .ag-dis .btn-sm { min-height: 44px; }
+  .ag-dis .btn-sm, .ag-dis .btn-link.small { min-height: 44px; }
   .ag-dis .btn-link, .ag-dis .s-list a, .ag-dis .s-menu a { display: inline-block; padding-block: .3rem; }
 }
 @media print {
