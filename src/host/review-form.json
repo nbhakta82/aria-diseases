@@ -237,7 +237,7 @@
    "matters": true,
    "type": "choice",
    "title": "CNS 3 disease in Down syndrome: extra spinal treatment in induction",
-   "now": "On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, and 8 and 22 more for CNS 3.",
+   "now": "On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, plus days 8 and 22 for CNS 3.",
    "ask": "On the COG plans, which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
    "same": "Children with CNS 1 or 2 are not affected.",
    "options": [
@@ -246,7 +246,7 @@
      "changes": "The pages stay as they are."
     },
     {
-     "text": "Days 8 and 22 belong to the BFM plans only; the COG plans keep days 15 and 22",
+     "text": "Days 8 and 22 belong to the BFM plans only; the COG plans stay as in the guideline",
      "changes": "Nothing changes on the pages."
     },
     {

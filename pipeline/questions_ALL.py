@@ -234,10 +234,10 @@ change("radiotherapy", followup=True, type="multi",
        more="'Optional' means that the site decides. It is not the routine radiotherapy of strata A and B, which does not change.",
        detail=next(q for q in Q if q["id"] == "radiotherapy")["detail"].replace("see the next question", "see question 5 (already answered)"))
 change("down-cns3", followup=True,
-       now="On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, and 8 and 22 more for CNS 3.",
+       now="On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, plus days 8 and 22 for CNS 3.",
        ask="On the COG plans, which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
        options=[("Days 15 and 22, or cytarabine twice weekly, as in the guideline", "The pages stay as they are."),
-                ("Days 8 and 22 belong to the BFM plans only; the COG plans keep days 15 and 22", "Nothing changes on the pages."),
+                ("Days 8 and 22 belong to the BFM plans only; the COG plans stay as in the guideline", "Nothing changes on the pages."),
                 ("Days 8 and 22 on the COG plans too", "Day 8 already has a dose for every child, so please say what changes on day 8. The guideline needs a correction.", "Say what is given on day 8"),
                 ("No extra doses", "These children get fewer intrathecal doses in induction. The guideline needs a correction.", "Say why")])
 change("it-age-one", followup=True,
