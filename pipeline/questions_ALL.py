@@ -198,6 +198,76 @@ ask("infant-t-risk", "Infants", "Infants with T-cell ALL on the BFM plans: is no
     None, "Table 24 (page 97) and the treatment tables (pages 185, 189, 195, 221, 226 and 231) do not agree, so we suggest nothing.", "Pages 123 to 126 speak of high risk for infants in general, and name the exception for KMT2A-g.",
     "A 6-month-old with T-cell ALL, a good response to prednisone and a remission after induction, in stratum D.", "Plans ALL-C, D and E-BFM-IT1 and IT3.", True, sure=False, to=T + "ALL-D-BFM-IT1")
 
+def change(id, **new):
+    q = next(q for q in Q if q["id"] == id)
+    if "options" in new:
+        new["options"] = [{"text": o[0], "changes": o[1], **({"note": o[2]} if len(o) > 2 else {})} for o in new["options"]]
+    q.update(new)
+
+
+# A first answer was clear: folded away on the form. The pages change later, and the question keeps its number
+for done in ("doxorubicin", "radiotherapy-down", "infant-mp", "infant-rt", "course-names", "infant-palliative",
+             "infant-no-dose", "radiotherapy-white-cells", "infant-dexamethasone", "infant-t-risk"):
+    change(done, settled="25 December 2026")
+
+# A first answer could be read in more than one way: asked again, more narrowly
+change("counts", followup=True,
+       ask="Which counts should a child reach before the next course starts? If some or all courses should start whatever the counts are, please say which.",
+       options=[("ANC 750 and platelets 75,000, as in the guideline", "The pages stay as they are. The course list is corrected."),
+                ("Every course after induction starts whatever the counts are", "The count rule comes off all these courses. The guideline needs a correction.", "Say why, or give the source"),
+                ("Only some courses start whatever the counts are", "The count rule comes off those courses only; the others keep ANC 750 and platelets 75,000.", "Which courses"),
+                ("ANC 1,000 and platelets 100,000", "Courses start later on the pages, and the guideline text needs a correction.", "Say where this comes from")])
+change("nelarabine", followup=True,
+       ask="When nelarabine is not available, what should happen to the days of the other drugs?",
+       options=[("Keep the page as now: nelarabine crossed out, and the treating doctor sets the days", "The page keeps the guideline's '7 days earlier', although its timing table means 21 days. The guideline should settle this."),
+                ("Print the new days on the page", "The days must then be written out.", "Give the days, or say who will write them"),
+                ("Use the stratum C course instead", "These children get one part of cyclophosphamide and cytarabine in consolidation instead of two. The guideline needs a sentence that says so.")])
+change("radiotherapy", followup=True, type="multi",
+       now="For B-cell ALL on the COG plans in strata C, D and E, the treatment plans show cranial radiotherapy only for high risk with CNS 3, in maintenance. The Radiotherapy page also gives the guideline's option of 12 to 18 Gy where too few intrathecal treatments can be given (page 108). Your cards for many of these plans give it to every child of 2 years or older, during consolidation.",
+       ask="Which children with B-cell ALL on the COG plans in strata C, D and E should get cranial radiotherapy? Always only from the age of 2 years. Tick all that apply, but only one of the two optional choices.",
+       options=[("High risk with CNS 3, strata C, D and E: 1800 cGy in maintenance", "This is what the pages show now. The cards of the course list are corrected."),
+                ("The optional 12 to 18 Gy, where too few intrathecal treatments can be given: stratum C only", "The guideline says this option is 'primarily applying to stratum C'. Limiting it to C needs a change of its words."),
+                ("The same option in strata C, D and E", "The option is written on the plans of all three strata, as page 108 allows."),
+                ("Routine radiotherapy for more children", "More children are irradiated, and the guideline needs a correction.", "Say who, when and how much")],
+       recommended=[0, 2],
+       why="CNS 3: page 106. The option where intrathecal treatments are missed: page 108, for patients outside strata A and B, 'primarily applying to stratum C'. No patient with B-cell ALL gets preventive cranial radiotherapy (page 109).",
+       more="'Optional' means that the site decides. It is not the routine radiotherapy of strata A and B, which does not change.",
+       detail=next(q for q in Q if q["id"] == "radiotherapy")["detail"].replace("see the next question", "see question 5 (already answered)"))
+change("down-cns3", followup=True,
+       now="On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, plus days 8 and 22 for CNS 3.",
+       ask="On the COG plans, which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
+       options=[("Days 15 and 22, or cytarabine twice weekly, as in the guideline", "The pages stay as they are."),
+                ("Days 8 and 22 belong to the BFM plans only; the COG plans stay as in the guideline", "Nothing changes on the pages."),
+                ("Days 8 and 22 on the COG plans too", "Day 8 already has a dose for every child, so please say what changes on day 8. The guideline needs a correction.", "Say what is given on day 8"),
+                ("No extra doses", "These children get fewer intrathecal doses in induction. The guideline needs a correction.", "Say why")])
+change("it-age-one", followup=True,
+       ask="From which age does a child move from 6 mg of intrathecal methotrexate to 8 mg? Your answer holds for cytarabine and triple therapy too; if one differs, say so in a comment.",
+       options=[("From the first birthday (12 months): 8 mg, as in the guideline", "The drug file of the website is corrected."),
+                ("After 12 months: a child of exactly 12 months still gets 6 mg", "The age bands of the guideline and the pages are changed."),
+                ("From the second birthday: every 1-year-old gets 6 mg", "Children of 12 to 23 months get less than the guideline gives. The guideline is corrected.", "Say where this comes from")])
+change("small-children", followup=True,
+       ask="For a child of 12 months or older and under 0.6 m², which dose applies? Infants under 12 months are not part of this question.",
+       options=[("Calculated by body surface area", "Leukemia needs its own lines in the drug files."),
+                ("The fixed doses of the website", "Small children get lower doses than the guideline prints."),
+                ("By weight, for each kilogram", "The guideline changes to body surface area at 12 months, so it needs a correction.", "Say up to which age or size")])
+change("resources", followup=True,
+       ask="Antibiotics, antifungals and intensive supportive care have no entry. How should ARIA know whether a hospital has them? Platelets, ultrasound, CT and transplantation are already covered.",
+       options=[("Add three new entries to the resource list", "Hospitals must answer three more questions."),
+                ("Use entries that ARIA already has", "No new questions, if they really mean the same.", "Name the entry for each of the three")])
+change("down-day-29", followup=True,
+       ask="Should this one group keep the day 29 dose? These are COG standard risk plans; the schedule 'every 6 weeks' belongs to BFM plans.",
+       options=[("No, take it out", "These children get 4 intrathecal doses less, like the same children in strata C and D. The guideline is corrected."),
+                ("Yes, keep day 29 in the first 4 maintenance cycles", "Nothing changes on the pages.", "Why does only stratum E have it"),
+                ("Another schedule", "These children get the schedule you give.", "Which schedule")])
+
+# What the team's spreadsheet copy of the regimen tables (ALL RISK TABLES) shows. It decides nothing; the guideline is version 1.4
+for qid, seen in (("down-day29", "has day 29 for high risk B-cell ALL with Down syndrome (all strata) and for T-cell ALL in strata A to C, but not for T-cell ALL in strata D and E"),
+                  ("mtx-day57", "has no day 57 either"),
+                  ("under-ten", "prints the same induction under 10 years for the plans with and without blinatumomab"),
+                  ("hdmtx-counts", "says white cells (WBC) in several of these courses, where version 1.4 says neutrophils (ANC)"),
+                  ("down-day-29", "has no day 29 dose in this maintenance table")):
+    change(qid, more=f"{next(q for q in Q if q['id'] == qid)['more']} The team's spreadsheet copy of the regimen tables {seen}.")
+
 FORM = {
     "words": [
         {"term": "Guideline", "meaning": "The ARIA guideline for acute lymphoblastic leukemia, version 1.4, file of 16 December 2026. Page numbers are those of the PDF."},

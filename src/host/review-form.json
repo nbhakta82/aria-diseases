@@ -50,12 +50,22 @@
    "type": "choice",
    "title": "Blood counts needed to start a course after induction",
    "now": "The pages ask for a neutrophil count (ANC) of at least 750 and platelets of at least 75,000, as the guideline does. Your course list asks for 1,000 and 100,000 in nearly all courses after consolidation.",
-   "ask": "Which counts should a child reach before the next course starts?",
+   "ask": "Which counts should a child reach before the next course starts? If some or all courses should start whatever the counts are, please say which.",
    "same": "The drugs and doses stay the same.",
    "options": [
     {
      "text": "ANC 750 and platelets 75,000, as in the guideline",
-     "changes": "The course list is corrected, and the pages stay as they are."
+     "changes": "The pages stay as they are. The course list is corrected."
+    },
+    {
+     "text": "Every course after induction starts whatever the counts are",
+     "changes": "The count rule comes off all these courses. The guideline needs a correction.",
+     "note": "Say why, or give the source"
+    },
+    {
+     "text": "Only some courses start whatever the counts are",
+     "changes": "The count rule comes off those courses only; the others keep ANC 750 and platelets 75,000.",
+     "note": "Which courses"
     },
     {
      "text": "ANC 1,000 and platelets 100,000",
@@ -71,7 +81,8 @@
    "detail": "Column 'Criteria to Start' of the tab Chemo Cycle_data; Version 2 of 24 December: 210 courses. For consolidation the list has 750 and 75,000.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-B2/2",
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 2,
@@ -81,16 +92,20 @@
    "type": "choice",
    "title": "T-cell ALL in strata D and E when nelarabine is not available",
    "now": "The pages show the course printed in the guideline with nelarabine crossed out, and its instruction to give the other drugs 7 days earlier. The days are not changed on the page. Your course list uses the stratum C course (CC-CON-009) instead; version 2 now does so for stratum D too.",
-   "ask": "Which course should children in strata D and E get when nelarabine is not available?",
+   "ask": "When nelarabine is not available, what should happen to the days of the other drugs?",
    "same": "Plans for sites that have nelarabine do not change.",
    "options": [
     {
-     "text": "The nelarabine course without nelarabine, with the other drugs moved earlier",
-     "changes": "The days must then be written out. Please give them, or say who can.",
-     "note": "Give the days, or who will write them"
+     "text": "Keep the page as now: nelarabine crossed out, and the treating doctor sets the days",
+     "changes": "The page keeps the guideline's '7 days earlier', although its timing table means 21 days. The guideline should settle this."
     },
     {
-     "text": "The stratum C course",
+     "text": "Print the new days on the page",
+     "changes": "The days must then be written out.",
+     "note": "Give the days, or say who will write them"
+    },
+    {
+     "text": "Use the stratum C course instead",
      "changes": "These children get one part of cyclophosphamide and cytarabine in consolidation instead of two. The guideline needs a sentence that says so."
     }
    ],
@@ -102,7 +117,8 @@
    "detail": "Plans ALL-D-COG-T1, T4, I6 and ALL-E-COG-T1, T4, I6. Your courses CC-CON-009, CC-CON-036-INF, CC-DIP2-005, CC-DIP2-017-INF. On the pages the guideline's version has the same ID with a letter.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-T1/2",
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 3,
@@ -133,40 +149,53 @@
    "detail": "Plans ALL-D-COG-B3, D7 and ALL-E-COG-B3, D7. Courses CC-DIP1-003 and CC-DIP1-006.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-B3/4",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 4,
    "id": "radiotherapy",
    "area": "Radiotherapy",
    "matters": true,
-   "type": "choice",
+   "type": "multi",
    "title": "Cranial radiotherapy in B-cell ALL, strata C, D and E",
-   "now": "The pages show no cranial radiotherapy for standard risk B-cell ALL, and for high risk only if there is CNS 3 disease, in maintenance. Your cards for many of these plans give it to every child of 2 years or older, during consolidation.",
-   "ask": "Which children with B-cell ALL on the COG plans should get cranial radiotherapy in strata C, D and E?",
+   "now": "For B-cell ALL on the COG plans in strata C, D and E, the treatment plans show cranial radiotherapy only for high risk with CNS 3, in maintenance. The Radiotherapy page also gives the guideline's option of 12 to 18 Gy where too few intrathecal treatments can be given (page 108). Your cards for many of these plans give it to every child of 2 years or older, during consolidation.",
+   "ask": "Which children with B-cell ALL on the COG plans in strata C, D and E should get cranial radiotherapy? Always only from the age of 2 years. Tick all that apply, but only one of the two optional choices.",
    "same": "Always only from the age of 2 years. Strata A and B do not change: there the guideline gives it more widely.",
    "options": [
     {
-     "text": "Only high risk with CNS 3, from the age of 2 years, in maintenance cycle 1, as in the guideline",
-     "changes": "The cards are corrected. Children without CNS 3 get no routine radiotherapy."
+     "text": "High risk with CNS 3, strata C, D and E: 1800 cGy in maintenance",
+     "changes": "This is what the pages show now. The cards of the course list are corrected."
     },
     {
-     "text": "Something wider",
+     "text": "The optional 12 to 18 Gy, where too few intrathecal treatments can be given: stratum C only",
+     "changes": "The guideline says this option is 'primarily applying to stratum C'. Limiting it to C needs a change of its words."
+    },
+    {
+     "text": "The same option in strata C, D and E",
+     "changes": "The option is written on the plans of all three strata, as page 108 allows."
+    },
+    {
+     "text": "Routine radiotherapy for more children",
      "changes": "More children are irradiated, and the guideline needs a correction.",
      "note": "Say who, when and how much"
     }
    ],
-   "recommended": 0,
+   "recommended": [
+    0,
+    2
+   ],
    "sure": true,
-   "why": "Always from the age of 2 years. The regimen tables (pages 140, 141, 144, 145, 148 and 149) and page 109: no patient with B-cell ALL gets preventive cranial radiotherapy.",
-   "more": "The same sentence appears on the cards of strata A and B, where it is right. Page 108 leaves sites the option of 12 to 18 Gy where too few intrathecal treatments can be given; this question is not about that.",
+   "why": "CNS 3: page 106. The option where intrathecal treatments are missed: page 108, for patients outside strata A and B, 'primarily applying to stratum C'. No patient with B-cell ALL gets preventive cranial radiotherapy (page 109).",
+   "more": "'Optional' means that the site decides. It is not the routine radiotherapy of strata A and B, which does not change.",
    "example": "A 4-year-old with standard risk and CNS 1 in stratum D, plan ALL-D-COG-B1: the card gives radiotherapy in weeks 3 and 4 of consolidation, the guideline gives none.",
-   "detail": "Cards of ALL-C-COG-B1 to B5, ALL-D-COG-B1, B3, B4 and ALL-E-COG-B1, B3, B4. For the Down syndrome plans see the next question.",
+   "detail": "Cards of ALL-C-COG-B1 to B5, ALL-D-COG-B1, B3, B4 and ALL-E-COG-B1, B3, B4. For the Down syndrome plans see question 5 (already answered).",
    "linked": [
     "radiotherapy-down"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-B1",
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 5,
@@ -198,7 +227,8 @@
     "radiotherapy"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-D4",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 6,
@@ -207,17 +237,26 @@
    "matters": true,
    "type": "choice",
    "title": "CNS 3 disease in Down syndrome: extra spinal treatment in induction",
-   "now": "The pages show the guideline's extra intrathecal doses for CNS 3 disease in induction. Your course list had only days 8 and 29. Version 2 has one line instead, 'Intrathecal Down', without days, and refers to the information button.",
-   "ask": "Should children with Down syndrome and CNS 3 disease get the guideline's extra intrathecal doses in induction?",
+   "now": "On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, plus days 8 and 22 for CNS 3.",
+   "ask": "On the COG plans, which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
    "same": "Children with CNS 1 or 2 are not affected.",
    "options": [
     {
-     "text": "Yes, as in the guideline",
-     "changes": "The pages stay as they are. The drug file of the website needs an entry 'Intrathecal Down' with these days, or the course list gets the single lines."
+     "text": "Days 15 and 22, or cytarabine twice weekly, as in the guideline",
+     "changes": "The pages stay as they are."
     },
     {
-     "text": "No",
-     "changes": "Children with CNS 3 get fewer intrathecal doses in induction. The guideline needs a correction.",
+     "text": "Days 8 and 22 belong to the BFM plans only; the COG plans stay as in the guideline",
+     "changes": "Nothing changes on the pages."
+    },
+    {
+     "text": "Days 8 and 22 on the COG plans too",
+     "changes": "Day 8 already has a dose for every child, so please say what changes on day 8. The guideline needs a correction.",
+     "note": "Say what is given on day 8"
+    },
+    {
+     "text": "No extra doses",
+     "changes": "These children get fewer intrathecal doses in induction. The guideline needs a correction.",
      "note": "Say why"
     }
    ],
@@ -229,7 +268,8 @@
    "detail": "Courses CC-IND-008, 009, 010 and the infant courses 045, 046, 047.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-D4/1",
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 7,
@@ -255,7 +295,7 @@
    "recommended": 0,
    "sure": true,
    "why": "Guideline pages 165, 166, 168, 169, 172, 173, 176, 177, 180 and 181, column Maintenance. Standard risk has no day 29; for the exception in stratum E see question 25.",
-   "more": "In a second tab of your workbook the sentence still stands in a separate column, so it may only have been moved.",
+   "more": "In a second tab of your workbook the sentence still stands in a separate column, so it may only have been moved. The team's spreadsheet copy of the regimen tables has day 29 for high risk B-cell ALL with Down syndrome (all strata) and for T-cell ALL in strata A to C, but not for T-cell ALL in strata D and E.",
    "example": "Plan ALL-D-COG-D8, first maintenance cycle.",
    "detail": "Courses CC-MNT-016 to 021 and the infant courses 051 to 055.",
    "linked": [],
@@ -286,7 +326,7 @@
    "recommended": 0,
    "sure": true,
    "why": "Guideline page 146 (stratum D) and page 150 (stratum E).",
-   "more": "Day 57 is a vincristine day in these cycles.",
+   "more": "Day 57 is a vincristine day in these cycles. The team's spreadsheet copy of the regimen tables has no day 57 either.",
    "example": "Plan ALL-D-COG-T2, maintenance cycles 1 to 3.",
    "detail": "Courses CC-MNT-015 and CC-MNT-050-INF.",
    "linked": [
@@ -386,7 +426,8 @@
    "detail": "BFM Protocol M and COG interim maintenance; code IMP25.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 12,
@@ -396,17 +437,21 @@
    "type": "choice",
    "title": "Intrathecal dose on the first birthday",
    "now": "The pages give a child under 1 year 6 mg of intrathecal methotrexate, and 8 mg from the first birthday, as the guideline does. The drug file for the website says '1 or under' for 6 mg, so a child of exactly 1 year fits two lines.",
-   "ask": "Which dose should a child of exactly 1 year get?",
+   "ask": "From which age does a child move from 6 mg of intrathecal methotrexate to 8 mg? Your answer holds for cytarabine and triple therapy too; if one differs, say so in a comment.",
    "same": "All other ages are the same.",
    "options": [
     {
-     "text": "8 mg, as in the guideline",
-     "changes": "The drug file is corrected."
+     "text": "From the first birthday (12 months): 8 mg, as in the guideline",
+     "changes": "The drug file of the website is corrected."
     },
     {
-     "text": "6 mg",
-     "changes": "Say how a child of exactly 1 year is treated.",
-     "note": "Which dose"
+     "text": "After 12 months: a child of exactly 12 months still gets 6 mg",
+     "changes": "The age bands of the guideline and the pages are changed."
+    },
+    {
+     "text": "From the second birthday: every 1-year-old gets 6 mg",
+     "changes": "Children of 12 to 23 months get less than the guideline gives. The guideline is corrected.",
+     "note": "Say where this comes from"
     }
    ],
    "recommended": 0,
@@ -417,7 +462,8 @@
    "detail": "IT Drug.xlsx, tabs ITM, ITM FA, hdITA, ldITA, ITMHACOG.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 13,
@@ -443,7 +489,7 @@
    "recommended": 0,
    "sure": true,
    "why": "Guideline pages 145 and 158: the same drugs, doses and days.",
-   "more": "It is dexamethasone 5 mg/m² twice daily for 14 days with three other drugs.",
+   "more": "It is dexamethasone 5 mg/m² twice daily for 14 days with three other drugs. The team's spreadsheet copy of the regimen tables prints the same induction under 10 years for the plans with and without blinatumomab.",
    "example": "Plan ALL-D-COG-B5.",
    "detail": "CC-IND-005-LT10 is missing; CC-IND-004-LT10 is used.",
    "linked": [],
@@ -473,7 +519,7 @@
    "recommended": 0,
    "sure": true,
    "why": "Guideline pages 141, 145, 184 and others: 'count-dependent ANC'. On page 184 this is the intermediate dose, on page 141 the high dose; both name ANC.",
-   "more": "White cells include neutrophils, so a white cell count of 750 can mean very few neutrophils.",
+   "more": "White cells include neutrophils, so a white cell count of 750 can mean very few neutrophils. The team's spreadsheet copy of the regimen tables says white cells (WBC) in several of these courses, where version 1.4 says neutrophils (ANC).",
    "example": "White cells 900, neutrophils 300: by the course list the dose is given, by the guideline it waits.",
    "detail": "15 courses of IM #1 and Protocol M.",
    "linked": [],
@@ -488,7 +534,7 @@
    "type": "choice",
    "title": "Small children of 12 months or older: calculated or fixed doses",
    "now": "The pages calculate doses by body surface area from 12 months on. The drug files of the website use fixed doses below 0.6 m², which are lower for some drugs.",
-   "ask": "Which should apply to leukemia for a child over 12 months and under 0.6 m²?",
+   "ask": "For a child of 12 months or older and under 0.6 m², which dose applies? Infants under 12 months are not part of this question.",
    "same": "Infants get doses per kilogram in any case.",
    "options": [
     {
@@ -498,6 +544,11 @@
     {
      "text": "The fixed doses of the website",
      "changes": "Small children get lower doses than the guideline prints."
+    },
+    {
+     "text": "By weight, for each kilogram",
+     "changes": "The guideline changes to body surface area at 12 months, so it needs a correction.",
+     "note": "Say up to which age or size"
     }
    ],
    "recommended": 0,
@@ -508,7 +559,8 @@
    "detail": "Bands below 0.6 m² in IV Drug.xlsx.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 16,
@@ -518,7 +570,7 @@
    "type": "choice",
    "title": "For the web team: hospital resources that ARIA cannot check yet",
    "now": "The guideline asks for broad-spectrum antibiotics from stratum B on, and for antifungals and intensive supportive care from stratum D on. ARIA's list of hospital resources has no equal entry, so a hospital without them could be placed too high.",
-   "ask": "How should ARIA know whether a hospital has them?",
+   "ask": "Antibiotics, antifungals and intensive supportive care have no entry. How should ARIA know whether a hospital has them? Platelets, ultrasound, CT and transplantation are already covered.",
    "same": "Platelets, ultrasound, CT and transplantation can be checked now.",
    "options": [
     {
@@ -526,9 +578,9 @@
      "changes": "Hospitals must answer three more questions."
     },
     {
-     "text": "Use entries that exist",
+     "text": "Use entries that ARIA already has",
      "changes": "No new questions, if they really mean the same.",
-     "note": "Which entries"
+     "note": "Name the entry for each of the three"
     }
    ],
    "recommended": null,
@@ -539,7 +591,8 @@
    "detail": "Not mapped in ALL_DISEASE_STRATA_RESOURCE_MAP. Candidates: SC15, SC9, SC4.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 17,
@@ -569,7 +622,8 @@
    "detail": "Guideline section 11.2.4 (pages 126 to 128) and page 108.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 18,
@@ -600,7 +654,8 @@
    "detail": "The list is in sources/ALL/course-ids.json.",
    "linked": [],
    "to": null,
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 19,
@@ -786,7 +841,8 @@
    "detail": "Cards of ALL-A-COG-IB and ALL-B-COG-I2, sentences above the infant tables of strata A, B and C; ALL-C-COG-I2 and ALL-C-BFM-I2.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-A-COG-IB",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 25,
@@ -796,29 +852,34 @@
    "type": "choice",
    "title": "Standard risk B-cell ALL with Down syndrome in stratum E: extra spinal treatment in maintenance",
    "now": "The pages show, as the guideline prints it, intrathecal methotrexate on day 29 of the first 4 maintenance cycles for children who did not get cranial radiotherapy. In all other standard risk plans, with or without Down syndrome, there is no dose on day 29.",
-   "ask": "Should this one group get the dose on day 29?",
+   "ask": "Should this one group keep the day 29 dose? These are COG standard risk plans; the schedule 'every 6 weeks' belongs to BFM plans.",
    "same": "The dose on day 1 of every cycle stays.",
    "options": [
     {
      "text": "No, take it out",
-     "changes": "These children get 4 intrathecal doses less, like the same children in strata C and D. The guideline is corrected.",
-     "note": "Why"
+     "changes": "These children get 4 intrathecal doses less, like the same children in strata C and D. The guideline is corrected."
     },
     {
-     "text": "Yes, keep it",
-     "changes": "Nothing changes on the pages. Please say why only stratum E has it.",
-     "note": "Why"
+     "text": "Yes, keep day 29 in the first 4 maintenance cycles",
+     "changes": "Nothing changes on the pages.",
+     "note": "Why does only stratum E have it"
+    },
+    {
+     "text": "Another schedule",
+     "changes": "These children get the schedule you give.",
+     "note": "Which schedule"
     }
    ],
    "recommended": null,
    "sure": false,
    "why": "Guideline page 179. The words are those of the T-cell row on page 181, and pages 171 and 175 do not have them, so it may be a copy, or meant. We suggest nothing.",
-   "more": "Your course list may show which was meant.",
+   "more": "Your course list may show which was meant. The team's spreadsheet copy of the regimen tables has no day 29 dose in this maintenance table.",
    "example": "Plan ALL-E-COG-D1, a 4-year-old in the first year of maintenance.",
    "detail": "Maintenance course of ALL-E-COG-D1. Found by comparing the same line in all tables.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-COG-D1/7",
-   "covers": []
+   "covers": [],
+   "followup": true
   },
   {
    "number": 26,
@@ -848,7 +909,8 @@
    "detail": "All infant plans with Down syndrome or with high-dose methotrexate.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-I2/3",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 27,
@@ -880,7 +942,8 @@
     "radiotherapy"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-BFM-T2",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 28,
@@ -912,7 +975,8 @@
     "infant-no-dose"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-I5/3",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 29,
@@ -943,7 +1007,8 @@
    "detail": "Plans ALL-C, D and E-BFM-IT1 and IT3.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-IT1",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   }
  ],
  "information": [

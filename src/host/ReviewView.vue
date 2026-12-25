@@ -17,8 +17,11 @@ const ROLES = ['Oncologist', 'Radiation oncologist', 'Surgeon', 'Pathologist', '
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
 const saved = load()
 const person = reactive({ name: '', role: '', ...saved.person })
-const old = (i) => { const a = saved.answers?.[i.id]; return a && a.stamp !== stamp(i) && (answered(i, a) || asksFirst(i, a)) }
-const changed = form.items.filter(old).map((i) => i.number) // asked in other words since: must be answered again
+const open = form.items.filter((i) => !i.settled)
+const settled = form.items.filter((i) => i.settled) // a first answer was clear; they keep their numbers
+const followups = open.filter((i) => i.followup)
+const old = (i) => { const a = saved.answers?.[i.id]; return a && a.stamp !== stamp(i) && Boolean((a.pick ?? null) !== null || a.picks?.length || a.text) }
+const changed = open.filter(old).map((i) => i.number) // asked in other words since: must be answered again
 const answers = reactive(Object.fromEntries(form.items.map((i) => [i.id, { ...blank(i), ...(old(i) ? { comment: saved.answers[i.id].comment || '' } : saved.answers?.[i.id] || {}), stamp: stamp(i) }])))
 const kept = ref(true)
 watch([person, answers], () => { try { localStorage.setItem(KEY, JSON.stringify({ person, answers })); kept.value = true } catch { kept.value = false } }, { deep: true })
@@ -27,20 +30,23 @@ const route = useRoute()
 const asked = Number(route.query.q)
 const show = ref(asked ? 'all' : 'first')
 const area = ref('')
-const areas = [...new Set(form.items.map((i) => i.area))]
-const first = form.items.filter((i) => i.matters)
+const areas = [...new Set(open.map((i) => i.area))]
+// What to look at first: the questions asked again, else those that matter most
+const first = followups.length ? followups : open.filter((i) => i.matters)
+const firstName = followups.length ? 'follow-up questions' : 'questions that matter most'
 // Under "Not answered yet" a question stays in view while it is being answered; the list is made anew when the choice changes
 const openAtChoice = ref(new Set())
-watch(show, () => { openAtChoice.value = new Set(form.items.filter((i) => !answered(i, answers[i.id])).map((i) => i.id)) }, { immediate: true })
-const visible = computed(() => form.items.filter((i) => (!area.value || i.area === area.value) && (show.value === 'all' || (show.value === 'first' ? i.matters : openAtChoice.value.has(i.id)))))
+watch(show, () => { openAtChoice.value = new Set(open.filter((i) => !answered(i, answers[i.id])).map((i) => i.id)) }, { immediate: true })
+const visible = computed(() => open.filter((i) => (!area.value || i.area === area.value) && (show.value === 'all' || (show.value === 'first' ? first.includes(i) : openAtChoice.value.has(i.id)))))
 const groups = computed(() => areas.map((a) => ({ a, items: visible.value.filter((i) => i.area === a) })).filter((g) => g.items.length))
-const done = computed(() => form.items.filter((i) => answered(i, answers[i.id])).length)
+const done = computed(() => open.filter((i) => answered(i, answers[i.id])).length)
 const doneFirst = computed(() => first.filter((i) => answered(i, answers[i.id])).length)
-const wishes = computed(() => form.items.filter((i) => asksFirst(i, answers[i.id])).length)
-const remarks = computed(() => form.items.filter((i) => (answers[i.id].comment || '').trim()).length)
+const wishes = computed(() => open.filter((i) => asksFirst(i, answers[i.id])).length)
+const remarks = computed(() => open.filter((i) => (answers[i.id].comment || '').trim()).length)
 const ready = computed(() => done.value + wishes.value + remarks.value > 0 && person.name.trim() && person.role && !incomplete.value.length)
-const incomplete = computed(() => form.items.filter((i) => waiting(i, answers[i.id])))
+const incomplete = computed(() => open.filter((i) => waiting(i, answers[i.id])))
 const byId = Object.fromEntries(form.items.map((i) => [i.id, i]))
+const showSettled = ref(false)
 
 const isPicked = (item, n) => (item.type === 'multi' ? answers[item.id].picks.includes(n) : answers[item.id].pick === n)
 function pick(item, n, on = true) {
@@ -56,7 +62,8 @@ const state = (item) => (answered(item, answers[item.id]) ? ['Answered', 'text-b
 const link = (to) => (to ? { path: to } : null)
 
 async function goTo(id) {
-  if (!visible.value.some((i) => i.id === id)) { show.value = 'all'; area.value = '' }
+  if (byId[id].settled) showSettled.value = true
+  else if (!visible.value.some((i) => i.id === id)) { show.value = 'all'; area.value = '' }
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
   const e = document.getElementById(`q-${id}`); e?.scrollIntoView({ block: 'start', behavior: 'instant' }); e?.focus({ preventScroll: true })
 }
@@ -75,7 +82,7 @@ function download() {
   message.value = 'The file is in your downloads. Attach it to an email to Nickhill Bhakta, or to the person who invited you.'
 }
 async function send() {
-  const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${form.items.length} questions`
+  const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${open.length} open questions`
   const address = (body) => `${REPO}/issues/new?${new URLSearchParams({ title, labels: 'comment', body })}`
   const full = address(text())
   if (full.length < 7500) { window.open(full, '_blank', 'noopener'); message.value = 'GitHub has opened in a new tab. Press "Submit new issue" there, or nothing is sent.'; return }
@@ -97,12 +104,13 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
   <div class="ag-dis container review">
     <h1>Questions for clinical experts</h1>
     <p v-if="changed.length" class="alert alert-warning">The words of question {{ changed.join(', ') }} have changed since you answered. Please answer again.</p>
-    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open. Please tell us what is right. You can answer as many or as few as you like.</p>
+    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} are still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
 
     <section class="s-card" aria-labelledby="how">
       <h2 id="how">How to answer</h2>
       <ol class="how">
-        <li>Start with the <strong>{{ first.length }} questions that matter most</strong>. They change what the most children would receive.</li>
+        <li v-if="followups.length">Start with the <strong>{{ first.length }} follow-up questions</strong>. A first answer could be read in more than one way, so they are asked again more narrowly.</li>
+        <li v-else>Start with the <strong>{{ first.length }} questions that matter most</strong>. They change what the most children would receive.</li>
         <li>Choose one answer, or several where the question says so. Where a source supports one, it is marked <span class="s-tag aria-amg">Suggested</span>. Nothing is chosen for you: please decide yourself.</li>
         <li>Not sure what is meant? Open "More information and an example", or choose "Explain this one to me first".</li>
         <li>At the end, send or download your answers. They are saved on this computer until then, so you can stop and come back.</li>
@@ -114,9 +122,9 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
     </section>
 
     <div class="bar no-print" role="group" aria-label="Which questions to show">
-      <div><label class="form-label" for="r-show">Show</label><select id="r-show" v-model="show" class="form-select"><option value="first">The {{ first.length }} that matter most</option><option value="all">All {{ form.items.length }} questions</option><option value="open">Not answered yet</option></select></div>
+      <div><label class="form-label" for="r-show">Show</label><select id="r-show" v-model="show" class="form-select"><option value="first">The {{ first.length }} {{ followups.length ? 'follow-ups' : 'that matter most' }}</option><option value="all">All {{ open.length }} open questions</option><option value="open">Not answered yet</option></select></div>
       <div><label class="form-label" for="r-area">Subject</label><select id="r-area" v-model="area" class="form-select"><option value="">All subjects</option><option v-for="a in areas" :key="a">{{ a }}</option></select></div>
-      <p class="mb-0" role="status"><strong>{{ doneFirst }} of {{ first.length }}</strong> most important answered, <strong>{{ done }} of {{ form.items.length }}</strong> in all<template v-if="incomplete.length">; {{ incomplete.length }} need{{ incomplete.length === 1 ? 's' : '' }} a note</template><span v-if="!kept" class="d-block">This browser does not save. Download your answers before you leave.</span></p>
+      <p class="mb-0" role="status"><strong>{{ doneFirst }} of {{ first.length }}</strong> {{ followups.length ? 'follow-ups' : 'most important' }} answered, <strong>{{ done }} of {{ open.length }}</strong> in all<template v-if="incomplete.length">; {{ incomplete.length }} need{{ incomplete.length === 1 ? 's' : '' }} a note</template><span v-if="!kept" class="d-block">This browser does not save. Download your answers before you leave.</span></p>
     </div>
 
     <p v-if="!visible.length" class="s-note">No question matches. <button type="button" class="btn btn-link" @click="show = 'all'; area = ''">Show all questions</button></p>
@@ -124,7 +132,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
     <section v-for="{ a, items } in groups" :key="a" :aria-label="a">
       <h2 class="s-band">{{ a }}</h2>
       <article v-for="i in items" :id="`q-${i.id}`" :key="i.id" class="s-card question" tabindex="-1" :aria-labelledby="`t-${i.id}`">
-        <div class="head"><h3 :id="`t-${i.id}`">{{ i.number }}. {{ i.title }}</h3><span class="badge" :class="state(i)[1]">{{ state(i)[0] }}</span></div>
+        <div class="head"><h3 :id="`t-${i.id}`">{{ i.number }}. {{ i.title }} <span v-if="i.followup" class="s-tag cog">Follow-up</span></h3><span class="badge" :class="state(i)[1]">{{ state(i)[0] }}</span></div>
         <dl class="parts"><dt>What the tool does now</dt><dd>{{ i.now }}</dd><dt class="ask">What we ask you</dt><dd class="ask">{{ i.ask }}</dd><dt>What does not change</dt><dd>{{ i.same }}</dd></dl>
 
         <fieldset v-if="i.type !== 'longtext'"><legend class="visually-hidden">Your answer: {{ i.ask }}</legend>
@@ -144,11 +152,16 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
         <p class="s-small mt-2 mb-0 no-print"><RouterLink v-if="link(i.to)" :to="link(i.to)" target="_blank">See it in the tool<span class="visually-hidden"> (new tab)</span></RouterLink><template v-if="i.linked.length"><span v-if="link(i.to)"> | </span>Goes together with <template v-for="(l, n) in i.linked" :key="l">{{ n ? ', ' : '' }}<button type="button" class="btn btn-link s-small" @click="goTo(l)">question {{ byId[l].number }}</button></template></template></p>
       </article>
     </section>
-    <p v-if="show === 'first'" class="no-print"><button type="button" class="btn btn-outline-primary" @click="show = 'all'">Go on with the other {{ form.items.length - first.length }} questions</button></p>
+    <p v-if="show === 'first'" class="no-print"><button type="button" class="btn btn-outline-primary" @click="show = 'all'">Go on with the other {{ open.length - first.length }} open questions</button></p>
+
+    <details v-if="settled.length" class="s-card" :open="showSettled" @toggle="showSettled = $event.target.open"><summary>Answered ({{ settled.length }}): not yet applied to the pages</summary>
+      <ul class="s-list mt-2"><li v-for="i in settled" :id="`q-${i.id}`" :key="i.id" tabindex="-1"><strong>{{ i.number }}. {{ i.title }}.</strong> Answered {{ i.settled }}. <RouterLink v-if="link(i.to)" :to="link(i.to)" target="_blank">See it in the tool<span class="visually-hidden">, question {{ i.number }} (new tab)</span></RouterLink></li></ul>
+      <p class="s-small mt-2 mb-0">If one of these needs to be looked at again, tell Nickhill Bhakta.</p>
+    </details>
 
     <section class="s-card no-print" aria-labelledby="send">
       <h2 id="send">Send your answers</h2>
-      <p>You have answered {{ done }} of {{ form.items.length }}<template v-if="wishes">, and asked for an explanation of {{ wishes }}</template>. Unanswered questions are sent as "not answered"; that is fine.</p>
+      <p>You have answered {{ done }} of {{ open.length }} open questions<template v-if="wishes">, and asked for an explanation of {{ wishes }}</template>. Unanswered questions are sent as "not answered"; that is fine.</p>
       <p v-if="incomplete.length" class="s-note warn">A note is still needed for <template v-for="(i, n) in incomplete" :key="i.id">{{ n ? ', ' : '' }}<button type="button" class="btn btn-link" @click="goTo(i.id)">question {{ i.number }}</button></template>.</p>
       <p v-if="!person.name || !person.role" class="s-note">Please fill in your name and role at the top of the page, so that we know whose answers these are.</p>
       <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" :disabled="!ready" @click="download">Download my answers, to send by email</button><button type="button" class="btn btn-outline-primary" :disabled="!ready" @click="send">Send through GitHub (public)</button><button type="button" class="btn btn-link ms-auto" @click="startAgain">Delete my answers</button></div>

@@ -27,11 +27,13 @@ const same = (item, a) => item.recommended !== null && item.type !== 'longtext' 
 
 /** Plain text for the director, readable by an agent too: the id of each question stands behind its number. */
 export function report(form, person, answers, now) {
-  const done = form.items.filter((i) => answered(i, answers[i.id]))
+  const items = form.items.filter((i) => !i.settled)
+  const done = items.filter((i) => answered(i, answers[i.id]))
   const lines = [
     'Answers to the questions for clinical experts, ARIA disease pages, acute lymphoblastic leukemia', `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
-    `Answered: ${done.length} of ${form.items.length}`, ''
+    `Answered: ${done.length} of ${items.length} open questions`, ''
   ]
+  // An answer given before a question was folded away is still sent; only open questions are counted
   for (const item of form.items) {
     const a = answers[item.id]
     if (!answered(item, a) && !asksFirst(item, a) && !(a.comment || '').trim()) continue
@@ -39,7 +41,7 @@ export function report(form, person, answers, now) {
     if ((a.comment || '').trim()) lines.push(`   Comment: ${a.comment.trim()}`)
     lines.push('')
   }
-  const open = form.items.filter((i) => !answered(i, answers[i.id]) && !asksFirst(i, answers[i.id])).map((i) => i.number)
+  const open = items.filter((i) => !answered(i, answers[i.id]) && !asksFirst(i, answers[i.id])).map((i) => i.number)
   if (open.length) lines.push(`Not answered: ${open.join(', ')}`)
   return lines.join('\n')
 }
