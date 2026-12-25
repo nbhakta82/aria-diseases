@@ -27,7 +27,7 @@ You can take the work in two ways. Both use the same documents.
 | `disease.json` | Settings, module only |
 
 - **Release documents before code.** One missing document stops the loading of the whole site (`data_load_error_aria_en_us_prod`).
-- Drug codes are those of the team's drug files. For way A check that each exists in `DRUGS`; the module does not look doses up there.
+- Drug codes are those of the team's drug files. For way A check that each exists in `DRUGS`; the module does not look doses up there. In ARIA's own table the drug name links to the drug file and the ⓘ appears only for codes found there.
 - `criteriatoStart` lists the plans where a shared course starts on different days. The module uses `planCourses` instead.
 
 ## Way A: code changes for ALL

@@ -18,7 +18,7 @@ Rule R4: the look is ARIA's. Every difference stands here with its reason. Two r
 | 10 | Staging page with a calculator | Risk tables of the guideline | disease | ARIA has no calculator for ALL yet | keep | keep |
 | 11 | Some trees show the survival group "Unknown" | "Not assigned" for infants, with a note | disease | The guideline says its groups do not fit infants; "unknown" means something else there | keep | keep |
 | 12 | | First sentence of infant plans in strata A and B: palliative treatment is recommended unless KMT2A-g is found | safety | Guideline pages 124 and 125; question 24 | keep, experts confirm the words | keep |
-| 13 | Menu text in the dark panel is 60% white | `#dee2e6` | reading | Contrast 4.15 to 1; 4.5 is needed | keep | keep |
+| 13 | Menu text in the dark panel is 60% white | `#dee2e6`; the open entry is also semibold | reading | Contrast 4.15 to 1; 4.5 is needed. The open entry can then be told apart without color | keep | keep |
 | 14 | Link blue `#4871b7` | `#456db2`, a shade darker | reading | Contrast on grey 4.46 to 1 | keep / ask | keep |
 | 15 | Green label `#71ab45` beside the title | `#4b7a2b` | reading | White text in ARIA: 2.8 to 1. The trees have ARIA's own colors | keep | keep |
 | 17 | No standing line with source and review | Source, version and "not yet reviewed" at the end of each page | safety | Rules R2 and R3 | keep | keep |
@@ -39,12 +39,13 @@ Not a choice of look, but work for the ARIA team or for a next version.
 | ARIA has | State |
 |---|---|
 | Kidney function (eGFR), and doses adjusted to creatinine or bilirubin | Not built. The page says that doses are not adjusted. The guideline's adjustments are in its section 13 |
-| Information sign and status beside a drug, shortage link above the doses | ARIA's own drug data. "Related in the ARIA Guide" names the drugs; it links only where ARIA gives an address |
+| Information sign and linked drug name beside a drug, shortage link above the doses | ARIA's own drug data, matched by drug code, fills these once the content is in ARIA. The test site has no drug files |
+| Status dot beside a drug | Only for drugs adjusted to creatinine or bilirubin, which is not built |
 | Explanations behind headings (`TREATMENT_POPUPS`) | The document is there; the signs are not shown |
 | Calendar sheet to fill in by hand (date planned, date given, initials) | Not built. Print shows the calendar and a line for the signature |
-| Radiology sections that fold; selector with search; sign beside the title | Radiology is shown open; the browser's own selector; no sign |
+| Radiology sections that fold; selector with search | Radiology is shown open; the browser's own selector |
 | St. Jude Sans | Comes with ARIA. The test site uses Open Sans |
 
 ## Only on the test site
 
-Banner "Prototype for testing", team and question pages, feedback link in the footer. Account and Notifications lead to a page that says they are not part of the prototype.
+Banner "Prototype for testing", team and question pages. The "Feedback" button sits where ARIA's does and opens a GitHub issue. The footer names the partners instead of showing their logos. Account and Notifications lead to a page that says they are not part of the prototype.

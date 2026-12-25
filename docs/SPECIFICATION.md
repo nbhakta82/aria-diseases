@@ -37,7 +37,7 @@ From `src/disease/index.js`, or `dist-lib/disease-pages.js` after `npm run build
 | `disease-surgery` | `/:cancer/surgery-details` |
 | `disease-radiotherapy` | `/:cancer/radiotherapy-details` |
 
-`:id` is a plan ID. An unknown one shows a message, never another plan.
+`:id` is a plan ID. An unknown one shows a message, never another plan. `?details=<card code>` on a plan opens "View details" of that card on its own, with its own step.
 
 ## 4. State
 

@@ -32,7 +32,9 @@ const subLinks = computed(() => {
   const bar = slug
     ? [['Plan Overview', `/${slug}/treatment-plan`], ['Surgery', `/${slug}/surgery-details`], ['Radiotherapy', `/${slug}/radiotherapy-details`]]
     : [['Questions for experts', '/review'], ['Who is working', '/team']]
-  return bar.map(([label, to]) => ({ label, to, current: route.path === to || (to.endsWith('treatment-plan') && route.path.startsWith(to)) ? 'page' : null }))
+  // As in ARIA, "Plan Overview" stays underlined on every step of the disease
+  const here = (label, to) => route.path === to || (label === 'Plan Overview' && !/surgery-details|radiotherapy-details/.test(route.path))
+  return bar.map(([label, to]) => ({ label, to, current: here(label, to) ? (route.path === to ? 'page' : 'true') : null }))
 })
 
 function print() {
@@ -230,7 +232,7 @@ function print() {
   display: block;
   padding: 0 0.9rem;
   color: #4871b7;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -318,10 +320,13 @@ function print() {
   .ag-top :deep(.ag-disease-toggle) {
     padding: 0.35rem 0.6rem;
     font-size: 0.8rem;
+    white-space: normal;
   }
-  /* the disease menu opens across the header row so it never leaves the screen */
+  /* the disease menu opens across the header row so it never leaves the screen; a long name wraps, so the menu sign stays beside it */
   .ag-top__disease {
     position: static;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .ag-top__disease :deep(.host-menu__panel) {
     top: 100%;

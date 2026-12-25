@@ -211,10 +211,10 @@ input.form-control:focus { background-color: #fff !important; }
   content: '>';
   content: '>' / '';
   padding: 0 0.5rem;
-  color: #6c757d;
+  color: #adb5bd;
 }
 .ag-breadcrumb [aria-current='page'] {
-  font-weight: 600;
+  font-weight: 400;
 }
 .ag-breadcrumb-routepath {
   color: var(--bs-link-color);
@@ -274,7 +274,11 @@ h4.ag-menu__title,
   border-bottom-color: #ffffff66;
 }
 .ag-plan-nav .nav-link.active {
-  border-bottom-color: #b896c8;
+  border-bottom-color: #ffffff66;
+}
+/* The dark menu of a disease page runs to the footer */
+main:has(.s-side) + .ag-footer {
+  margin-top: 0;
 }
 
 /* Dark filter column of the disease pages */

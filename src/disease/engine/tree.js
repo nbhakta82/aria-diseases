@@ -119,7 +119,9 @@ function inBox(n) {
  */
 export function drawTree(layout, { label, plan = (row) => ({ tag: 'g', attrs: { id: row.plan } }), define = null, says = (row) => row.plan }) {
   let at = 52
-  const keys = [...Object.values(TCS), NONE].map(([name, color]) => {
+  // ARIA calls the grey group "Unknown"; for infants the guideline gives no group at all
+  const none = [layout.plans.some((p) => !TCS[p.row.TCS]) ? NONE[0] : 'Unknown', NONE[1]]
+  const keys = [...Object.values(TCS), none].map(([name, color]) => {
     const x = at
     at += 54 + name.length * 7.5
     return el('g', {}, el('rect', { x, y: layout.legend + 14, width: 19, height: 19, fill: color, stroke: LINE }), text(x + 27, layout.legend + 28, name, { 'font-size': 12, 'text-anchor': 'start' }))

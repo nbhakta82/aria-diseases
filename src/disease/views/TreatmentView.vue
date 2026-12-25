@@ -23,6 +23,8 @@ const disease = computed(() => data.value.disease)
 const plan = computed(() => (route.params.id ? data.value.findPlan(route.params.id) : null))
 const position = computed(() => (plan.value && /^\d+$/.test(route.params.course || '') ? Number(route.params.course) : null))
 const course = computed(() => (position.value ? data.value.courses.get(plan.value.courses[position.value - 1]) : null))
+// "View details" of a card opens on its own, with its own step, as in ARIA
+const detail = computed(() => (plan.value && !route.params.course ? plan.value.cards.find((c) => c.viewDetails === 'Y' && c.code === route.query.details) : null))
 
 // The choices on the left: from the address, else from the plan on screen, else ARIA's defaults
 const stratum = computed(() => {
@@ -58,7 +60,7 @@ function find() {
 watch(() => route.params.id, () => { typed.value = ''; notFound.value = '' })
 // After opening a plan or a course, the reader starts at its heading
 const content = ref(null)
-watch(() => [route.params.id, route.params.course], async () => { await nextTick(); const h = content.value?.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } if (content.value && content.value.getBoundingClientRect().top < 0) content.value.scrollIntoView() })
+watch(() => [route.params.id, route.params.course, route.query.details], async () => { await nextTick(); const h = content.value?.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } if (content.value && content.value.getBoundingClientRect().top < 0) content.value.scrollIntoView() })
 const step = (params) => ({ name: 'disease-treatment', params: { cancer: route.params.cancer, ...params }, query: params.id ? {} : { stratum: stratum.value, backbone: backbone.value, ...Object.fromEntries(disease.value.filters.map((f) => [f.field, filterValue(f)])) } })
 const TCS = { G: 'Good', F: 'Favorable', M: 'Moderate', P: 'Poor' }
 const treeNotes = computed(() => (disease.value.tree.notes || []).filter((n) => rows.value.some((r) => r[n.field] === n.value)).map((n) => n.text))
@@ -77,22 +79,24 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
     </aside>
 
     <div ref="content">
-      <WindowBox v-if="definition" :title="disease.strataDefinition.title" @close="definition = false"><DocBlocks :blocks="[{ type: 'table', title: `Guideline page ${disease.strataDefinition.guidelinePage}`, head: disease.strataDefinition.head, rows: disease.strataDefinition.rows.map((cells) => ({ cells })), notes: disease.strataDefinition.notes }]" /></WindowBox>
-      <nav v-if="route.params.id" class="chips d-print-none" aria-label="Treatment steps"><RouterLink :to="step({})" class="chip">Treatment Plan</RouterLink><i class="fas fa-chevron-right" aria-hidden="true"></i><RouterLink v-if="plan" :to="step({ id: plan.id })" class="chip" :class="{ on: !course }" :aria-current="course ? undefined : 'page'">Treatment Summary: {{ plan.id }}</RouterLink><i v-if="course" class="fas fa-chevron-right" aria-hidden="true"></i><span v-if="course" class="chip on" aria-current="page">Treatment Order: {{ course.name }}</span></nav>
+      <WindowBox v-if="definition" :title="disease.strataDefinition.title" @close="definition = false"><div class="table-scroll" tabindex="0" role="region" :aria-label="disease.strataDefinition.title"><table class="s-table"><thead><tr><th v-for="h in disease.strataDefinition.head" :key="h" scope="col">{{ h }}</th></tr></thead>
+        <tbody><tr v-for="cells in disease.strataDefinition.rows" :key="cells[0]"><th scope="row">{{ cells[0] }}</th><td v-for="(c, k) in cells.slice(1)" :key="k"><template v-if="c === 'Yes'"><i class="fas fa-check yes" aria-hidden="true"></i><span class="visually-hidden">Yes</span></template><template v-else>{{ c }}</template></td></tr></tbody></table></div>
+        <p v-for="n in disease.strataDefinition.notes" :key="n" class="s-small s-muted mb-1">{{ n }}</p><p class="s-small s-muted mb-0">Guideline page {{ disease.strataDefinition.guidelinePage }}</p></WindowBox>
+      <nav v-if="route.params.id" class="chips d-print-none" aria-label="Treatment steps"><RouterLink :to="step({})" class="chip">Treatment Plan</RouterLink><RouterLink v-if="plan" :to="step({ id: plan.id })" class="chip" :class="{ on: !course && !detail }" :aria-current="course || detail ? undefined : 'page'">Treatment Summary: {{ plan.id }}</RouterLink><span v-if="course" class="chip on" aria-current="page">Treatment Order: {{ course.name }}</span><span v-else-if="detail" class="chip on" aria-current="page">{{ detail.title }}</span></nav>
 
       <p v-if="route.params.id && !plan" class="s-note warn" role="alert">There is no plan {{ route.params.id }}. <RouterLink :to="step({})">Choose from the decision tree</RouterLink>.</p>
       <p v-if="plan && route.params.course && !course" class="s-note warn" role="alert">{{ plan.id }} has {{ plan.courses.length }} courses. There is no course {{ route.params.course }}.</p>
       <CourseOrder v-if="course" :key="plan.id + position" :plan="plan" :course="course" :position="position" />
-      <PlanSummary v-else-if="plan" :key="plan.id" :plan="plan" />
+      <PlanSummary v-else-if="plan" :key="plan.id" :plan="plan" :details="detail?.code" />
       <template v-else-if="!route.params.id">
         <div class="s-section-head"><h2>Resource-Defined Stratum {{ stratum }}<template v-if="backbones.length > 1">, {{ backbone }} backbone</template></h2><button type="button" class="btn btn-link" aria-haspopup="dialog" @click="table = true"><i class="fas fa-table" aria-hidden="true"></i> Table View</button></div>
         <p class="s-disclaimer"><em>Treatment plans that ARIA Guide offers for this level of hospital resources. Choose another stratum if the necessary supportive care is not possible.</em></p>
         <p v-if="higher" class="s-note warn">{{ higher }}</p>
         <p class="s-small mb-1 d-lg-none d-print-none">Scroll sideways to see all of it.</p>
-        <WindowBox v-if="table" :title="`Treatment plans: Stratum ${stratum}, ${backbone} backbone`" @close="table = false"><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col">TCS</th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
-          <tbody><tr v-for="r in rows" :key="r.sNo"><td>{{ TCS[r.TCS] || 'Not assigned' }}</td><td v-for="c in shown" :key="c.field">{{ r[c.field] || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div></WindowBox>
+        <WindowBox v-if="table" title="Table View" @close="table = false"><p class="s-small s-muted">Stratum {{ stratum }}, {{ backbone }} backbone</p><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col"><button v-if="survival" type="button" class="btn btn-link" aria-haspopup="dialog" @click="explain = true">TCS</button><template v-else>TCS</template></th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
+          <tbody><tr v-for="r in rows" :key="r.sNo"><td><template v-if="TCS[r.TCS]">{{ r.TCS }}<span class="visually-hidden"> ({{ TCS[r.TCS] }})</span></template><template v-else>Not assigned</template></td><td v-for="c in shown" :key="c.field">{{ r[c.field] || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div></WindowBox>
         <AlgorithmTree :rows="rows" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}, ${backbone} backbone`" :explains="Boolean(survival)" @explain="explain = true" />
-        <WindowBox v-if="explain" :title="survival.tableTitle" @close="explain = false"><DocBlocks :blocks="[{ ...tableOf(survival.RenderDetails), title: '' }]" /></WindowBox>
+        <WindowBox v-if="explain" :title="survival.tableTitle" size="lg" @close="explain = false"><DocBlocks :blocks="[{ ...tableOf(survival.RenderDetails), title: '' }]" /></WindowBox>
         <p v-if="rows.some((r) => r.pointer)" class="s-small mt-2 mb-0">Dashed border: favorable risk. These patients get the plan without blinatumomab.</p>
         <p v-for="n in treeNotes" :key="n" class="s-small mt-2 mb-0">{{ n }}</p>
         <p class="s-small s-muted mt-3 mb-0">Source: {{ disease.guideline.name }}, version {{ disease.guideline.version }}, section 12 and Appendix X. {{ data.reviewLine }}</p>
@@ -101,9 +105,10 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
   </div>
 </template>
 <style scoped>
-.find { position: relative; } .find .btn { position: absolute; right: .35rem; top: .3rem; padding: .2rem .8rem; } .find input { padding-right: 3.5rem; }
-.stratum-label { display: flex; justify-content: space-between; } .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; font-size: .9rem; } .chips i { color: #712d91; } .chip { padding: .35rem .85rem; border: 2px solid #712d91; border-radius: .25rem; background: #fff; font-weight: 600; } .ag-dis a.chip:not(.btn):not(.s-tile):not(.s-tab) { color: #712d91; text-decoration: none; } .chip.on, .ag-dis a.chip:hover:not(.btn):not(.s-tile):not(.s-tab), .ag-dis a.chip.on:not(.btn):not(.s-tile):not(.s-tab) { background: #712d91; color: #fff; }
-.treatment input::placeholder { color: #dee2e6; opacity: 1; } @media (max-width: 575.98px) { .opened > .s-dark { display: none; } }
-/* ARIA rules off the tree from the text above it */
-.s-disclaimer { padding-bottom: .75rem; border-bottom: 1px solid #ced4da; }
+.find { display: flex; align-items: center; gap: .35rem; padding-right: .35rem; border-radius: .25rem; background: #e9ecef; } .find .btn { flex: none; padding: .2rem .8rem; } .ag-dis .s-dark .find input.form-control { flex: 1; min-width: 0; border: 0; background-color: transparent !important; color: #212529; }
+.stratum-label { display: flex; align-items: center; gap: .35rem; } .yes { color: #4b7a2b; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 2rem; } .chip { position: relative; padding: .35rem .85rem; border: 2px solid #712d91; border-radius: .25rem; background: #fff; font-weight: 600; } .chip:not(:last-child)::after { content: ''; position: absolute; top: 50%; right: -10px; margin-top: -6px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 7px solid #712d91; } .ag-dis a.chip:not(.btn):not(.s-tile):not(.s-tab) { color: #712d91; text-decoration: none; } .chip.on, .ag-dis a.chip:hover:not(.btn):not(.s-tile):not(.s-tab), .ag-dis a.chip.on:not(.btn):not(.s-tile):not(.s-tab) { background: #712d91; color: #fff; }
+.treatment input::placeholder { color: #5c636a; opacity: 1; } @media (max-width: 575.98px) { .opened > .s-dark { display: none; } .chip::after { display: none; } }
+/* ARIA draws one rule between the heading with its note and the tree */
+.ag-dis .s-section-head:has(+ .s-disclaimer) { margin-bottom: 0; border-bottom: 0; } .s-disclaimer { margin-bottom: 2rem; padding-bottom: .75rem; border-bottom: 1px solid #ced4da; }
 </style>
