@@ -82,7 +82,7 @@ function download() {
   message.value = 'The file is in your downloads. Attach it to an email to Nickhill Bhakta, or to the person who invited you.'
 }
 async function send() {
-  const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${form.items.length} questions`
+  const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${open.length} open questions`
   const address = (body) => `${REPO}/issues/new?${new URLSearchParams({ title, labels: 'comment', body })}`
   const full = address(text())
   if (full.length < 7500) { window.open(full, '_blank', 'noopener'); message.value = 'GitHub has opened in a new tab. Press "Submit new issue" there, or nothing is sent.'; return }
@@ -104,7 +104,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
   <div class="ag-dis container review">
     <h1>Questions for clinical experts</h1>
     <p v-if="changed.length" class="alert alert-warning">The words of question {{ changed.join(', ') }} have changed since you answered. Please answer again.</p>
-    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.<template v-if="settled.length"> {{ settled.length }} have an answer; <strong>{{ open.length }} are still open</strong>.</template> Please tell us what is right. You can answer as many or as few as you like.</p>
+    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} are still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
 
     <section class="s-card" aria-labelledby="how">
       <h2 id="how">How to answer</h2>

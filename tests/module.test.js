@@ -75,18 +75,20 @@ describe('the questions for experts', () => {
   })
   test('a question that already has an answer is not asked again in the file that is sent', () => {
     const answers = Object.fromEntries(form.items.map((i) => [i.id, blank(i)]))
-    const sent = report(form, { name: 'A', role: 'Other' }, answers, new Date())
     const settled = form.items.filter((i) => i.settled)
+    const sent = () => report(form, { name: 'A', role: 'Other' }, answers, new Date())
     expect(settled.length).toBeGreaterThan(0)
-    expect(sent).toContain(`Answered: 0 of ${form.items.length - settled.length} open questions`)
-    expect(sent.split('Not answered: ')[1].split(', ')).not.toContain(String(settled[0].number))
+    expect(sent()).toContain(`Answered: 0 of ${form.items.length - settled.length} open questions`)
+    expect(sent().split('Not answered: ')[1].split(', ')).not.toContain(String(settled[0].number))
+    answers[settled[0].id].pick = 0 // given before it was folded away, and not sent yet
+    expect(sent()).toContain(`(${settled[0].id})`)
   })
   test('numbers run on, names are unique, and every link leads to a plan', async () => {
     expect(form.items.map((i) => i.number)).toEqual(form.items.map((_, n) => n + 1))
     expect(new Set(form.items.map((i) => i.id)).size).toBe(form.items.length)
     for (const i of form.items) {
       expect(i.options.length).toBeGreaterThan(1)
-      if (i.recommended !== null) expect(i.options[i.recommended]).toBeTruthy()
+      if (i.recommended !== null) for (const r of [i.recommended].flat()) expect(i.options[r]).toBeTruthy()
       for (const l of i.linked) expect(form.items.some((x) => x.id === l)).toBe(true)
       if (!i.to) continue
       const app = await open(i.to)

@@ -64,7 +64,7 @@
     },
     {
      "text": "Only some courses start whatever the counts are",
-     "changes": "The count rule comes off those courses only.",
+     "changes": "The count rule comes off those courses only; the others keep ANC 750 and platelets 75,000.",
      "note": "Which courses"
     },
     {
@@ -92,7 +92,7 @@
    "type": "choice",
    "title": "T-cell ALL in strata D and E when nelarabine is not available",
    "now": "The pages show the course printed in the guideline with nelarabine crossed out, and its instruction to give the other drugs 7 days earlier. The days are not changed on the page. Your course list uses the stratum C course (CC-CON-009) instead; version 2 now does so for stratum D too.",
-   "ask": "When nelarabine is not available, who sets the new days of the other drugs?",
+   "ask": "When nelarabine is not available, what should happen to the days of the other drugs?",
    "same": "Plans for sites that have nelarabine do not change.",
    "options": [
     {
@@ -160,7 +160,7 @@
    "type": "multi",
    "title": "Cranial radiotherapy in B-cell ALL, strata C, D and E",
    "now": "For B-cell ALL on the COG plans in strata C, D and E, the treatment plans show cranial radiotherapy only for high risk with CNS 3, in maintenance. The Radiotherapy page also gives the guideline's option of 12 to 18 Gy where too few intrathecal treatments can be given (page 108). Your cards for many of these plans give it to every child of 2 years or older, during consolidation.",
-   "ask": "Which children should get cranial radiotherapy? Tick all that apply. All only from the age of 2 years.",
+   "ask": "Which children with B-cell ALL on the COG plans in strata C, D and E should get cranial radiotherapy? Always only from the age of 2 years. Tick all that apply, but only one of the two optional choices.",
    "same": "Always only from the age of 2 years. Strata A and B do not change: there the guideline gives it more widely.",
    "options": [
     {
@@ -169,11 +169,11 @@
     },
     {
      "text": "The optional 12 to 18 Gy, where too few intrathecal treatments can be given: stratum C only",
-     "changes": "The option is written on the stratum C plans. The guideline says it is for stratum C only."
+     "changes": "The guideline says this option is 'primarily applying to stratum C'. Limiting it to C needs a change of its words."
     },
     {
      "text": "The same option in strata C, D and E",
-     "changes": "The option is written on the plans of all three strata."
+     "changes": "The option is written on the plans of all three strata, as page 108 allows."
     },
     {
      "text": "Routine radiotherapy for more children",
@@ -181,12 +181,15 @@
      "note": "Say who, when and how much"
     }
    ],
-   "recommended": 0,
+   "recommended": [
+    0,
+    2
+   ],
    "sure": true,
    "why": "CNS 3: page 106. The option where intrathecal treatments are missed: page 108, for patients outside strata A and B, 'primarily applying to stratum C'. No patient with B-cell ALL gets preventive cranial radiotherapy (page 109).",
-   "more": "'Optional' means that the site decides. It is not the routine radiotherapy of strata A and B, which does not change. Tick only one of the two optional choices.",
+   "more": "'Optional' means that the site decides. It is not the routine radiotherapy of strata A and B, which does not change.",
    "example": "A 4-year-old with standard risk and CNS 1 in stratum D, plan ALL-D-COG-B1: the card gives radiotherapy in weeks 3 and 4 of consolidation, the guideline gives none.",
-   "detail": "Cards of ALL-C-COG-B1 to B5, ALL-D-COG-B1, B3, B4 and ALL-E-COG-B1, B3, B4. For the Down syndrome plans see the next question.",
+   "detail": "Cards of ALL-C-COG-B1 to B5, ALL-D-COG-B1, B3, B4 and ALL-E-COG-B1, B3, B4. For the Down syndrome plans see question 5 (already answered).",
    "linked": [
     "radiotherapy-down"
    ],
@@ -234,8 +237,8 @@
    "matters": true,
    "type": "choice",
    "title": "CNS 3 disease in Down syndrome: extra spinal treatment in induction",
-   "now": "Every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this.",
-   "ask": "Which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
+   "now": "On the COG plans, every child with Down syndrome gets intrathecal methotrexate on days 8 and 29 of induction. For CNS 3 disease the guideline adds doses on days 15 and 22, or cytarabine twice weekly for children who cannot get radiotherapy. The pages show this. The BFM plans have other days: 15 and 33 for every child, and 8 and 22 more for CNS 3.",
+   "ask": "On the COG plans, which extra intrathecal doses should a child with Down syndrome and CNS 3 disease get in induction?",
    "same": "Children with CNS 1 or 2 are not affected.",
    "options": [
     {
@@ -243,7 +246,11 @@
      "changes": "The pages stay as they are."
     },
     {
-     "text": "Days 8 and 22 instead",
+     "text": "Days 8 and 22 belong to the BFM plans only; the COG plans keep days 15 and 22",
+     "changes": "Nothing changes on the pages."
+    },
+    {
+     "text": "Days 8 and 22 on the COG plans too",
      "changes": "Day 8 already has a dose for every child, so please say what changes on day 8. The guideline needs a correction.",
      "note": "Say what is given on day 8"
     },
@@ -288,7 +295,7 @@
    "recommended": 0,
    "sure": true,
    "why": "Guideline pages 165, 166, 168, 169, 172, 173, 176, 177, 180 and 181, column Maintenance. Standard risk has no day 29; for the exception in stratum E see question 25.",
-   "more": "In a second tab of your workbook the sentence still stands in a separate column, so it may only have been moved. The team's spreadsheet copy of the regimen tables has the day 29 dose for these children too.",
+   "more": "In a second tab of your workbook the sentence still stands in a separate column, so it may only have been moved. The team's spreadsheet copy of the regimen tables has day 29 for high risk B-cell ALL with Down syndrome (all strata) and for T-cell ALL in strata A to C, but not for T-cell ALL in strata D and E.",
    "example": "Plan ALL-D-COG-D8, first maintenance cycle.",
    "detail": "Courses CC-MNT-016 to 021 and the infant courses 051 to 055.",
    "linked": [],
@@ -430,19 +437,19 @@
    "type": "choice",
    "title": "Intrathecal dose on the first birthday",
    "now": "The pages give a child under 1 year 6 mg of intrathecal methotrexate, and 8 mg from the first birthday, as the guideline does. The drug file for the website says '1 or under' for 6 mg, so a child of exactly 1 year fits two lines.",
-   "ask": "From which age does a child get the next intrathecal dose? Your answer holds for methotrexate, cytarabine and triple therapy; if one differs, say so in a comment.",
+   "ask": "From which age does a child move from 6 mg of intrathecal methotrexate to 8 mg? Your answer holds for cytarabine and triple therapy too; if one differs, say so in a comment.",
    "same": "All other ages are the same.",
    "options": [
     {
-     "text": "From the first birthday (12 months), as in the guideline: 8 mg of methotrexate",
+     "text": "From the first birthday (12 months): 8 mg, as in the guideline",
      "changes": "The drug file of the website is corrected."
     },
     {
-     "text": "After 12 months: a child of exactly 12 months still gets the under-1 dose",
+     "text": "After 12 months: a child of exactly 12 months still gets 6 mg",
      "changes": "The age bands of the guideline and the pages are changed."
     },
     {
-     "text": "From the second birthday: every 1-year-old gets the under-1 dose",
+     "text": "From the second birthday: every 1-year-old gets 6 mg",
      "changes": "Children of 12 to 23 months get less than the guideline gives. The guideline is corrected.",
      "note": "Say where this comes from"
     }
@@ -845,7 +852,7 @@
    "type": "choice",
    "title": "Standard risk B-cell ALL with Down syndrome in stratum E: extra spinal treatment in maintenance",
    "now": "The pages show, as the guideline prints it, intrathecal methotrexate on day 29 of the first 4 maintenance cycles for children who did not get cranial radiotherapy. In all other standard risk plans, with or without Down syndrome, there is no dose on day 29.",
-   "ask": "Should this one group keep the day 29 dose? These are COG standard risk plans; the schedule 'every 6 weeks' of BFM CNS 3 disease belongs to other children.",
+   "ask": "Should this one group keep the day 29 dose? These are COG standard risk plans; the schedule 'every 6 weeks' belongs to BFM plans.",
    "same": "The dose on day 1 of every cycle stays.",
    "options": [
     {

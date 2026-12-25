@@ -33,7 +33,8 @@ export function report(form, person, answers, now) {
     'Answers to the questions for clinical experts, ARIA disease pages, acute lymphoblastic leukemia', `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
     `Answered: ${done.length} of ${items.length} open questions`, ''
   ]
-  for (const item of items) {
+  // An answer given before a question was folded away is still sent; only open questions are counted
+  for (const item of form.items) {
     const a = answers[item.id]
     if (!answered(item, a) && !asksFirst(item, a) && !(a.comment || '').trim()) continue
     lines.push(`${item.number}. ${item.title} (${item.id})`, `   Wording: ${stamp(item)}`, `   Answer: ${answerText(item, a)}${same(item, a) ? ' (as suggested)' : ''}`)
