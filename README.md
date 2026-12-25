@@ -28,6 +28,7 @@ Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guid
 |---|---|
 | [Working together](docs/WORKING-TOGETHER.md) | Comment, change something, approve. You do not need to program |
 | [The next disease](docs/ADD-A-DISEASE.md) | **What the experts send: the final guideline as PDF, with its Word files.** The steps from there |
+| [Compare with ARIA](docs/COMPARE-WITH-ARIA.md) | Required for every new disease: page by page against the running ARIA Guide |
 | [Differences from ARIA](docs/DIFFERENCES.md) | Where the pages look or behave differently, and why |
 | [Questions for experts](docs/QUESTIONS.md) | How open points are asked and answered |
 | [Fixed rules](RULES.md), [version control](docs/VERSION-CONTROL.md) | What does not change without Nickhill; going back, releases |

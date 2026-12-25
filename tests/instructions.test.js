@@ -43,6 +43,17 @@ describe('the instructions match the code', () => {
     for (const [, path, name] of read('src/disease/index.js').matchAll(/page\('([^']+)', '([^']+)'/g)) { expect(spec).toContain(`/:cancer/${path}`); expect(spec).toContain(`\`${name}\``) }
     for (const key of Object.keys(JSON.parse(read('content/ALL/disease.json')))) expect(spec, key).toContain(`\`${key}\``)
   })
+  test('every disease has been compared with ARIA, page by page', () => {
+    for (const code of readdirSync('content')) {
+      const file = `docs/aria-comparison/${code}.md`
+      expect(existsSync(file), `${file} is missing: see docs/COMPARE-WITH-ARIA.md`).toBe(true)
+      const record = read(file)
+      const compared = record.match(/^- Compared with: ([^(\n]+)/m)?.[1] || ''
+      // ARIA's public style sheet alone is the fallback when nobody can sign in
+      if (!compared.startsWith('public style sheet only')) expect(compared.split(',').filter((d) => d.trim()).length, `${file}: three diseases of ARIA, separated by commas`).toBeGreaterThanOrEqual(3)
+      for (const line of ['Builder\'s comparison', 'Independent check', 'Final check']) expect(record, file).toMatch(new RegExp(`^- ${line}: \\S`, 'm'))
+    }
+  })
   test('every option of the module is explained to the developers', () => {
     const used = new Set([...read('src/disease/index.js').matchAll(/^ \* (\w+)(?:\(|\s{2,})/gm)].map((m) => m[1]))
     for (const option of ['load', 'stratum', 'onDisease', 'links', 'review']) { expect(read('docs/INTEGRATION.md'), option).toContain(option); expect(used.has(option), option).toBe(true) }
