@@ -62,7 +62,7 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 8. Statements that must stay true become tests, as in `tests/clinical.test.js`. Go through the list of known problems of the disease in the team's issue log, one test for each (`tests/lessons.test.js`).
 9. `answer_key.py`: doses for test children, for a pharmacist to sign. See [TESTING.md](TESTING.md#the-answer-key-waits-for-a-pharmacist).
 10. Questions: see [QUESTIONS.md](QUESTIONS.md).
-11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md).
+11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md). One check still fails here: it asks for the record of step 12.
 12. **The draft is now complete: compare it with ARIA, page by page**, as in [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md). At least three diseases of the running ARIA Guide; what the disease needs stays, with its reason in [DIFFERENCES.md](DIFFERENCES.md); everything else is made as ARIA's. Write the record `docs/aria-comparison/<CODE>.md`.
 13. The four final checks of rule R8: two AI models on everything, two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Then approval by the lead.
 

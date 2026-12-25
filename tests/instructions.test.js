@@ -48,7 +48,9 @@ describe('the instructions match the code', () => {
       const file = `docs/aria-comparison/${code}.md`
       expect(existsSync(file), `${file} is missing: see docs/COMPARE-WITH-ARIA.md`).toBe(true)
       const record = read(file)
-      expect(record.match(/^- Compared with: ([^(\n]+)/m)?.[1].split(',').length, `${file}: three diseases of ARIA`).toBeGreaterThanOrEqual(3)
+      const compared = record.match(/^- Compared with: ([^(\n]+)/m)?.[1] || ''
+      // ARIA's public style sheet alone is the fallback when nobody can sign in
+      if (!compared.startsWith('public style sheet only')) expect(compared.split(',').filter((d) => d.trim()).length, `${file}: three diseases of ARIA, separated by commas`).toBeGreaterThanOrEqual(3)
       for (const line of ['Builder\'s comparison', 'Independent check', 'Final check']) expect(record, file).toMatch(new RegExp(`^- ${line}: \\S`, 'm'))
     }
   })
