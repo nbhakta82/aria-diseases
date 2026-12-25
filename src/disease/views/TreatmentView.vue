@@ -11,6 +11,8 @@ import CourseOrder from '../components/CourseOrder.vue'
 import DocBlocks from '../components/DocBlocks.vue'
 import PlanSummary from '../components/PlanSummary.vue'
 import WindowBox from '../components/WindowBox.vue'
+import { tableOf } from '../engine/blocks.js'
+import { rowsOf } from '../engine/tree.js'
 
 const data = inject('disease-data')
 const { options } = inject(PAGES)
@@ -33,8 +35,11 @@ const stratum = computed(() => {
 const backbones = computed(() => disease.value.subtypes.filter((s) => s.strata.includes(stratum.value)))
 const backbone = computed(() => backbones.value.find((s) => s.code === (route.query.backbone || plan.value?.backbones[0]))?.code || backbones.value[0].code)
 const filterValue = (f) => { const asked = route.query[f.field] || plan.value?.branches[0]?.[f.field]; return f.options.some((o) => o.value === asked) ? asked : f.options[0].value }
-const rows = computed(() => data.value.branches.filter((b) => b.stratumCode === stratum.value && b.backbone === backbone.value && disease.value.filters.every((f) => b[f.field] === filterValue(f))))
+const rows = computed(() => rowsOf(data.value, stratum.value, backbone.value, Object.fromEntries(disease.value.filters.map((f) => [f.field, filterValue(f)]))))
 const table = ref(false)
+const explain = ref(false)
+// ARIA explains the survival groups in a window that opens from the legend of the tree
+const survival = computed(() => data.value.popups.find((p) => p.hyperLinkCategory === 'TCS'))
 const definition = ref(false)
 // From the risk page with a backbone that the hospital's own stratum does not have
 const higher = computed(() => { const own = options.stratum(disease.value.code) || 'A'; const wanted = disease.value.subtypes.find((s) => s.code === route.query.backbone); return !route.query.stratum && !plan.value && wanted && !wanted.strata.includes(own) ? `${wanted.name} is offered from stratum ${wanted.strata[0]} on. Use these plans only if your hospital has the resources of stratum ${stratum.value}.` : '' })
@@ -86,7 +91,8 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
         <p class="s-small mb-1 d-lg-none d-print-none">Scroll sideways to see all of it.</p>
         <WindowBox v-if="table" :title="`Treatment plans: Stratum ${stratum}, ${backbone} backbone`" @close="table = false"><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col">TCS</th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
           <tbody><tr v-for="r in rows" :key="r.sNo"><td>{{ TCS[r.TCS] || 'Not assigned' }}</td><td v-for="c in shown" :key="c.field">{{ r[c.field] || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div></WindowBox>
-        <AlgorithmTree :rows="rows" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}, ${backbone} backbone`" />
+        <AlgorithmTree :rows="rows" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}, ${backbone} backbone`" :explains="Boolean(survival)" @explain="explain = true" />
+        <WindowBox v-if="explain" :title="survival.tableTitle" @close="explain = false"><DocBlocks :blocks="[tableOf(survival.RenderDetails)]" /></WindowBox>
         <p v-if="rows.some((r) => r.pointer)" class="s-small mt-2 mb-0">Dashed border: favorable risk. These patients get the plan without blinatumomab.</p>
         <p v-for="n in treeNotes" :key="n" class="s-small mt-2 mb-0">{{ n }}</p>
         <p class="s-small s-muted mt-3 mb-0">Source: {{ disease.guideline.name }}, version {{ disease.guideline.version }}, section 12 and Appendix X. {{ data.reviewLine }}</p>
@@ -98,4 +104,6 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
 .find { position: relative; } .find .btn { position: absolute; right: .35rem; top: .3rem; padding: .2rem .8rem; } .find input { padding-right: 3.5rem; }
 .stratum-label { display: flex; justify-content: space-between; } .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; font-size: .9rem; } .chips i { color: #712d91; } .chip { padding: .35rem .85rem; border: 2px solid #712d91; border-radius: .25rem; background: #fff; font-weight: 600; } .ag-dis a.chip:not(.btn):not(.s-tile):not(.s-tab) { color: #712d91; text-decoration: none; } .chip.on, .ag-dis a.chip:hover:not(.btn):not(.s-tile):not(.s-tab), .ag-dis a.chip.on:not(.btn):not(.s-tile):not(.s-tab) { background: #712d91; color: #fff; }
 .treatment input::placeholder { color: #dee2e6; opacity: 1; } @media (max-width: 575.98px) { .opened > .s-dark { display: none; } }
+/* ARIA rules off the tree from the text above it */
+.s-disclaimer { padding-bottom: .75rem; border-bottom: 1px solid #ced4da; }
 </style>

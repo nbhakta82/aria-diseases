@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { calendarOf, parseDays } from '../src/disease/engine/days.js'
 import { bsaOf, doseFor, readPatient } from '../src/disease/engine/dose.js'
 import { pieces } from '../src/disease/engine/text.js'
 import { layoutTree } from '../src/disease/engine/tree.js'
+import { treeFiles } from '../scripts/trees.mjs'
 
 const disease = JSON.parse(readFileSync('content/ALL/disease.json', 'utf8'))
 const dose = (row, input, infant = false) => doseFor(row, { infant, patient: readPatient(input).patient, disease })
@@ -96,5 +97,24 @@ describe('days, text and tree', () => {
     const t = layoutTree([{ a: 'x', plan: 1 }, { a: 'y', plan: 2 }], [{ field: 'a', label: 'A' }, { field: 'b', label: 'B' }], { root: 'R' })
     expect(t.plans).toHaveLength(2)
     expect(t.heads.map((h) => h.text)).toEqual(['A', 'Treatment Plan'])
+  })
+  test('in every tree of the pages no line runs through a box, and no two boxes touch', () => {
+    const files = treeFiles('ALL')
+    const wrong = []
+    for (const [name, svg] of Object.entries(files)) {
+      const tags = (tag) => [...svg.matchAll(new RegExp(`<${tag} ([^>]*)>`, 'g'))].map((m) => Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((a) => [a[1], Number(a[2])])))
+      const boxes = tags('rect').filter((r) => r.rx === 10)
+      // The diagnosis box is the first one: the spine of its branches runs through its middle, under it
+      const [root, ...others] = boxes
+      if (!tags('line').some((l) => l.x1 === l.x2 && Math.abs(l.x1 - (root.x + root.width / 2)) < 1)) wrong.push(`${name}: the branches do not hang from the middle of the diagnosis box`)
+      for (const l of tags('line')) for (const b of others) if (Math.max(l.x1, l.x2) > b.x + 0.5 && Math.min(l.x1, l.x2) < b.x + b.width - 0.5 && Math.max(l.y1, l.y2) > b.y + 0.5 && Math.min(l.y1, l.y2) < b.y + b.height - 0.5) wrong.push(`${name}: line ${l.x1},${l.y1} to ${l.x2},${l.y2}`)
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 4 && b.y < a.y + a.height + 4) wrong.push(`${name}: boxes at ${a.x},${a.y} and ${b.x},${b.y}`) }))
+    }
+    expect(wrong).toEqual([])
+  })
+  test('the SVG files of content/ are the trees of today (node scripts/trees.mjs writes them)', () => {
+    const files = treeFiles('ALL')
+    expect(readdirSync('content/ALL/trees').sort()).toEqual(Object.keys(files).sort())
+    for (const [name, svg] of Object.entries(files)) expect(readFileSync(`content/ALL/trees/${name}`, 'utf8'), name).toBe(svg)
   })
 })

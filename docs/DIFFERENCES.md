@@ -20,7 +20,7 @@ Rule R4: the look is ARIA's. Every difference stands here with its reason. Two r
 | 12 | | First sentence of infant plans in strata A and B: palliative treatment is recommended unless KMT2A-g is found | safety | Guideline pages 124 and 125; question 24 | keep, experts confirm the words | keep |
 | 13 | Menu text in the dark panel is 60% white | `#dee2e6` | reading | Contrast 4.15 to 1; 4.5 is needed | keep | keep |
 | 14 | Link blue `#4871b7` | `#456db2`, a shade darker | reading | Contrast on grey 4.46 to 1 | keep / ask | keep |
-| 15 | "Moderate" orange `#d26e37` and "Good" green in trees; green label `#71ab45` beside the title | `#b0541c` and `#4b7a2b` | reading | White text in ARIA: 3.5, 3.3 and, for the label, 2.8 to 1 | keep | keep |
+| 15 | Green label `#71ab45` beside the title | `#4b7a2b` | reading | White text in ARIA: 2.8 to 1. The trees have ARIA's own colors | keep | keep |
 | 17 | No standing line with source and review | Source, version and "not yet reviewed" at the end of each page | safety | Rules R2 and R3 | keep | keep |
 | 18 | | "Under review" notes with a link to the question | test | The link is left out in ARIA. The notes would show there until the question is answered, on purpose | keep / ask | keep |
 | 19 | | Previous and next course; "Related in the ARIA Guide"; the guideline's notes in a card of their own | disease | Up to 15 courses in a plan, and long footnotes that change treatment | ask | keep |
