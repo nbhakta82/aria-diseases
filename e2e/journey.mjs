@@ -34,6 +34,8 @@ check(await page.getByRole('heading', { name: /Resource-Defined Stratum A/i }).c
 check(await page.getByLabel('Disease subtype').isDisabled(), 'only COG in Stratum A'); await picture('tree-a')
 await page.getByLabel('Stratum', { exact: true }).selectOption('D'); await page.getByLabel('Disease subtype').selectOption('BFM')
 check(await page.locator('a.plan').count() === 16, `BFM in Stratum D shows 15 plans and a pointer: ${await page.locator('a.plan').count()}`); await picture('tree-d-bfm'); await inspect('decision tree')
+check(await page.locator('a.plan text').first().evaluate((e) => getComputedStyle(e).textDecorationLine === 'none'), 'the plan boxes of the tree are not underlined')
+await page.locator('.define').click(); check(await page.locator('dialog[open]').getByText('Favorable').count() > 0, '"TCS" of the legend explains the survival groups'); await page.keyboard.press('Escape')
 await page.getByRole('button', { name: 'Table View' }).click(); check(await page.locator('table tbody tr').count() === 16, 'the table has the same rows'); await inspect('table view')
 await page.keyboard.press('Escape'); check(await page.locator('dialog[open]').count() === 0 && await page.evaluate(() => /Table View/.test(document.activeElement.innerText)), 'Escape closes the window, and the focus is back on its button')
 await page.getByPlaceholder('Enter Plan ID').fill('all-e-cog-i1'); await page.getByRole('button', { name: 'Search' }).click()

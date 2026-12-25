@@ -8,3 +8,4 @@ coverage/
 __pycache__/
 tests_tools/.scratch/
 .guidelines/
+node_modules
