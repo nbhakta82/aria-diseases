@@ -21,9 +21,12 @@ const links = [
 ]
 
 const feedbackUrl = computed(() => {
+  // The view within the page, never anything typed: measurements are not in the address
+  const view = ['section', 'tab', 'details', 'stratum', 'backbone'].filter((k) => /^[\w-]{1,20}$/.test(route.query[k] || '')).map((k) => `${k}=${route.query[k]}`).join('&')
+  const page = view ? `${route.path}?${view}` : route.path
   const query = new URLSearchParams({
     title: `Feedback on ${route.path}`,
-    body: `Page: ${route.path}\n\nDo not include any patient information.\n\n`
+    body: `Page: ${page}\n\nDo not include any patient information.\n\n`
   })
   return `https://github.com/${props.repo.owner}/${props.repo.name}/issues/new?${query}`
 })

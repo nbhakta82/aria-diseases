@@ -8,7 +8,7 @@ The pages aim at **WCAG 2.2 level AA**. Which standard applies to ARIA is for St
 
 `e2e/journey.mjs` and `e2e/security.mjs` check one page of each kind with axe-core, levels A and AA; the last run found no fault. 7 screen widths from 320 px are checked for pages wider than the screen. An automatic check finds only part of all problems.
 
-ARIA's own colors do not all pass. The changes are small and listed in [DIFFERENCES.md](DIFFERENCES.md), rows 13 to 15. Changing them in ARIA's theme would correct every page of ARIA.
+ARIA's own colors do not all pass. The changes are small and listed in [DIFFERENCES.md](DIFFERENCES.md), rows 13 and 14. Changing them in ARIA's theme would correct every page of ARIA.
 
 ## What ARIA must supply
 

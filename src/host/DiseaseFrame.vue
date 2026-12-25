@@ -28,10 +28,10 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   <div class="container disease-frame">
     <div class="disease-frame__title">
       <h1>{{ diseaseName }}<template v-if="alone">: {{ current.label }}</template></h1>
-      <span v-if="updated && !alone" class="badge disease-frame__badge">Updated {{ updated }}</span>
-      <button v-if="updated && !alone" type="button" class="disease-frame__info d-print-none" aria-haspopup="dialog" aria-label="About this page" @click="about = true"><i class="fas fa-info-circle" aria-hidden="true"></i></button>
+      <span v-if="!alone" class="badge disease-frame__badge">Beta</span>
+      <button v-if="!alone" type="button" class="disease-frame__info d-print-none" aria-haspopup="dialog" aria-label="About this page" @click="about = true"><i class="fas fa-info-circle" aria-hidden="true"></i></button>
     </div>
-    <div v-if="about" class="ag-dis"><WindowBox title="About this page" size="lg" @close="about = false"><p class="mb-0">Updated {{ updated }}. This page is a prototype for testing and is not for clinical use. Its content has not completed expert review.</p></WindowBox></div>
+    <div v-if="about" class="ag-dis"><WindowBox title="About this page" size="lg" @close="about = false"><p class="mb-0">Beta.<template v-if="updated"> Guideline of {{ updated }}.</template> This page is a prototype for testing and is not for clinical use. Its content has not completed expert review.</p></WindowBox></div>
 
     <nav v-if="!alone" class="disease-steps d-print-none" aria-label="Disease pathway">
       <ol>
@@ -84,8 +84,9 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   margin: 0;
   font-size: calc(1.325rem + 0.9vw);
 }
+/* ARIA's label for a new disease */
 .disease-frame__badge {
-  background: var(--bs-success);
+  background: #712d91;
   font-size: 1rem;
   white-space: normal;
 }

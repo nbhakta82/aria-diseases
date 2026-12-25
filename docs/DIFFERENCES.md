@@ -20,7 +20,6 @@ Rule R4: the look is ARIA's. Every difference stands here with its reason. Two r
 | 12 | | First sentence of infant plans in strata A and B: palliative treatment is recommended unless KMT2A-g is found | safety | Guideline pages 124 and 125; question 24 | keep, experts confirm the words | keep |
 | 13 | Menu text in the dark panel is 60% white | `#dee2e6`; the open entry is also semibold | reading | Contrast 4.15 to 1; 4.5 is needed. The open entry can then be told apart without color | keep | keep |
 | 14 | Link blue `#4871b7` | `#456db2`, a shade darker | reading | Contrast on grey 4.46 to 1 | keep / ask | keep |
-| 15 | Green label `#71ab45` beside the title | `#4b7a2b` | reading | White text in ARIA: 2.8 to 1. The trees have ARIA's own colors | keep | keep |
 | 17 | No standing line with source and review | Source, version and "not yet reviewed" at the end of each page | safety | Rules R2 and R3 | keep | keep |
 | 18 | | "Under review" notes with a link to the question | test | The link is left out in ARIA. The notes would show there until the question is answered, on purpose | keep / ask | keep |
 | 19 | | Previous and next course; "Related in the ARIA Guide"; the guideline's notes in a card of their own | disease | Up to 15 courses in a plan, and long footnotes that change treatment | ask | keep |
@@ -30,7 +29,7 @@ Rule R4: the look is ARIA's. Every difference stands here with its reason. Two r
 
 A plan, a course or a topic has an address of its own here, so it can be sent as a link and survives a reload. ARIA switches inside one page.
 
-Numbers 2, 8 and 16 are free. ARIA does the same as 2 and 8 (COG and SIOPEN for neuroblastoma; names on the course buttons). For 16 the director chose ARIA's way: Table View and the definition of the strata open in a window.
+Numbers 2, 8, 15 and 16 are free. ARIA does the same as 2 and 8 (COG and SIOPEN for neuroblastoma; names on the course buttons). For 15 the label beside the title is now ARIA's "Beta". For 16 the director chose ARIA's way: Table View and the definition of the strata open in a window.
 
 ## In ARIA, not built here
 
