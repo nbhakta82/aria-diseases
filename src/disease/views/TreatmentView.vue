@@ -92,7 +92,7 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
         <WindowBox v-if="table" :title="`Treatment plans: Stratum ${stratum}, ${backbone} backbone`" @close="table = false"><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col">TCS</th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
           <tbody><tr v-for="r in rows" :key="r.sNo"><td>{{ TCS[r.TCS] || 'Not assigned' }}</td><td v-for="c in shown" :key="c.field">{{ r[c.field] || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div></WindowBox>
         <AlgorithmTree :rows="rows" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}, ${backbone} backbone`" :explains="Boolean(survival)" @explain="explain = true" />
-        <WindowBox v-if="explain" :title="survival.tableTitle" @close="explain = false"><DocBlocks :blocks="[tableOf(survival.RenderDetails)]" /></WindowBox>
+        <WindowBox v-if="explain" :title="survival.tableTitle" @close="explain = false"><DocBlocks :blocks="[{ ...tableOf(survival.RenderDetails), title: '' }]" /></WindowBox>
         <p v-if="rows.some((r) => r.pointer)" class="s-small mt-2 mb-0">Dashed border: favorable risk. These patients get the plan without blinatumomab.</p>
         <p v-for="n in treeNotes" :key="n" class="s-small mt-2 mb-0">{{ n }}</p>
         <p class="s-small s-muted mt-3 mb-0">Source: {{ disease.guideline.name }}, version {{ disease.guideline.version }}, section 12 and Appendix X. {{ data.reviewLine }}</p>
