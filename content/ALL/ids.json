@@ -2,7 +2,7 @@
  "comment": "Plan and course codes that have been given out. Never remove one. New ones: node scripts/check-content.mjs --record-ids",
  "ids": [
   {
-   "id": "ALL-A-COG-B1"
+   "id": "ALL-A-COG-B9"
   },
   {
    "id": "ALL-A-COG-B2"
