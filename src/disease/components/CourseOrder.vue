@@ -96,7 +96,7 @@ function clear() { for (const k of Object.keys(input)) input[k] = '' }
 </template>
 <style scoped>
 .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: .6rem .75rem; margin-bottom: 2rem; background: #93959833; } .facts dt, .facts dd { display: inline; margin: 0; } .facts dt { font-weight: 600; }
-.caps { color: #712d91; text-transform: uppercase; } .ag-dis h3.caps { margin: 3rem 0 1.5rem; } .ag-dis h3#calc { margin-top: 0; } .needed::after { content: ' *' / ''; color: #c12026; }
+.caps { color: #712d91; text-transform: uppercase; } .ag-dis h3.caps { margin: 3rem 0 1.5rem; } .ag-dis h3#calc { margin-top: 0; } .needed::after { content: ' *'; content: ' *' / ''; color: #c12026; }
 .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; } .ag-dis .fields fieldset { margin: 0; } .fields label { font-weight: 600; margin: 0; } .fields input { width: 6.25rem; } .fields fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; } .fields legend { float: left; width: auto; margin: 0; font-size: 1rem; font-weight: 600; } .fields fieldset label { font-weight: 400; } .fields fieldset input { width: 5rem; }
 .fields > div, .fields fieldset > div { display: flex; align-items: center; gap: .5rem; }
 .result { display: grid; gap: .25rem; margin: 1.5rem 0 1rem; padding: .5rem; border: 2px solid #fac013; background: #fff; } .result p { display: flex; justify-content: space-between; gap: 1rem; margin: 0; line-height: 1.5; } .result strong { font-weight: 800; text-align: right; } .clear { text-align: right; }

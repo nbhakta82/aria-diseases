@@ -46,6 +46,8 @@ check(await page.getByRole('link', { name: 'ALL-D-COG-B2', exact: true }).count(
 await page.getByRole('link', { name: /View details/ }).first().click(); await page.locator('.chips').waitFor()
 check(await page.locator('.chips .chip').count() === 3 && await page.locator('a.course').count() === 0, '"View details" opens on its own, with its own step, as in ARIA'); await picture('details'); await inspect('details')
 await page.locator('.chips').getByRole('link', { name: /Treatment Summary/ }).click(); check(await page.locator('a.course').count() === 14, 'the step leads back to the summary')
+await go(`${ALL}/treatment-plan/ALL-C-COG-B2?details=R5`); check(await page.getByText('Under review.').count() > 0, '"View details" keeps the plan\'s open point')
+await go(`${ALL}/treatment-plan/ALL-D-BFM-B2`)
 await page.locator('a.course').first().click()
 await page.getByLabel('Height (cm)').fill('110'); await page.getByLabel('Weight (kg)').fill('20'); await page.getByLabel('Years').fill('5')
 check(await page.getByText('0.78 m²').count() > 0, 'BSA by Mosteller'); check(await page.getByText('1.17 mg').count() > 0, 'vincristine 1.5 mg/m² at 0.78 m² is 1.17 mg'); await picture('course'); await inspect('course')

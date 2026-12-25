@@ -29,6 +29,7 @@ const survivorship = computed(() => options.links.survivorship?.(route.params.ca
   <template v-if="shown">
     <div class="s-section-head"><h2>{{ shown.title }}</h2></div>
     <p class="d-none d-print-block s-small">{{ plan.id }}. {{ data.reviewLine }}</p>
+    <div v-for="r in plan.reviewNotes" :key="r.id" class="s-note warn"><strong>Under review.</strong> {{ r.note }} <a v-if="options.review" :href="options.review(r.question)">Question {{ r.question }}</a></div>
     <div class="s-card"><DocBlocks :blocks="shown.detail" :level="3" /></div>
     <p class="s-small s-muted">{{ plan.id }}. Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }}. {{ data.reviewLine }}</p>
   </template>
@@ -42,7 +43,7 @@ const survivorship = computed(() => options.links.survivorship?.(route.params.ca
         <p v-if="c.transferTo"><strong>Transfer.</strong> <RichText :text="c.cardDescription" /></p><p v-else-if="c.cardDescription"><RichText :text="c.cardDescription" /></p>
         <p v-if="c.transferTo" class="mb-0"><template v-for="(t, n) in c.transferTo" :key="t">{{ n ? ' | ' : '' }}<RouterLink :to="to(t)">{{ t }}</RouterLink>, <RouterLink :to="to(t, at(t))">its consolidation</RouterLink></template></p>
         <ol v-if="c.buttons.length" class="courses"><li v-for="b in c.buttons" :key="b.number"><span class="number" aria-hidden="true">{{ b.number }}</span><RouterLink class="btn btn-sm btn-info course" :to="to(plan.id, b.number)">{{ b.name }}</RouterLink></li></ol>
-        <RouterLink v-if="c.detail?.length" class="btn btn-link small" :to="{ query: { ...route.query, details: c.code } }" active-class="" exact-active-class="">View details<span class="visually-hidden">: {{ c.title }}</span></RouterLink>
+        <RouterLink v-if="c.detail?.length" class="btn btn-link small" :to="{ query: { ...route.query, details: c.code } }" active-class="" exact-active-class="" :aria-current="undefined">View details<span class="visually-hidden">: {{ c.title }}</span></RouterLink>
       </div>
       <i v-if="n < cards.length - 1" class="fas fa-chevron-down arrow" aria-hidden="true"></i>
     </li>
