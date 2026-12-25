@@ -54,12 +54,16 @@
 :where(.ag-dis) .s-menu li { display: list-item; list-style: square; padding: .3rem 0; }
 :where(.ag-dis) .s-menu li::marker { color: #adb5bd; }
 :where(.ag-dis) .s-menu .off { color: #6c757d; font-weight: 600; }
-:where(.ag-dis) .s-card { background: var(--s-panel); border-radius: .5rem; box-shadow: 0 .2rem .4rem #00000026; padding: 1.25rem; margin-bottom: 1rem; }
+:where(.ag-dis) .s-card { background: var(--s-panel); border-radius: .5rem; box-shadow: 0 .2rem .4rem #00000026; padding: 1rem; margin-bottom: 1rem; }
+.ag-dis .s-card > h3 { margin-bottom: 1rem; }
 :where(.ag-dis) .s-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 :where(.ag-dis) .s-side { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 /* ARIA's own widths: menu 30% beside the content from 576px, 25% from 992px (.ag-sidebar) */
 @media (min-width: 576px) {
-  :where(.ag-dis) .s-side { grid-template-columns: 30% minmax(0, 1fr); gap: 3%; align-items: start; }
+  /* As in ARIA, the dark menu runs as far down as the page: to the footer */
+  :where(.ag-dis) .s-side { grid-template-columns: 30% minmax(0, 1fr); gap: 3%; min-height: 55vh; }
+  .ag-dis .s-side > :not(.s-dark):last-child { padding-bottom: 3rem; }
+  .ag-dis:has(.s-side) { padding-bottom: 0; }
 }
 @media (max-width: 991.98px) {
   :where(.ag-dis) .s-side > .s-dark { padding: 1rem; }
@@ -89,7 +93,7 @@
 :where(.ag-dis) .s-dark .form-select, .ag-dis .s-dark input.form-control { background-color: transparent !important; color: #fff; border-color: #dee2e6; padding: .5rem .75rem; }
 :where(.ag-dis) .s-dark option, :where(.ag-dis) .s-dark optgroup { background: #495057; color: #fff; }
 .ag-dis .s-dark a:not(.btn):not(.s-tile):not(.s-tab), .ag-dis .s-dark .btn-link { color: #fff; }
-:where(.ag-dis) .s-or { border-top: 1px solid #6c757d; margin: 2rem 0; text-align: center; height: 0; }
+:where(.ag-dis) .s-or { border-top: 1px solid #6c757d; margin: 3rem 0; text-align: center; height: 0; }
 :where(.ag-dis) .s-or span { position: relative; top: -.8rem; background: #495057; padding: 0 1rem; color: #ced4da; font-weight: 800; font-size: .9rem; letter-spacing: 1px; }
 .ag-dis .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%236c757d' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); padding-right: 2.25rem; text-overflow: ellipsis; }
 .ag-dis .s-dark .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23ced4da' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); }
@@ -120,26 +124,31 @@
 .ag-dis .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); }
 .ag-dis .form-check { margin-bottom: .35rem; min-height: 1.75rem; }
 .ag-dis .form-check-label { padding-left: .25rem; }
-.ag-dis dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; }
-.ag-dis dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; }
-.ag-dis dialog .d-flex { flex-wrap: wrap; }
-.ag-dis dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; }
-.ag-dis dialog .d-flex:first-child { flex-wrap: nowrap; }
-.ag-dis dialog::backdrop { background: #2129; }
+/* ARIA's windows are Bootstrap's: at the top of the screen, square, with a rule under the title and over the button */
+.ag-dis dialog { box-sizing: border-box; border: 0; border-radius: 0; box-shadow: 0 1rem 3rem #0005; padding: 0; width: min(500px, calc(100vw - 1rem)); max-width: none; max-height: calc(100vh - 3.5rem); margin: .5rem auto auto; overflow: auto; }
+.ag-dis dialog .window-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-bottom: 1px solid #dee2e6; }
+.ag-dis dialog .window-head h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+.ag-dis dialog .window-body { padding: 1rem; }
+.ag-dis dialog .window-foot { display: flex; justify-content: flex-end; padding: .75rem 1rem; border-top: 1px solid #dee2e6; }
+.ag-dis dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.75rem -.75rem -.75rem 0; background-size: 16px; }
+.ag-dis dialog::backdrop { background: #00000055; }
+.ag-dis dialog:focus, .ag-dis dialog:focus-visible { outline: none; }
+/* As Bootstrap does: the page behind an open window does not scroll */
+html:has(.ag-dis dialog[open]) { overflow: hidden; }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) {
   .ag-dis .form-control-sm, .ag-dis .form-select-sm { font-size: 1rem; min-height: 44px; }
-  .ag-dis .btn-sm { min-height: 44px; }
+  .ag-dis .btn-sm, .ag-dis .btn-link.small { min-height: 44px; }
   .ag-dis .btn-link, .ag-dis .s-list a, .ag-dis .s-menu a { display: inline-block; padding-block: .3rem; }
 }
 @media print {
   .ag-dis { padding: 0; }
   /* On paper nothing can be scrolled: the page is as wide as the sheet, and every column is there */
-  :where(.ag-dis) .s-side { display: block; }
+  :where(.ag-dis) .s-side { display: block; min-height: 0; }
   .ag-dis .table-scroll { overflow: visible !important; }
   .ag-dis .s-fold-body { display: block !important; }
   .ag-dis .s-fold button i { display: none; }
-  .ag-dis .s-table { font-size: .8rem; }
+  .ag-dis .s-table, .ag-dis .s-table .s-small { font-size: .8rem; }
   .ag-dis .s-table tr { break-inside: avoid; }
   .ag-dis .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; }
   :where(.ag-dis) .no-print { display: none !important; }
@@ -159,16 +168,17 @@
 .ag-dis .table-scroll { position: relative; }
 
 /* Parts of ARIA that these pages share: .ag-section-header, .ag-disclaimer, .ag-sidebar .nav, .nav-tabs, .accordion, .alert-warning */
-:where(.ag-dis) .s-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #ced4da; }
+:where(.ag-dis) .s-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 2rem; border-bottom: 1px solid #ced4da; }
+.ag-dis .s-section-head h2 { margin-bottom: 1rem; }
 :where(.ag-dis) .s-disclaimer { font-size: .8rem; }
 :where(.ag-dis) .s-nav ul { margin: 0; padding: 0; list-style: none; }
-:where(.ag-dis) .s-nav li { margin-bottom: .33rem; padding: 0; line-height: 1.4; }
-.ag-dis .s-nav a:not(.btn):not(.s-tile):not(.s-tab) { display: block; padding: .125rem 0; color: #dee2e6; font-weight: 400; text-decoration: none; }
+:where(.ag-dis) .s-nav li { margin: 0; padding: 0; line-height: 1.5; }
+.ag-dis .s-nav a:not(.btn):not(.s-tile):not(.s-tab) { display: block; padding: .25rem 0 .25rem 1rem; color: #dee2e6; font-weight: 400; text-decoration: none; }
 .ag-dis .s-nav a[aria-current]:not(.btn):not(.s-tile):not(.s-tab), .ag-dis .s-nav a:hover:not(.btn):not(.s-tile):not(.s-tab) { color: #fff; }
 .ag-dis .s-nav a[aria-current]:not(.btn):not(.s-tile):not(.s-tab) { font-weight: 600; }
 :where(.ag-dis) .s-nav h3 { margin: 1.25rem 0 .35rem; }
 :where(.ag-dis) .s-tabs { display: flex; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid #ced4da; }
-:where(.ag-dis) .s-tab { flex: 1 1 auto; padding: .5rem 1rem; text-align: center; border-bottom: 3px solid transparent; color: #712d91; font-weight: 600; text-decoration: none; }
+:where(.ag-dis) .s-tab { flex: 1 1 10rem; padding: .5rem 1rem; text-align: center; border-bottom: 3px solid transparent; color: #712d91; font-weight: 600; text-decoration: none; }
 :where(.ag-dis) .s-tab:hover { border-color: #adb5bd; } :where(.ag-dis) .s-tab[aria-current] { border-color: #712d91; color: #000; }
 :where(.ag-dis) .s-fold { margin-bottom: 1rem; border-radius: .25rem; background: #fff; box-shadow: 0 .2rem .4rem #00000026; }
 .ag-dis .s-fold h3 { margin: 0; font-size: 1rem; }

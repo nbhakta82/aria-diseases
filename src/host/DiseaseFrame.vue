@@ -1,7 +1,8 @@
 <script setup>
 // Stand-in for the ARIA disease page: title, five-step bar and breadcrumb around the slot.
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import WindowBox from '../disease/components/WindowBox.vue'
 
 const props = defineProps({
   diseaseName: { type: String, required: true },
@@ -9,6 +10,7 @@ const props = defineProps({
   updated: { type: String, default: '' },
   activeStep: { type: String, default: 'treatment' }
 })
+const about = ref(false)
 
 const steps = computed(() => [
   { id: 'pre-evaluations', label: 'Pre-evaluations', icon: 'fa-stethoscope', to: `/${props.slug}/pre-evaluations` },
@@ -26,8 +28,10 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   <div class="container disease-frame">
     <div class="disease-frame__title">
       <h1>{{ diseaseName }}<template v-if="alone">: {{ current.label }}</template></h1>
-      <span v-if="updated && !alone" class="badge disease-frame__badge">Updated {{ updated }}</span>
+      <span v-if="!alone" class="badge disease-frame__badge">Beta</span>
+      <button v-if="!alone" type="button" class="disease-frame__info d-print-none" aria-haspopup="dialog" aria-label="About this page" @click="about = true"><i class="fas fa-info-circle" aria-hidden="true"></i></button>
     </div>
+    <div v-if="about" class="ag-dis"><WindowBox title="About this page" size="lg" @close="about = false"><p class="mb-0">Beta.<template v-if="updated"> Guideline of {{ updated }}.</template> This page is a prototype for testing and is not for clinical use. Its content has not completed expert review.</p></WindowBox></div>
 
     <nav v-if="!alone" class="disease-steps d-print-none" aria-label="Disease pathway">
       <ol>
@@ -72,18 +76,32 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 .disease-frame__title {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
+  align-items: flex-start;
+  gap: 0.25rem 2px;
   margin-bottom: 1.75rem;
 }
 .disease-frame__title h1 {
   margin: 0;
   font-size: calc(1.325rem + 0.9vw);
 }
+/* ARIA's label for a new disease */
 .disease-frame__badge {
-  background: var(--bs-success);
-  font-size: .9rem;
+  background: #712d91;
+  font-size: 1rem;
   white-space: normal;
+}
+.disease-frame__info {
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: #6c757d;
+  line-height: 1;
+}
+@media (pointer: coarse) {
+  .disease-frame__info {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 .disease-steps ol {
   display: flex;
@@ -130,7 +148,7 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   background: #e3d5e9;
 }
 .disease-steps li.active a {
-  color: #491367;
+  color: #712d91;
 }
 
 /* Chevrons pointing into and out of the active step, when the bar is one row */
@@ -139,10 +157,11 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   .disease-steps li.active:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 50%;
+    height: 30px;
+    margin-top: -15px;
     z-index: 1;
-    width: 14px;
+    width: 16px;
     pointer-events: none;
   }
   .disease-steps li.active::before {

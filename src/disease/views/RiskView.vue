@@ -23,8 +23,8 @@ const blocks = (t) => [{ type: 'table', title: `Table ${t.number}. ${t.title}${t
       <section v-if="current.text" class="s-card"><p v-for="t in current.text" :key="t">{{ t }}</p><p class="s-small s-muted mb-0">Guideline page {{ current.page }}</p></section>
       <section v-for="t in current.tables" :key="t.number" class="s-card"><DocBlocks :blocks="blocks(t)" /></section>
       <p><RouterLink :to="{ name: 'disease-treatment', params: { cancer: route.params.cancer }, query: current.backbone ? { backbone: current.backbone } : {} }">Go to treatment</RouterLink></p>
+      <p class="s-small s-muted mt-3">Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }} ({{ data.disease.guideline.date }}). {{ data.reviewLine }}</p>
     </div>
     <p v-else class="s-note">No content yet.</p>
   </div>
-  <p v-if="current" class="s-small s-muted mt-3">Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }} ({{ data.disease.guideline.date }}). {{ data.reviewLine }}</p>
 </template>

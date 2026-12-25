@@ -13,15 +13,20 @@ const links = [
   { label: 'About ARIA Guide', href: 'https://aria.stjude.org/about' },
   { label: 'FAQ', href: 'https://aria.stjude.org/faq' },
   { label: 'Terms of Use and Medical Disclaimer', href: 'https://aria.stjude.org/terms-of-use' },
+  { label: 'Nondiscrimination Notice', href: 'https://global.stjude.org/en-us/nondiscrimination-notice.html' },
   { label: 'St. Jude Global', href: 'https://global.stjude.org' },
   { label: 'stjude.org', href: 'https://www.stjude.org' },
-  { label: 'together.stjude.org', href: 'https://together.stjude.org' }
+  { label: 'together.stjude.org', href: 'https://together.stjude.org' },
+  { label: 'Contacts and Support', href: 'https://aria.stjude.org/contact' }
 ]
 
 const feedbackUrl = computed(() => {
+  // The view within the page, never anything typed: measurements are not in the address
+  const view = ['section', 'tab', 'details', 'stratum', 'backbone', 'ageGroup'].filter((k) => /^[\w-]{1,20}$/.test(route.query[k] || '')).map((k) => `${k}=${route.query[k]}`).join('&')
+  const page = view ? `${route.path}?${view}` : route.path
   const query = new URLSearchParams({
     title: `Feedback on ${route.path}`,
-    body: `Page: ${route.path}\n\nDo not include any patient information.\n\n`
+    body: `Page: ${page}\n\nDo not include any patient information.\n\n`
   })
   return `https://github.com/${props.repo.owner}/${props.repo.name}/issues/new?${query}`
 })
@@ -29,6 +34,7 @@ const feedbackUrl = computed(() => {
 
 <template>
   <footer class="ag-footer d-print-none">
+    <a v-if="route.name !== 'host-review'" class="ag-feedback" :href="feedbackUrl" target="_blank" rel="noopener"><i class="fas fa-question-circle" aria-hidden="true"></i> Feedback<span class="visually-hidden"> on this page (opens GitHub in a new tab)</span></a>
     <div class="container">
       <p>The ongoing ARIA global initiative is only made possible through close partnerships with these organizations:</p>
       <ul class="ag-footer__partners">
@@ -42,7 +48,6 @@ const feedbackUrl = computed(() => {
         content and outputs.
       </p>
       <ul class="ag-footer__links">
-        <li v-if="route.name !== 'host-review'"><a :href="feedbackUrl" target="_blank" rel="noopener">Give feedback on this page<span class="visually-hidden"> (opens GitHub in a new tab)</span></a></li>
         <li v-for="link in links" :key="link.label">
           <a :href="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
         </li>
@@ -94,9 +99,40 @@ const feedbackUrl = computed(() => {
 }
 .ag-footer__bottom {
   margin-top: 1rem;
-  padding: 1rem;
+  padding: 1rem 1rem 4.5rem;
   background: #491367;
   color: #fff;
+}
+@media (min-width: 1200px) {
+  .ag-footer__bottom {
+    padding-bottom: 1rem;
+  }
+}
+/* As in ARIA, on every page; below 1200px the room under the last line keeps it off */
+.ag-feedback {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1000;
+  padding: 0.6rem 1.25rem;
+  border-radius: 1.5rem;
+  background: #491367;
+  box-shadow: 0 .2rem .4rem #00000040;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ag-feedback:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+@media (max-width: 991.98px) {
+  /* On a phone or tablet it would lie over buttons: there it stands at the top of the footer */
+  .ag-feedback {
+    position: static;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
 }
 .ag-footer__bottom .ag-footer__disclaimer,
 .ag-footer__bottom .ag-footer__copyright,
