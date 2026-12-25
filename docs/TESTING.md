@@ -52,6 +52,8 @@ The person who signs must not be the one who wrote the row. Signatures stay when
 | Two final reviewers, models of different companies, each alone | Each 48 plans that no second reader had seen, all pages, calculator, print, questions, tests, documents | Both found that rescue folinate stood under a condition in 6 courses, that KMT2A-g was explained the wrong way round, and that infants with T-cell ALL are offered a non-high risk plan (now question 29). Also: the goal dose of mercaptopurine shown without the starting dose, columns cut off on paper, no warning for 75 kg instead of 7.5 kg. All repaired and now tests |
 | Two reviewers of the look | Every kind of page against ARIA 6.3.0 at three screen widths | A calendar that marked an omitted drug as given and ended too early; tabs, steps, headings. Repaired. What differs on purpose is in [DIFFERENCES.md](DIFFERENCES.md) |
 
+The safeguards on GitHub were tried with planted faults on 24 December 2026: a change without a check-out, a changed rule, a renamed plan ID and a changed condition.
+
 **No clinician or pharmacist has reviewed the content yet.** That is the first gate before any clinical use.
 
 ## Acceptance test in ARIA
