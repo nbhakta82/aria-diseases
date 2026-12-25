@@ -1,6 +1,6 @@
 # Security and privacy
 
-For the ARIA engineer, the security reviewer and the privacy office. Status: prototype 0.1.0. Automated tests and reviews by AI models, **no** penetration test and no formal security review by people.
+For the ARIA engineer, the security reviewer and the privacy office. Status: prototype 0.1.1. Automated tests and reviews by AI models, **no** penetration test and no formal security review by people.
 
 ## Report a problem
 

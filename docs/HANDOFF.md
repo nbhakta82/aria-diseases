@@ -5,7 +5,7 @@ Start here if you review this code or put it into ARIA.
 | | |
 |---|---|
 | **What it is** | A front-end module (Vue 3, plain JavaScript) that shows a disease section from ARIA-format JSON documents, and the pipeline that writes those documents from a guideline. First disease: acute lymphoblastic leukemia (ALL) |
-| **State** | Working prototype, version 0.1.0. **Not approved for clinical use**; see [Release gates](#6-release-gates) |
+| **State** | Working prototype, version 0.1.1. **Not approved for clinical use**; see [Release gates](#6-release-gates) |
 | **Fits** | ARIA Guide 6.3.0: Vue 3.5.47, Vue Router 4.5.0, Pinia 3.0.4, Bootstrap 5.3.3, Font Awesome 5 |
 | **Back end** | None needed. No database, no new service, no secrets |
 | **Data stored** | None. Height, weight and age stay in the memory of the page |
