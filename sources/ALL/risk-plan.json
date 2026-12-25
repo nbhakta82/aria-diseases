@@ -1,0 +1,298 @@
+{
+ "guideline": "ARIA Guide ALL AMG, version 1.4",
+ "sections": [
+  {
+   "id": "start",
+   "title": "CNS status",
+   "intro": "For both backbones. The formula for a traumatic puncture is on guideline page 82; the CNS status calculator does it.",
+   "use": [
+    {
+     "number": 8,
+     "page": 81
+    }
+   ]
+  },
+  {
+   "id": "timepoints",
+   "title": "When to evaluate",
+   "intro": "Bone marrow evaluations, what counts as a good MRD response, and the tests before, during and at the end of treatment.",
+   "use": [
+    {
+     "number": 10,
+     "page": 88
+    },
+    {
+     "number": 11,
+     "page": 88,
+     "headRows": 2
+    },
+    {
+     "number": 9,
+     "page": 86,
+     "bands": true
+    }
+   ]
+  },
+  {
+   "id": "steroids",
+   "title": "Steroid pre-treatment",
+   "page": 100,
+   "intro": "Steroids before the diagnosis change the COG risk group. Inhaled or topical steroids do not count.",
+   "lists": [
+    {
+     "title": "B-cell ALL: steroids for more than 24 hours within the 2 weeks before diagnosis",
+     "items": [
+      "Patients ≥10 years old: Initial risk assignment is already HR based upon age. Not eligible to be HRfav",
+      "Patients <10 years old, no pre-steroid CBC: Initial risk assignment is HR. Not eligible to be HRfav",
+      "Patients <10 years old, CBC available within 3 days prior to steroids start: NCI risk group based upon pre-steroid CBC. Not eligible to be SRfav or HRfav"
+     ]
+    },
+    {
+     "title": "B-cell ALL: steroids earlier than that",
+     "items": [
+      "Steroids given before 2 weeks prior to diagnosis will not impact risk classification, except patients who received steroids within 4 weeks of diagnosis are not eligible to be SRfav or HRfav."
+     ]
+    },
+    {
+     "title": "T-cell ALL: steroids within 1 week of diagnosis",
+     "items": [
+      "Patients who received <48 hours of steroids and CBC is available prior to steroids start: Pre-steroid CBC is used for risk assignment. Patients can still be SR if they otherwise meet parameters.",
+      "All other patients (>48 hours of steroids and/or no pre-steroid CBC): Automatic risk assignment to HR"
+     ]
+    },
+    {
+     "title": "T-cell ALL: steroids prior to 1 week and within 4 weeks of diagnosis (Days -28 to -8)",
+     "items": [
+      "Patients who received <48 hours of steroids: Presenting CBC at diagnosis used for risk assignment. Patients can still be SR if otherwise meet parameters",
+      "Patients who received >48 hours of steroids: Automatic risk assignment to HR"
+     ]
+    }
+   ],
+   "text": [
+    "Due to high clinical variability, for patients who have been on long-term steroid therapy, such as for a rheumatologic diagnosis, risk assignment must be determined based upon the local provider’s clinical judgment, considering the clinical scenario for each patient."
+   ],
+   "use": []
+  },
+  {
+   "id": "cog-b",
+   "title": "COG backbone, B-cell ALL",
+   "backbone": "COG",
+   "intro": "First the definitions (Tables 12 to 15), then the table that fits NCI risk and cytogenetics.",
+   "use": [
+    {
+     "number": 12,
+     "page": 89
+    },
+    {
+     "number": 13,
+     "page": 89,
+     "headRows": 0,
+     "columns": [
+      "Group",
+      "Finding"
+     ]
+    },
+    {
+     "number": 14,
+     "page": 89
+    },
+    {
+     "number": 15,
+     "page": 89,
+     "headRows": 0,
+     "columns": [
+      "Response",
+      "Meaning"
+     ]
+    },
+    {
+     "number": 16,
+     "page": 90,
+     "turn": true
+    },
+    {
+     "number": 17,
+     "page": 91,
+     "turn": true
+    },
+    {
+     "number": 18,
+     "page": 92,
+     "turn": true
+    },
+    {
+     "number": 19,
+     "page": 93,
+     "turn": true
+    },
+    {
+     "number": 20,
+     "page": 94,
+     "turn": true
+    },
+    {
+     "number": 21,
+     "page": 94,
+     "turn": true,
+     "condition": "only for patients with positive bone marrow at end of induction"
+    }
+   ],
+   "page": 89,
+   "important": [
+    "All patients with testicular disease at diagnosis are automatically characterized as high risk.",
+    "All patients with “steroid pre-treatment” (see Section 11.1.2 for definitions) are automatically characterized as high risk."
+   ],
+   "ours": [
+    "Exception on page 100: under 10 years with a blood count from the 3 days before the steroids, the NCI risk group of that count is used; the child can never be favorable risk (SRfav or HRfav)."
+   ]
+  },
+  {
+   "id": "cog-t",
+   "title": "COG backbone, T-cell ALL",
+   "backbone": "COG",
+   "page": 95,
+   "intro": "",
+   "text": [
+    "Most patients diagnosed with T-cell ALL will be assigned to the HR category. However, patients who meet a specific set of criteria will be considered SR. To qualify as SR, patients with T-cell ALL must meet NCI SR age and presenting WBC criteria, have CNS 1 disease at diagnosis, have no testicular involvement, must not have received steroid pre-treatment, and have negative EOI MRD (<0.1%).",
+    "Measurement of MRD is necessary to qualify patients for SR treatment. If MRD testing is not available, the patient should automatically be treated as HR.",
+    "If a patient has an EOI bone marrow that is M3 (>25% blasts), the risk classification would be Induction Failure (IF)."
+   ],
+   "use": []
+  },
+  {
+   "id": "bfm-b",
+   "title": "BFM backbone, B-cell ALL",
+   "backbone": "BFM",
+   "intro": "COG and BFM define their groups differently. The MRD limit for SRfav is <0.01% also with double trisomy.",
+   "use": [
+    {
+     "number": 22,
+     "page": 96
+    },
+    {
+     "number": 23,
+     "page": 96,
+     "turn": true,
+     "condition": "only for patients without morphologic CR on EOI bone marrow"
+    }
+   ],
+   "page": 95,
+   "lists": [
+    {
+     "title": "Standard Risk Favorable (SRfav)",
+     "items": [
+      "Meets SR criteria",
+      "Double trisomy (trisomy 4 and 10) OR ETV6::RUNX1 t(12;21) without concomitant 15q deletion",
+      "No steroid pre-treatment (prior to prednisone prephase start; see Section 11.1.2)",
+      "End of Induction (EOI) BMA – MRD <0.01%"
+     ]
+    },
+    {
+     "title": "Standard Risk (SR)",
+     "items": [
+      "Age 1 to <10 years and initial WBC <50k",
+      "CNS 1 or CNS 2 or CNS unknown (not CNS 3)",
+      "No testicular involvement",
+      "No HR features",
+      "No KMT2A rearrangement",
+      "No iAMP21",
+      "No TCF3::HLF t(17;19)",
+      "No Ph (BCR::ABL1) +"
+     ]
+    },
+    {
+     "title": "High Risk (HR), any one of the following",
+     "items": [
+      "Infant without known KMT2A-g",
+      "AFF1::KMT2A t(4;11)",
+      "Hypodiploid (<44 chromosomes or DNA index <0.81)",
+      "Poor prednisone responder (PPR)",
+      "Induction Day 15 BMA – M3",
+      "End of Induction (EOI) BMA – No morphologic CR (M2 or M3)"
+     ]
+    },
+    {
+     "title": "Intermediate Risk [Medium Risk] (IR [MR])",
+     "items": [
+      "Not SR or HR or Ph+"
+     ]
+    },
+    {
+     "title": "Very High Risk (VHR)",
+     "items": [
+      "End of Consolidation (EOC) BMA – No morphologic CR (M2 or M3) OR MRD (if available AND reliable) ≥0.05",
+      "EOC BMA performed only if EOI BMA not M1"
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      "Ph+: transfer to Ph+ protocol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bfm-t",
+   "title": "BFM backbone, T-cell ALL",
+   "backbone": "BFM",
+   "intro": "",
+   "use": [
+    {
+     "number": 24,
+     "page": 97
+    },
+    {
+     "number": 25,
+     "page": 97,
+     "turn": true,
+     "condition": "only for patients without morphologic CR on EOI bone marrow"
+    }
+   ],
+   "page": 96,
+   "lists": [
+    {
+     "title": "Non-High Risk (Non-HR)",
+     "items": [
+      "No HR features"
+     ]
+    },
+    {
+     "title": "High Risk (HR), any one of the following",
+     "items": [
+      "Infant",
+      "Poor prednisone responder (PPR)",
+      "Induction Day 15 BMA - M3",
+      "End of Induction (EOI) BMA – No morphologic CR (M2 or M3)"
+     ]
+    },
+    {
+     "title": "Very High Risk (VHR)",
+     "items": [
+      "End of Consolidation (EOC) BMA – No morphologic CR (M2 or M3) or MRD (if available and reliable) ≥0.05.",
+      "EOC BMA only performed if EOI BMA not M1"
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      "Ph+: transfer to Ph+ protocol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vhr",
+   "title": "Very high risk (VHR)",
+   "page": 128,
+   "intro": "For patients whose bone marrow is still positive at the end of consolidation. The options depend on the stratum; in C and D they include going on with high risk treatment.",
+   "use": [
+    {
+     "number": 34,
+     "page": 128,
+     "lists": true
+    }
+   ]
+  }
+ ]
+}

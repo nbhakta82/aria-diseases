@@ -1,0 +1,1960 @@
+{
+ "guideline": "ARIA Guide ALL AMG, version 1.4",
+ "sections": [
+  {
+   "id": "start",
+   "title": "CNS status",
+   "intro": "For both backbones. The formula for a traumatic puncture is on guideline page 82; the CNS status calculator does it.",
+   "tables": [
+    {
+     "number": 8,
+     "title": "CNS Staging Based on Diagnostic Lumbar Puncture",
+     "page": 81,
+     "columns": [
+      "CNS Status",
+      "RBCs (per µL)",
+      "WBCs (per µL)",
+      "Blasts on Cytospin™",
+      "Clinical Signs*"
+     ],
+     "rows": [
+      [
+       "CNS 1",
+       "Any",
+       "Any",
+       "None",
+       "None"
+      ],
+      [
+       "CNS 2a",
+       "<10",
+       "<5",
+       "Present",
+       "None"
+      ],
+      [
+       "CNS 2b",
+       "≥10",
+       "<5",
+       "Present",
+       "None"
+      ],
+      [
+       "CNS 2c",
+       "≥10",
+       "≥5 and negative by Steinherz/Bleyer algorithm",
+       "Present",
+       "None"
+      ],
+      [
+       "CNS 3a",
+       "<10",
+       "≥5",
+       "Present",
+       "None"
+      ],
+      [
+       "CNS 3b",
+       "≥10",
+       "≥5 and positive by Steinherz/Bleyer algorithm",
+       "Present",
+       "None"
+      ],
+      [
+       "CNS 3c",
+       "Any",
+       "Any",
+       "Any",
+       "Present"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; RBCs, red blood cells; µL, microliter",
+      "*Clinical signs include, but not limited to, facial nerve palsy, brain/eye involvement",
+      "Note that if a CSF sample shows <5 WBCs/µL, cytomorphologic evaluation following cytocentrifugation (Cytospin™) is not available, and the patient lacks clinical signs of CNS involvement, then the CNS stage can only be CNS 1 or CNS 2, not CNS 3.",
+      "If a CSF sample shows ≥5 WBCs/µL (in a non-traumatic LP), cytomorphologic evaluation following cytocentrifugation (Cytospin™) is not available, and there is no other suspected etiology for CSF pleocytosis, the provider may consider staging as CNS 3 based upon clinical judgment and tolerance for diagnostic uncertainty.",
+      "For the most accurate CNS staging at diagnosis, it is recommended to perform diagnostic LP on Day 0/1, prior to any systemic treatment. However, LP can be delayed up to Day 8 if:",
+      "Patient is clinically unstable",
+      "Anesthesia/sedation is not available; if necessary, topical local anesthesia such as EMLA™ may be substituted, though injected anesthesia is not recommended for diagnostic LP due to concern of introducing blasts into the CSF.",
+      "Platelets (Plt) <50k/µL and platelet product is not available for transfusion (see Section 19.3.11.1 regarding LP platelet criteria)",
+      "Concern for airway compression from mediastinal mass",
+      "Lack of experienced provider to perform procedure",
+      "Clinical judgment of the treating provider determines delaying LP is in the best interest of the patient",
+      "Hyperleukocytosis is not an indication to delay the diagnostic LP. However, the LP should be performed by an experienced provider on a sedated patient with an adequate platelet count to mitigate the risk of a traumatic LP. Any delay is up to the clinical judgment of the treating provider.",
+      "Some groups have systematically delayed the initial LP for up to 10 days to minimize risk of traumatic LPs in the presence of peripheral blasts.",
+      "The caveats to delaying diagnostic LP include risking false negative CSF results impacting risk classification and CNS-directed treatment as well as possible decrease in prednisone good responders (PGRs), also impacting risk classification.",
+      "If an accurate assessment of CNS status cannot be made, either because a diagnostic LP was not performed or a definitive interpretation of the CSF was not possible (and no CNS 3c clinical signs were present), then the provider must make a clinical judgment regarding risk classification and treatment, based upon available information. See Section 9 regarding risk classification recommendations with incomplete diagnostic information.",
+      "When possible, CSF should be evaluated for leukemia presence with every intrathecal chemotherapy administration."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "timepoints",
+   "title": "When to evaluate",
+   "intro": "Bone marrow evaluations, what counts as a good MRD response, and the tests before, during and at the end of treatment.",
+   "tables": [
+    {
+     "number": 10,
+     "title": "Required Assessments and Time Points",
+     "page": 88,
+     "columns": [
+      "Risk Classification",
+      "COG",
+      "BFM"
+     ],
+     "rows": [
+      [
+       "Day 8 Peripheral blood blast count",
+       "Perform only if giving prednisone prephase and limited available diagnostics (See Section 11.1.1)",
+       "X"
+      ],
+      [
+       "Day 15 BMA",
+       "N/A",
+       "X*"
+      ],
+      [
+       "End of induction (EOI) BMA",
+       "X (Day 29)",
+       "X (Day 33)"
+      ],
+      [
+       "End of consolidation (EOC) BMA",
+       "Only if EOI positive",
+       "Only if EOI positive"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: BMA, bone marrow aspiration; EOI, end of induction; EOC, end of consolidation; N/A, not applicable",
+      "*Omit if patient identified as high risk prior to Day 15"
+     ]
+    },
+    {
+     "number": 11,
+     "title": "Minimal Residual Disease (MRD) Good Response Thresholds",
+     "page": 88,
+     "columns": [
+      "Lineage",
+      "COG EOI",
+      "COG EOC",
+      "BFM EOI",
+      "BFM EOC"
+     ],
+     "rows": [
+      [
+       "B",
+       "<0.01% (except <0.1 % for dT)",
+       "<0.01%",
+       "<0.01% (for defining SRfav only)",
+       "<0.05%"
+      ],
+      [
+       "T",
+       "<0.1%",
+       "<0.1%",
+       "N/A",
+       "<0.05%"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: dT, double trisomy (Trisomy 4 and 10); EOI, end of induction; EOC, end of consolidation; N/A, not applicable; SRfav, standard risk favorable",
+      "Every effort should be made to adhere to the recommended evaluation schedule, especially for the end of induction bone marrow evaluation. Under extenuating circumstances (e.g., clinical instability), it is up to the local provider’s clinical judgment to delay the evaluation. If the end of induction bone marrow examination is not diagnostic (e.g., a severely hypocellular bone marrow in the context of delayed count recovery, excess blasts on morphology suspected to reflect recovery and not malignancy), a repeat bone marrow examination should be performed one week later. Patients should only progress to consolidation once a definitive bone marrow result is obtained as it is essential for proper risk classification."
+     ]
+    },
+    {
+     "number": 9,
+     "title": "Treatment-Related Laboratory and Diagnostic Imaging Studies",
+     "page": 86,
+     "bands": true,
+     "columns": [
+      "Recommended Studies",
+      "Pre-Therapy",
+      "Closely Monitor as Indicated During Treatment",
+      "End of Treatment"
+     ],
+     "rows": [
+      [
+       "General",
+       "General",
+       "General",
+       "General"
+      ],
+      [
+       "H&P exam with vital signs",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Height and weight",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Nutritional status",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Essential Laboratory Studies",
+       "Essential Laboratory Studies",
+       "Essential Laboratory Studies",
+       "Essential Laboratory Studies"
+      ],
+      [
+       "T&S (type and screen)",
+       "X",
+       "X",
+       ""
+      ],
+      [
+       "Full blood count (FBC)/complete blood count (CBC)",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Coagulation: PT/INR, PTT, fibrinogen (optional), D-dimer (optional)",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Chemistry panel components – sodium, potassium, chloride, albumin, BUN, Cr, ALT, AST, bilirubin, calcium, phosphorus, glucose",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "LDH, uric acid",
+       "X",
+       "X (induction only)",
+       ""
+      ],
+      [
+       "Liver panel (if separate from chemistry) – AST, ALT, total bilirubin, direct bilirubin",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Pregnancy testing, if applicable (beta hCG on urine or blood)",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "HIV serology",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "CMV, EBV, HSV, VZV serology (optional)",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "HepB, HepC serology/antigen (optional)",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Blood culture (if febrile)",
+       "X",
+       "X",
+       ""
+      ],
+      [
+       "Other Laboratory Studies",
+       "Other Laboratory Studies",
+       "Other Laboratory Studies",
+       "Other Laboratory Studies"
+      ],
+      [
+       "TPMT (if available)",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "NUDT15 (if available)",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Essential Other Evaluations",
+       "Essential Other Evaluations",
+       "Essential Other Evaluations",
+       "Essential Other Evaluations"
+      ],
+      [
+       "ECHO (highly recommended, especially if anthracyclines to be used in therapy)",
+       "X",
+       "",
+       "X (if received anthracycline)"
+      ],
+      [
+       "EKG (highly recommended, especially if anthracyclines to be used in therapy)",
+       "X",
+       "",
+       "X (if received anthracycline)"
+      ],
+      [
+       "CXR – PA and lateral (evaluation for infection/ mediastinal mass)",
+       "X",
+       "X (if abnormal at diagnosis, repeat until resolution of abnormality or as clinically indicated)",
+       ""
+      ],
+      [
+       "Testicular ultrasonography (optional – only if clinical concern for testicular involvement at diagnosis)",
+       "X",
+       "X (EOI, if testicular involvement concern at diagnosis)",
+       ""
+      ],
+      [
+       "Recommended Additional Neurologic Screening (only if symptomatic)",
+       "Recommended Additional Neurologic Screening (only if symptomatic)",
+       "Recommended Additional Neurologic Screening (only if symptomatic)",
+       "Recommended Additional Neurologic Screening (only if symptomatic)"
+      ],
+      [
+       "Head CT with contrast or Head MRI",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Ophthalmology exam",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Recommended Additional Infection Workup/Screening if applicable, based upon patient’s clinical picture and local considerations",
+       "Recommended Additional Infection Workup/Screening if applicable, based upon patient’s clinical picture and local considerations",
+       "Recommended Additional Infection Workup/Screening if applicable, based upon patient’s clinical picture and local considerations",
+       "Recommended Additional Infection Workup/Screening if applicable, based upon patient’s clinical picture and local considerations"
+      ],
+      [
+       "Tuberculosis PPD or a rapid molecular diagnostic test",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Stool examination for parasites",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Malaria",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Dengue",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "HepA serology",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Circulating respiratory viruses",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "Other vector-transmitted illnesses",
+       "X",
+       "",
+       ""
+      ],
+      [
+       "STI testing",
+       "X",
+       "",
+       ""
+      ]
+     ],
+     "notes": [
+      "Abbreviations: ALT, alanine transaminase; AST, aspartate aminotransferase; BUN, blood urea nitrogen; CBC, complete blood count; CMV, cytomegalovirus; Cr, creatinine; CT, computed tomography; CXR, chest X-ray; EBV, Epstein-Barr virus; ECHO, echocardiogram; EKG, electrocardiogram; EOI, end of induction; H&P, history and physical; hCG, human chorionic gonadotropin; HepA, hepatitis A; HepB, hepatitis B; HepC, hepatitis C; HSV, herpes simplex virus; LDH, lactate dehydrogenase; MRI, magnetic resonance imaging; and NUDT15, nudix hydrolase 15; PA, posteroanterior; PPD, purified protein derivative; PT/INR, prothrombin time/international normalized ratio; PTT, partial thromboplastin time; STI, sexually transmitted infection; T&S, type and screen; TPMT, thiopurine methyltransferase (thiopurine S-methyltransferase); VZV, varicella-zoster virus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steroids",
+   "title": "Steroid pre-treatment",
+   "page": 100,
+   "intro": "Steroids before the diagnosis change the COG risk group. Inhaled or topical steroids do not count.",
+   "lists": [
+    {
+     "title": "B-cell ALL: steroids for more than 24 hours within the 2 weeks before diagnosis",
+     "items": [
+      "Patients ≥10 years old: Initial risk assignment is already HR based upon age. Not eligible to be HRfav",
+      "Patients <10 years old, no pre-steroid CBC: Initial risk assignment is HR. Not eligible to be HRfav",
+      "Patients <10 years old, CBC available within 3 days prior to steroids start: NCI risk group based upon pre-steroid CBC. Not eligible to be SRfav or HRfav"
+     ]
+    },
+    {
+     "title": "B-cell ALL: steroids earlier than that",
+     "items": [
+      "Steroids given before 2 weeks prior to diagnosis will not impact risk classification, except patients who received steroids within 4 weeks of diagnosis are not eligible to be SRfav or HRfav."
+     ]
+    },
+    {
+     "title": "T-cell ALL: steroids within 1 week of diagnosis",
+     "items": [
+      "Patients who received <48 hours of steroids and CBC is available prior to steroids start: Pre-steroid CBC is used for risk assignment. Patients can still be SR if they otherwise meet parameters.",
+      "All other patients (>48 hours of steroids and/or no pre-steroid CBC): Automatic risk assignment to HR"
+     ]
+    },
+    {
+     "title": "T-cell ALL: steroids prior to 1 week and within 4 weeks of diagnosis (Days -28 to -8)",
+     "items": [
+      "Patients who received <48 hours of steroids: Presenting CBC at diagnosis used for risk assignment. Patients can still be SR if otherwise meet parameters",
+      "Patients who received >48 hours of steroids: Automatic risk assignment to HR"
+     ]
+    }
+   ],
+   "text": [
+    "Due to high clinical variability, for patients who have been on long-term steroid therapy, such as for a rheumatologic diagnosis, risk assignment must be determined based upon the local provider’s clinical judgment, considering the clinical scenario for each patient."
+   ],
+   "tables": []
+  },
+  {
+   "id": "cog-b",
+   "title": "COG backbone, B-cell ALL",
+   "backbone": "COG",
+   "intro": "First the definitions (Tables 12 to 15), then the table that fits NCI risk and cytogenetics.",
+   "page": 89,
+   "important": [
+    "All patients with testicular disease at diagnosis are automatically characterized as high risk.",
+    "All patients with “steroid pre-treatment” (see Section 11.1.2 for definitions) are automatically characterized as high risk."
+   ],
+   "ours": [
+    "Exception on page 100: under 10 years with a blood count from the 3 days before the steroids, the NCI risk group of that count is used; the child can never be favorable risk (SRfav or HRfav)."
+   ],
+   "tables": [
+    {
+     "number": 12,
+     "title": "NCI Criteria",
+     "page": 89,
+     "columns": [
+      "Risk",
+      "WBC and Age"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "WBC <50 x 10^9^/L and Age 1 to <10 years old"
+      ],
+      [
+       "High",
+       "WBC ≥50 x 10^9^/L or Age <1 or ≥10 years old"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: WBC, white blood cell"
+     ]
+    },
+    {
+     "number": 13,
+     "title": "Genetic Criteria",
+     "page": 89,
+     "columns": [
+      "Group",
+      "Finding"
+     ],
+     "rows": [
+      [
+       "Favorable",
+       "Double Trisomy (4 and 10)"
+      ],
+      [
+       "Favorable",
+       "ETV6::RUNX1 t(12;21) without 15q deletion"
+      ],
+      [
+       "Unfavorable",
+       "BCR::ABL1 t(9;22)"
+      ],
+      [
+       "Unfavorable",
+       "KMT2A (MLL) rearrangement 11q23"
+      ],
+      [
+       "Unfavorable",
+       "TCF3::HLF t(17;19)"
+      ],
+      [
+       "Unfavorable",
+       "iAMP21"
+      ],
+      [
+       "Unfavorable",
+       "Ph (BCR::ABL1)-like"
+      ],
+      [
+       "Unfavorable",
+       "Hypodiploid (<44, DI<0.81)"
+      ],
+      [
+       "Neutral",
+       "All other"
+      ],
+      [
+       "TNP",
+       "Test not performed"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: iAMP21, intrachromosomal amplification of chromosome 21; TNP, test not performed"
+     ]
+    },
+    {
+     "number": 14,
+     "title": "Day 8 Prednisone Response Criteria*",
+     "page": 89,
+     "columns": [
+      "Response",
+      "Absolute Blast Count (blasts/L)"
+     ],
+     "rows": [
+      [
+       "Prednisone Good Responder (PGR)",
+       "<1 x 10^9^"
+      ],
+      [
+       "Prednisone Poor Responder (PPR)",
+       "≥1 x 10^9^"
+      ]
+     ],
+     "notes": [
+      "* See Section 11.1.1 regarding use of prednisone prephase treatment and response assessment with the COG backbone under certain circumstances."
+     ]
+    },
+    {
+     "number": 15,
+     "title": "End of Induction Response Criteria",
+     "page": 89,
+     "columns": [
+      "Response",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "CR",
+       "<5% BM blasts, no PB or CSF blasts"
+      ],
+      [
+       "No CR",
+       "≥5% BM blasts or PB blasts or CSF blasts"
+      ],
+      [
+       "MRD negative",
+       "<0.01% (<0.1% for double trisomy)"
+      ],
+      [
+       "MRD positive",
+       "≥0.01% (≥0.1% for double trisomy)"
+      ],
+      [
+       "MRD NA",
+       "not available"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: BM, bone marrow; CR, complete response; CSF, cerebrospinal fluid; MRD, minimal residual disease; NA, not available; PB, peripheral blood",
+      "Tables 16-20 show risk assignment based upon available information. For certain scenarios with missing CNS status and/or cytogenetic information, a consensus on classification was reached by the Global Representative Panel."
+     ]
+    },
+    {
+     "number": 16,
+     "title": "COG Backbone B-cell ALL NCI Standard Risk / Favorable Cytogenetics",
+     "page": 90,
+     "columns": [
+      "Initial WBC/Age",
+      "Genetic Risk",
+      "CNS Status",
+      "Prednisone Response",
+      "End of Induction Response – Morphologic",
+      "End of Induction Response – MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SRfav"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 2",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SRfav"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 2",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 2",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 3",
+       "Any",
+       "Any",
+       "Any",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "TNP (no count or Cytospin™*)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "TNP (no count or Cytospin™*)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Favorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; CR, complete response; MRD, minimal residual disease; NA, not available; neg, negative; PGR, prednisone good responder; pos, positive; PPR, prednisone poor responder; TNP, test not performed; WBC, white blood cell",
+      "* See Appendix VII for details about cytocentrifugation (Cytospin™).",
+      "†High risk at start of induction"
+     ]
+    },
+    {
+     "number": 17,
+     "title": "COG Backbone B-cell ALL NCI Standard Risk / Unfavorable Cytogenetics",
+     "page": 91,
+     "columns": [
+      "Initial WBC/Age",
+      "Genetic Risk",
+      "CNS Status",
+      "Prednisone Response",
+      "End of Induction Response – Morphologic",
+      "End of Induction Response – MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 2",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 2",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 2",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 3",
+       "Any",
+       "Any",
+       "Any",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "TNP (no count or Cytospin™*)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "TNP (no count or Cytospin™*)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Unfavorable",
+       "CNS 1/2 (count only – WBC <5)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; CR, complete response; MRD, minimal residual disease; NA, not available; neg, negative; PGR, prednisone good responder; pos, positive; PPR, prednisone poor responder; TNP, test not performed; WBC, white blood cell",
+      "* See Appendix VII for details about cytocentrifugation (Cytospin™).",
+      "† High risk at start of induction"
+     ]
+    },
+    {
+     "number": 18,
+     "title": "COG Backbone B-cell ALL NCI Standard Risk / Neutral Cytogenetics",
+     "page": 92,
+     "columns": [
+      "Initial WBC/Age",
+      "Genetic Risk",
+      "CNS Status",
+      "Prednisone Response",
+      "End of Induction Response- Morphologic",
+      "End of Induction Response- MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 2",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 2",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 2",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 3",
+       "Any",
+       "Any",
+       "Any",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "TNP (no count or Cytospin™*)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "TNP (no count or Cytospin™*)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1/2 (count only – WBC <5)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "Neutral",
+       "CNS 1/2 (count only – WBC <5)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; CR, complete response; MRD, minimal residual disease; NA, not available; neg, negative; PGR, prednisone good responder; pos, positive; PPR, prednisone poor responder; TNP, test not performed; WBC, white blood cell",
+      "* See Appendix VII for details about cytocentrifugation (Cytospin™).",
+      "† High risk at start of induction"
+     ]
+    },
+    {
+     "number": 19,
+     "title": "COG Backbone B-cell ALL NCI Standard Risk / Cytogenetics Not Performed",
+     "page": 93,
+     "columns": [
+      "Initial WBC/Age",
+      "Genetic Risk",
+      "CNS Status",
+      "Prednisone Response",
+      "End of Induction Response – Morphologic",
+      "End of Induction Response – MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "TNP",
+       "CNS 1",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 2",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 2",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 2",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 3",
+       "Any",
+       "Any",
+       "Any",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "TNP (no count or Cytospin™*)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "TNP (no count or Cytospin™*)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "TNP (no count or Cytospin™*)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1/2 (count only – WBC <5)",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1/2 (count only – WBC <5)",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "SR"
+      ],
+      [
+       "Standard",
+       "TNP",
+       "CNS 1/2 (count only – WBC <5)",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR†"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; CR, complete response; MRD, minimal residual disease; NA, not available; neg, negative; PGR, prednisone good responder; pos, positive; PPR, prednisone poor responder; TNP, test not performed; WBC, white blood cell",
+      "* See Appendix VII for details about cytocentrifugation (Cytospin™).",
+      "† High risk at start of induction"
+     ]
+    },
+    {
+     "number": 20,
+     "title": "COG Backbone B-cell ALL NCI High Risk / Any Cytogenetics",
+     "page": 94,
+     "columns": [
+      "Initial WBC/Age",
+      "Genetic Risk",
+      "CNS Status",
+      "Prednisone Response",
+      "End of Induction Response – Morphologic",
+      "End of Induction Response – MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HRfav*¶"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 2",
+       "Not applicable",
+       "No CR",
+       "Any",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD pos",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 2",
+       "Not applicable",
+       "CR",
+       "MRD neg",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 2",
+       "PGR or NA",
+       "CR",
+       "MRD NA",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 2",
+       "PPR",
+       "CR",
+       "MRD NA",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 3",
+       "Any",
+       "Any",
+       "Any",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "TNP (no count or Cytospin™†)",
+       "Any",
+       "Any",
+       "Any",
+       "HR*"
+      ],
+      [
+       "High Risk*",
+       "Any (except for HRfav¶)",
+       "CNS 1/2 (count only – WBC <5)",
+       "Any",
+       "Any",
+       "Any",
+       "HR*"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; CR, complete response; HRfav, high risk favorable; MRD, minimal residual disease; NA, not available; neg, negative; PGR, prednisone good responder; pos, positive; PPR, prednisone poor responder; TNP, test not performed; WBC, white blood cell",
+      "* High risk at start of induction",
+      "¶ HRfav – age 1-10, favorable genetics (ETV6::RUNX1 or Trisomy 4 and 10), no testicular disease, CNS 1, no steroid pre-treatment, EOI BM MRD <0.01%",
+      "† See Appendix VII for details about cytocentrifugation (Cytospin™)."
+     ]
+    },
+    {
+     "number": 21,
+     "title": "COG Backbone B-cell ALL End of Consolidation",
+     "condition": "only for patients with positive bone marrow at end of induction",
+     "page": 94,
+     "columns": [
+      "End of Consolidation Response – Morphologic",
+      "End of Consolidation Response – MRD",
+      "Risk Category"
+     ],
+     "rows": [
+      [
+       "No CR",
+       "Any",
+       "VHR"
+      ],
+      [
+       "CR",
+       "MRD pos",
+       "VHR"
+      ],
+      [
+       "CR",
+       "MRD neg",
+       "HR"
+      ],
+      [
+       "CR",
+       "MRD NA",
+       "HR"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CR, complete response; HR, high risk; MRD, minimal residual disease; NA, not available; neg, negative; pos, positive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cog-t",
+   "title": "COG backbone, T-cell ALL",
+   "backbone": "COG",
+   "page": 95,
+   "intro": "",
+   "text": [
+    "Most patients diagnosed with T-cell ALL will be assigned to the HR category. However, patients who meet a specific set of criteria will be considered SR. To qualify as SR, patients with T-cell ALL must meet NCI SR age and presenting WBC criteria, have CNS 1 disease at diagnosis, have no testicular involvement, must not have received steroid pre-treatment, and have negative EOI MRD (<0.1%).",
+    "Measurement of MRD is necessary to qualify patients for SR treatment. If MRD testing is not available, the patient should automatically be treated as HR.",
+    "If a patient has an EOI bone marrow that is M3 (>25% blasts), the risk classification would be Induction Failure (IF)."
+   ],
+   "tables": []
+  },
+  {
+   "id": "bfm-b",
+   "title": "BFM backbone, B-cell ALL",
+   "backbone": "BFM",
+   "intro": "COG and BFM define their groups differently. The MRD limit for SRfav is <0.01% also with double trisomy.",
+   "page": 95,
+   "lists": [
+    {
+     "title": "Standard Risk Favorable (SRfav)",
+     "items": [
+      "Meets SR criteria",
+      "Double trisomy (trisomy 4 and 10) OR ETV6::RUNX1 t(12;21) without concomitant 15q deletion",
+      "No steroid pre-treatment (prior to prednisone prephase start; see Section 11.1.2)",
+      "End of Induction (EOI) BMA – MRD <0.01%"
+     ]
+    },
+    {
+     "title": "Standard Risk (SR)",
+     "items": [
+      "Age 1 to <10 years and initial WBC <50k",
+      "CNS 1 or CNS 2 or CNS unknown (not CNS 3)",
+      "No testicular involvement",
+      "No HR features",
+      "No KMT2A rearrangement",
+      "No iAMP21",
+      "No TCF3::HLF t(17;19)",
+      "No Ph (BCR::ABL1) +"
+     ]
+    },
+    {
+     "title": "High Risk (HR), any one of the following",
+     "items": [
+      "Infant without known KMT2A-g",
+      "AFF1::KMT2A t(4;11)",
+      "Hypodiploid (<44 chromosomes or DNA index <0.81)",
+      "Poor prednisone responder (PPR)",
+      "Induction Day 15 BMA – M3",
+      "End of Induction (EOI) BMA – No morphologic CR (M2 or M3)"
+     ]
+    },
+    {
+     "title": "Intermediate Risk [Medium Risk] (IR [MR])",
+     "items": [
+      "Not SR or HR or Ph+"
+     ]
+    },
+    {
+     "title": "Very High Risk (VHR)",
+     "items": [
+      "End of Consolidation (EOC) BMA – No morphologic CR (M2 or M3) OR MRD (if available AND reliable) ≥0.05",
+      "EOC BMA performed only if EOI BMA not M1"
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      "Ph+: transfer to Ph+ protocol"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "number": 22,
+     "title": "BFM Backbone B-cell ALL Risk Classification",
+     "page": 96,
+     "columns": [
+      "Risk Factor",
+      "Standard Favorable (SRfav)",
+      "Standard (SR)",
+      "Intermediate [Medium] (IR/MR)",
+      "High (HR)",
+      "Other (Ph+)"
+     ],
+     "rows": [
+      [
+       "Age 1 to <10 years and WBC <50k",
+       "Yes",
+       "Yes",
+       "No",
+       "Any",
+       "Any"
+      ],
+      [
+       "CNS 3",
+       "No",
+       "No",
+       "Any",
+       "Any",
+       "Any"
+      ],
+      [
+       "Testicular involvement",
+       "No",
+       "No",
+       "Any",
+       "Any",
+       "Any"
+      ],
+      [
+       "Steroid pre-treatment*",
+       "No",
+       "Any",
+       "Any",
+       "Any",
+       "Any"
+      ],
+      [
+       "≥1 High risk feature†",
+       "No",
+       "No",
+       "No",
+       "Yes",
+       "Any"
+      ],
+      [
+       "Any non-standard risk cytogenetics‡",
+       "No",
+       "No",
+       "Any",
+       "Any",
+       "Any"
+      ],
+      [
+       "Ph+",
+       "No",
+       "No",
+       "No",
+       "No",
+       "Yes"
+      ],
+      [
+       "Good cytogenetics^",
+       "Yes",
+       "Any",
+       "Any",
+       "Any",
+       "Any"
+      ],
+      [
+       "EOI MRD <0.01%",
+       "Yes",
+       "Any",
+       "Any",
+       "Any",
+       "Any"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CNS, central nervous system; EOI, end of induction; MRD, minimal residual disease; Ph+, Philadelphia chromosome-positive; WBC, white blood cell",
+      "Any – Can be either yes or no",
+      "* See Section 11.1.2 for steroid pre-treatment definitions; does not include induction prednisone prephase",
+      "†High risk features – infant without known KMT2A-g, t(4;11), hypodiploid (<44 chromosomes or DNA index <0.81), poor prednisone responder (PPR), Induction Day 15 BMA - M3, End of Induction (EOI) BMA – No morphologic CR (M2 or M3)",
+      "‡Non-standard risk cytogenetics – any KMT2A rearrangement, iAMP21, TCF3::HLF t(17;19)",
+      "^Good cytogenetics – Double trisomy (trisomy 4 and 10) OR ETV6::RUNX1 t(12;21) without 15q deletion"
+     ]
+    },
+    {
+     "number": 23,
+     "title": "BFM Backbone B-cell ALL End of Consolidation",
+     "condition": "only for patients without morphologic CR on EOI bone marrow",
+     "page": 96,
+     "columns": [
+      "Bone Marrow Response",
+      "Morphologic",
+      "MRD"
+     ],
+     "rows": [
+      [
+       "VHR",
+       "No CR",
+       "Any"
+      ],
+      [
+       "VHR",
+       "CR",
+       "MRD pos*"
+      ],
+      [
+       "HR",
+       "CR",
+       "MRD neg"
+      ],
+      [
+       "HR",
+       "CR",
+       "MRD NA"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CR, complete response; HR, high risk; MRD, minimal residual disease; NA, not available; neg, negative; pos, positive; VHR, very high risk",
+      "*MRD pos ≥0.05%; No CR (M2 or M3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bfm-t",
+   "title": "BFM backbone, T-cell ALL",
+   "backbone": "BFM",
+   "intro": "",
+   "page": 96,
+   "lists": [
+    {
+     "title": "Non-High Risk (Non-HR)",
+     "items": [
+      "No HR features"
+     ]
+    },
+    {
+     "title": "High Risk (HR), any one of the following",
+     "items": [
+      "Infant",
+      "Poor prednisone responder (PPR)",
+      "Induction Day 15 BMA - M3",
+      "End of Induction (EOI) BMA – No morphologic CR (M2 or M3)"
+     ]
+    },
+    {
+     "title": "Very High Risk (VHR)",
+     "items": [
+      "End of Consolidation (EOC) BMA – No morphologic CR (M2 or M3) or MRD (if available and reliable) ≥0.05.",
+      "EOC BMA only performed if EOI BMA not M1"
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      "Ph+: transfer to Ph+ protocol"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "number": 24,
+     "title": "BFM Backbone T-cell ALL Risk Classification",
+     "page": 97,
+     "columns": [
+      "Risk Factor",
+      "Non-High (Non-HR)",
+      "High (HR)",
+      "Other (Ph+)"
+     ],
+     "rows": [
+      [
+       "≥1 high risk feature*",
+       "No",
+       "Yes",
+       "Any"
+      ],
+      [
+       "Ph+",
+       "No",
+       "No",
+       "Yes"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: HR, high risk; Ph+, Philadelphia chromosome-positive",
+      "*High risk features: infant, poor prednisone responder (PPR), Induction Day 15 BMA – M3, End of Induction (EOI) BMA – No morphologic CR (M2 or M3)"
+     ]
+    },
+    {
+     "number": 25,
+     "title": "BFM Backbone T-cell ALL End of Consolidation",
+     "condition": "only for patients without morphologic CR on EOI bone marrow",
+     "page": 97,
+     "columns": [
+      "Bone Marrow Response",
+      "Morphologic",
+      "MRD"
+     ],
+     "rows": [
+      [
+       "VHR",
+       "No CR",
+       "Any"
+      ],
+      [
+       "VHR",
+       "CR",
+       "MRD pos*"
+      ],
+      [
+       "HR",
+       "CR",
+       "MRD neg"
+      ],
+      [
+       "HR",
+       "CR",
+       "MRD NA"
+      ]
+     ],
+     "notes": [
+      "Abbreviations: CR, complete response; HR, high risk; MRD, minimal residual disease; NA, not available; neg, negative; pos, positive",
+      "*MRD pos ≥0.05%; No CR (M2 or M3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vhr",
+   "title": "Very high risk (VHR)",
+   "page": 128,
+   "intro": "For patients whose bone marrow is still positive at the end of consolidation. The options depend on the stratum; in C and D they include going on with high risk treatment.",
+   "tables": [
+    {
+     "number": 34,
+     "title": "Very High Risk Treatment Guidance",
+     "page": 128,
+     "columns": [
+      "Strata",
+      "Recommendation"
+     ],
+     "rows": [
+      [
+       "A",
+       "Palliative Care"
+      ],
+      [
+       "B",
+       "Palliative Care"
+      ],
+      [
+       "C",
+       "Options to Consider:\nPalliative Care [especially if M2/M3 by morphology]\nContinue upfront COG HR treatment (with interim maintenance x 2) without HSCT [especially if M1 by morphology, but MRD positive]"
+      ],
+      [
+       "D^",
+       "Options to Consider:\nContinue BFM HR treatment without HSCT\nContinue COG HR treatment (with interim maintenance x 2) without HSCT\nSwitch COG HR to BFM HR treatment without HSCT\nSwitch COG HR to COG relapse treatment without HSCT\nOptions below for strata E, if available"
+      ],
+      [
+       "E",
+       "Options to consider, based upon local availability and institutional preference\nClinical trial\nIntensive relapse chemotherapy followed by HSCT\nCAR T ± HSCT\nBlinatumomab\nOther targeted agents"
+      ]
+     ],
+     "notes": [
+      "^ If BFM High Risk or COG relapse blocks are not feasible, consider recommendations for stratum C."
+     ]
+    }
+   ]
+  }
+ ]
+}

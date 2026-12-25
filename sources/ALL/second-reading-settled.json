@@ -1,0 +1,101 @@
+{
+ "comment": "Differences between the first and the blind readings, each looked up on the guideline page and explained. Never add a line without looking, and keep each as narrow as possible: a wide one once hid a real fault.",
+ "settled": [
+  {
+   "match": "-(I\\w*) \\| (Consolidation|Consolidation Part [12]|DI|DI Part [12]|Maintenance) \\| only ours \\| crt",
+   "why": "Infants: radiotherapy needs an age of 2 years, which no infant reaches in time. The readers left it out; the page shows it with its condition."
+  },
+  {
+   "match": "-(I\\w*) \\| Induction \\| only (ours|second reader) \\| it-methotrexate \\| age \\| (15,22|8,29) ",
+   "why": "Infants: lines for children of 2 years or older were left out by the readers."
+  },
+  {
+   "match": "-(I\\w*) \\| (Consolidation|Consolidation Part 1) \\| only (ours|second reader) \\| it-methotrexate \\| age \\| (1,8|15,22|1,8,15,22|15|22) ",
+   "why": "Infants: 'omit for CNS 3, except under 2 years' never applies to them, so the readers wrote all days without a condition. Together they are the same days."
+  },
+  {
+   "match": "-(I\\w*) \\| (DI|DI Part 2) \\| only (ours|second reader) \\| thioguanine",
+   "why": "Infants: 'no thioguanine with radiotherapy' never applies to them. Same dose and days."
+  },
+  {
+   "match": "-(I\\w*) \\| Maintenance \\| only (ours|second reader) \\| it-methotrexate \\| age \\| 29 ",
+   "why": "Infants: day 29 is for children without radiotherapy, which is every infant. Same day; the page keeps the condition."
+  },
+  {
+   "match": "COG-(B3|D7|T4|T5|B8|P2) \\| (Consolidation|Consolidation Part 1) \\| only (ours|second reader) \\| it-methotrexate \\| age \\| (1,8|15,22|1,8,15,22|15|22) ",
+   "why": "These risk groups have CNS 1 by definition, so the readers left out the condition for CNS 3. Together they are the same days."
+  },
+  {
+   "match": "COG-(B3|D7|T4|T5|B8|P2) \\| Induction \\| only (ours|second reader) \\| it-",
+   "why": "The same: options for CNS 3 were left out."
+  },
+  {
+   "match": "COG-(B3|D7|T4|T5|B8|P2) \\| Maintenance \\| only (ours|second reader) \\| it-methotrexate \\| age \\| 29 ",
+   "why": "Favorable high risk gets no radiotherapy, so for the readers day 29 has no condition. Same day."
+  },
+  {
+   "match": "COG-(B3|D7) \\| Maintenance \\| only ours \\| crt \\| 1800",
+   "why": "The same: radiotherapy is for CNS 3."
+  },
+  {
+   "match": "COG-T[145] \\| DI Part [12] \\| only (ours|second reader) \\| (crt \\| 1800|thioguanine)",
+   "why": "The same for standard risk T-cell; and the phase has one radiotherapy, which the page shows in both parts."
+  },
+  {
+   "match": "ALL-E-COG-T1 \\| Consolidation Part 2 \\| only ours \\| crt \\| 1200",
+   "why": "One radiotherapy for the whole phase: the page shows it in both parts, the reader in the first."
+  },
+  {
+   "match": "ALL-E-COG-D8 \\| DI Part [12] \\| only (ours|second reader) \\| crt \\| 1800 cGy \\| (in words|50) ",
+   "why": "The same, on day 50."
+  },
+  {
+   "match": "ALL-C-BFM-IT3 \\| Maintenance \\| only ours \\| it-methotrexate \\| age \\| in words",
+   "why": "The guideline has a line for CNS 1 or 2 and one for CNS 3. The reader joined them."
+  },
+  {
+   "match": "calcium-folinate \\| 5 mg/m2 \\| in words",
+   "why": "Folinate after intrathecal methotrexate: the guideline repeats it for each CNS 3 option, the readers wrote it once."
+  },
+  {
+   "match": "methotrexate-escalating",
+   "why": "Interim maintenance #2 starts at 2/3 of the dose reached before: words on the page."
+  },
+  {
+   "match": "Maintenance \\| start \\| The guideline gives no start day",
+   "why": "All readers found that the guideline gives no start day (question 20)."
+  },
+  {
+   "match": "COG-T[14] \\| (Consolidation Part [12]|DI Part 2) \\| only ours \\| nelarabine",
+   "why": "Nelarabine is not available for this plan: crossed out on the page, left out by the readers."
+  },
+  {
+   "match": "COG-T4 \\| courses",
+   "why": "Without nelarabine cycles 1-3 and 4 onward are identical (page 147): one course on the page, two for the reader."
+  },
+  {
+   "match": "BFM-\\w+ \\| courses",
+   "why": "Protocol III is given three times: written out on the page, once for the readers."
+  },
+  {
+   "match": "BFM-(B5|T2|IT2) \\| Protocol IIIA",
+   "why": "Follows from the line above: from the second cycle on, the readers' list has another course at this place. The rows of the first cycle are equal."
+  },
+  {
+   "match": "Induction \\(IA\\) \\| only (ours|second reader) \\| pegaspargase \\| 2500 IU/m2 \\| (12,26|12|26) ",
+   "why": "One row for days 12 and 26 on the page, two for the readers, because day 26 is only for pegaspargase itself (a note on the page)."
+  },
+  {
+   "match": "mesna",
+   "why": "Mesna follows each infusion: words on the page, days 2 to 4 for a reader."
+  },
+  {
+   "match": "Re-intensification \\(II\\) Part 2 \\| only .* \\| cytarabine",
+   "why": "The infant dose is missing on pages 194 and 195 (question 10)."
+  },
+  {
+   "match": "ALL-E-BFM-I3 \\| Protocol M \\| only .* \\| mercaptopurine",
+   "why": "0.83 or 0.8 mg/kg (question 11)."
+  }
+ ]
+}

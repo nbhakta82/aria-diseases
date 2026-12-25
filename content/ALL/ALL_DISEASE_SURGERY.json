@@ -1,0 +1,325 @@
+{
+ "_id": "ALL_DISEASE_SURGERY",
+ "_rev": "1",
+ "type": "ref-data",
+ "all_disease_surgery_val": [
+  {
+   "diseaseCode": "ALL",
+   "cancerTypeCode": "ALL",
+   "cancerTypeName": "Acute Lymphoblastic Leukemia",
+   "cancerClassCode": "LEU",
+   "cancerclassName": "Leukemia",
+   "diseaseSurgery": [
+    {
+     "sectionSNo": 1,
+     "section": "Preoperative Evaluation",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 1,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 2,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "1",
+            "description": "Generally, testicular involvement is a clinical diagnosis manifested as painless enlargement of one or both testes."
+           }
+          },
+          {
+           "details": {
+            "sNo": "2",
+            "description": "Preoperative surgical evaluation and planning should include all of the following:"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "OrderedList",
+         "subSectionDisplaysNo": 6,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "3",
+            "description": "The patient’s risk classification",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "4",
+            "description": "Evaluation of the level of clinical certainty of testicular involvement and consideration of differential diagnosis including hydrocele and hernia",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "5",
+            "description": "Duration of testicular disease: whether the testicular disease persisted after induction or relapsed",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "6",
+            "description": "Other sites of relapse in patients with possible testicular relapse",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 2,
+     "section": "Indications for Biopsy",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 2,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 9,
+         "subSectionsNo": "2",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "7",
+            "description": "Persistent testicular disease at the end of induction",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "8",
+            "description": "Testicular relapse, especially if there are no other sites of relapse",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "9",
+            "description": "Non-high risk patients (otherwise) at diagnosis with uncertainty regarding testicular involvement persists (relative indication)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 3,
+     "section": "Indications for Orchiectomy",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 3,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 14,
+         "subSectionsNo": "3",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "10",
+            "description": "Isolated bulky unilateral testicular relapse/refractory disease if local resource availability limits other treatment options",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "11",
+            "description": "If orchiectomy is being considered, then a biopsy of the contralateral testicle is necessary to ensure no leukemia involvement.",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "12",
+            "description": "If testicular leukemia proves radiotherapy-resistant, orchiectomy may be considered as the next-line treatment modality.",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "13",
+            "description": "Even in the context of isolated refractory or relapsed testicular involvement, systemic chemotherapy is necessary for prevention of relapse at other sites such as bone marrow and CNS.",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "14",
+            "description": "Resource-adapted approach",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 4,
+     "section": "Operative Consideration",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 4,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 16,
+         "subSectionsNo": "4",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "15",
+            "description": "In settings with high diagnostic capacity, image-guided fine needle aspiration (FNA) with flow studies is a less invasive approach. For image-guided core biopsy to provide adequate tissue for diagnosis at least 3 cores are required. A small scrotal skin incision (just adequate for insertion of the core needle) is made followed by dissection of dartos muscle to expose the internal spasmatic fascia. After immobilization of the testis and ultrasound localization of the area to be biopsied, a 16-gauge or 18-gauge core is obtained using a non-advancing, single-action spring-loaded biopsy core needle."
+           }
+          },
+          {
+           "details": {
+            "sNo": "16",
+            "description": "A trans-scrotal open biopsy approach is an alternative. A midline raphe incision may have better cosmetic results; however, transverse incision provides a more direct access to a testis unilaterally. Testicular wedge biopsy can be obtained preserving adequate residual normal testis."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 5,
+     "section": "Once biopsy material is obtained:",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 5,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "OrderedList",
+         "subSectionDisplaysNo": 19,
+         "subSectionsNo": "5",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "17",
+            "description": "If an on-site pathology service is available for tissue triage and handling, place biopsy material on a saline-moistened pad for immediate processing by pathology.",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "18",
+            "description": "If there is no on-site pathology service but flow cytometry is available, place a representative portion of tissue for flow cytometry in Roswell Park Memorial Institute (RPMI) or other growth medium, or saline if no growth medium is available. Place the remaining sample in 10% buffered formalin solution for histology.",
+            "bulletHierarchy": "1"
+           }
+          },
+          {
+           "details": {
+            "sNo": "19",
+            "description": "If there is no on-site pathology and flow cytometry is not available, place the sample in 10% buffered formalin solution for histology.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 6,
+     "section": "Pathology Considerations",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 6,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 20,
+         "subSectionsNo": "6",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "20",
+            "description": "Fine needle aspiration in conjunction with flow cytometric evaluation constitutes the least invasive diagnostic modality but requires the highest level of technical support. Core biopsy evaluation in conjunction with either flow cytometric or immunohistochemical studies requires an intermediate level of technical support but is similarly diagnostically adequate. Open excisional biopsy has little added value over core needle biopsy as long as the proceduralist is trained in adequate sampling without introduction of crush artifact and the laboratory has adequate procedures for processing core biopsies."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 7,
+     "section": "Postoperative Care",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "sectionSNo": 7,
+       "subSection": "Testicular Biopsy",
+       "subSectionSno": "1",
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 23,
+         "subSectionsNo": "7",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "21",
+            "description": "Postoperatively, 1 hour of bed rest is recommended. A simple gauze dressing is applied. Minor hemorrhage can be managed conservatively with pressure using elasticated underwear."
+           }
+          },
+          {
+           "details": {
+            "sNo": "22",
+            "description": "For more detailed information regarding surgical technical approaches, post-op care, post-op complications and additional helpful surgical tips, please refer to the International Society of Paediatric Surgical Oncology (IPSO) Surgical Practice Guidelines:"
+           }
+          },
+          {
+           "details": {
+            "sNo": "23",
+            "description": "*[](IPSO)*",
+            "specialFormatFlag": "Y",
+            "attachmentType": "Hyperlink"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

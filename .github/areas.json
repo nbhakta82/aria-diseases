@@ -1,0 +1,82 @@
+{
+  "comment": "The parts of the project that one person can check out. The first match wins, so order matters. <topic> stands for one disease code.",
+  "areas": [
+    {
+      "id": "disease/<topic>",
+      "name": "One disease",
+      "description": "Content, sources and corrections of one disease, for example disease/ALL",
+      "paths": [
+        "content/<topic>/**",
+        "sources/<topic>/**",
+        "corrections/<topic>-template.json",
+        "pipeline/questions_<topic>.py"
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Questions for experts",
+      "description": "The form and its answers",
+      "paths": [
+        "src/host/review-form.json",
+        "src/host/ReviewView.vue",
+        "src/host/review.js"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name": "From guideline to documents",
+      "description": "The scripts that read guidelines and write ARIA's documents",
+      "paths": [
+        "pipeline/**",
+        "schemas/**"
+      ]
+    },
+    {
+      "id": "look",
+      "name": "Look and feel",
+      "description": "Styles, pictures and fonts. Fixed by R4",
+      "paths": [
+        "src/disease/styles/**",
+        "public/**",
+        ".github/aria-look.json"
+      ]
+    },
+    {
+      "id": "module",
+      "name": "The disease pages",
+      "description": "The module that goes into ARIA",
+      "paths": [
+        "src/disease/**"
+      ]
+    },
+    {
+      "id": "site",
+      "name": "The test website",
+      "description": "Stand-in for ARIA around the module",
+      "paths": [
+        "src/host/**",
+        "index.html"
+      ]
+    },
+    {
+      "id": "instructions",
+      "name": "Instructions",
+      "description": "Documents. Shared: everybody updates them together with their own change",
+      "shared": true,
+      "paths": [
+        "docs/**",
+        "README.md",
+        "CHANGELOG.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": "project",
+      "name": "Everything else",
+      "description": "Tools, automation, rules for AI agents and tests",
+      "paths": [
+        "**"
+      ]
+    }
+  ]
+}

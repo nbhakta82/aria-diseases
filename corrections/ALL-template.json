@@ -1,0 +1,233 @@
+[
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "BUN, CrCl, ALT",
+  "replace": "BUN, Cr, ALT",
+  "guidelinePage": 86,
+  "why": "Table 9 asks for creatinine (Cr), not creatinine clearance."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "<50k/mL",
+  "replace": "<50k/µL",
+  "guidelinePage": 81,
+  "why": "Wrong unit: the platelet threshold is per microliter."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "with the caveat that a small percentage of patients with B-cell ALL will present with a mediastinal mass.",
+  "replace": "with the caveat that 16% of patients presenting with a mediastinal mass will have B-cell ALL.",
+  "guidelinePage": 80,
+  "why": "The guideline gives the share of patients with a mass who have B-cell ALL (16%), not the share of B-cell ALL with a mass."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "The majority, of children",
+  "replace": "The majority, approximately 83%, of children",
+  "guidelinePage": 80,
+  "why": "The number was missing."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Recommended Additional Infection Workup/Screening",
+  "replace": "Recommended Additional Infection Workup/Screening (if applicable, based upon patient’s clinical picture and local considerations)",
+  "guidelinePage": 87,
+  "why": "Table 9 recommends these tests only if applicable."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Head CT with contrast of head MRI",
+  "replace": "Head CT with contrast or head MRI",
+  "guidelinePage": 86,
+  "why": "Either test, not one of the other."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": " | Neuroblastoma, rhabdomyosarcoma",
+  "replace": "Metastatic | Neuroblastoma, rhabdomyosarcoma",
+  "guidelinePage": 76,
+  "why": "Table 5: the category was missing."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Infection | EBV, CMV",
+  "replace": "Infection || Viral | EBV, CMV",
+  "guidelinePage": 76,
+  "why": "Table 5: the category 'Viral' was missing."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Diamond Blackfan anemia Schwachman",
+  "replace": "Diamond Blackfan anemia, Schwachman",
+  "guidelinePage": 76,
+  "why": "Two diseases ran together."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "CNS 3c | Any | Any | Any | Present",
+  "replace": "CNS 3c | Any | Any | Any | Present || Abbreviations: CNS, central nervous system; RBCs, red blood cells; µL, microliter || *Clinical signs include, but not limited to, facial nerve palsy, brain/eye involvement",
+  "guidelinePage": 81,
+  "why": "Table 8: the footnotes were empty, so 'Clinical Signs*' was not explained."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "2.5 x 106",
+  "replace": "2.5 x 10^6^",
+  "guidelinePage": 82,
+  "why": "The exponent was lost: 10 to the power of 6, not 106."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "transmi_ed",
+  "replace": "transmitted",
+  "guidelinePage": 87,
+  "why": "Letters lost when copied from the PDF."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Abbreviacons: ALPS, autoimmune lymphoproliferacve",
+  "replace": "Abbreviations: ALPS, autoimmune lymphoproliferative",
+  "guidelinePage": 76,
+  "why": "Letters changed when copied from the PDF."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "hemophagocycc lymphohiscocytosis",
+  "replace": "hemophagocytic lymphohistiocytosis",
+  "guidelinePage": 76,
+  "why": "Letters changed when copied from the PDF."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "juvenile myelomonocycc leukemia; JRA, juvenile rheumatoid arthrics; MDS, myelodysplascc",
+  "replace": "juvenile myelomonocytic leukemia; JRA, juvenile rheumatoid arthritis; MDS, myelodysplastic",
+  "guidelinePage": 76,
+  "why": "Letters changed when copied from the PDF."
+ },
+ {
+  "document": "ALL_PREEVALUATIONS",
+  "find": "Workup Algorithm for Testicular Leukemia Involvement at Initial Diagnosis",
+  "replace": "Workup Algorithm for Testicular Leukemia Involvement at Initial Diagnosis: see Figure 4 in the ALL AMG PDF found in the portal Library.",
+  "guidelinePage": 83,
+  "why": "The template asks for an image here; the page cannot show one."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "For patients age < 2 years without Down syndrome",
+  "replace": "For patients age 1 to <2 years without Down syndrome",
+  "guidelinePage": 108,
+  "why": "The guideline gives this advice from age 1 year; infants have their own section."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "presenting with initial WBC <100k cells/µL**",
+  "replace": "presenting with initial WBC <100k cells/µL** || **Patients with Down syndrome**",
+  "guidelinePage": 109,
+  "why": "Patients with Down syndrome are not given prophylactic cRT; this exception was missing."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "includeneurocognitive",
+  "replace": "include neurocognitive",
+  "guidelinePage": 326,
+  "why": "Missing blank."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "deficiency,most",
+  "replace": "deficiency, most",
+  "guidelinePage": 326,
+  "why": "Missing blank."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Timing of Radiation Consult and Therapy |  | Consultation with the radiation oncologist should take place as soon",
+  "replace": "Testicular Radiotherapy | Timing of Radiation Consult and Therapy | Consultation with the radiation oncologist should take place as soon",
+  "guidelinePage": 326,
+  "why": "Two sections had the same title. This one is about the testes, so it moves under Testicular Radiotherapy, as in the guideline."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Timing of Radiation Consult and Therapy |  | Ideally, testicular",
+  "replace": "Testicular Radiotherapy | Timing of Radiation Consult and Therapy | Ideally, testicular",
+  "guidelinePage": 327,
+  "why": "Two sections had the same title. This one is about the testes, so it moves under Testicular Radiotherapy, as in the guideline."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Radiotherapy Delivery |  | ",
+  "replace": "Testicular Radiotherapy | Radiotherapy Delivery | ",
+  "guidelinePage": 327,
+  "why": "Section 17.2.3 is about the testes only."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Treatment Technique |  | The treatment is delivered with the child supine",
+  "replace": "Testicular Radiotherapy | Treatment Technique | The treatment is delivered with the child supine",
+  "guidelinePage": 327,
+  "why": "Two sections had the same title. This one is about the testes, so it moves under Testicular Radiotherapy, as in the guideline."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Management of Important Acute and Late Effects | Short (Acute) Term Toxicity",
+  "replace": "Testicular Radiotherapy | Short (Acute) Term Toxicity",
+  "guidelinePage": 327,
+  "why": "Two sections had the same title. This one is about the testes, so it moves under Testicular Radiotherapy, as in the guideline."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Management of Important Acute and Late Effects | Long Term Toxicity/Late Effects",
+  "replace": "Testicular Radiotherapy | Long Term Toxicity/Late Effects",
+  "guidelinePage": 327,
+  "why": "Two sections had the same title. This one is about the testes, so it moves under Testicular Radiotherapy, as in the guideline."
+ },
+ {
+  "document": "ALL_DISEASE_SURGERY",
+  "find": " https://ipso-online.org/guidelines-spg/.",
+  "replace": " || *[](IPSO)*",
+  "guidelinePage": 85,
+  "why": "ARIA shows a web address only as a link code; IPSO is this address in HYPERLINKS."
+ },
+ {
+  "document": "ALL_DISEASE_SURGERY",
+  "find": "Isolated bulky unilateral testicular relapse/refractory disease if local resource availability limits other treatment options",
+  "replace": "Isolated bulky unilateral testicular relapse/refractory disease if local resource availability limits other treatment options || If orchiectomy is being considered, then a biopsy of the contralateral testicle is necessary to ensure no leukemia involvement. || If testicular leukemia proves radiotherapy-resistant, orchiectomy may be considered as the next-line treatment modality. || Even in the context of isolated refractory or relapsed testicular involvement, systemic chemotherapy is necessary for prevention of relapse at other sites such as bone marrow and CNS.",
+  "guidelinePage": 112,
+  "why": "Second reading: the biopsy of the other testicle and the need for systemic treatment were missing."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "**We do not recommend routine empiric cRT for children with Down syndrome.**",
+  "replace": "**We do not recommend routine empiric cRT for children with Down syndrome.** || A provider does have the option to administer cRT if thought in the best interest of the patient based upon risk factors for CNS relapse. If given, cRT should be delayed until maintenance or just prior to the start of maintenance due to concern for increased methotrexate sensitivity of patients with Down syndrome and the possible enhanced risk of leukoencephalopathy if administered prior to IV methotrexate.",
+  "guidelinePage": 108,
+  "why": "Second reading: the option and, above all, its timing were missing."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "**For patients with persistent testicular leukemia at the end of induction, we recommend",
+  "replace": "If patients present with testicular involvement at diagnosis which does not resolve by the end of induction therapy, or there is concern for inability to deliver adequate systemic therapy, testicular irradiation during consolidation is indicated. || **For patients with persistent testicular leukemia at the end of induction, we recommend",
+  "guidelinePage": 326,
+  "why": "Second reading: the second indication was missing."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "**We recommend that most patients age ≥2 years with T-cell ALL receive",
+  "replace": "No patients with B-cell ALL are given prophylactic cRT. || **We recommend that most patients age ≥2 years with T-cell ALL receive",
+  "guidelinePage": 109,
+  "why": "Second reading: the guideline says this in a sentence of its own."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": " or cannot safely deliver high intensity chemotherapy",
+  "replace": "",
+  "guidelinePage": 323,
+  "why": "These words are not in the guideline."
+ },
+ {
+  "document": "ALL_RADIOTHERAPY",
+  "find": "Radiotherapy provides direct access to the CNS",
+  "replace": "Radiotherapy provides integral access to the CNS",
+  "guidelinePage": 323,
+  "why": "The guideline's word."
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "_id": "ALL_TREATMENT_POPUPS",
+ "_rev": "1",
+ "type": "ref-data",
+ "all_treatment_popups_val": [
+  {
+   "diseaseCode": "ALL",
+   "cancerTypeCode": "ALL",
+   "cancerTypeName": "Acute Lymphoblastic Leukemia",
+   "cancerClassCode": "LEU",
+   "cancerclassName": "Leukemia",
+   "popupsData": [
+    {
+     "hyperLinkCategory": "TCS",
+     "renderStyle": "Table",
+     "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+     "RenderDetails": [
+      {
+       "sNo": 1,
+       "displayType": "Table",
+       "displayCode": "Table Header",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Total Care Survival group",
+       "tableCol2": "Expected 5-year EFS %"
+      },
+      {
+       "sNo": 2,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Good (G)",
+       "tableCol2": "≥75"
+      },
+      {
+       "sNo": 3,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Favorable (F)",
+       "tableCol2": "50 - 74"
+      },
+      {
+       "sNo": 4,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Moderate (M)",
+       "tableCol2": "≥25 - 49"
+      },
+      {
+       "sNo": 5,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Poor (P)",
+       "tableCol2": "<25"
+      },
+      {
+       "sNo": 6,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "Total Care Survival (TCS) Groups and Expected Event-Free Survival (EFS)",
+       "tableCol1": "Unknown (U)",
+       "tableCol2": "Potential EFS for this group is unknown"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

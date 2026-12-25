@@ -1,0 +1,89 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { describe, expect, test } from 'vitest'
+import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
+import form from '../src/host/review-form.json'
+import { stamp } from '../src/host/review.js'
+import { createDiseasePages } from '../src/disease/index.js'
+
+/* The module inside another application, as ARIA would use it. */
+Element.prototype.scrollIntoView ||= () => {}
+const ALL = '/acute-lymphoblastic-leukemia'
+
+async function open(path, options) {
+  const pages = createDiseasePages(options)
+  const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: { render: () => 'home' } }, ...pages.routes] })
+  router.push(path)
+  await router.isReady()
+  const app = mount(RouterView, { global: { plugins: [router, pages] }, attachTo: document.body })
+  for (let i = 0; i < 80 && !app.find('h2').exists() && !app.find('[role=alert]').exists(); i++) {
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 25))
+  }
+  return app
+}
+
+describe('the module in a host application', () => {
+  test("opens at the stratum of the user's hospital and tells the host which disease is open", async () => {
+    const seen = []
+    const app = await open(`${ALL}/treatment-plan`, { stratum: () => 'D', onDisease: (d) => seen.push(d.code) })
+    expect(app.text()).toContain('Resource-Defined Stratum D')
+    expect(seen).toEqual(['ALL'])
+  })
+  test('shows the exception for CNS 3 beside the drug', async () => {
+    const app = await open(`${ALL}/treatment-plan/ALL-C-COG-B2/2`)
+    expect(app.text()).toMatch(/Omit if:\s*CNS 3/)
+  })
+  test('without a review address, as in production, there is a note but no link to the questions', async () => {
+    const app = await open(`${ALL}/treatment-plan/ALL-C-COG-B2/3`)
+    expect(app.text()).toContain('Under review.')
+    expect(app.findAll('a').filter((a) => /Question/.test(a.text()))).toHaveLength(0)
+  })
+  test('the first birthday: an infant plan gives doses only for a course that began before it (page 127)', async () => {
+    const app = await open(`${ALL}/treatment-plan/ALL-A-COG-IB/2`)
+    for (const [id, value] of [['p-height', '75'], ['p-weight', '9'], ['p-years', '1'], ['p-months', '0']]) await app.find(`#${id}`).setValue(value)
+    const table = () => app.find('table.doses').text()
+    expect(table()).toContain('Not for a course that starts after the first birthday')
+    expect(table()).not.toMatch(/22\.5 mg/)
+    await app.find('input[type=checkbox]').setValue(true)
+    expect(table()).toMatch(/22\.5 mg/) // mercaptopurine 2.5 mg/kg
+  })
+  test('1,5 years is not 15 years', async () => {
+    const app = await open(`${ALL}/treatment-plan/ALL-A-COG-B1/1`)
+    for (const [id, value] of [['p-height', '80'], ['p-weight', '10'], ['p-years', '1,5']]) { expect(app.find(`#${id}`).attributes('type')).toBe('text'); await app.find(`#${id}`).setValue(value) }
+    expect(app.text()).toContain('Years must be a whole number.')
+    expect(app.find('table.doses').text()).toContain('Correct the measurements first')
+  })
+  test('a plan for one age at diagnosis gives no induction doses for the other', async () => {
+    const app = await open(`${ALL}/treatment-plan/ALL-D-COG-D4/1`)
+    for (const [id, value] of [['p-height', '150'], ['p-weight', '42'], ['p-years', '16']]) await app.find(`#${id}`).setValue(value)
+    expect(app.find('table.doses').text()).toContain('This plan is for age <10 years at diagnosis')
+  })
+  test('a course that does not exist says so', async () => {
+    expect((await open(`${ALL}/treatment-plan/ALL-D-BFM-B2/99`)).find('[role=alert]').text()).toContain('There is no course 99')
+  })
+  test('documents that cannot be loaded give a message and a way to try again', async () => {
+    const app = await open(`${ALL}/treatment-plan`, { load: () => Promise.reject(new Error('offline')) })
+    expect(app.find('[role=alert]').text()).toMatch(/could not be loaded[\s\S]*Try again/)
+  })
+})
+
+describe('the questions for experts', () => {
+  test('an answer belongs to the words that were read', () => {
+    const [q] = form.items
+    expect(stamp(q)).toBe(stamp({ ...q }))
+    expect(stamp({ ...q, now: `${q.now} not` })).not.toBe(stamp(q))
+  })
+  test('numbers run on, names are unique, and every link leads to a plan', async () => {
+    expect(form.items.map((i) => i.number)).toEqual(form.items.map((_, n) => n + 1))
+    expect(new Set(form.items.map((i) => i.id)).size).toBe(form.items.length)
+    for (const i of form.items) {
+      expect(i.options.length).toBeGreaterThan(1)
+      if (i.recommended !== null) expect(i.options[i.recommended]).toBeTruthy()
+      for (const l of i.linked) expect(form.items.some((x) => x.id === l)).toBe(true)
+      if (!i.to) continue
+      const app = await open(i.to)
+      expect(app.find('[role=alert]').exists(), i.to).toBe(false)
+      app.unmount()
+    }
+  }, 60000)
+})

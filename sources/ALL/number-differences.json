@@ -1,0 +1,8 @@
+{
+ "comment": "Cells of the regimen tables whose numbers do not match one cell of the PDF exactly. Each was read in the PDF.",
+ "settled": {
+  "12.1.12 T-cell, Consolidation, page 177": "The PDF prints 'every 6 hours x to be given' without the number 2; all similar lines have it. Listed as a slip of the guideline.",
+  "12.3.1 All, Maintenance, page 235": "The PDF table is read as two cells. All numbers are there, 24 December 2026.",
+  "12.3.4 All, Maintenance, page 241": "The PDF table is read as two cells. All numbers are there, 24 December 2026."
+ }
+}

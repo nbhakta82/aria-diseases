@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Answer the questions for experts
+    url: https://nbhakta82.github.io/aria-diseases/#/review
+    about: A form. No account needed
+  - name: How to take part
+    url: https://github.com/nbhakta82/aria-diseases/blob/main/docs/WORKING-TOGETHER.md
+    about: A short guide for clinicians and designers

@@ -1,0 +1,7934 @@
+{
+ "from": "ALL_ARIA_Guide_Combined_v2.xlsx",
+ "branches": [
+  {
+   "plan": "ALL-A-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-A-COG-B2",
+   "regimen": "COG-HR-B-NDS-NB-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-A-COG-P1",
+   "regimen": "PH-NDS-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Child",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-A-COG-T1",
+   "regimen": "COG-T-NDS-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-A-COG-D1",
+   "regimen": "COG-SR-B-DS-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-A-COG-D2",
+   "regimen": "COG-HR-B-DS-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-A-COG-T2",
+   "regimen": "COG-T-DS-A",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-A-COG-IB",
+   "regimen": "COG-HR-B-NDS-NB-A-INF",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-A-COG-IP",
+   "regimen": "PH-NDS-A-INF",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-A-COG-I1",
+   "regimen": "COG-T-NDS-A-INF",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-A-COG-ID",
+   "regimen": "COG-HR-B-DS-A-INF",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-A-COG-I2",
+   "regimen": "COG-T-DS-A-INF",
+   "stratum": "A",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-B-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-B2",
+   "regimen": "COG-HR-B-NDS-NB-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-P1",
+   "regimen": "PH-NDS-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Child",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-B-COG-T1",
+   "regimen": "COG-T-NDS-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-D1",
+   "regimen": "COG-SR-B-DS-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-D2",
+   "regimen": "COG-HR-B-DS-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-T2",
+   "regimen": "COG-T-DS-B",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-B-COG-I2",
+   "regimen": "COG-HR-B-NDS-NB-B-INF",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-B-COG-IP",
+   "regimen": "PH-NDS-B-INF",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-B-COG-I1",
+   "regimen": "COG-T-NDS-B-INF",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-B-COG-I4",
+   "regimen": "COG-HR-B-DS-B-INF",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-B-COG-I8",
+   "regimen": "COG-T-DS-B-INF",
+   "stratum": "B",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-B2",
+   "regimen": "COG-HR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-COG-B4",
+   "regimen": "COG-SR-B-NDS-BL-Cb",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk^ B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-B5",
+   "regimen": "COG-HR-B-NDS-BL-Cb",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-P1",
+   "regimen": "PH-NDS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Child",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-T1",
+   "regimen": "COG-T-NDS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-D1",
+   "regimen": "COG-SR-B-DS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-COG-D7",
+   "regimen": "COG-HRfav-B-DS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-D4",
+   "regimen": "COG-HR-B-DS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-D8",
+   "regimen": "COG-T-DS-C",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-COG-I2",
+   "regimen": "COG-HR-B-NDS-NB-C-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-I5",
+   "regimen": "COG-HR-B-NDS-BL-Cb-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-I1",
+   "regimen": "PH-NDS-C-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-I6",
+   "regimen": "COG-T-NDS-C-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-I4",
+   "regimen": "COG-HR-B-DS-C-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-IT3",
+   "regimen": "COG-T-DS-C-INF",
+   "stratum": "C",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-BFM-B3",
+   "regimen": "BFM-IR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-B2",
+   "regimen": "BFM-HR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-C-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-BFM-B4",
+   "regimen": "BFM-SR-B-NDS-BL-Cb",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk^ (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-BFM-B6",
+   "regimen": "BFM-IR-B-NDS-BL-Cb",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-B5",
+   "regimen": "BFM-HR-B-NDS-BL-Cb",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-C-COG-P1",
+   "regimen": "PH-NDS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "Child",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-T1",
+   "regimen": "BFM-NonHR-T-NDS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-T2",
+   "regimen": "BFM-HR-T-NDS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-C-BFM-D1",
+   "regimen": "BFM-SR-B-DS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-C-BFM-D7",
+   "regimen": "BFM-IR-B-DS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-D4",
+   "regimen": "BFM-HR-B-DS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-C-BFM-D8",
+   "regimen": "BFM-NonHR-T-DS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-C-BFM-D6",
+   "regimen": "BFM-HR-T-DS-C",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": "Moderate"
+  },
+  {
+   "plan": "ALL-C-BFM-I3",
+   "regimen": "BFM-IR-B-NDS-NB-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-I2",
+   "regimen": "BFM-HR-B-NDS-NB-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-I6",
+   "regimen": "BFM-IR-B-NDS-BL-Cb-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-I5",
+   "regimen": "BFM-HR-B-NDS-BL-Cb-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-COG-I1",
+   "regimen": "PH-NDS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-IT1",
+   "regimen": "BFM-NonHR-T-NDS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-IT2",
+   "regimen": "BFM-HR-T-NDS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-I7",
+   "regimen": "BFM-IR-B-DS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-I4",
+   "regimen": "BFM-HR-B-DS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-IT3",
+   "regimen": "BFM-NonHR-T-DS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-C-BFM-IT4",
+   "regimen": "BFM-HR-T-DS-C-INF",
+   "stratum": "C",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B2",
+   "regimen": "COG-HR-B-NDS-NB-D-LT10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B8",
+   "regimen": "COG-HR-B-NDS-NB-D-GE10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B4",
+   "regimen": "COG-SR-B-NDS-BL-Db",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk^ B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B5",
+   "regimen": "COG-HR-B-NDS-BL-Db-LT10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-B6",
+   "regimen": "COG-HR-B-NDS-BL-Db-GE10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-P1",
+   "regimen": "PH-NDS-D-LT10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "<10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-COG-P2",
+   "regimen": "PH-NDS-D-GE10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "≥10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-COG-T4",
+   "regimen": "COG-SR-T-NDS-NN-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Standard (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-T1",
+   "regimen": "COG-HR-T-NDS-NN-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-T5",
+   "regimen": "COG-SR-T-NDS-NL-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Standard (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-T2",
+   "regimen": "COG-HR-T-NDS-NL-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-D1",
+   "regimen": "COG-SR-B-DS-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-D7",
+   "regimen": "COG-HRfav-B-DS-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-D4",
+   "regimen": "COG-HR-B-DS-D-LT10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-D3",
+   "regimen": "COG-HR-B-DS-D-GE10",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-D8",
+   "regimen": "COG-T-DS-D",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-COG-I2",
+   "regimen": "COG-HR-B-NDS-NB-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I5",
+   "regimen": "COG-HR-B-NDS-BL-Db-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I1",
+   "regimen": "PH-NDS-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I6",
+   "regimen": "COG-T-NDS-NN-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "All (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I9",
+   "regimen": "COG-T-NDS-NL-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "All (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I4",
+   "regimen": "COG-HR-B-DS-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-IT3",
+   "regimen": "COG-T-DS-D-INF",
+   "stratum": "D",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-B3",
+   "regimen": "BFM-IR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-B2",
+   "regimen": "BFM-HR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-B4",
+   "regimen": "BFM-SR-B-NDS-BL-Db",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk^ (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-B6",
+   "regimen": "BFM-IR-B-NDS-BL-Db",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-B5",
+   "regimen": "BFM-HR-B-NDS-BL-Db",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-COG-P1",
+   "regimen": "PH-NDS-D-LT10",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "<10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-COG-P2",
+   "regimen": "PH-NDS-D-GE10",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "≥10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-BFM-T1",
+   "regimen": "BFM-NonHR-T-NDS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-T2",
+   "regimen": "BFM-HR-T-NDS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-BFM-D1",
+   "regimen": "BFM-SR-B-DS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-D7",
+   "regimen": "BFM-IR-B-DS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-D4",
+   "regimen": "BFM-HR-B-DS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-BFM-D8",
+   "regimen": "BFM-NonHR-T-DS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-D-BFM-D6",
+   "regimen": "BFM-HR-T-DS-D",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-D-BFM-I3",
+   "regimen": "BFM-IR-B-NDS-NB-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-I2",
+   "regimen": "BFM-HR-B-NDS-NB-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-I6",
+   "regimen": "BFM-IR-B-NDS-BL-Db-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-I5",
+   "regimen": "BFM-HR-B-NDS-BL-Db-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-COG-I1",
+   "regimen": "PH-NDS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-IT1",
+   "regimen": "BFM-NonHR-T-NDS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-IT2",
+   "regimen": "BFM-HR-T-NDS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-I7",
+   "regimen": "BFM-IR-B-DS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-I4",
+   "regimen": "BFM-HR-B-DS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-IT3",
+   "regimen": "BFM-NonHR-T-DS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-D-BFM-IT4",
+   "regimen": "BFM-HR-T-DS-D-INF",
+   "stratum": "D",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B2",
+   "regimen": "COG-HR-B-NDS-NB-E-LT10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B8",
+   "regimen": "COG-HR-B-NDS-NB-E-GE10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B1",
+   "regimen": "COG-SR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone Standard Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B4",
+   "regimen": "COG-SR-B-NDS-BL-Eb",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk^ B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B3",
+   "regimen": "COG-HRfav-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B5",
+   "regimen": "COG-HR-B-NDS-BL-Eb-LT10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-B6",
+   "regimen": "COG-HR-B-NDS-BL-Eb-GE10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-P1",
+   "regimen": "PH-NDS-E-LT10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "<10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-COG-P2",
+   "regimen": "PH-NDS-E-GE10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "≥10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-COG-T4",
+   "regimen": "COG-SR-T-NDS-NN-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Standard (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-T1",
+   "regimen": "COG-HR-T-NDS-NN-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-T5",
+   "regimen": "COG-SR-T-NDS-NL-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Standard (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-T2",
+   "regimen": "COG-HR-T-NDS-NL-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-D1",
+   "regimen": "COG-SR-B-DS-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "COG Backbone Standard Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-D7",
+   "regimen": "COG-HRfav-B-DS-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High Fav",
+   "pointer": false,
+   "title": "COG Backbone High Risk Favorable (HRfav) B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-D4",
+   "regimen": "COG-HR-B-DS-E-LT10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "<10 years",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High (<10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-D3",
+   "regimen": "COG-HR-B-DS-E-GE10",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "≥10 years",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High (≥10 years)",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-D8",
+   "regimen": "COG-T-DS-E",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-COG-I2",
+   "regimen": "COG-HR-B-NDS-NB-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I5",
+   "regimen": "COG-HR-B-NDS-BL-Eb-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk& B-ALL (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I1",
+   "regimen": "PH-NDS-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I6",
+   "regimen": "COG-T-NDS-NN-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "All (nelarabine not available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I9",
+   "regimen": "COG-T-NDS-NL-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "All (nelarabine available)",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I4",
+   "regimen": "COG-HR-B-DS-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "COG Backbone High Risk B-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-IT3",
+   "regimen": "COG-T-DS-E-INF",
+   "stratum": "E",
+   "backbone": "COG",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "COG Backbone T-ALL (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-B3",
+   "regimen": "BFM-IR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-B2",
+   "regimen": "BFM-HR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-BFM-B1",
+   "regimen": "BFM-SR-B-NDS-NB-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard Fav (no blinatumomab)",
+   "pointer": true,
+   "title": "BFM Backbone B-ALL Standard Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-B4",
+   "regimen": "BFM-SR-B-NDS-BL-Eb",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk^ (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-B6",
+   "regimen": "BFM-IR-B-NDS-BL-Eb",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-B5",
+   "regimen": "BFM-HR-B-NDS-BL-Eb",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-COG-P1",
+   "regimen": "PH-NDS-E-LT10",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "<10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "<10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-COG-P2",
+   "regimen": "PH-NDS-E-GE10",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "≥10 years",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "≥10 years",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-BFM-T1",
+   "regimen": "BFM-NonHR-T-NDS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-T2",
+   "regimen": "BFM-HR-T-NDS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-BFM-D1",
+   "regimen": "BFM-SR-B-DS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Standard",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Standard Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-D7",
+   "regimen": "BFM-IR-B-DS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-D4",
+   "regimen": "BFM-HR-B-DS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-BFM-D8",
+   "regimen": "BFM-NonHR-T-DS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": "Good"
+  },
+  {
+   "plan": "ALL-E-BFM-D6",
+   "regimen": "BFM-HR-T-DS-E",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Child",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": "Favorable"
+  },
+  {
+   "plan": "ALL-E-BFM-I3",
+   "regimen": "BFM-IR-B-NDS-NB-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-I2",
+   "regimen": "BFM-HR-B-NDS-NB-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Not available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab not available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-I6",
+   "regimen": "BFM-IR-B-NDS-BL-Eb-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-I5",
+   "regimen": "BFM-HR-B-NDS-BL-Eb-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "B-cell",
+   "blinatumomab": "Available",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (non-Down Syndrome) [blinatumomab available]",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-COG-I1",
+   "regimen": "PH-NDS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": true,
+   "age": "Infant",
+   "down": false,
+   "subtype": "Ph positive B-cell",
+   "blinatumomab": "",
+   "risk": "",
+   "pointer": false,
+   "title": "Philadelphia Chromosome-Positive# ALL",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-IT1",
+   "regimen": "BFM-NonHR-T-NDS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-IT2",
+   "regimen": "BFM-HR-T-NDS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": false,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (non-Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-I7",
+   "regimen": "BFM-IR-B-DS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "Intermediate",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL Intermediate Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-I4",
+   "regimen": "BFM-HR-B-DS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "B-cell",
+   "blinatumomab": "",
+   "risk": "High",
+   "pointer": false,
+   "title": "BFM Backbone B-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-IT3",
+   "regimen": "BFM-NonHR-T-DS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "Non-High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL Non-High Risk (Down Syndrome)",
+   "tcs": ""
+  },
+  {
+   "plan": "ALL-E-BFM-IT4",
+   "regimen": "BFM-HR-T-DS-E-INF",
+   "stratum": "E",
+   "backbone": "BFM",
+   "imatinib": false,
+   "age": "Infant",
+   "down": true,
+   "subtype": "T-cell",
+   "blinatumomab": "",
+   "risk": "High Risk",
+   "pointer": false,
+   "title": "BFM Backbone T-ALL High Risk (Down Syndrome)",
+   "tcs": ""
+  }
+ ],
+ "courses": {
+  "ALL-C-BFM-B1": [
+   {
+    "id": "CC-IND-011",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-017",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-B2": [
+   {
+    "id": "CC-IND-017",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-004",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-B3": [
+   {
+    "id": "CC-IND-013",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-023",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-B4": [
+   {
+    "id": "CC-IND-011",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-017",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-B5": [
+   {
+    "id": "CC-IND-017",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-007",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-B6": [
+   {
+    "id": "CC-IND-016",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-023",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-T1": [
+   {
+    "id": "CC-IND-020",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-002",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-026",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-T2": [
+   {
+    "id": "CC-IND-023",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-D1": [
+   {
+    "id": "CC-IND-025",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-023",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-D7": [
+   {
+    "id": "CC-IND-028",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-003",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-030",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-D4": [
+   {
+    "id": "CC-IND-031",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-011",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-I2": [
+   {
+    "id": "CC-IND-052-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-031-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-I3": [
+   {
+    "id": "CC-IND-048-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-056-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-I5": [
+   {
+    "id": "CC-IND-052-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-034-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-I6": [
+   {
+    "id": "CC-IND-051-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-004-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-004-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-056-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-IT1": [
+   {
+    "id": "CC-IND-055-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-005-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-059-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-IT2": [
+   {
+    "id": "CC-IND-058-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-036-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-I7": [
+   {
+    "id": "CC-IND-060-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-006-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-063-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-I4": [
+   {
+    "id": "CC-IND-063-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-038-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-D8": [
+   {
+    "id": "CC-IND-033",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-001",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-003",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-032",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-D6": [
+   {
+    "id": "CC-IND-031",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-016",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-C-BFM-IT3": [
+   {
+    "id": "CC-IND-065-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-002-INF",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-006-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-065-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-BFM-IT4": [
+   {
+    "id": "CC-IND-063-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-043-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-D-BFM-B1": [
+   {
+    "id": "CC-IND-012",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-B2": [
+   {
+    "id": "CC-IND-018",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-019",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-001",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-001",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-001",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-001",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-025",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-B3": [
+   {
+    "id": "CC-IND-014",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-024",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-B4": [
+   {
+    "id": "CC-IND-012",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-B5": [
+   {
+    "id": "CC-IND-018",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-019",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-BLN3-001",
+    "name": "BLIN #3"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-001",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-001",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-001",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-025",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-B6": [
+   {
+    "id": "CC-IND-014",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-024",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-T1": [
+   {
+    "id": "CC-IND-021",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-002",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-027",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-T2": [
+   {
+    "id": "CC-IND-024",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-021",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-001",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-001",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-003",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-003",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-003",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-003",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-003",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-029",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-D1": [
+   {
+    "id": "CC-IND-026",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-D7": [
+   {
+    "id": "CC-IND-029",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-003",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-031",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-D4": [
+   {
+    "id": "CC-IND-032",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-012",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-D-BFM-D8": [
+   {
+    "id": "CC-IND-034",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-001",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-003",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-033",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-D6": [
+   {
+    "id": "CC-IND-032",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CONP1-003",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-002",
+    "name": "Consolidation – Part 2"
+   }
+  ],
+  "ALL-D-BFM-I2": [
+   {
+    "id": "CC-IND-053-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-045-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-002-INF",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-002-INF",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-005-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-005-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-058-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-I3": [
+   {
+    "id": "CC-IND-049-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-057-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-I5": [
+   {
+    "id": "CC-IND-053-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-045-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-004-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-BLN2-004-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-BLN3-002-INF",
+    "name": "BLIN #3"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-005-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-005-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-005-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-058-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-I6": [
+   {
+    "id": "CC-IND-049-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-004-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-004-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-057-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-IT1": [
+   {
+    "id": "CC-IND-056-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-005-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-060-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-IT2": [
+   {
+    "id": "CC-IND-059-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-047-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-002-INF",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-002-INF",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-007-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-007-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-007-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-007-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-007-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-062-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-I7": [
+   {
+    "id": "CC-IND-061-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-006-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-064-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-I4": [
+   {
+    "id": "CC-IND-064-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-039-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-D-BFM-IT3": [
+   {
+    "id": "CC-IND-066-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-002-INF",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-006-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-066-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-BFM-IT4": [
+   {
+    "id": "CC-IND-064-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CONP1-007-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-004-INF",
+    "name": "Consolidation – Part 2"
+   }
+  ],
+  "ALL-E-BFM-B1": [
+   {
+    "id": "CC-IND-012",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-B2": [
+   {
+    "id": "CC-IND-019",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-020",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-001",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-001",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-002",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-002",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-002",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-025",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-B3": [
+   {
+    "id": "CC-IND-015",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-002",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-024",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-B4": [
+   {
+    "id": "CC-IND-012",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-B5": [
+   {
+    "id": "CC-IND-019",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-020",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-BLN3-001",
+    "name": "BLIN #3"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-002",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-002",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-002",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-025",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-B6": [
+   {
+    "id": "CC-IND-015",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-003",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-003",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-002",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-024",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-T1": [
+   {
+    "id": "CC-IND-022",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-018",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-003",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-002",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-001",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-028",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-T2": [
+   {
+    "id": "CC-IND-019",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-022",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-001",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-001",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-001",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-004",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-004",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-004",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-004",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-001",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-004",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-029",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-D1": [
+   {
+    "id": "CC-IND-027",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-001",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-022",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-D7": [
+   {
+    "id": "CC-IND-030",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-001",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-003",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-031",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-D4": [
+   {
+    "id": "CC-IND-032",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-013",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-E-BFM-D8": [
+   {
+    "id": "CC-IND-035",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-024",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-001",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-004",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-003",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-033",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-D6": [
+   {
+    "id": "CC-IND-032",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CONP1-004",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-002",
+    "name": "Consolidation – Part 2"
+   }
+  ],
+  "ALL-E-BFM-I2": [
+   {
+    "id": "CC-IND-054-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-046-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-002-INF",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-002-INF",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-006-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-006-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-004-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-058-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-I3": [
+   {
+    "id": "CC-IND-050-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-005-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-057-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-I5": [
+   {
+    "id": "CC-IND-054-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-046-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-004-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-BLN2-004-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-BLN3-002-INF",
+    "name": "BLIN #3"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-006-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-006-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-006-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-058-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-I6": [
+   {
+    "id": "CC-IND-050-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-BLN1-004-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-BLN2-004-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-005-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-057-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-IT1": [
+   {
+    "id": "CC-IND-057-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-044-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-006-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-005-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-004-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-061-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-IT2": [
+   {
+    "id": "CC-IND-054-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-048-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-HR1-002-INF",
+    "name": "HR1"
+   },
+   {
+    "id": "CC-HR2-002-INF",
+    "name": "HR2"
+   },
+   {
+    "id": "CC-HR3-002-INF",
+    "name": "HR3"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-008-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-008-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-008-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-IMT-008-INF",
+    "name": "IM"
+   },
+   {
+    "id": "CC-P3A-003-INF",
+    "name": "Protocol IIIA"
+   },
+   {
+    "id": "CC-P3B-008-INF",
+    "name": "Protocol IIIB"
+   },
+   {
+    "id": "CC-MNT-062-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-I7": [
+   {
+    "id": "CC-IND-062-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-PM-004-INF",
+    "name": "Protocol M"
+   },
+   {
+    "id": "CC-RIP1-006-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-064-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-I4": [
+   {
+    "id": "CC-IND-064-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-040-INF",
+    "name": "Consolidation"
+   }
+  ],
+  "ALL-E-BFM-IT3": [
+   {
+    "id": "CC-IND-067-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CON-049-INF",
+    "name": "Consolidation (IB)"
+   },
+   {
+    "id": "CC-CAP-002-INF",
+    "name": "Capizzi MTX"
+   },
+   {
+    "id": "CC-RIP1-007-INF",
+    "name": "Re-intensification (II) – Part 1"
+   },
+   {
+    "id": "CC-RIP2-006-INF",
+    "name": "Re-intensification (II) – Part 2"
+   },
+   {
+    "id": "CC-MNT-066-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-BFM-IT4": [
+   {
+    "id": "CC-IND-064-INF",
+    "name": "Induction (IA)"
+   },
+   {
+    "id": "CC-CONP1-008-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-004-INF",
+    "name": "Consolidation – Part 2"
+   }
+  ],
+  "ALL-A-COG-B1": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-001",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-001",
+    "name": "IM #1 Esc"
+   },
+   {
+    "id": "CC-MNT-001",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-B2": [
+   {
+    "id": "CC-IND-002",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-003",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-004",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-004",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-T1": [
+   {
+    "id": "CC-IND-002",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-003",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-012",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-T2": [
+   {
+    "id": "CC-IND-008",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-014",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-019",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-D1": [
+   {
+    "id": "CC-IND-007",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-009",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-016",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-D2": [
+   {
+    "id": "CC-IND-008",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-010",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-017",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-P1": [
+   {
+    "id": "CC-IND-036",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-025",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-013",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-034",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-IB": [
+   {
+    "id": "CC-IND-040-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-030-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-016-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-039-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-ID": [
+   {
+    "id": "CC-IND-045-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-037-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-021-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-051-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-I1": [
+   {
+    "id": "CC-IND-040-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-030-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-047-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-I2": [
+   {
+    "id": "CC-IND-045-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-041-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-053-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-A-COG-IP": [
+   {
+    "id": "CC-IND-068-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-050-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-024-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-MNT-067-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-B1": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-001",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-001",
+    "name": "IM #1 Esc"
+   },
+   {
+    "id": "CC-DI-001",
+    "name": "DI"
+   },
+   {
+    "id": "CC-IM2-001",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-002",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-B2": [
+   {
+    "id": "CC-IND-002",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-003",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-001",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-002",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-004",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-005",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-T1": [
+   {
+    "id": "CC-IND-002",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-003",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DI-002",
+    "name": "DI"
+   },
+   {
+    "id": "CC-MNT-013",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-T2": [
+   {
+    "id": "CC-IND-008",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-014",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DI-003",
+    "name": "DI"
+   },
+   {
+    "id": "CC-MNT-020",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-D1": [
+   {
+    "id": "CC-IND-007",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-009",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DI-001",
+    "name": "DI"
+   },
+   {
+    "id": "CC-IM2-010",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-016",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-D2": [
+   {
+    "id": "CC-IND-008",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-004",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-002",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-010",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-017",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-P1": [
+   {
+    "id": "CC-IND-036",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-025",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-014",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-007",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-011",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-014",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-035",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-I2": [
+   {
+    "id": "CC-IND-040-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-030-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-009-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-014-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-018-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-040-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-I4": [
+   {
+    "id": "CC-IND-045-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-037-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-011-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-014-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-024-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-051-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-I1": [
+   {
+    "id": "CC-IND-040-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-030-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DI-004-INF",
+    "name": "DI"
+   },
+   {
+    "id": "CC-MNT-048-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-I8": [
+   {
+    "id": "CC-IND-045-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-041-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DI-005-INF",
+    "name": "DI"
+   },
+   {
+    "id": "CC-MNT-054-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-B-COG-IP": [
+   {
+    "id": "CC-IND-068-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-050-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-025-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-013-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-022-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-028-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-068-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-B1": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-001",
+    "name": "IM #1 Esc"
+   },
+   {
+    "id": "CC-DIP1-001",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-002",
+    "name": "IM #2 Esc"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-B2": [
+   {
+    "id": "CC-IND-003",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-004",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-006",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-005",
+    "name": "IM #2 Capizzi"
+   },
+   {
+    "id": "CC-MNT-006",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-B3": [
+   {
+    "id": "CC-IND-003",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-004",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-006",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-003",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-006",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-B4": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-003",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-001",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-001",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-B5": [
+   {
+    "id": "CC-IND-003",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-007",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-008",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-006",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-P1": [
+   {
+    "id": "CC-IND-037",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-027",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-015",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-008",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-012",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-015",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-036",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-T1": [
+   {
+    "id": "CC-IND-003",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-005",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-014",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-D1": [
+   {
+    "id": "CC-IND-007",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-009",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-004",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-008",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-010",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-016",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-D4": [
+   {
+    "id": "CC-IND-009",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-011",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-011",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-D7": [
+   {
+    "id": "CC-IND-009",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-011",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-006",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-D8": [
+   {
+    "id": "CC-IND-009",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-016",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-010",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-021",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-I2": [
+   {
+    "id": "CC-IND-041-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-031-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-018-INF",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-015-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-019-INF",
+    "name": "IM #2 Capizzi"
+   },
+   {
+    "id": "CC-MNT-041-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-I5": [
+   {
+    "id": "CC-IND-041-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-034-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-002-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-019-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-002-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-015-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-022-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-041-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-I6": [
+   {
+    "id": "CC-IND-041-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-036-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-017-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-049-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-I4": [
+   {
+    "id": "CC-IND-046-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-038-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-023-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-020-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-025-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-052-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-IT3": [
+   {
+    "id": "CC-IND-046-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-043-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-021-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-055-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-C-COG-I1": [
+   {
+    "id": "CC-IND-069-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-052-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-026-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-014-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-023-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-029-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-069-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B1": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-001",
+    "name": "IM #1 Esc"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-002",
+    "name": "IM #2 Esc"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B2": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-005",
+    "name": "Consolidation – Part 1/2"
+   },
+   {
+    "id": "CC-IM1-006",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-006",
+    "name": "IM #2 Capizzi"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B3": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-005",
+    "name": "Consolidation – Part 1/2"
+   },
+   {
+    "id": "CC-IM1-006",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-003",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B4": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-003",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-001",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B5": [
+   {
+    "id": "CC-IND-005",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-008",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-009",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B6": [
+   {
+    "id": "CC-IND-005",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-008",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-009",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-B8": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-005",
+    "name": "Consolidation – Part 1/2"
+   },
+   {
+    "id": "CC-IM1-006",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-003",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-006",
+    "name": "IM #2 Capizzi"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-P1": [
+   {
+    "id": "CC-IND-038",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-028",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-015",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-008",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-013",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-016",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-037",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-P2": [
+   {
+    "id": "CC-IND-038",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-028",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-015",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-008",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-013",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-016",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-037",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-T4": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-005",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-014",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-T1": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-005",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-014",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-T5": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-001",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-001",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-006",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-015",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-T2": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-001",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-001",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-006",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-015",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-D1": [
+   {
+    "id": "CC-IND-007",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-009",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-008",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-010",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-016",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-D4": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-012",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-012",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-D3": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-012",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-012",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-D7": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-012",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-006",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-D8": [
+   {
+    "id": "CC-IND-009",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-003",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-002",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-010",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-021",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I2": [
+   {
+    "id": "CC-IND-042-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-032-INF",
+    "name": "Consolidation – Part 1/2"
+   },
+   {
+    "id": "CC-IM1-018-INF",
+    "name": "IM #1 HDMTX"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-015-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-020-INF",
+    "name": "IM #2 Capizzi"
+   },
+   {
+    "id": "CC-MNT-042-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I5": [
+   {
+    "id": "CC-IND-043-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-035-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-002-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-019-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-002-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-015-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-023-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-042-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I6": [
+   {
+    "id": "CC-IND-044-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-036-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-017-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-049-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I4": [
+   {
+    "id": "CC-IND-047-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-039-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-023-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-020-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-026-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-052-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I9": [
+   {
+    "id": "CC-IND-044-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-005-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-003-INF",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-018-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-050-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-IT3": [
+   {
+    "id": "CC-IND-046-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-007-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-004-INF",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-021-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-055-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-D-COG-I1": [
+   {
+    "id": "CC-IND-070-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-053-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-026-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-014-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-024-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-030-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-070-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B1": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-001",
+    "name": "IM #1 Esc"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-002",
+    "name": "IM #2 Esc"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B2": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-006",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-004",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-007",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B3": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-006",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-003",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-004",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B4": [
+   {
+    "id": "CC-IND-001",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-002",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-003",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-001",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-001",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-003",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B5": [
+   {
+    "id": "CC-IND-005",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-006",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-004",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-007",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B6": [
+   {
+    "id": "CC-IND-005",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-006",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-001",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-001",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-004",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-007",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-B8": [
+   {
+    "id": "CC-IND-004",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-006",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-007",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-004",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-007",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-007",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-P1": [
+   {
+    "id": "CC-IND-039",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-029",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-015",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-008",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-013",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-017",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-038",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-P2": [
+   {
+    "id": "CC-IND-039",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-029",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-015",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-008",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-013",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-017",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-038",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-T4": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-005",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-014",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-T1": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-009",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-005",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-014",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-T5": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-001",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-001",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-007",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-015",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-T2": [
+   {
+    "id": "CC-IND-006",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-001",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-001",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-005",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-002",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-007",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-015",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-D1": [
+   {
+    "id": "CC-IND-007",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-010",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-009",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-008",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-010",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-016",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-D4": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-013",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-013",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-D3": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-013",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-013",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-D7": [
+   {
+    "id": "CC-IND-010",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-013",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-012",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-006",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-009",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-018",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-D8": [
+   {
+    "id": "CC-IND-009",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-004",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-002",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-011",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-005",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-010",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-021",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I2": [
+   {
+    "id": "CC-IND-042-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-033-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-019-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-016-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-021-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-042-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I5": [
+   {
+    "id": "CC-IND-043-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-033-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-BLN1-002-INF",
+    "name": "BLIN #1"
+   },
+   {
+    "id": "CC-IM1-019-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-BLN2-002-INF",
+    "name": "BLIN #2"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-016-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-021-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-042-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I6": [
+   {
+    "id": "CC-IND-044-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-036-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-017-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-049-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I4": [
+   {
+    "id": "CC-IND-047-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-040-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-023-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-020-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-027-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-052-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I9": [
+   {
+    "id": "CC-IND-044-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-005-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-003-INF",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-017-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-010-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-019-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-050-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-IT3": [
+   {
+    "id": "CC-IND-046-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CONP1-008-INF",
+    "name": "Consolidation – Part 1"
+   },
+   {
+    "id": "CC-CONP2-004-INF",
+    "name": "Consolidation – Part 2"
+   },
+   {
+    "id": "CC-IM1-022-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-012-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-021-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-MNT-055-INF",
+    "name": "Maintenance"
+   }
+  ],
+  "ALL-E-COG-I1": [
+   {
+    "id": "CC-IND-071-INF",
+    "name": "Induction"
+   },
+   {
+    "id": "CC-CON-054-INF",
+    "name": "Consolidation"
+   },
+   {
+    "id": "CC-IM1-026-INF",
+    "name": "IM #1"
+   },
+   {
+    "id": "CC-DIP1-014-INF",
+    "name": "DI – Part 1"
+   },
+   {
+    "id": "CC-DIP2-024-INF",
+    "name": "DI – Part 2"
+   },
+   {
+    "id": "CC-IM2-031-INF",
+    "name": "IM #2"
+   },
+   {
+    "id": "CC-MNT-071-INF",
+    "name": "Maintenance"
+   }
+  ]
+ },
+ "defined": [
+  "CC-BLN1-001",
+  "CC-BLN1-002-INF",
+  "CC-BLN1-003",
+  "CC-BLN1-004-INF",
+  "CC-BLN2-001",
+  "CC-BLN2-002-INF",
+  "CC-BLN2-003",
+  "CC-BLN2-004-INF",
+  "CC-BLN3-001",
+  "CC-BLN3-002-INF",
+  "CC-CAP-001",
+  "CC-CAP-002-INF",
+  "CC-CON-001",
+  "CC-CON-002",
+  "CC-CON-003",
+  "CC-CON-004",
+  "CC-CON-005",
+  "CC-CON-006",
+  "CC-CON-007",
+  "CC-CON-008",
+  "CC-CON-009",
+  "CC-CON-010",
+  "CC-CON-011",
+  "CC-CON-012",
+  "CC-CON-013",
+  "CC-CON-014",
+  "CC-CON-016",
+  "CC-CON-017",
+  "CC-CON-018",
+  "CC-CON-019",
+  "CC-CON-020",
+  "CC-CON-021",
+  "CC-CON-022",
+  "CC-CON-023",
+  "CC-CON-024",
+  "CC-CON-025",
+  "CC-CON-027",
+  "CC-CON-028",
+  "CC-CON-029",
+  "CC-CON-030-INF",
+  "CC-CON-031-INF",
+  "CC-CON-032-INF",
+  "CC-CON-033-INF",
+  "CC-CON-034-INF",
+  "CC-CON-035-INF",
+  "CC-CON-036-INF",
+  "CC-CON-037-INF",
+  "CC-CON-038-INF",
+  "CC-CON-039-INF",
+  "CC-CON-040-INF",
+  "CC-CON-041-INF",
+  "CC-CON-043-INF",
+  "CC-CON-044-INF",
+  "CC-CON-045-INF",
+  "CC-CON-046-INF",
+  "CC-CON-047-INF",
+  "CC-CON-048-INF",
+  "CC-CON-049-INF",
+  "CC-CON-050-INF",
+  "CC-CON-052-INF",
+  "CC-CON-053-INF",
+  "CC-CON-054-INF",
+  "CC-CONP1-001",
+  "CC-CONP1-003",
+  "CC-CONP1-004",
+  "CC-CONP1-005-INF",
+  "CC-CONP1-007-INF",
+  "CC-CONP1-008-INF",
+  "CC-CONP2-001",
+  "CC-CONP2-002",
+  "CC-CONP2-003-INF",
+  "CC-CONP2-004-INF",
+  "CC-DI-001",
+  "CC-DI-002",
+  "CC-DI-003",
+  "CC-DI-004-INF",
+  "CC-DI-005-INF",
+  "CC-DIP1-001",
+  "CC-DIP1-002",
+  "CC-DIP1-003",
+  "CC-DIP1-004",
+  "CC-DIP1-005",
+  "CC-DIP1-006",
+  "CC-DIP1-007",
+  "CC-DIP1-008",
+  "CC-DIP1-009-INF",
+  "CC-DIP1-010-INF",
+  "CC-DIP1-011-INF",
+  "CC-DIP1-012-INF",
+  "CC-DIP1-013-INF",
+  "CC-DIP1-014-INF",
+  "CC-DIP2-001",
+  "CC-DIP2-002",
+  "CC-DIP2-003",
+  "CC-DIP2-004",
+  "CC-DIP2-005",
+  "CC-DIP2-006",
+  "CC-DIP2-007",
+  "CC-DIP2-008",
+  "CC-DIP2-009",
+  "CC-DIP2-010",
+  "CC-DIP2-011",
+  "CC-DIP2-012",
+  "CC-DIP2-013",
+  "CC-DIP2-014-INF",
+  "CC-DIP2-015-INF",
+  "CC-DIP2-016-INF",
+  "CC-DIP2-017-INF",
+  "CC-DIP2-018-INF",
+  "CC-DIP2-019-INF",
+  "CC-DIP2-020-INF",
+  "CC-DIP2-021-INF",
+  "CC-DIP2-022-INF",
+  "CC-DIP2-023-INF",
+  "CC-DIP2-024-INF",
+  "CC-HR1-001",
+  "CC-HR1-002-INF",
+  "CC-HR2-001",
+  "CC-HR2-002-INF",
+  "CC-HR3-001",
+  "CC-HR3-002-INF",
+  "CC-IM1-001",
+  "CC-IM1-003",
+  "CC-IM1-004",
+  "CC-IM1-005",
+  "CC-IM1-006",
+  "CC-IM1-007",
+  "CC-IM1-009",
+  "CC-IM1-010",
+  "CC-IM1-011",
+  "CC-IM1-012",
+  "CC-IM1-013",
+  "CC-IM1-014",
+  "CC-IM1-015",
+  "CC-IM1-016-INF",
+  "CC-IM1-017-INF",
+  "CC-IM1-018-INF",
+  "CC-IM1-019-INF",
+  "CC-IM1-021-INF",
+  "CC-IM1-022-INF",
+  "CC-IM1-023-INF",
+  "CC-IM1-024-INF",
+  "CC-IM1-025-INF",
+  "CC-IM1-026-INF",
+  "CC-IM2-001",
+  "CC-IM2-002",
+  "CC-IM2-004",
+  "CC-IM2-005",
+  "CC-IM2-006",
+  "CC-IM2-007",
+  "CC-IM2-008",
+  "CC-IM2-009",
+  "CC-IM2-010",
+  "CC-IM2-011",
+  "CC-IM2-012",
+  "CC-IM2-013",
+  "CC-IM2-014",
+  "CC-IM2-015",
+  "CC-IM2-016",
+  "CC-IM2-017",
+  "CC-IM2-018-INF",
+  "CC-IM2-019-INF",
+  "CC-IM2-020-INF",
+  "CC-IM2-021-INF",
+  "CC-IM2-022-INF",
+  "CC-IM2-023-INF",
+  "CC-IM2-024-INF",
+  "CC-IM2-025-INF",
+  "CC-IM2-026-INF",
+  "CC-IM2-027-INF",
+  "CC-IM2-028-INF",
+  "CC-IM2-029-INF",
+  "CC-IM2-030-INF",
+  "CC-IM2-031-INF",
+  "CC-IMT-001",
+  "CC-IMT-002",
+  "CC-IMT-003",
+  "CC-IMT-004",
+  "CC-IMT-005-INF",
+  "CC-IMT-006-INF",
+  "CC-IMT-007-INF",
+  "CC-IMT-008-INF",
+  "CC-IND-001",
+  "CC-IND-002",
+  "CC-IND-003",
+  "CC-IND-004-GE10",
+  "CC-IND-004-LT10",
+  "CC-IND-005-GE10",
+  "CC-IND-006",
+  "CC-IND-007",
+  "CC-IND-008",
+  "CC-IND-009",
+  "CC-IND-010-GE10",
+  "CC-IND-010-LT10",
+  "CC-IND-011",
+  "CC-IND-012",
+  "CC-IND-013",
+  "CC-IND-014",
+  "CC-IND-015",
+  "CC-IND-016",
+  "CC-IND-017",
+  "CC-IND-018",
+  "CC-IND-019",
+  "CC-IND-020",
+  "CC-IND-021",
+  "CC-IND-022",
+  "CC-IND-023",
+  "CC-IND-024",
+  "CC-IND-025",
+  "CC-IND-026",
+  "CC-IND-027",
+  "CC-IND-028",
+  "CC-IND-029",
+  "CC-IND-030",
+  "CC-IND-031",
+  "CC-IND-032",
+  "CC-IND-033",
+  "CC-IND-034",
+  "CC-IND-035",
+  "CC-IND-036",
+  "CC-IND-037",
+  "CC-IND-038-GE10",
+  "CC-IND-038-LT10",
+  "CC-IND-039-GE10",
+  "CC-IND-039-LT10",
+  "CC-IND-040-INF",
+  "CC-IND-041-INF",
+  "CC-IND-042-INF",
+  "CC-IND-043-INF",
+  "CC-IND-044-INF",
+  "CC-IND-045-INF",
+  "CC-IND-046-INF",
+  "CC-IND-047-INF",
+  "CC-IND-048-INF",
+  "CC-IND-049-INF",
+  "CC-IND-050-INF",
+  "CC-IND-051-INF",
+  "CC-IND-052-INF",
+  "CC-IND-053-INF",
+  "CC-IND-054-INF",
+  "CC-IND-055-INF",
+  "CC-IND-056-INF",
+  "CC-IND-057-INF",
+  "CC-IND-058-INF",
+  "CC-IND-059-INF",
+  "CC-IND-060-INF",
+  "CC-IND-061-INF",
+  "CC-IND-062-INF",
+  "CC-IND-063-INF",
+  "CC-IND-064-INF",
+  "CC-IND-065-INF",
+  "CC-IND-066-INF",
+  "CC-IND-067-INF",
+  "CC-IND-068-INF",
+  "CC-IND-069-INF",
+  "CC-IND-070-INF",
+  "CC-IND-071-INF",
+  "CC-MNT-001",
+  "CC-MNT-002",
+  "CC-MNT-003",
+  "CC-MNT-004",
+  "CC-MNT-005",
+  "CC-MNT-006",
+  "CC-MNT-007",
+  "CC-MNT-012",
+  "CC-MNT-013",
+  "CC-MNT-014",
+  "CC-MNT-015",
+  "CC-MNT-016",
+  "CC-MNT-017",
+  "CC-MNT-018",
+  "CC-MNT-019",
+  "CC-MNT-020",
+  "CC-MNT-021",
+  "CC-MNT-022",
+  "CC-MNT-023",
+  "CC-MNT-024",
+  "CC-MNT-025",
+  "CC-MNT-026",
+  "CC-MNT-027",
+  "CC-MNT-028",
+  "CC-MNT-029",
+  "CC-MNT-030",
+  "CC-MNT-031",
+  "CC-MNT-032",
+  "CC-MNT-033",
+  "CC-MNT-034",
+  "CC-MNT-035",
+  "CC-MNT-036",
+  "CC-MNT-037",
+  "CC-MNT-038",
+  "CC-MNT-039-INF",
+  "CC-MNT-040-INF",
+  "CC-MNT-041-INF",
+  "CC-MNT-042-INF",
+  "CC-MNT-047-INF",
+  "CC-MNT-048-INF",
+  "CC-MNT-049-INF",
+  "CC-MNT-050-INF",
+  "CC-MNT-051-INF",
+  "CC-MNT-052-INF",
+  "CC-MNT-053-INF",
+  "CC-MNT-054-INF",
+  "CC-MNT-055-INF",
+  "CC-MNT-056-INF",
+  "CC-MNT-057-INF",
+  "CC-MNT-058-INF",
+  "CC-MNT-059-INF",
+  "CC-MNT-060-INF",
+  "CC-MNT-061-INF",
+  "CC-MNT-062-INF",
+  "CC-MNT-063-INF",
+  "CC-MNT-064-INF",
+  "CC-MNT-065-INF",
+  "CC-MNT-066-INF",
+  "CC-MNT-067-INF",
+  "CC-MNT-068-INF",
+  "CC-MNT-069-INF",
+  "CC-MNT-070-INF",
+  "CC-MNT-071-INF",
+  "CC-P3A-001",
+  "CC-P3A-002",
+  "CC-P3A-003-INF",
+  "CC-P3A-004-INF",
+  "CC-P3B-001",
+  "CC-P3B-002",
+  "CC-P3B-003",
+  "CC-P3B-004",
+  "CC-P3B-005-INF",
+  "CC-P3B-006-INF",
+  "CC-P3B-007-INF",
+  "CC-P3B-008-INF",
+  "CC-PM-001",
+  "CC-PM-002",
+  "CC-PM-002 ALT",
+  "CC-PM-003",
+  "CC-PM-004-INF",
+  "CC-PM-005-INF",
+  "CC-PM-005-INF ALT",
+  "CC-PM-006-INF",
+  "CC-RIP1-001",
+  "CC-RIP1-002",
+  "CC-RIP1-003",
+  "CC-RIP1-004",
+  "CC-RIP1-005-INF",
+  "CC-RIP1-006-INF",
+  "CC-RIP1-007-INF",
+  "CC-RIP2-001",
+  "CC-RIP2-002",
+  "CC-RIP2-003",
+  "CC-RIP2-004-INF",
+  "CC-RIP2-005-INF",
+  "CC-RIP2-006-INF"
+ ],
+ "lengths": {
+  "CC-BLN1-001": "35 days",
+  "CC-BLN1-002-INF": "35 days",
+  "CC-BLN1-003": "35 days",
+  "CC-BLN1-004-INF": "35 days",
+  "CC-BLN2-001": "35 days",
+  "CC-BLN2-002-INF": "35 days",
+  "CC-BLN3-001": "35 days",
+  "CC-BLN3-002-INF": "35 days",
+  "CC-CAP-001": "56 days",
+  "CC-PM-002 ALT": "56 days",
+  "CC-CAP-002-INF": "56 days",
+  "CC-PM-005-INF ALT": "56 days",
+  "CC-CON-001": "28 days",
+  "CC-CON-002": "28 days",
+  "CC-CON-003": "28 days",
+  "CC-CON-004": "28 days",
+  "CC-CON-005": "56 days",
+  "CC-CON-006": "56 days",
+  "CC-CON-007": "28 days",
+  "CC-CON-008": "56 days",
+  "CC-CON-009": "28 days",
+  "CC-CON-010": "28 days",
+  "CC-CON-011": "28 days",
+  "CC-CON-012": "56 days",
+  "CC-CON-013": "56 days",
+  "CC-CON-014": "28 days",
+  "CC-CON-016": "28 days",
+  "CC-CON-017": "42 days",
+  "CC-CON-018": "42 days",
+  "CC-CON-019": "42 days",
+  "CC-CON-020": "42 days",
+  "CC-CON-021": "42 days",
+  "CC-CON-022": "42 days",
+  "CC-CON-023": "42 days",
+  "CC-CON-024": "42 days",
+  "CC-CON-025": "28 days",
+  "CC-CON-027": "28 days",
+  "CC-CON-028": "56 days",
+  "CC-CON-029": "56 days",
+  "CC-CON-030-INF": "28 days",
+  "CC-CON-031-INF": "28 days",
+  "CC-CON-032-INF": "56 days",
+  "CC-CON-033-INF": "56 days",
+  "CC-CON-034-INF": "28 days",
+  "CC-CON-035-INF": "56 days",
+  "CC-CON-036-INF": "28 days",
+  "CC-CON-037-INF": "28 days",
+  "CC-CON-038-INF": "28 days",
+  "CC-CON-039-INF": "56 days",
+  "CC-CON-040-INF": "56 days",
+  "CC-CON-041-INF": "28 days",
+  "CC-CON-043-INF": "28 days",
+  "CC-CON-044-INF": "42 days",
+  "CC-CON-045-INF": "42 days",
+  "CC-CON-046-INF": "42 days",
+  "CC-CON-047-INF": "42 days",
+  "CC-CON-048-INF": "42 days",
+  "CC-CON-049-INF": "42 days",
+  "CC-CON-050-INF": "28 days",
+  "CC-CON-052-INF": "28 days",
+  "CC-CON-053-INF": "56 days",
+  "CC-CON-054-INF": "56 days",
+  "CC-CONP1-001": "42 days",
+  "CC-CONP1-003": "28 days",
+  "CC-CONP1-004": "28 days",
+  "CC-CONP1-005-INF": "42 days",
+  "CC-CONP1-007-INF": "28 days",
+  "CC-CONP1-008-INF": "28 days",
+  "CC-CONP2-001": "35 days",
+  "CC-CONP2-002": "28 days",
+  "CC-CONP2-003-INF": "35 days",
+  "CC-CONP2-004-INF": "28 days",
+  "CC-DI-001": "28 days",
+  "CC-DI-002": "28 days",
+  "CC-DI-003": "28 days",
+  "CC-DI-004-INF": "28 days",
+  "CC-DI-005-INF": "28 days",
+  "CC-DIP1-001": "28 days",
+  "CC-DIP1-002": "28 days",
+  "CC-DIP1-003": "28 days",
+  "CC-DIP1-004": "28 days",
+  "CC-DIP1-005": "28 days",
+  "CC-DIP1-006": "28 days",
+  "CC-DIP1-007": "28 days",
+  "CC-DIP1-008": "28 days",
+  "CC-DIP1-009-INF": "28 days",
+  "CC-DIP1-010-INF": "28 days",
+  "CC-DIP1-011-INF": "28 days",
+  "CC-DIP1-012-INF": "28 days",
+  "CC-DIP1-013-INF": "28 days",
+  "CC-DIP1-014-INF": "28 days",
+  "CC-DIP2-001": "28 days",
+  "CC-DIP2-002": "28 days",
+  "CC-DIP2-003": "35 days",
+  "CC-DIP2-004": "35 days",
+  "CC-DIP2-005": "35 days (28 days at strata D/E without nelarabine)",
+  "CC-DIP2-006": "35 days",
+  "CC-DIP2-007": "35 days",
+  "CC-DIP2-008": "28 days",
+  "CC-DIP2-009": "35 days",
+  "CC-DIP2-010": "35 days (28 days at strata D/E without nelarabine)",
+  "CC-DIP2-011": "28 days",
+  "CC-DIP2-012": "35 days",
+  "CC-DIP2-013": "35 days",
+  "CC-DIP2-014-INF": "28 days",
+  "CC-DIP2-015-INF": "35 days",
+  "CC-DIP2-016-INF": "35 days",
+  "CC-DIP2-017-INF": "35 days (28 days at strata D/E without nelarabine)",
+  "CC-DIP2-018-INF": "35 days",
+  "CC-DIP2-019-INF": "35 days",
+  "CC-DIP2-020-INF": "35 days",
+  "CC-DIP2-021-INF": "35 days (28 days at strata D/E without nelarabine)",
+  "CC-DIP2-022-INF": "28 days",
+  "CC-DIP2-023-INF": "35 days",
+  "CC-DIP2-024-INF": "35 days",
+  "CC-HR1-001": "HR2 block starts \"as early as possible after count recovery\"",
+  "CC-HR1-002-INF": "HR2 block starts \"as early as possible after count recovery\"",
+  "CC-HR2-001": "HR3 block starts \"as early as possible after count recovery\"",
+  "CC-HR2-002-INF": "HR3 block starts \"as early as possible after count recovery\"",
+  "CC-HR3-001": "Protocol III #1 starts \"as early as possible after count recovery\"",
+  "CC-HR3-002-INF": "Protocol III #1 starts \"as early as possible after count recovery\"",
+  "CC-IM1-001": "56 days",
+  "CC-IM1-003": "56 days",
+  "CC-IM1-004": "56 days",
+  "CC-IM1-005": "56 days",
+  "CC-IM1-006": "63 days (56 days if substituting Capizzi MTX for HDMTX)",
+  "CC-IM1-007": "63 days",
+  "CC-IM1-009": "56 days",
+  "CC-IM1-010": "56 days",
+  "CC-IM1-011": "56 days",
+  "CC-IM1-012": "63 days",
+  "CC-IM1-013": "56 days",
+  "CC-IM1-014": "56 days",
+  "CC-IM1-015": "63 days",
+  "CC-IM1-016-INF": "56 days",
+  "CC-IM1-017-INF": "56 days",
+  "CC-IM1-018-INF": "63 days (56 days if substituting Capizzi MTX for HDMTX)",
+  "CC-IM1-019-INF": "63 days",
+  "CC-IM1-021-INF": "56 days",
+  "CC-IM1-022-INF": "56 days",
+  "CC-IM1-023-INF": "63 days",
+  "CC-IM1-024-INF": "56 days",
+  "CC-IM1-025-INF": "56 days",
+  "CC-IM1-026-INF": "63 days",
+  "CC-IM2-001": "56 days",
+  "CC-IM2-002": "56 days",
+  "CC-IM2-004": "56 days",
+  "CC-IM2-005": "56 days",
+  "CC-IM2-006": "56 days",
+  "CC-IM2-007": "56 days",
+  "CC-IM2-008": "56 days",
+  "CC-IM2-009": "56 days",
+  "CC-IM2-010": "56 days",
+  "CC-IM2-011": "56 days",
+  "CC-IM2-012": "56 days",
+  "CC-IM2-013": "56 days",
+  "CC-IM2-014": "56 days",
+  "CC-IM2-015": "56 days",
+  "CC-IM2-016": "56 days",
+  "CC-IM2-017": "56 days",
+  "CC-IM2-018-INF": "56 days",
+  "CC-IM2-019-INF": "56 days",
+  "CC-IM2-020-INF": "56 days",
+  "CC-IM2-021-INF": "56 days",
+  "CC-IM2-022-INF": "56 days",
+  "CC-IM2-023-INF": "56 days",
+  "CC-IM2-024-INF": "56 days",
+  "CC-IM2-025-INF": "56 days",
+  "CC-IM2-026-INF": "56 days",
+  "CC-IM2-027-INF": "56 days",
+  "CC-IM2-028-INF": "56 days",
+  "CC-IM2-029-INF": "56 days",
+  "CC-IM2-030-INF": "56 days",
+  "CC-IM2-031-INF": "56 days",
+  "CC-IMT-001": "35 days",
+  "CC-IMT-002": "35 days",
+  "CC-IMT-003": "35 days",
+  "CC-IMT-004": "35 days",
+  "CC-IMT-005-INF": "35 days",
+  "CC-IMT-006-INF": "35 days",
+  "CC-IMT-007-INF": "35 days",
+  "CC-IMT-008-INF": "35 days",
+  "CC-IND-001": "35 days",
+  "CC-IND-002": "35 days",
+  "CC-IND-003": "35 days",
+  "CC-IND-004-GE10": "35 days",
+  "CC-IND-004-LT10": "35 days",
+  "CC-IND-005-GE10": "35 days",
+  "CC-IND-006": "35 days",
+  "CC-IND-007": "35 days",
+  "CC-IND-008": "35 days",
+  "CC-IND-009": "35 days",
+  "CC-IND-010-GE10": "35 days",
+  "CC-IND-010-LT10": "35 days",
+  "CC-IND-011": "35 days",
+  "CC-IND-012": "35 days",
+  "CC-IND-013": "35 days",
+  "CC-IND-014": "35 days",
+  "CC-IND-015": "35 days",
+  "CC-IND-016": "35 days",
+  "CC-IND-017": "35 days",
+  "CC-IND-018": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-019": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-020": "35 days",
+  "CC-IND-021": "35 days",
+  "CC-IND-022": "35 days",
+  "CC-IND-023": "35 days",
+  "CC-IND-024": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-025": "35 days",
+  "CC-IND-026": "35 days",
+  "CC-IND-027": "35 days",
+  "CC-IND-028": "35 days",
+  "CC-IND-029": "35 days",
+  "CC-IND-030": "35 days",
+  "CC-IND-031": "35 days",
+  "CC-IND-032": "35 days",
+  "CC-IND-033": "35 days",
+  "CC-IND-034": "35 days",
+  "CC-IND-035": "35 days",
+  "CC-IND-036": "35 days",
+  "CC-IND-037": "35 days",
+  "CC-IND-038-GE10": "35 days",
+  "CC-IND-038-LT10": "35 days",
+  "CC-IND-039-GE10": "35 days",
+  "CC-IND-039-LT10": "35 days",
+  "CC-IND-040-INF": "35 days",
+  "CC-IND-041-INF": "35 days",
+  "CC-IND-042-INF": "35 days",
+  "CC-IND-043-INF": "35 days",
+  "CC-IND-044-INF": "35 days",
+  "CC-IND-045-INF": "35 days",
+  "CC-IND-046-INF": "35 days",
+  "CC-IND-047-INF": "35 days",
+  "CC-IND-048-INF": "35 days",
+  "CC-IND-049-INF": "35 days",
+  "CC-IND-050-INF": "35 days",
+  "CC-IND-051-INF": "35 days",
+  "CC-IND-052-INF": "35 days",
+  "CC-IND-053-INF": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-054-INF": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-055-INF": "35 days",
+  "CC-IND-056-INF": "35 days",
+  "CC-IND-057-INF": "35 days",
+  "CC-IND-058-INF": "35 days",
+  "CC-IND-059-INF": "35 days; if not in complete remission at end of induction, can proceed with consolidation without awaiting count recovery.",
+  "CC-IND-060-INF": "35 days",
+  "CC-IND-061-INF": "35 days",
+  "CC-IND-062-INF": "35 days",
+  "CC-IND-063-INF": "35 days",
+  "CC-IND-064-INF": "35 days",
+  "CC-IND-065-INF": "35 days",
+  "CC-IND-066-INF": "35 days",
+  "CC-IND-067-INF": "35 days",
+  "CC-IND-068-INF": "35 days",
+  "CC-IND-069-INF": "35 days",
+  "CC-IND-070-INF": "35 days",
+  "CC-IND-071-INF": "35 days",
+  "CC-MNT-001": "84 days",
+  "CC-MNT-002": "84 days",
+  "CC-MNT-003": "84 days",
+  "CC-MNT-004": "84 days",
+  "CC-MNT-005": "84 days",
+  "CC-MNT-006": "84 days",
+  "CC-MNT-007": "84 days",
+  "CC-MNT-012": "84 days",
+  "CC-MNT-013": "84 days",
+  "CC-MNT-014": "84 days",
+  "CC-MNT-015": "84 days",
+  "CC-MNT-016": "84 days",
+  "CC-MNT-017": "84 days",
+  "CC-MNT-018": "84 days",
+  "CC-MNT-019": "84 days",
+  "CC-MNT-020": "84 days",
+  "CC-MNT-021": "84 days",
+  "CC-MNT-022": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-023": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-024": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-025": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-026": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-027": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-028": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-029": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-030": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-031": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-032": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-033": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-034": "84 days",
+  "CC-MNT-035": "84 days",
+  "CC-MNT-036": "84 days",
+  "CC-MNT-037": "84 days",
+  "CC-MNT-038": "84 days",
+  "CC-MNT-039-INF": "84 days",
+  "CC-MNT-040-INF": "84 days",
+  "CC-MNT-041-INF": "84 days",
+  "CC-MNT-042-INF": "84 days",
+  "CC-MNT-047-INF": "84 days",
+  "CC-MNT-048-INF": "84 days",
+  "CC-MNT-049-INF": "84 days",
+  "CC-MNT-050-INF": "84 days",
+  "CC-MNT-051-INF": "84 days",
+  "CC-MNT-052-INF": "84 days",
+  "CC-MNT-053-INF": "84 days",
+  "CC-MNT-054-INF": "84 days",
+  "CC-MNT-055-INF": "84 days",
+  "CC-MNT-056-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-057-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-058-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-059-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-060-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-061-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-062-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-063-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-064-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-065-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-066-INF": "Until 104 weeks from initiation of treatment",
+  "CC-MNT-067-INF": "84 days",
+  "CC-MNT-068-INF": "84 days",
+  "CC-MNT-069-INF": "84 days",
+  "CC-MNT-070-INF": "84 days",
+  "CC-MNT-071-INF": "84 days",
+  "CC-P3A-001": "14 days",
+  "CC-P3A-002": "14 days",
+  "CC-P3A-003-INF": "14 days",
+  "CC-P3A-004-INF": "14 days",
+  "CC-P3B-001": "21 days",
+  "CC-P3B-002": "21 days",
+  "CC-P3B-003": "21 days",
+  "CC-P3B-004": "21 days",
+  "CC-P3B-005-INF": "21 days",
+  "CC-P3B-006-INF": "21 days",
+  "CC-P3B-007-INF": "21 days",
+  "CC-P3B-008-INF": "21 days",
+  "CC-PM-001": "70 days",
+  "CC-PM-002": "70 days",
+  "CC-PM-003": "70 days",
+  "CC-PM-004-INF": "70 days",
+  "CC-PM-005-INF": "70 days",
+  "CC-PM-006-INF": "70 days",
+  "CC-RIP1-001": "35 days",
+  "CC-RIP1-002": "35 days",
+  "CC-RIP1-003": "35 days",
+  "CC-RIP1-004": "35 days",
+  "CC-RIP1-005-INF": "35 days",
+  "CC-RIP1-006-INF": "35 days",
+  "CC-RIP1-007-INF": "35 days",
+  "CC-RIP2-001": "21 days",
+  "CC-RIP2-002": "21 days",
+  "CC-RIP2-003": "21 days",
+  "CC-RIP2-004-INF": "21 days",
+  "CC-RIP2-005-INF": "21 days",
+  "CC-RIP2-006-INF": "21 days"
+ }
+}

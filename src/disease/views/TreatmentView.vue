@@ -1,0 +1,101 @@
+<script setup>
+/*
+ * Find Treatment -> decision tree -> Treatment Summary -> Treatment Order, in ARIA's order.
+ * Everything chosen stands in the address, so a plan or a course can be sent as a link.
+ */
+import { computed, inject, nextTick, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { PAGES } from '../index.js'
+import AlgorithmTree from '../components/AlgorithmTree.vue'
+import CourseOrder from '../components/CourseOrder.vue'
+import DocBlocks from '../components/DocBlocks.vue'
+import PlanSummary from '../components/PlanSummary.vue'
+import WindowBox from '../components/WindowBox.vue'
+
+const data = inject('disease-data')
+const { options } = inject(PAGES)
+const route = useRoute()
+const router = useRouter()
+const disease = computed(() => data.value.disease)
+
+const plan = computed(() => (route.params.id ? data.value.findPlan(route.params.id) : null))
+const position = computed(() => (plan.value && /^\d+$/.test(route.params.course || '') ? Number(route.params.course) : null))
+const course = computed(() => (position.value ? data.value.courses.get(plan.value.courses[position.value - 1]) : null))
+
+// The choices on the left: from the address, else from the plan on screen, else ARIA's defaults
+const stratum = computed(() => {
+  const asked = String(route.query.stratum || plan.value?.stratum || options.stratum(disease.value.code) || 'A').toUpperCase()
+  const found = data.value.strata.includes(asked) ? asked : data.value.strata[0]
+  // From the risk page with a backbone that this stratum does not have: the first stratum that has it
+  const wanted = !route.query.stratum && !plan.value && disease.value.subtypes.find((s) => s.code === route.query.backbone)
+  return wanted && !wanted.strata.includes(found) ? wanted.strata[0] : found
+})
+const backbones = computed(() => disease.value.subtypes.filter((s) => s.strata.includes(stratum.value)))
+const backbone = computed(() => backbones.value.find((s) => s.code === (route.query.backbone || plan.value?.backbones[0]))?.code || backbones.value[0].code)
+const filterValue = (f) => { const asked = route.query[f.field] || plan.value?.branches[0]?.[f.field]; return f.options.some((o) => o.value === asked) ? asked : f.options[0].value }
+const rows = computed(() => data.value.branches.filter((b) => b.stratumCode === stratum.value && b.backbone === backbone.value && disease.value.filters.every((f) => b[f.field] === filterValue(f))))
+const table = ref(false)
+const definition = ref(false)
+// From the risk page with a backbone that the hospital's own stratum does not have
+const higher = computed(() => { const own = options.stratum(disease.value.code) || 'A'; const wanted = disease.value.subtypes.find((s) => s.code === route.query.backbone); return !route.query.stratum && !plan.value && wanted && !wanted.strata.includes(own) ? `${wanted.name} is offered from stratum ${wanted.strata[0]} on. Use these plans only if your hospital has the resources of stratum ${stratum.value}.` : '' })
+
+function choose(change) {
+  const query = { stratum: stratum.value, backbone: backbone.value, ...Object.fromEntries(disease.value.filters.map((f) => [f.field, filterValue(f)])), ...change }
+  router.push({ name: 'disease-treatment', params: { cancer: route.params.cancer }, query })
+}
+const typed = ref('')
+const notFound = ref('')
+function find() {
+  const hit = data.value.findPlan(typed.value)
+  notFound.value = hit ? '' : typed.value.trim() ? `There is no plan ${typed.value.trim().toUpperCase()}. Example: ${rows.value[0]?.plan}.` : 'Type a plan ID.'
+  if (hit) router.push({ name: 'disease-treatment', params: { cancer: route.params.cancer, id: hit.id } })
+}
+watch(() => route.params.id, () => { typed.value = ''; notFound.value = '' })
+// After opening a plan or a course, the reader starts at its heading
+const content = ref(null)
+watch(() => [route.params.id, route.params.course], async () => { await nextTick(); const h = content.value?.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } if (content.value && content.value.getBoundingClientRect().top < 0) content.value.scrollIntoView() })
+const step = (params) => ({ name: 'disease-treatment', params: { cancer: route.params.cancer, ...params }, query: params.id ? {} : { stratum: stratum.value, backbone: backbone.value, ...Object.fromEntries(disease.value.filters.map((f) => [f.field, filterValue(f)])) } })
+const TCS = { G: 'Good', F: 'Favorable', M: 'Moderate', P: 'Poor' }
+const treeNotes = computed(() => (disease.value.tree.notes || []).filter((n) => rows.value.some((r) => r[n.field] === n.value)).map((n) => n.text))
+const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value.some((r) => r[c.field])))
+</script>
+<template>
+  <div class="s-side treatment" :class="{ opened: plan }">
+    <aside class="s-dark d-print-none" aria-label="Find treatment">
+      <h2 class="s-dark-head">Find treatment</h2>
+      <div class="stratum-label"><label for="t-stratum">Stratum</label><button v-if="disease.strataDefinition" type="button" class="btn btn-link" aria-haspopup="dialog" @click="definition = true"><i class="fas fa-info-circle" aria-hidden="true"></i><span class="visually-hidden">{{ disease.strataDefinition.title }}</span></button></div><select id="t-stratum" class="form-select mb-3" :value="stratum" @change="choose({ stratum: $event.target.value })"><option v-for="s in data.strata" :key="s" :value="s">Stratum {{ s }}</option></select>
+      <label for="t-backbone">Disease Subtype</label><select id="t-backbone" class="form-select" :value="backbone" :disabled="backbones.length < 2" :aria-describedby="backbones.length < 2 ? 't-only' : undefined" @change="choose({ backbone: $event.target.value })"><option v-for="s in backbones" :key="s.code" :value="s.code">{{ s.name }}</option></select>
+      <p v-if="backbones.length < 2" id="t-only" class="s-small mt-1 mb-0">Only {{ backbones[0].code }} is offered in Stratum {{ stratum }}.</p>
+      <template v-for="f in disease.filters" :key="f.field"><label class="mt-3" :for="`t-${f.field}`">{{ f.label }}</label><select :id="`t-${f.field}`" class="form-select" :value="filterValue(f)" @change="choose({ [f.field]: $event.target.value })"><option v-for="o in f.options" :key="o.value" :value="o.value">{{ o.label }}</option></select></template>
+      <div class="s-or" aria-hidden="true"><span>OR</span></div>
+      <form @submit.prevent="find"><label for="t-id">View Treatment Plan</label><div class="find"><input id="t-id" v-model="typed" class="form-control" placeholder="Enter Plan ID" autocomplete="off" :aria-describedby="notFound ? 't-none' : undefined"><button type="submit" class="btn btn-primary" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button></div><p v-if="notFound" id="t-none" class="s-small mt-2 mb-0" role="alert">{{ notFound }}</p></form>
+    </aside>
+
+    <div ref="content">
+      <WindowBox v-if="definition" :title="disease.strataDefinition.title" @close="definition = false"><DocBlocks :blocks="[{ type: 'table', title: `Guideline page ${disease.strataDefinition.guidelinePage}`, head: disease.strataDefinition.head, rows: disease.strataDefinition.rows.map((cells) => ({ cells })), notes: disease.strataDefinition.notes }]" /></WindowBox>
+      <nav v-if="route.params.id" class="chips d-print-none" aria-label="Treatment steps"><RouterLink :to="step({})" class="chip">Treatment Plan</RouterLink><i class="fas fa-chevron-right" aria-hidden="true"></i><RouterLink v-if="plan" :to="step({ id: plan.id })" class="chip" :class="{ on: !course }" :aria-current="course ? undefined : 'page'">Treatment Summary: {{ plan.id }}</RouterLink><i v-if="course" class="fas fa-chevron-right" aria-hidden="true"></i><span v-if="course" class="chip on" aria-current="page">Treatment Order: {{ course.name }}</span></nav>
+
+      <p v-if="route.params.id && !plan" class="s-note warn" role="alert">There is no plan {{ route.params.id }}. <RouterLink :to="step({})">Choose from the decision tree</RouterLink>.</p>
+      <p v-if="plan && route.params.course && !course" class="s-note warn" role="alert">{{ plan.id }} has {{ plan.courses.length }} courses. There is no course {{ route.params.course }}.</p>
+      <CourseOrder v-if="course" :key="plan.id + position" :plan="plan" :course="course" :position="position" />
+      <PlanSummary v-else-if="plan" :key="plan.id" :plan="plan" />
+      <template v-else-if="!route.params.id">
+        <div class="s-section-head"><h2>Resource-Defined Stratum {{ stratum }}<template v-if="backbones.length > 1">, {{ backbone }} backbone</template></h2><button type="button" class="btn btn-link" aria-haspopup="dialog" @click="table = true"><i class="fas fa-table" aria-hidden="true"></i> Table View</button></div>
+        <p class="s-disclaimer"><em>Treatment plans that ARIA Guide offers for this level of hospital resources. Choose another stratum if the necessary supportive care is not possible.</em></p>
+        <p v-if="higher" class="s-note warn">{{ higher }}</p>
+        <p class="s-small mb-1 d-lg-none d-print-none">Scroll sideways to see all of it.</p>
+        <WindowBox v-if="table" :title="`Treatment plans: Stratum ${stratum}, ${backbone} backbone`" @close="table = false"><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col">TCS</th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
+          <tbody><tr v-for="r in rows" :key="r.sNo"><td>{{ TCS[r.TCS] || 'Not assigned' }}</td><td v-for="c in shown" :key="c.field">{{ r[c.field] || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div></WindowBox>
+        <AlgorithmTree :rows="rows" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}, ${backbone} backbone`" />
+        <p v-if="rows.some((r) => r.pointer)" class="s-small mt-2 mb-0">Dashed border: favorable risk. These patients get the plan without blinatumomab.</p>
+        <p v-for="n in treeNotes" :key="n" class="s-small mt-2 mb-0">{{ n }}</p>
+        <p class="s-small s-muted mt-3 mb-0">Source: {{ disease.guideline.name }}, version {{ disease.guideline.version }}, section 12 and Appendix X. {{ data.reviewLine }}</p>
+      </template>
+    </div>
+  </div>
+</template>
+<style scoped>
+.find { position: relative; } .find .btn { position: absolute; right: .35rem; top: .3rem; padding: .2rem .8rem; } .find input { padding-right: 3.5rem; }
+.stratum-label { display: flex; justify-content: space-between; } .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; font-size: .9rem; } .chips i { color: #712d91; } .chip { padding: .35rem .85rem; border: 2px solid #712d91; border-radius: .25rem; background: #fff; font-weight: 600; } .ag-dis a.chip:not(.btn):not(.s-tile):not(.s-tab) { color: #712d91; text-decoration: none; } .chip.on, .ag-dis a.chip:hover:not(.btn):not(.s-tile):not(.s-tab), .ag-dis a.chip.on:not(.btn):not(.s-tile):not(.s-tab) { background: #712d91; color: #fff; }
+.treatment input::placeholder { color: #dee2e6; opacity: 1; } @media (max-width: 575.98px) { .opened > .s-dark { display: none; } }
+</style>

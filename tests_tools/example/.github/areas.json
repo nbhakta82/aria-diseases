@@ -1,0 +1,36 @@
+{
+  "comment": "The parts of the project that one person can check out. The first match wins, so order matters. <topic> stands for one file or folder name (letters, digits, - and _). TO DECIDE: replace these examples by the real parts, each small enough for one person for a day or two.",
+  "areas": [
+    {
+      "id": "content/<topic>",
+      "name": "One topic",
+      "description": "The text and data of one topic",
+      "paths": ["content/<topic>.*", "content/<topic>/**"]
+    },
+    {
+      "id": "look",
+      "name": "Look and feel",
+      "description": "Styles, pictures and fonts",
+      "paths": ["styles/**", "assets/**"]
+    },
+    {
+      "id": "site",
+      "name": "Screens and code",
+      "description": "Everything that turns the content into pages",
+      "paths": ["src/**", "public/**", "index.html"]
+    },
+    {
+      "id": "instructions",
+      "name": "Instructions",
+      "description": "Documents. Shared: everybody updates them together with their own change",
+      "shared": true,
+      "paths": ["docs/**", "README.md", "CHANGELOG.md"]
+    },
+    {
+      "id": "project",
+      "name": "Everything else",
+      "description": "Tools, automation, rules for AI agents and tests",
+      "paths": ["**"]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+ "comment": "Courses that share one ID in the team's workbook but differ in the guideline. The second gets a letter.",
+ "split": [
+  {
+   "course": "CC-PM-001",
+   "new": "CC-PM-001b",
+   "name": "Protocol M"
+  },
+  {
+   "course": "CC-DIP1-002",
+   "new": "CC-DIP1-002b",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-MNT-015",
+   "new": "CC-MNT-015b",
+   "name": "Maintenance – Cycles ≥4"
+  },
+  {
+   "course": "CC-DIP1-002",
+   "new": "CC-DIP1-002c",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-DIP1-005",
+   "new": "CC-DIP1-005b",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-DIP1-010-INF",
+   "new": "CC-DIP1-010b-INF",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-DIP1-012-INF",
+   "new": "CC-DIP1-012b-INF",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-CON-024",
+   "new": "CC-CON-024b",
+   "name": "Consolidation"
+  },
+  {
+   "course": "CC-PM-004-INF",
+   "new": "CC-PM-004b-INF",
+   "name": "Protocol M"
+  },
+  {
+   "course": "CC-CON-049-INF",
+   "new": "CC-CON-049b-INF",
+   "name": "Consolidation"
+  },
+  {
+   "course": "CC-CON-010",
+   "new": "CC-CON-010b",
+   "name": "Consolidation"
+  },
+  {
+   "course": "CC-MNT-016",
+   "new": "CC-MNT-016b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-RIP2-003",
+   "new": "CC-RIP2-003b",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-RIP2-006-INF",
+   "new": "CC-RIP2-006b-INF",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-CONP1-001",
+   "new": "CC-CONP1-001b",
+   "name": "Consolidation – Part 1"
+  },
+  {
+   "course": "CC-CONP2-001",
+   "new": "CC-CONP2-001b",
+   "name": "Consolidation – Part 2"
+  },
+  {
+   "course": "CC-MNT-050-INF",
+   "new": "CC-MNT-050b-INF",
+   "name": "Maintenance – Cycles ≥4"
+  },
+  {
+   "course": "CC-IND-046-INF",
+   "new": "CC-IND-046b-INF",
+   "name": "Induction"
+  },
+  {
+   "course": "CC-DIP1-010-INF",
+   "new": "CC-DIP1-010c-INF",
+   "name": "DI – Part 1"
+  },
+  {
+   "course": "CC-MNT-025",
+   "new": "CC-MNT-025b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-058-INF",
+   "new": "CC-MNT-058b-INF",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-CON-025",
+   "new": "CC-CON-025b",
+   "name": "Consolidation"
+  },
+  {
+   "course": "CC-MNT-017",
+   "new": "CC-MNT-017b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-CON-050-INF",
+   "new": "CC-CON-050b-INF",
+   "name": "Consolidation"
+  },
+  {
+   "course": "CC-MNT-051-INF",
+   "new": "CC-MNT-051b-INF",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-014",
+   "new": "CC-MNT-014b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-049-INF",
+   "new": "CC-MNT-049b-INF",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-023",
+   "new": "CC-MNT-023b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-PM-004-INF",
+   "new": "CC-PM-004c-INF",
+   "name": "Protocol M"
+  },
+  {
+   "course": "CC-MNT-056-INF",
+   "new": "CC-MNT-056b-INF",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-RIP2-003",
+   "new": "CC-RIP2-003c",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-RIP2-003",
+   "new": "CC-RIP2-003d",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-IND-049-INF",
+   "new": "CC-IND-049b-INF",
+   "name": "Induction"
+  },
+  {
+   "course": "CC-PM-005-INF",
+   "new": "CC-PM-005b-INF",
+   "name": "Protocol M"
+  },
+  {
+   "course": "CC-RIP2-006-INF",
+   "new": "CC-RIP2-006c-INF",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-RIP2-006-INF",
+   "new": "CC-RIP2-006d-INF",
+   "name": "Re-intensification (II) – Part 2"
+  },
+  {
+   "course": "CC-MNT-016",
+   "new": "CC-MNT-016c",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-033",
+   "new": "CC-MNT-033b",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-MNT-066-INF",
+   "new": "CC-MNT-066b-INF",
+   "name": "Maintenance"
+  },
+  {
+   "course": "CC-CON-009",
+   "new": "CC-CON-009b",
+   "name": "Consolidation – Part 1"
+  },
+  {
+   "course": "CC-CON-009",
+   "new": "CC-CON-009c",
+   "name": "Consolidation – Part 2"
+  },
+  {
+   "course": "CC-DIP2-005",
+   "new": "CC-DIP2-005b",
+   "name": "DI – Part 2"
+  },
+  {
+   "course": "CC-CON-009",
+   "new": "CC-CON-009d",
+   "name": "Consolidation – Part 1"
+  },
+  {
+   "course": "CC-CON-009",
+   "new": "CC-CON-009e",
+   "name": "Consolidation – Part 2"
+  },
+  {
+   "course": "CC-CON-036-INF",
+   "new": "CC-CON-036b-INF",
+   "name": "Consolidation – Part 1"
+  },
+  {
+   "course": "CC-CON-036-INF",
+   "new": "CC-CON-036c-INF",
+   "name": "Consolidation – Part 2"
+  },
+  {
+   "course": "CC-DIP2-005",
+   "new": "CC-DIP2-005c",
+   "name": "DI – Part 2"
+  },
+  {
+   "course": "CC-DIP2-017-INF",
+   "new": "CC-DIP2-017b-INF",
+   "name": "DI – Part 2"
+  },
+  {
+   "course": "CC-DIP2-017-INF",
+   "new": "CC-DIP2-017c-INF",
+   "name": "DI – Part 2"
+  }
+ ]
+}

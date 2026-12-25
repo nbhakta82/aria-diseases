@@ -1,0 +1,31 @@
+{
+  "comment": "The facts that differ between projects. 'checks': commands that must pass, for example [\"npm\", \"test\"]. 'preview': address of a preview, with NUMBER for the pull request; leave empty if there is none. 'visibility': private or public, as the lead decided. 'assistants': whose AI assistant has a GitHub account of its own, for example {\"maria\": \"maria-assistant\"}; the tools then use that account.",
+  "project": "ARIA disease pages",
+  "repo": "nbhakta82/aria-diseases",
+  "lead": "nbhakta82",
+  "lead_name": "Nickhill",
+  "visibility": "public",
+  "assistants": {},
+  "checks": [
+    [
+      "npm",
+      "run",
+      "check:content"
+    ],
+    [
+      "npm",
+      "test"
+    ],
+    [
+      "npm",
+      "run",
+      "build"
+    ],
+    [
+      "npm",
+      "run",
+      "build:lib"
+    ]
+  ],
+  "preview": "https://nbhakta82.github.io/aria-diseases/pr/NUMBER/"
+}

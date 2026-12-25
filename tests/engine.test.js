@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, test } from 'vitest'
+import { calendarOf, parseDays } from '../src/disease/engine/days.js'
+import { bsaOf, doseFor, readPatient } from '../src/disease/engine/dose.js'
+import { pieces } from '../src/disease/engine/text.js'
+import { layoutTree } from '../src/disease/engine/tree.js'
+
+const disease = JSON.parse(readFileSync('content/ALL/disease.json', 'utf8'))
+const dose = (row, input, infant = false) => doseFor(row, { infant, patient: readPatient(input).patient, disease })
+const five = { height: '110', weight: '20', years: '5' }
+const infant = { height: '65', weight: '7', years: '0', months: '7' }
+const vcr = { drug: 'vincristine', dose: { amount: 1.5, unit: 'mg', per: 'm2' }, infantDose: { amount: 0.05, unit: 'mg', per: 'kg' }, max: { amount: 2, unit: 'mg' } }
+
+describe('doses', () => {
+  test('body surface area by Mosteller, two decimals', () => { expect(bsaOf({ height: 110, weight: 20 })).toBe(0.78) })
+  test('per square metre, with the maximum', () => {
+    expect(dose(vcr, five).text).toBe('1.17 mg')
+    expect(dose(vcr, { height: '170', weight: '65', years: '16' }).text).toBe('2 mg')
+  })
+  test('infants per kilogram', () => { expect(dose(vcr, infant, true).text).toBe('0.35 mg') })
+  test('pegaspargase for infants: by body surface area, reduced by age (Table 33)', () => {
+    const peg = { drug: 'pegaspargase', dose: { amount: 2500, unit: 'IU', per: 'm2' }, infantDose: { table: 'asparaginase' } }
+    const at = (months, days = '0') => dose(peg, { height: '60', weight: '6', years: '0', months, days }, true).values[0] / (2500 * bsaOf({ height: 60, weight: 6 }))
+    expect([at('0', '3'), at('0', '7'), at('5', '30'), at('6'), at('11')].map((x) => Math.round(x * 100))).toEqual([50, 70, 70, 80, 80])
+  })
+  test('under one month pegaspargase asks for the days, because the first week has another reduction', () => {
+    const peg = { drug: 'pegaspargase', dose: { amount: 2500, unit: 'IU', per: 'm2' }, infantDose: { table: 'asparaginase' } }
+    for (const age of [{ years: '0' }, { months: '0' }]) expect(dose(peg, { height: '50', weight: '3.5', ...age }, true).needs).toEqual(['days'])
+  })
+  test('intrathecal methotrexate by age, each border on the right side (Table 27)', () => {
+    const it = { drug: 'it-methotrexate' }
+    expect([['0', '11'], ['1', '0'], ['2', '0'], ['3', '0'], ['8', '11'], ['9', '0']].map(([years, months]) => dose(it, { years, months }, years === '0').text)).toEqual(['6 mg', '8 mg', '10 mg', '12 mg', '12 mg', '15 mg'])
+    expect(dose(it, five, false).how).toBe('Age 5 years')
+  })
+  test('something missing is asked for, never guessed', () => {
+    expect(dose(vcr, {}).needs).toEqual(['height', 'weight'])
+    expect(dose({ drug: 'it-methotrexate' }, { height: '110', weight: '20' }).needs).toEqual(['age'])
+    expect(readPatient({ height: '11', weight: '20' }).problems).toHaveLength(1)
+  })
+  test('an age that is wrong in one part is asked for again, never read as a newborn', () => {
+    const it = { drug: 'it-methotrexate' }
+    for (const age of [{ years: '0', months: '14' }, { years: '30', months: '0' }]) { expect(readPatient(age).problems).toHaveLength(1); expect(dose(it, age).none).toMatch(/^Correct/); expect(dose(vcr, { height: '110', weight: '20', ...age }).none).toMatch(/^Correct/) }
+  })
+  test('a slip in the decimal point of the weight gives no dose', () => {
+    expect(dose(vcr, { height: '66', weight: '75', years: '0', months: '7' }, true).none).toMatch(/^Correct/)
+    for (const [height, weight] of [['40', '1.5'], ['50', '3.5'], ['66', '7.5'], ['120', '18'], ['170', '150']]) expect(readPatient({ height, weight }).problems).toEqual([])
+  })
+  test('a decimal comma is a decimal point, and words are not a number', () => {
+    expect(readPatient({ height: '66', weight: '7,5', years: '0', months: '7' }).patient.weight).toBe(7.5)
+    expect(readPatient({ height: '66', weight: 'seven' }).problems).toEqual(['Weight must be a number.'])
+  })
+  test('height and weight must fit the age', () => {
+    expect(readPatient({ height: '150', weight: '42', years: '0', months: '7' }).problems).toHaveLength(1)
+    expect(readPatient({ height: '70', weight: '8', years: '9' }).problems).toHaveLength(1)
+    expect(readPatient({ height: '75', weight: '10', years: '1', months: '0' }).problems).toEqual([])
+  })
+  test('days that are no longer on the screen do not count', () => {
+    expect(readPatient({ years: '', months: '', days: '7' }).patient.ageMonths).toBe(null)
+    expect(readPatient({ years: '1', months: '0', days: '20' }).patient.ageMonths).toBe(12)
+  })
+  test('the first birthday does not change pegaspargase in the middle of an infant course (page 127)', () => {
+    const peg = { drug: 'pegaspargase', dose: { amount: 2500, unit: 'IU', per: 'm2' }, infantDose: { table: 'asparaginase' } }
+    const at = (years, months) => dose(peg, { height: '68', weight: '8', years, months, days: '' }, true).text
+    expect(at('1', '0')).toBe(at('0', '11'))
+  })
+  test('a starting dose is shown as the start, and the dose of the table as the goal', () => {
+    const mp = { drug: 'mercaptopurine', dose: { amount: 75, unit: 'mg', per: 'm2' }, infantDose: { amount: 2.5, unit: 'mg', per: 'kg' }, frequency: 'once daily', start: { amount: [25, 50], infant: [0.8, 1.7], unit: 'mg', per: 'm2' } }
+    const child = dose(mp, { height: '120', weight: '30', years: '5' })
+    expect([child.start.text, child.text]).toEqual(['25-50 mg once daily', '75 mg once daily'])
+    expect(dose(mp, infant, true).start.text).toBe('5.6-11.9 mg once daily')
+  })
+  test('a plan for older children gives an infant no dose, and the other way round', () => {
+    expect(dose(vcr, infant).none).toMatch(/12 months or older/)
+    expect(dose(vcr, five, true).none).toMatch(/under 12 months/)
+  })
+  test('a drug that is not available has no dose', () => { expect(dose({ ...vcr, omit: 'Nelarabine is not available' }, five).none).toMatch(/^Not given/) })
+})
+
+describe('days, text and tree', () => {
+  test('ranges and single days', () => {
+    expect(parseDays('1-3, 8')).toEqual([1, 2, 3, 8])
+    expect(parseDays('twice weekly (except Days 8 and 29) until CSF negative x 3')).toEqual([])
+  })
+  test('the calendar runs to the end of the course and leaves out what is not given', () => {
+    const c = calendarOf({ length: '28 days', rows: [{ drug: 'vincristine', days: '1, 8', dayList: [1, 8] }, { drug: 'nelarabine', days: '1-5', dayList: [1, 2, 3, 4, 5], omit: 'Nelarabine is not available' }] })
+    expect(c.days).toHaveLength(28)
+    expect(c.lines.map((l) => l.row.drug)).toEqual(['vincristine'])
+  })
+  test('the calendar keeps words for what has no fixed day', () => {
+    const c = calendarOf({ rows: [{ drug: 'vincristine', days: '1, 8', dayList: [1, 8] }, { drug: 'it-cytarabine-low', days: 'twice weekly' }] })
+    expect(c.days).toHaveLength(8)
+    expect(c.lines[1].words).toBe('twice weekly')
+  })
+  test("ARIA's text marks", () => { expect(pieces('5 g/m^2^ **now**').map((p) => p.tag)).toEqual([undefined, 'sup', undefined, 'strong']) })
+  test('every plan of the tree gets a box, and an unused column takes no room', () => {
+    const t = layoutTree([{ a: 'x', plan: 1 }, { a: 'y', plan: 2 }], [{ field: 'a', label: 'A' }, { field: 'b', label: 'B' }], { root: 'R' })
+    expect(t.plans).toHaveLength(2)
+    expect(t.heads.map((h) => h.text)).toEqual(['A', 'Treatment Plan'])
+  })
+})

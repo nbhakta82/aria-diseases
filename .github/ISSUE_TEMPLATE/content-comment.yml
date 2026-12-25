@@ -1,0 +1,47 @@
+name: Comment on the content
+description: Something clinical that is wrong, missing or unclear
+title: "[content] "
+labels: [comment]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Never include patient information.
+  - type: input
+    id: plan
+    attributes:
+      label: Plan or page
+      description: The plan ID from the top of the plan, for example ALL-C-COG-B1, or the name of the page
+    validations:
+      required: true
+  - type: input
+    id: course
+    attributes:
+      label: Course and drug
+      placeholder: Consolidation, pegaspargase
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Page of the guideline, or another source
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What it should say
+  - type: input
+    id: role
+    attributes:
+      label: Your role as reviewer
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This contains no patient information
+          required: true

@@ -1,0 +1,5 @@
+[
+  {"name": "check-out", "color": "1d76db", "description": "Somebody is working on this area"},
+  {"name": "comment", "color": "0e8a16", "description": "Something that is wrong, missing or unclear"},
+  {"name": "needs-expert", "color": "d93f0b", "description": "Waiting for an expert"}
+]

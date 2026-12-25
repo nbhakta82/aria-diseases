@@ -1,0 +1,50 @@
+{
+  "comment": "The part of RULES.md that a computer can check. 'owners' may override. 'fixed' files change only with an override of the rule beside them.",
+  "owners": [
+    "nbhakta82"
+  ],
+  "fixed": [
+    {
+      "rule": "R9",
+      "files": [
+        "RULES.md",
+        ".github/rules.json",
+        ".github/CODEOWNERS",
+        ".github/workflows/**",
+        "tools/rules.py",
+        "tools/guard.py",
+        "tools/instructions.py",
+        "tools/checks.py",
+        "tools/work.py"
+      ]
+    },
+    {
+      "rule": "R4",
+      "files": [
+        ".github/aria-look.json",
+        "src/disease/styles/**",
+        "public/fonts/**",
+        "public/aria-logo.png"
+      ]
+    },
+    {
+      "rule": "R5",
+      "files": [
+        "tests/rules.test.js"
+      ]
+    }
+  ],
+  "content": [
+    "content/**",
+    "sources/**",
+    "corrections/**"
+  ],
+  "identifiers": [
+    "content/**/ids.json",
+    "src/host/review-form.json"
+  ],
+  "tests": [
+    "tests/**",
+    "tests_tools/**"
+  ]
+}

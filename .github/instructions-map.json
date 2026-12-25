@@ -1,0 +1,65 @@
+{
+  "comment": "Which documents to review when something changes.",
+  "rules": [
+    {
+      "changed": [
+        "tools/**",
+        ".github/**"
+      ],
+      "review": [
+        "docs/WORKING-TOGETHER.md",
+        "AGENTS.md",
+        "docs/VERSION-CONTROL.md"
+      ]
+    },
+    {
+      "changed": [
+        "pipeline/**",
+        "sources/**",
+        "corrections/**"
+      ],
+      "review": [
+        "docs/ADD-A-DISEASE.md",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "changed": [
+        "content/**"
+      ],
+      "review": [
+        "README.md",
+        "docs/INTEGRATION.md",
+        "docs/HANDOFF.md"
+      ]
+    },
+    {
+      "changed": [
+        "src/disease/**"
+      ],
+      "review": [
+        "docs/INTEGRATION.md",
+        "SECURITY.md",
+        "docs/SPECIFICATION.md",
+        "docs/ARCHITECTURE.md",
+        "docs/ACCESSIBILITY.md"
+      ]
+    },
+    {
+      "changed": [
+        "src/host/**"
+      ],
+      "review": [
+        "README.md"
+      ]
+    },
+    {
+      "changed": [
+        "schemas/**"
+      ],
+      "review": [
+        "docs/SPECIFICATION.md"
+      ]
+    }
+  ]
+}

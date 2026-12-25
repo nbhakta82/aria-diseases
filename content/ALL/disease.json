@@ -1,0 +1,93 @@
+{
+  "code": "ALL",
+  "slug": "acute-lymphoblastic-leukemia",
+  "name": "Acute Lymphoblastic Leukemia",
+  "head": { "diseaseCode": "ALL", "cancerTypeCode": "ALL", "cancerTypeName": "Acute Lymphoblastic Leukemia", "cancerClassCode": "LEU", "cancerclassName": "Leukemia" },
+  "guideline": { "name": "ARIA Guide ALL AMG", "version": "1.4", "date": "June 2026, file of 16 December 2026", "pages": 600 },
+  "reviewed": false,
+  "strata": ["A", "B", "C", "D", "E"],
+  "strataDefinition": {"title": "Stratum-Resource Definition", "guidelinePage": 98, "head": ["Stratum", "Ultrasound*", "Broad-spectrum antibiotics", "Platelets*", "CT*", "Broad-spectrum antifungals", "Advanced (intensive) supportive care", "Stem cell transplantation"], "rows": [["A", "-", "-", "-", "-", "-", "-", "-"], ["B", "Yes", "Yes", "-", "-", "-", "-", "-"], ["C", "Yes", "Yes", "Yes", "-", "-", "-", "-"], ["D", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "-"], ["E", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"]], "notes": ["A treatment site must have all resources of a stratum to qualify for it, even if it has some that belong to a higher one.", "*Consistently available within 24 hours (ideally as soon as possible) from recognized need.", "Blinatumomab does not decide the stratum. Plans with and without it are offered separately in strata C to E."]},
+  "subtypes": [
+    { "code": "COG", "name": "COG", "strata": ["A", "B", "C", "D", "E"] },
+    { "code": "BFM", "name": "BFM", "strata": ["C", "D", "E"] }
+  ],
+  "backboneNote": "COG and BFM define their risk groups differently. Assign the risk again for the backbone you choose.",
+  "filters": [
+    { "field": "ageGroup", "label": "Age group", "options": [ { "value": "Child", "label": "12 months or older" }, { "value": "Infant", "label": "Under 12 months" } ] }
+  ],
+  "tree": {
+    "root": "Diagnosis of ALL",
+    "notes": [ { "field": "ageGroup", "value": "Infant", "text": "No survival group is given for infants: the guideline says its groups do not reflect them. Read guideline section 11.2.4 before you choose." } ],
+    "columns": [
+      { "field": "downSyndrome", "label": "Down syndrome" },
+      { "field": "subtype", "label": "Subtype", "words": { "B-cell": "B-cell", "T-cell": "T-cell", "Ph positive B-cell": "Ph positive" } },
+      { "field": "blinatumomab", "label": "Blinatumomab" },
+      { "field": "nelarabine", "label": "Nelarabine" },
+      { "field": "riskGroup", "label": "Risk group" },
+      { "field": "ageAtDiagnosis", "label": "Age at diagnosis" }
+    ]
+  },
+  "counts": { "text": "ANC ≥750/µL and plt ≥75k/µL.", "guidelinePage": 134 },
+  "cards": {
+    "endOfInduction": "End of induction: bone marrow evaluation (COG day 29, BFM day 33), then the final risk group. Stay on this plan only if the risk group is still the same.",
+    "endOfInductionDetail": [
+      "Bone marrow aspirate at the end of induction: day 29 on the COG backbone, day 33 on the BFM backbone. BFM also has a bone marrow aspirate on day 15, which can be omitted if the patient is already high risk (guideline Table 10, page 88).",
+      "Go on to consolidation only with a definitive bone marrow result. If the marrow cannot be judged, repeat it one week later (page 88).",
+      "Assign the risk group again with all results, and change to the matching plan if it is different (guideline section 9, pages 89 to 97).",
+      "At the end of consolidation, a bone marrow evaluation is needed only if the one at the end of induction was positive (Table 10, page 88)."
+    ],
+    "eligibilityDetail": [
+      "Assess the nutritional status of every patient at presentation (guideline section 13.1, pages 247 and 248).",
+      "Severe malnutrition (z-score ≤-3): 2/3 of the dose of vincristine and daunorubicin or doxorubicin in induction. Asparaginase, steroids, tyrosine kinase inhibitors and intrathecal chemotherapy: 100%. The doses calculated on the course pages do not include this.",
+      "After induction the guideline gives no fixed rule for malnutrition: decide by tolerance, nutritional and clinical status."
+    ],
+    "groups": [
+      { "code": "E1P", "ageGroup": "Infant", "strata": ["A", "B"], "guidelinePage": 124,
+        "description": "**Infants in this stratum: unless KMT2A-g is identified, the guideline recommends palliative treatment.** KMT2A-g (germline) means that there is NO KMT2A rearrangement; these infants do better. This plan is for curative intent: KMT2A-g is identified and/or the family and provider choose it.",
+        "detail": [
+          "Palliative treatment: supportive care and possible low-intensity chemotherapy per local discretion (guideline Table 31, pages 124 and 125).",
+          "Palliative regimen to consider, adjusted to response and preferences. Induction: prednisolone 1 mg/kg PO twice daily x 28 days; vincristine 0.05 mg/kg IV weekly x 4 doses; IT methotrexate 6 mg on day 1, if CNS positive consider weekly x 4 total doses.",
+          "After induction: mercaptopurine 1.7 mg/kg PO daily; methotrexate 0.67 mg/kg PO weekly; vincristine 0.05 mg/kg IV every 2 weeks.",
+          "Minimize IV infusions, admissions and long-distance travel, and prioritize oral chemotherapy. Consult the palliative care service if available. Prioritize comfort and pain management. Counsel and support the family.",
+          "Curative intent: follow this plan with early and ongoing response assessment, and adjust treatment or goals to it."
+        ] },
+      { "code": "E1C", "ageGroup": "Infant", "strata": ["C"], "guidelinePage": 125,
+        "description": "**If high risk features are present, consider palliative care.**",
+        "detail": ["Palliative care: see the guideline for infants in strata A and B (Table 31, pages 124 and 125)."] }
+    ],
+    "radiotherapy": "Cranial radiotherapy for the patients named under View details. See the Radiotherapy page for planning.",
+    "endOfTherapy": "End of therapy evaluation and follow-up.",
+    "followUp": {
+      "title": "Recommended minimal follow-up evaluations",
+      "rows": [
+        ["Recommended studies", "End of treatment", "Year 1", "Year 2", "Year 3", "Year 4 and 5"],
+        ["Full blood count (FBC/CBC); more often if abnormal or if relapse is suspected", "X", "Monthly until count recovery, then every 3 months", "Every 3 months", "Every 6 months", "Yearly"],
+        ["Chemistry panel: sodium, potassium, chloride, albumin, BUN, creatinine, ALT, AST, total bilirubin, calcium, phosphorus, glucose", "X", "-", "-", "-", "-"],
+        ["Liver panel, if separate: AST, ALT, total bilirubin", "X", "-", "-", "-", "-"],
+        ["Echocardiogram and EKG: mandatory after BFM high risk therapy, optional after other anthracyclines", "X", "-", "-", "-", "-"],
+        ["Bone marrow aspirate or biopsy", "Only if relapse is suspected", "-", "-", "-", "-"]
+      ]
+    }
+  },
+  "ageDoses": {
+    "guidelinePage": 109,
+    "it-methotrexate": { "name": "IT Methotrexate", "rows": [ { "below": 1, "dose": "6 mg" }, { "below": 2, "dose": "8 mg" }, { "below": 3, "dose": "10 mg" }, { "below": 9, "dose": "12 mg" }, { "below": null, "dose": "15 mg" } ] },
+    "it-cytarabine-high": { "name": "IT Cytarabine (induction, day 0 or 1)", "rows": [ { "below": 1, "dose": "20 mg" }, { "below": 2, "dose": "30 mg" }, { "below": 3, "dose": "50 mg" }, { "below": null, "dose": "70 mg" } ] },
+    "it-cytarabine-low": { "name": "IT Cytarabine (lower dose; COG, CNS 3 without cranial radiotherapy)", "rows": [ { "below": 1, "dose": "12 mg" }, { "below": 2, "dose": "20 mg" }, { "below": 3, "dose": "30 mg" }, { "below": null, "dose": "40 mg" } ] },
+    "it-triple": { "guidelinePage": 110, "name": "IT Triple: methotrexate, hydrocortisone, cytarabine (COG, CNS 3 without cranial radiotherapy)", "rows": [ { "below": 1, "dose": "6 mg, 12 mg, 18 mg" }, { "below": 2, "dose": "8 mg, 16 mg, 24 mg" }, { "below": 3, "dose": "10 mg, 20 mg, 30 mg" }, { "below": null, "dose": "12 mg, 24 mg, 36 mg" } ] }
+  },
+  "infantAsparaginase": { "guidelinePage": 127, "rows": [ { "belowDays": 7, "factor": 0.5 }, { "belowMonths": 6, "factor": 0.7 }, { "belowMonths": 12, "factor": 0.8 } ] },
+  "infantRule": { "guidelinePage": 127, "text": "Under 12 months: doses per kilogram (30-Rule). Blinatumomab and imatinib: 100% of the dose by body surface area. Pegaspargase and calaspargase: by body surface area, reduced by age. L-asparaginase has another reduction: 33% under 2 months, 25% from 2 to under 3 months, none after that. From 12 months: all doses by body surface area, starting with the next course." },
+  "related": {
+    "tool": { "code": "ALLCNS", "label": "CNS status calculator" },
+    "drugs": {
+      "methotrexate-iv": [ { "label": "Methotrexate-related nephrotoxicity", "kind": "care", "item": "Methotrexate-related nephrotoxicity" }, { "label": "Mucositis", "kind": "care", "item": "Mucositis" } ],
+      "methotrexate-escalating": [ { "label": "Mucositis", "kind": "care", "item": "Mucositis" }, { "label": "Capizzi methotrexate worksheet", "kind": "library", "item": "PDF_CAPMETH" }, { "label": "Escalating methotrexate worksheet", "kind": "library", "item": "PDF_ESCMETH" } ],
+      "pegaspargase": [ { "label": "Pancreatitis", "kind": "care", "item": "Pancreatitis" } ],
+      "thioguanine": [ { "label": "Veno-occlusive disease", "kind": "care", "item": "Veno-Occlusive Disease" } ],
+      "mercaptopurine": [ { "label": "Maintenance antimetabolites worksheet", "kind": "library", "item": "PDF_MAINANTI", "phase": "Maintenance" } ]
+    },
+    "phases": { "Induction": [ { "label": "Tumor lysis syndrome", "kind": "care", "item": "Tumor lysis syndrome" } ] },
+    "always": [ { "label": "Fever and neutropenia", "kind": "care", "item": "Fever and neutropenia" }, { "label": "Pneumocystis pneumonia prevention", "kind": "care", "item": "Pneumocystis Pneumonia (PJP or PCP)" } ]
+  }
+}

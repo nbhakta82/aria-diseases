@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rows of the treatment documents",
+  "description": "The rows that the module reads in <CODE>_CHEMOTHERAPY_CYCLES, <CODE>_TREATMENT_BUNDLE_CARDS and <CODE>_TREATMENT_STRATUM. The frame around them is ARIA's. Fields that ARIA 6.3.0 does not know are ignored by it.",
+  "$defs": {
+    "amount": {
+      "type": "object",
+      "required": [
+        "amount",
+        "unit",
+        "per"
+      ],
+      "additionalProperties": false,
+      "description": "A dose as numbers, for the calculator",
+      "properties": {
+        "amount": {
+          "description": "A number, or [lowest, highest]",
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit"
+        },
+        "per": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "m2, kg, or null for a fixed dose"
+        },
+        "each": {
+          "type": "boolean",
+          "description": "true: the guideline writes \"/dose\""
+        }
+      }
+    },
+    "chemoCycle": {
+      "type": "object",
+      "required": [
+        "sNo",
+        "cycle",
+        "cycleName",
+        "drugCode",
+        "drugName",
+        "drugdose",
+        "route",
+        "days",
+        "drug",
+        "guidelineText"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sNo": {
+          "type": "string",
+          "description": "Order in the course",
+          "pattern": "^[0-9]+$"
+        },
+        "cycle": {
+          "type": "string",
+          "description": "Course ID. Permanent",
+          "pattern": "^CC-[A-Z0-9]+-[0-9]+(-LT10|-GE10)?[a-z]?(-INF)?$"
+        },
+        "cycleName": {
+          "type": "string",
+          "description": "Name of the course"
+        },
+        "drugCode": {
+          "type": "string",
+          "description": "Code in ARIA's drug files. Empty for care that is not a drug"
+        },
+        "drugName": {
+          "type": "string",
+          "description": "Name with tall-man letters"
+        },
+        "drugdose": {
+          "type": "string",
+          "description": "Dose as ARIA prints it; ^2^ is superscript"
+        },
+        "route": {
+          "type": "string",
+          "description": "PO, IV, IT and so on"
+        },
+        "days": {
+          "type": "string",
+          "description": "Days as ARIA prints them"
+        },
+        "cycleLength": {
+          "type": "string",
+          "description": "First row of a course only"
+        },
+        "specialFormatFlag": {
+          "type": "string",
+          "description": "ARIA's flag for the look of the row"
+        },
+        "criteriatoStart": {
+          "type": "string",
+          "description": "First row only, for ARIA's own page. The module uses planCourses"
+        },
+        "additionalComment": {
+          "type": "string",
+          "description": "Conditions and notes, for ARIA's own page"
+        },
+        "drug": {
+          "type": "string",
+          "description": "Drug, one spelling"
+        },
+        "dose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/amount"
+            },
+            {
+              "type": "object",
+              "description": "Escalating methotrexate in IM #2: a share of the dose reached in IM #1",
+              "required": [
+                "fromIM1"
+              ],
+              "properties": {
+                "fromIM1": {}
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "infantDose": {
+          "description": "Under 12 months: a dose, or the name of a table in disease.json",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/amount"
+            },
+            {
+              "type": "object",
+              "required": [
+                "table"
+              ],
+              "properties": {
+                "table": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "frequency": {
+          "type": "string",
+          "description": "once daily, twice daily, once a week and so on"
+        },
+        "dayList": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The days as numbers, for the calendar"
+        },
+        "guidelineText": {
+          "type": "string",
+          "description": "The line of the guideline this row was read from, word for word"
+        },
+        "max": {
+          "type": "object",
+          "required": [
+            "amount",
+            "unit",
+            "perDay"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string"
+            },
+            "perDay": {
+              "type": "boolean",
+              "description": "true: for the day. false: for one dose"
+            }
+          }
+        },
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Only if. All must hold"
+        },
+        "omitIf": {
+          "type": "string",
+          "description": "Not given if"
+        },
+        "omit": {
+          "type": "string",
+          "description": "Not given in this plan, with the reason"
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Other words of the line that a clinician needs"
+        },
+        "limit": {
+          "type": "string",
+          "description": "Only during some of the cycles"
+        },
+        "step": {
+          "type": "object",
+          "description": "Increase from dose to dose (escalating methotrexate)",
+          "required": [
+            "amount",
+            "unit",
+            "per"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "per": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "divideAbove": {
+          "type": "integer",
+          "description": "Above this many mg in a day, give it in two parts"
+        },
+        "wholePhase": {
+          "type": "boolean",
+          "description": "Given through the whole course"
+        },
+        "total": {
+          "type": "string",
+          "description": "Number of doses in all"
+        },
+        "start": {
+          "type": "object",
+          "description": "Starting dose. 'dose' is then the goal, reached only if tolerated. With 'if' only for some patients",
+          "required": [
+            "amount",
+            "unit",
+            "per"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "per": {
+              "type": "string"
+            },
+            "infant": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              ],
+              "description": "mg/kg under 12 months"
+            },
+            "if": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": [
+        "SNO",
+        "bundle",
+        "card",
+        "cardType",
+        "cardDescription",
+        "chemoCycles",
+        "guidelinePage",
+        "guidelineSection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "SNO": {
+          "type": "string",
+          "description": "Order in the plan"
+        },
+        "bundle": {
+          "type": "string",
+          "description": "Plan ID. Permanent",
+          "pattern": "^[A-Z]+-[A-Z]-[A-Z]+-[A-Z0-9]+$"
+        },
+        "card": {
+          "type": "string",
+          "description": "Card code"
+        },
+        "cardType": {
+          "type": "string",
+          "description": "Evaluation, Principal Chemotherapy, Radiotherapy and so on"
+        },
+        "cardDescription": {
+          "type": "string",
+          "description": "Text of the card"
+        },
+        "viewDetails": {
+          "type": "string",
+          "description": "Y: the card has details"
+        },
+        "chemoCycles": {
+          "type": "string",
+          "description": "Course IDs, as a list written in a string: ARIA's own format",
+          "pattern": "^\\[.*\\]$"
+        },
+        "guidelinePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "PDF page"
+        },
+        "guidelineSection": {
+          "type": "string",
+          "description": "Section of the guideline"
+        },
+        "transferTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Plans this card opens instead"
+        }
+      }
+    },
+    "stratumRow": {
+      "type": "object",
+      "required": [
+        "sNo",
+        "stratum",
+        "TCS",
+        "riskClassification",
+        "age",
+        "histology",
+        "bundle",
+        "pointer"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      },
+      "properties": {
+        "sNo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stratum": {
+          "type": "string",
+          "description": "Stratum A to E",
+          "pattern": "^Stratum [A-E]$"
+        },
+        "TCS": {
+          "type": "string",
+          "description": "Survival group"
+        },
+        "riskClassification": {
+          "type": "string",
+          "description": "As ARIA prints it"
+        },
+        "age": {
+          "type": "string",
+          "description": "As ARIA prints it"
+        },
+        "histology": {
+          "type": "string",
+          "description": "As ARIA prints it"
+        },
+        "bioMarkerClinical": {
+          "type": "string",
+          "description": "As ARIA prints it"
+        },
+        "bundle": {
+          "type": "string",
+          "description": "Plan ID"
+        },
+        "pointer": {
+          "type": "boolean",
+          "description": "true: a second way in the tree to a plan listed elsewhere"
+        },
+        "regimen": {
+          "type": "string",
+          "description": "The team's name of the regimen"
+        },
+        "ageGroup": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "downSyndrome": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "subtype": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "blinatumomab": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "riskGroup": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "ageAtDiagnosis": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "nelarabine": {
+          "type": "string",
+          "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        }
+      }
+    }
+  }
+}
