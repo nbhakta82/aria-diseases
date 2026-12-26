@@ -52,7 +52,7 @@ npm run check        # documents, tests, site build, module build
 | Surgery, Radiotherapy | `disease-surgery`, `disease-radiotherapy` | Reads the guideline's advice |
 | Treatment | `disease-treatment` | Chooses age group, stratum and backbone, then a plan in the decision tree or the table. Sees each course with days, calendar, conditions and calculated doses |
 
-For ALL: 160 plans, 353 courses.
+For ALL: 160 plans, 355 courses. Six of the plans are marked "not to be used" and are not in the tree (question 29).
 
 ## 3. How it works
 
@@ -111,11 +111,13 @@ These are decisions, not programming. All but one are open.
 
 | Gate | Owner |
 |---|---|
-| Answers to the 29 questions, and clinical sign-off (`"reviewed": false` in `disease.json`) | ALL experts, director |
+| Clinical sign-off (`"reviewed": false` in `disease.json`), and question 30 of the 30 questions | ALL experts, director |
 | Doses of the answer key signed | Pharmacist |
 | The [differences from ARIA](DIFFERENCES.md) | Decided, 24 December 2026 |
-| All 29 questions are answered before the pages go live (decided by the director, 24 December 2026) | Director |
-| Resources of the guideline that ARIA's list does not have (question 16) | ARIA team |
+| All questions are answered before the pages go live (decided by the director, 24 December 2026) | Director |
+| Three resources of the guideline that ARIA's list does not have: broad-spectrum antibiotics, broad-spectrum antifungals, intensive supportive care. New entries (question 16) | ARIA team |
+| Drug files: leukemia lines by body surface area below 0.6 m² (question 15); intrathecal age bands, 8 mg from 12 months (question 12); an entry for the extra intrathecal doses in Down syndrome (question 6); `IMP25` is 0.8 mg/kg (question 11) | ARIA team |
+| Guideline 1.4 corrected where the expert's answers differ from it (questions 2, 10, 11, 19, 20, 21, 22, 25, 27, 28, 29; `sources/ALL/decisions.json`) | Guideline authors |
 | Whether medical device or decision support rules apply to the dose calculator | Regulatory affairs |
 | License for this repository. There is none, so nobody outside the project may reuse the code | Director, St. Jude legal |
 

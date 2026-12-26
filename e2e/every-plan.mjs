@@ -31,6 +31,7 @@ for (const code of readdirSync('content')) {
     const text = await visit(plan.id, 'Treatment Summary')
     if (await page.locator('a.course').count() !== plan.courses.length) wrong.push(`${plan.id}: ${plan.courses.length} courses, but not that many buttons`)
     if (!text.includes(`Treatment Summary: ${plan.id}`)) wrong.push(`${plan.id}: another plan is shown`)
+    if (text.includes('Not to be used.') !== Boolean(plan.retired)) wrong.push(`${plan.id}: the warning "Not to be used" is ${plan.retired ? 'missing' : 'there by mistake'}`)
     for (const [n, id] of plan.courses.entries()) {
       const course = data.courses.get(id)
       await visit(`${plan.id}/${n + 1}`, `Treatment Order: ${course.name}`)
@@ -40,7 +41,7 @@ for (const code of readdirSync('content')) {
       courses++; rows += seen.length
       if (seen.length !== course.rows.length) { wrong.push(`${plan.id}/${n + 1}: ${course.rows.length} drugs, ${seen.length} on the page`); continue }
       course.rows.forEach((r, i) => {
-        const dose = doseFor(r, { infant: Boolean(course.infant), patient: readPatient(child).patient, disease })
+        const dose = plan.retired && !r.omit && r.drug !== 'crt' ? { none: 'This plan is not to be used' } : doseFor(r, { infant: Boolean(course.infant), patient: readPatient(child).patient, disease })
         const conditions = [...(r.when || []), r.omitIf, r.limit !== 'only' && r.limit].filter(Boolean).map((w) => w.replace(/(,? administer)?:$/, ''))
         for (const [part, where] of [[r.drugName, 0], [dose.text || dose.none, 1], [r.drugdose, 2], [r.route, 3], [r.days, 4], [r.total, 4], [dose.start?.text, 1], ...(r.instructions || []).map((w) => [w, 2]), ...conditions.map((w) => [w, 0])]) {
           if (part && !flat(seen[i][where]).includes(flat(part))) wrong.push(`${plan.id}/${n + 1} ${r.drugName}: "${part}" is not on the page, but "${seen[i][where]}"`)

@@ -1,192 +1,98 @@
 {
- "comment": "Open points between the guideline and the team's workbook. The pages show the guideline's version with a note. 'question' is the number in the review form. Settled points leave this file.",
- "decided": "Nickhill Bhakta, 24 December 2026: show the guideline's version, marked under review.",
+ "comment": "Notes that the pages show on a plan or course. Without a heading: an open point, shown as 'Under review' with its question. With a heading: what was decided, or a warning, that stays. 'question' is the number in the review form. An answered point leaves this file unless the reader still needs to know.",
+ "decided": "Nickhill Bhakta, 24 December 2026: show the guideline's version, marked under review. 25 December 2026: apply the content expert's 29 answers.",
  "points": [
-  {
-   "id": "counts",
-   "question": 1,
-   "match": {
-    "afterInduction": true
-   },
-   "note": "Counts to start this course. Shown: the guideline (ANC ≥750/µL, platelets ≥75k/µL). The team's course list says ANC ≥1,000/µL and platelets ≥100,000/µL."
-  },
   {
    "id": "nelarabine",
    "question": 2,
-   "match": {
-    "omitNelarabine": true
-   },
-   "note": "Nelarabine is not available for this plan. The guideline says to leave it out and give the other drugs 7 days earlier; the days below are those WITH nelarabine and are not adjusted. The team's course list uses the stratum C course instead."
+   "heading": "Nelarabine not available",
+   "kind": "warning",
+   "match": {"omitNelarabine": true},
+   "note": "Nelarabine is crossed out. The days shown are those of the course WITH nelarabine and are not adjusted: do not order by them. The treating doctor sets the new days (the guideline says to give the other drugs 7 days earlier)."
   },
   {
-   "id": "doxorubicin",
-   "question": 3,
-   "match": {
-    "stratum": [
-     "D",
-     "E"
-    ],
-    "risk": "High Fav",
-    "label": "^DI – Part 1",
-    "drug": "doxorubicin"
-   },
-   "note": "Doxorubicin for favorable high risk. Shown: given, as in the guideline tables for strata D and E. The team's course list leaves it out."
+   "id": "radiotherapy-repeat",
+   "question": 30,
+   "match": {"repeatedRadiotherapy": true},
+   "note": "Cranial radiotherapy is listed again here, with the words 'cycle 1'. The guideline puts it in the first interim maintenance (page 106). Do not read this as a second course."
+  },
+  {
+   "id": "radiotherapy-two-parts",
+   "heading": "One course of radiotherapy",
+   "match": {"twoParts": true},
+   "note": "The cranial radiotherapy is listed on both parts of this phase. It is one course, given once, at the time written."
   },
   {
    "id": "counts-protocol-3",
    "question": 19,
-   "match": {
-    "before": "Protocol III"
-   },
-   "note": "Counts after Protocol III. Shown: the general rule of the guideline (ANC ≥750/µL, platelets ≥75k/µL). Its table for this treatment says ANC ≥500/µL and platelets ≥50k/µL, at least 1 week after the cycle."
+   "heading": "Expert decision",
+   "match": {"noteText": "At least 1 week after completion of cycle"},
+   "note": "Counts after Protocol III: ANC ≥750/µL and platelets ≥75k/µL. Guideline 1.4 prints ≥500/µL and ≥50k/µL in this table. Its 'at least 1 week after completion of cycle' is kept."
   },
   {
    "id": "maintenance-start",
    "question": 20,
-   "match": {
-    "noStart": true
-   },
-   "note": "Start of maintenance. The guideline counts it from IM #2, which favorable high risk does not get."
-  },
-  {
-   "id": "part-two-start",
-   "question": 21,
-   "match": {
-    "partStart": true
-   },
-   "note": "Start of the second part. Shown: day 29, when its first drugs are given. The guideline also prints 'Day 43' for the blood counts."
-  },
-  {
-   "id": "down-day-29",
-   "question": 25,
-   "match": {
-    "stratum": [
-     "E"
-    ],
-    "risk": "Standard",
-    "down": true,
-    "label": "^Maintenance",
-    "backbone": "COG"
-   },
-   "note": "Intrathecal methotrexate on day 29. Shown: as printed (first 4 cycles without radiotherapy). No other standard risk plan has it, so it may be a slip."
-  },
-  {
-   "id": "infant-no-dose",
-   "question": 26,
-   "match": {
-    "age": "Infant",
-    "anyDrug": [
-     "calcium-folinate"
-    ]
-   },
-   "note": "The guideline prints no infant dose for calcium folinate. No dose is calculated here for age under 12 months."
-  },
-  {
-   "id": "infant-dexamethasone",
-   "question": 28,
-   "match": {
-    "age": "Infant",
-    "anyDrug": [
-     "dexamethasone-premedication"
-    ]
-   },
-   "note": "The guideline prints no infant dose for dexamethasone before blinatumomab. No dose is calculated here for age under 12 months."
+   "heading": "Expert decision",
+   "match": {"decidedStart": true},
+   "note": "Maintenance starts on day 64 of delayed intensification. Guideline 1.4 gives no start day for favorable high risk, which has no second interim maintenance."
   },
   {
    "id": "it-after-rt",
    "question": 22,
-   "match": {
-    "label": "^Maintenance",
-    "backbone": "BFM",
-    "subtype": "B-cell",
-    "risk": "High",
-    "down": false,
-    "stratum": [
-     "D",
-     "E"
-    ]
-   },
-   "note": "Intrathecal methotrexate in maintenance. Shown: for all, as in the treatment table. Table 40 of the guideline (page 274) gives none to children with CNS 3 who had cranial radiotherapy."
-  },
-  {
-   "id": "thioguanine",
-   "question": 23,
-   "match": {
-    "label": "Part 2$",
-    "drug": "thioguanine",
-    "backbone": "COG",
-    "subtype": "T-cell",
-    "earlierRadiotherapy": true
-   },
-   "note": "Thioguanine after cranial radiotherapy. Shown: left out only for CNS 3. The guideline does not say clearly whether children with CNS 1 or 2 who had radiotherapy earlier get it."
+   "heading": "Expert decision",
+   "match": {"label": "^Maintenance", "backbone": "BFM", "subtype": "B-cell", "risk": "High", "down": false, "stratum": ["D", "E"]},
+   "note": "Intrathecal methotrexate in maintenance is given to all these patients, as in the treatment table. Table 40 of guideline 1.4 (page 274) gives none to children with CNS 3 who had cranial radiotherapy."
   },
   {
    "id": "infant-cytarabine",
    "question": 10,
-   "match": {
-    "age": "Infant",
-    "anyDrug": [
-     "cytarabine"
-    ]
-   },
-   "note": "The guideline prints no infant dose for cytarabine here. No dose is calculated for age under 12 months. The team's course list says 2.5 mg/kg."
-  }
- ],
- "planPoints": [
-  {
-   "id": "radiotherapy",
-   "question": 4,
-   "plans": [
-    "ALL-C-COG-B1",
-    "ALL-C-COG-B2",
-    "ALL-C-COG-B3",
-    "ALL-C-COG-B4",
-    "ALL-C-COG-B5",
-    "ALL-D-COG-B1",
-    "ALL-D-COG-B3",
-    "ALL-D-COG-B4",
-    "ALL-E-COG-B1",
-    "ALL-E-COG-B3",
-    "ALL-E-COG-B4"
-   ],
-   "note": "Cranial radiotherapy. Shown: the guideline (none, or only for CNS 3 disease in maintenance). The team's cards give it to all children of 2 years or older during consolidation."
+   "heading": "Expert decision",
+   "match": {"age": "Infant", "anyDrug": ["cytarabine"]},
+   "note": "Cytarabine under 12 months: 2.5 mg/kg. Guideline 1.4 prints no infant dose in this table."
   },
   {
-   "id": "radiotherapy-down",
-   "question": 5,
-   "plans": [
-    "ALL-C-COG-D4",
-    "ALL-C-COG-D7",
-    "ALL-D-COG-D3",
-    "ALL-D-COG-D4",
-    "ALL-D-COG-D7",
-    "ALL-E-COG-D3",
-    "ALL-E-COG-D4",
-    "ALL-E-COG-D7"
-   ],
-   "note": "Time of cranial radiotherapy for CNS 3 disease. Shown: the guideline (maintenance cycle 1). The team's cards place it in consolidation."
+   "id": "infant-mp",
+   "question": 11,
+   "heading": "Expert decision",
+   "match": {"age": "Infant", "infantAmount": {"drug": "mercaptopurine", "amount": 0.83}},
+   "note": "Mercaptopurine under 12 months: 0.8 mg/kg. Guideline 1.4 prints 0.83 mg/kg in this table."
+  },
+  {
+   "id": "down-day-29",
+   "question": 25,
+   "heading": "Expert decision",
+   "match": {"stratum": ["E"], "risk": "Standard", "down": true, "label": "^Maintenance", "backbone": "COG"},
+   "note": "No intrathecal methotrexate on day 29 for these patients. Guideline 1.4 (page 179) still prints it."
+  },
+  {
+   "id": "infant-no-dose",
+   "question": 26,
+   "heading": "Expert decision",
+   "match": {"age": "Infant", "anyDrug": ["calcium-folinate"]},
+   "note": "Calcium folinate under 12 months: by body surface area, not by weight. Guideline 1.4 prints no infant dose."
+  },
+  {
+   "id": "infant-dexamethasone",
+   "question": 28,
+   "heading": "Expert decision",
+   "match": {"age": "Infant", "anyDrug": ["dexamethasone-premedication"]},
+   "note": "Dexamethasone before blinatumomab under 12 months: 5 mg/m² by body surface area, not by weight. Guideline 1.4 prints no infant dose."
   },
   {
    "id": "radiotherapy-white-cells",
    "question": 27,
-   "plans": [
-    "ALL-E-BFM-T2"
-   ],
-   "note": "Preventive cranial radiotherapy for CNS 1 or 2. Shown: the treatment table (all children of 2 years or older). Page 109 says that BFM patients in stratum E with a white cell count under 100,000/µL at diagnosis get none."
-  },
+   "heading": "Expert decision",
+   "match": {"plan": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"], "drug": "crt"},
+   "note": "Stratum E, CNS 1 or 2: cranial radiotherapy only with a presenting white cell count of 100,000/µL or more (guideline page 109). The treatment table of guideline 1.4 prints no limit."
+  }
+ ],
+ "planPoints": [
   {
-   "id": "infant-t-risk",
-   "question": 29,
-   "plans": [
-    "ALL-C-BFM-IT1",
-    "ALL-C-BFM-IT3",
-    "ALL-D-BFM-IT1",
-    "ALL-D-BFM-IT3",
-    "ALL-E-BFM-IT1",
-    "ALL-E-BFM-IT3"
-   ],
-   "note": "Is there non-high risk T-cell ALL in infants? The guideline prints infant doses for this plan, but its Table 24 (page 97) says that every infant with T-cell ALL is high risk.",
-   "onOrders": true
+   "id": "radiotherapy-white-cells",
+   "question": 27,
+   "heading": "Expert decision",
+   "plans": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"],
+   "note": "Stratum E, CNS 1 or 2: cranial radiotherapy only with a presenting white cell count of 100,000/µL or more (guideline page 109)."
   }
  ]
 }

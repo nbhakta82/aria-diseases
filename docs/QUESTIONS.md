@@ -8,7 +8,7 @@ Written in `pipeline/questions_<CODE>.py`, shown at `#/review`.
 - Numbers are permanent. New questions go to the end; an answered one keeps its number.
 - At most 12 are marked "matters most".
 - Until an answer is there, the page shows one version with "Under review" and a link to the question (`sources/<CODE>/review.json`).
-- After an answer: change the source or the script, rebuild, take the point out of `review.json`, and record who answered and when.
-- A clear answer that is not yet in the pages: mark the question `settled` with the date. The form folds it away, and the answer file that is sent leaves it out.
+- After an answer: change the source or the script, or record in `sources/<CODE>/decisions.json` where the answer departs from the guideline; rebuild; take the point out of `review.json`, or give it a `heading` if the reader still needs to know; record who answered and when.
+- A clear answer: mark the question `settled` with the date. The form folds it away. An answer given earlier and not yet sent is still in the file that is sent.
 - An answer that can be read two ways: ask again in narrower words and mark it `followup`. The form shows the follow-ups first. New words clear the earlier answer in the expert's browser.
 - The form is public. It shows no expert's name or answer.

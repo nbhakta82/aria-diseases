@@ -6,7 +6,9 @@ import { PAGES } from '../index.js'
 import { calendarOf } from '../engine/days.js'
 import { doseFor, readPatient } from '../engine/dose.js'
 import { relatedTo } from '../engine/related.js'
+import PlanNotes from './PlanNotes.vue'
 import RelatedLinks from './RelatedLinks.vue'
+import RetiredPlan from './RetiredPlan.vue'
 import RichText from './RichText.vue'
 const props = defineProps({ plan: { type: Object, required: true }, course: { type: Object, required: true }, position: { type: Number, required: true } })
 const data = inject('disease-data')
@@ -20,6 +22,7 @@ const NEEDS = { height: 'height', weight: 'weight', age: 'age', days: 'the age i
 const began = ref(false)
 const diagnosed = computed(() => (props.position === 1 ? props.plan.branches[0]?.ageAtDiagnosis : ''))
 const misfit = computed(() => {
+  if (props.plan.retired) return 'This plan is not to be used'
   const age = read.value.patient.ageMonths
   if (age === null) return ''
   if (props.course.infant && age >= 12 && !began.value) return 'Not for a course that starts after the first birthday'
@@ -31,6 +34,7 @@ const rows = computed(() => props.course.rows.map((r) => {
   return { ...r, result: dose, when: (r.when || []).map((w) => w.replace(/(,? administer)?:$/, '')) }
 }))
 const reviews = computed(() => [...facts.value.reviewNotes, ...props.plan.reviewNotes.filter((r) => r.onOrders)])
+const underReview = computed(() => reviews.value.some((r) => !r.heading))
 const notes = computed(() => (props.course.notes || []).filter((n, k, all) => all.findIndex((x) => x.text === n.text && x.when.join() === n.when.join()) === k))
 const whole = computed(() => !/Part|III|Cycles/.test(props.course.name))
 const lasts = computed(() => parseInt(props.course.length, 10) || (whole.value && facts.value.phaseDays) || 0)
@@ -50,13 +54,14 @@ const tooOld = computed(() => props.course.infant && read.value.patient.ageMonth
 // On paper the fields are gone: say for which child these doses are
 const measured = computed(() => { const p = read.value.patient; const age = ['years', 'months', 'days'].filter((k) => p[k] !== null).map((k) => `${p[k]} ${k}`).join(' '); return [p.height && `Height ${p.height} cm`, p.weight && `weight ${p.weight} kg`, age && `age ${age}`, p.bsa && `BSA ${p.bsa} m²`].filter(Boolean).join(', ').replace(/(.)$/, '$1.') || 'No measurements entered: no doses calculated.' })
 // Sheets of paper get separated: each one says what it belongs to
-const sheet = computed(() => `${props.plan.id}, ${props.course.name}. ${measured.value} ${data.value.reviewLine}${reviews.value.length ? ' Part of this course is under review: see the first sheet.' : ''}`)
+const sheet = computed(() => `${props.plan.retired ? 'NOT TO BE USED. ' : ''}${props.plan.id}, ${props.course.name}. ${measured.value} ${data.value.reviewLine}${underReview.value ? ' Part of this course is under review: see the first sheet.' : ''}`)
 function clear() { for (const k of Object.keys(input)) input[k] = '' }
 </script>
 <template>
   <div class="s-section-head"><h2>Treatment Order: {{ course.name }} <span class="s-small s-muted">({{ position }} of {{ plan.courses.length }}, {{ plan.id }})</span></h2></div>
+  <RetiredPlan :plan="plan" />
   <dl v-if="facts.criteria || course.length || facts.phaseDays" class="facts"><div v-if="facts.criteria"><dt>Criteria to start:</dt> <dd><RichText :text="facts.criteria" /></dd></div><div v-if="course.length"><dt>Cycle length:</dt> <dd>{{ course.length }}</dd></div><div v-else-if="facts.phaseDays"><dt>{{ course.phase }}{{ course.phase === course.name ? '' : ' in all' }}:</dt> <dd>{{ facts.phaseDays }} days</dd></div></dl>
-  <div v-if="reviews.length" class="s-note warn"><strong>Under review.</strong><template v-if="reviews.length === 1">{{ ' ' + reviews[0].note }} <a v-if="options.review" :href="options.review(reviews[0].question)">Question {{ reviews[0].question }}</a></template><ul v-else class="s-list mt-1"><li v-for="r in reviews" :key="r.id">{{ r.note }} <a v-if="options.review" :href="options.review(r.question)">Question {{ r.question }}</a></li></ul></div>
+  <PlanNotes :notes="reviews" />
   <div v-if="tooOld" class="s-note warn"><p><strong>12 months or older.</strong> The guideline changes to doses by body surface area with the start of the next course: use the plan for 12 months or older from then on. Within a course nothing changes (page 127), also not pegaspargase.</p><label class="form-check"><input v-model="began" type="checkbox" class="form-check-input"> <span class="form-check-label">This course began before the first birthday</span></label></div>
 
   <p class="d-none d-print-block">{{ measured }}</p>
@@ -84,7 +89,7 @@ function clear() { for (const k of Object.keys(input)) input[k] = '' }
   <section v-if="notes.length || course.comments.length" aria-labelledby="notes"><h3 id="notes" class="caps">Additional comments</h3><ul class="s-list"><li v-for="(n, k) in notes" :key="k"><template v-if="n.when.length"><strong>{{ n.when.join(' ') }}</strong>{{ ' ' }}</template><RichText :text="n.text" /></li><li v-for="c in course.comments" :key="c"><RichText :text="c" /></li></ul></section>
 
   <section v-if="weeks.length" class="s-fold mt-4"><h3><button id="cal" type="button" :aria-expanded="showCalendar" aria-controls="cal-body" @click="showCalendar = !showCalendar">Calendar<i class="fas" :class="showCalendar ? 'fa-minus' : 'fa-plus'" aria-hidden="true"></i></button></h3>
-    <div v-show="showCalendar" id="cal-body" class="s-fold-body"><p class="s-small mb-1">Planned days of this course{{ lasts ? '' : ', to its last drug' }}.<template v-if="reviews.length"> <strong>Something about this course is under review: see the top of the page.</strong></template></p>
+    <div v-show="showCalendar" id="cal-body" class="s-fold-body"><p class="s-small mb-1">Planned days of this course{{ lasts ? '' : ', to its last drug' }}.<template v-if="underReview"> <strong>Something about this course is under review: see the top of the page.</strong></template></p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Calendar"><table class="s-table calendar"><thead class="sheet"><tr><th colspan="8">{{ sheet }}</th></tr></thead><template v-for="(days, w) in weeks" :key="w"><tbody><tr class="week"><th scope="col">Day</th><th v-for="d in days" :key="d" scope="col">{{ d }}</th><td v-for="x in 7 - days.length" :key="`x${x}`"></td></tr><tr v-if="!lines(days).length"><td :colspan="8" class="rest">No drugs with a fixed day</td></tr><tr v-for="l in lines(days)" :key="l.row.sNo"><th scope="row">{{ l.row.drugName }}<span v-if="l.row.when || l.row.limit || l.row.omitIf" title="Only under a condition: see the table above">*</span></th><td v-for="d in days" :key="d"><template v-if="l.on.has(d)"><span class="dot" aria-hidden="true">●</span><span class="visually-hidden">planned</span></template></td><td v-for="x in 7 - days.length" :key="`x${x}`"></td></tr></tbody></template></table></div>
     <p v-if="starred" class="s-small mb-1">* Only under a condition, or only in some cycles: see the table above.</p>
     <p v-for="l in unnumbered" :key="l.row.sNo" class="s-small mb-1"><strong>{{ l.row.drugName }}:</strong> {{ l.words }}</p></div>

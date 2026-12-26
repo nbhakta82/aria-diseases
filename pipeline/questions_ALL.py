@@ -205,10 +205,6 @@ def change(id, **new):
     q.update(new)
 
 
-# A first answer was clear: folded away on the form. The pages change later, and the question keeps its number
-for done in ("doxorubicin", "radiotherapy-down", "infant-mp", "infant-rt", "course-names", "infant-palliative",
-             "infant-no-dose", "radiotherapy-white-cells", "infant-dexamethasone", "infant-t-risk"):
-    change(done, settled="25 December 2026")
 
 # A first answer could be read in more than one way: asked again, more narrowly
 change("counts", followup=True,
@@ -268,6 +264,20 @@ for qid, seen in (("down-day29", "has day 29 for high risk B-cell ALL with Down 
                   ("down-day-29", "has no day 29 dose in this maintenance table")):
     change(qid, more=f"{next(q for q in Q if q['id'] == qid)['more']} The team's spreadsheet copy of the regimen tables {seen}.")
 
+# All 29 were answered and applied to the pages on 25 December 2026: folded away on the form, with their numbers
+for q in Q:
+    q["settled"] = "25 December 2026"
+    q.pop("followup", None)
+
+ask("radiotherapy-repeat", "Radiotherapy", "BFM high risk, strata D and E: radiotherapy listed again in the second interim maintenance",
+    "The first and the second interim maintenance are the same course on the pages, so cranial radiotherapy is listed in both, each time 'between Days 8-22 of cycle 1'. The pages add an 'Under review' note on the second.",
+    "Is cranial radiotherapy given only in the first interim maintenance?", "Who gets radiotherapy, and the dose, do not change.",
+    [("Yes, only in the first interim maintenance", "On the second it is crossed out."), ("No", "Please say when and how much is given.", "Say what")],
+    0, "Guideline page 106: cranial radiotherapy is given at the start of maintenance, which for BFM high risk is interim maintenance #1, and the treatment tables say 'cycle 1'.",
+    "A child who is not yet 2 years old then may get it in the first maintenance cycle instead, as the guideline says.",
+    "Plan ALL-D-BFM-B2, a 6-year-old with CNS 3: interim maintenance is course 8 and again course 11.",
+    "ALL-D and E-BFM-B2, B5, T2, I2, I5 and IT2.", sure=False, to=T + "ALL-D-BFM-B2/11", linked=["radiotherapy"])
+
 FORM = {
     "words": [
         {"term": "Guideline", "meaning": "The ARIA guideline for acute lymphoblastic leukemia, version 1.4, file of 16 December 2026. Page numbers are those of the PDF."},
@@ -283,6 +293,7 @@ FORM = {
     "items": Q,
     "information": [
         {"area": "Course list and guideline", "text": "All 160 plans were compared, in both directions. Apart from the points asked here, drugs, doses and days are the same.", "covers": []},
+        {"area": "Guideline corrections that follow from the answers", "text": "Page numbers as above. Nelarabine not available: the text says 7 days earlier, the timing table means 21 (question 2). Infant cytarabine on pages 194 and 195 lacks 2.5 mg/kg (10). Infant mercaptopurine: 0.8 mg/kg everywhere (11). Counts after Protocol III: 750 and 75,000 (19). Maintenance in favorable high risk starts on day 64 (20). Down syndrome T-cell: 'Day 43' for part 2 (21). Table 40, page 274, against the treatment tables (22). Page 179: the day 29 dose goes (25). Calcium folinate and dexamethasone before blinatumomab for infants (26, 28). Page 198: the white cell limit (27). Infant doses of the non-high risk T-cell plans go (29).", "covers": []},
         {"area": "Slips in the guideline itself", "text": "Page 210, BFM high risk T-cell ALL, block HR2: methotrexate 5000 mg/m² is printed without calcium folinate. Page 192 has it. No plan of the pages uses this row, but somebody who reads the PDF could miss the rescue. Please correct this one first.", "covers": []},
         {"area": "Slips in the guideline itself", "text": "Page 235, Philadelphia-positive ALL in stratum A: 'CN3 only' should read 'CNS 3 only'. The same slip is in the comment of course CC-IM1-013 of your list. It matters: pegaspargase on days 2 and 22 is meant for these children only.", "covers": []},
         {"area": "Slips in the guideline itself", "text": "Page 238: 'Maintenance - Day 57 Interim Maintenance #' lacks the number 2.", "covers": []},

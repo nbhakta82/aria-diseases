@@ -2,7 +2,15 @@
 
 ## Not yet released
 
-- Questions form: ten answered questions are folded away (not yet applied to the pages), and eight are asked again more narrowly. Nothing changes on the treatment pages.
+**Recommendations change for patients** (the content expert's answers of 25 December 2026; each place where the pages now differ from guideline 1.4 says so on the page):
+
+- Infants with T-cell ALL: high risk only. Six BFM non-high risk plans are marked "not to be used" and left the tree.
+- BFM stratum E, high risk T-cell ALL, CNS 1 or 2: cranial radiotherapy only with a presenting white cell count of 100,000/µL or more.
+- Standard risk B-cell ALL with Down syndrome, stratum E: no intrathecal methotrexate on day 29 of maintenance.
+- Infants: mercaptopurine 0.8 mg/kg where 0.83 stood; cytarabine 2.5 mg/kg, calcium folinate and dexamethasone before blinatumomab are now calculated.
+- Favorable high risk: maintenance starts on day 64 of delayed intensification.
+- Notes on radiotherapy listed twice (one new question, 30), on nelarabine, on counts after Protocol III and on intrathecal methotrexate after radiotherapy.
+- Questions form: 29 answered, 1 open.
 - Every new disease is compared with ARIA page by page before approval: [docs/COMPARE-WITH-ARIA.md](docs/COMPARE-WITH-ARIA.md). A check asks for the written record. Nothing changes on the pages.
 
 ## 0.1.1, December 2026

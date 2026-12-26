@@ -24,7 +24,7 @@ Why both kinds: a PDF loses table cells and changes letters, and a Word file may
 |---|---|
 | Drug codes, list of hospital resources | ARIA's own files, the same for every disease. New drugs get a code from the ARIA team |
 | Plan and course IDs | Course IDs are given by the pipeline, plan IDs by the agent in ARIA's pattern. If the team already uses IDs, send that list, because an ID never changes |
-| Answers and approval | **People.** One who answers questions, one who approves, a pharmacist for the doses. No file replaces them: ALL had 29 questions |
+| Answers and approval | **People.** One who answers questions, one who approves, a pharmacist for the doses. No file replaces them: ALL had 30 questions |
 
 ### Files that are not needed
 

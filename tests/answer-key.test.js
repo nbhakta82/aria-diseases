@@ -46,8 +46,8 @@ describe('test children', () => {
       }
     }
     expect(wrong).toEqual([])
-    // Where the guideline prints no infant dose, the page says so instead of calculating one
-    expect([...silent].sort()).toEqual(['Calcium folinate', 'Cytarabine', 'dexAMETHasone'].map((d) => `${d}: The guideline prints no dose for age under 12 months here`))
+    // Where the guideline prints no infant dose and no expert has decided one, the page says so instead of calculating. All are decided now
+    expect([...silent].sort()).toEqual([])
   })
   test('imatinib: 340 mg/m² is the dose of a whole day, divided above 600 mg (page 235)', () => {
     const row = [...data.courses.values()].flatMap((c) => c.rows).find((r) => r.drug === 'imatinib')

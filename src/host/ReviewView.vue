@@ -34,6 +34,7 @@ const areas = [...new Set(open.map((i) => i.area))]
 // What to look at first: the questions asked again, else those that matter most
 const first = followups.length ? followups : open.filter((i) => i.matters)
 const firstName = followups.length ? 'follow-up questions' : 'questions that matter most'
+if (!first.length) show.value = 'all'
 // Under "Not answered yet" a question stays in view while it is being answered; the list is made anew when the choice changes
 const openAtChoice = ref(new Set())
 watch(show, () => { openAtChoice.value = new Set(open.filter((i) => !answered(i, answers[i.id])).map((i) => i.id)) }, { immediate: true })
@@ -104,13 +105,13 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
   <div class="ag-dis container review">
     <h1>Questions for clinical experts</h1>
     <p v-if="changed.length" class="alert alert-warning">The words of question {{ changed.join(', ') }} have changed since you answered. Please answer again.</p>
-    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} are still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
+    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} {{ open.length === 1 ? 'is' : 'are' }} still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
 
     <section class="s-card" aria-labelledby="how">
       <h2 id="how">How to answer</h2>
       <ol class="how">
         <li v-if="followups.length">Start with the <strong>{{ first.length }} follow-up questions</strong>. A first answer could be read in more than one way, so they are asked again more narrowly.</li>
-        <li v-else>Start with the <strong>{{ first.length }} questions that matter most</strong>. They change what the most children would receive.</li>
+        <li v-else-if="first.length">Start with the <strong>{{ first.length }} questions that matter most</strong>. They change what the most children would receive.</li>
         <li>Choose one answer, or several where the question says so. Where a source supports one, it is marked <span class="s-tag aria-amg">Suggested</span>. Nothing is chosen for you: please decide yourself.</li>
         <li>Not sure what is meant? Open "More information and an example", or choose "Explain this one to me first".</li>
         <li>At the end, send or download your answers. They are saved on this computer until then, so you can stop and come back.</li>
@@ -122,9 +123,9 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
     </section>
 
     <div class="bar no-print" role="group" aria-label="Which questions to show">
-      <div><label class="form-label" for="r-show">Show</label><select id="r-show" v-model="show" class="form-select"><option value="first">The {{ first.length }} {{ followups.length ? 'follow-ups' : 'that matter most' }}</option><option value="all">All {{ open.length }} open questions</option><option value="open">Not answered yet</option></select></div>
+      <div><label class="form-label" for="r-show">Show</label><select id="r-show" v-model="show" class="form-select"><option v-if="first.length" value="first">The {{ first.length }} {{ followups.length ? 'follow-ups' : 'that matter most' }}</option><option value="all">All open questions ({{ open.length }})</option><option value="open">Not answered yet</option></select></div>
       <div><label class="form-label" for="r-area">Subject</label><select id="r-area" v-model="area" class="form-select"><option value="">All subjects</option><option v-for="a in areas" :key="a">{{ a }}</option></select></div>
-      <p class="mb-0" role="status"><strong>{{ doneFirst }} of {{ first.length }}</strong> {{ followups.length ? 'follow-ups' : 'most important' }} answered, <strong>{{ done }} of {{ open.length }}</strong> in all<template v-if="incomplete.length">; {{ incomplete.length }} need{{ incomplete.length === 1 ? 's' : '' }} a note</template><span v-if="!kept" class="d-block">This browser does not save. Download your answers before you leave.</span></p>
+      <p class="mb-0" role="status"><template v-if="first.length"><strong>{{ doneFirst }} of {{ first.length }}</strong> {{ followups.length ? 'follow-ups' : 'most important' }} answered, </template><strong>{{ done }} of {{ open.length }}</strong> {{ first.length ? 'in all' : 'answered' }}<template v-if="incomplete.length">; {{ incomplete.length }} need{{ incomplete.length === 1 ? 's' : '' }} a note</template><span v-if="!kept" class="d-block">This browser does not save. Download your answers before you leave.</span></p>
     </div>
 
     <p v-if="!visible.length" class="s-note">No question matches. <button type="button" class="btn btn-link" @click="show = 'all'; area = ''">Show all questions</button></p>
@@ -154,7 +155,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
     </section>
     <p v-if="show === 'first'" class="no-print"><button type="button" class="btn btn-outline-primary" @click="show = 'all'">Go on with the other {{ open.length - first.length }} open questions</button></p>
 
-    <details v-if="settled.length" class="s-card" :open="showSettled" @toggle="showSettled = $event.target.open"><summary>Answered ({{ settled.length }}): not yet applied to the pages</summary>
+    <details v-if="settled.length" class="s-card" :open="showSettled" @toggle="showSettled = $event.target.open"><summary>Answered ({{ settled.length }})</summary>
       <ul class="s-list mt-2"><li v-for="i in settled" :id="`q-${i.id}`" :key="i.id" tabindex="-1"><strong>{{ i.number }}. {{ i.title }}.</strong> Answered {{ i.settled }}. <RouterLink v-if="link(i.to)" :to="link(i.to)" target="_blank">See it in the tool<span class="visually-hidden">, question {{ i.number }} (new tab)</span></RouterLink></li></ul>
       <p class="s-small mt-2 mb-0">If one of these needs to be looked at again, tell Nickhill Bhakta.</p>
     </details>

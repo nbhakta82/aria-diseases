@@ -15,8 +15,8 @@ describe('conditions stay with the drug', () => {
     const some = rows((r, c) => /^Maintenance/.test(c.name) && r.drug === 'it-methotrexate' && r.dayList?.includes(29))
     expect(some.length).toBeGreaterThan(40)
     expect(names(some.filter((x) => !/first [24] cycles.*cRT/.test(x.only)))).toEqual([])
-    // Page 179 is the one exception: question 25
-    expect(names(some.filter((x) => /first 4/.test(x.only) !== (x.p.b.subtype === 'T-cell')))).toEqual(['ALL-E-COG-D1 Maintenance IT Methotrexate 29'])
+    // Page 179 printed an exception; the expert took it out (question 25)
+    expect(names(some.filter((x) => /first 4/.test(x.only) !== (x.p.b.subtype === 'T-cell')))).toEqual([])
   })
   test('intrathecal methotrexate every 6 weeks in BFM maintenance: B-cell intermediate risk only for CNS 3 without radiotherapy', () => {
     const some = rows((r, c, p) => /every 6 weeks/.test(r.days) && p.b.subtype === 'B-cell' && p.b.riskGroup === 'Intermediate')

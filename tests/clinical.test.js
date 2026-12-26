@@ -147,3 +147,50 @@ describe('guide pages', () => {
   })
   test('orchiectomy asks for a biopsy of the other side', () => { expect(JSON.stringify(docs.ALL_DISEASE_SURGERY)).toMatch(/contralateral testicle is necessary/) })
 })
+
+describe("the content expert's decisions of 25 December 2026 (sources/ALL/decisions.json)", () => {
+  const infantRows = (drug) => [...data.courses.values()].filter((c) => c.infant).flatMap((c) => c.rows.filter((r) => r.drug === drug))
+  test('questions 10, 11, 26 and 28: infant doses', () => {
+    expect(infantRows('mercaptopurine').filter((r) => r.infantDose?.amount === 0.83)).toEqual([])
+    expect(infantRows('daunorubicin').some((r) => r.infantDose?.amount === 0.83)).toBe(true) // the same number of another drug stays
+    expect(infantRows('cytarabine').filter((r) => !r.infantDose)).toEqual([])
+    expect(infantRows('calcium-folinate').filter((r) => r.infantDose?.per !== 'm2')).toEqual([])
+    const premedication = infantRows('dexamethasone').filter((r) => /START of BLIN/.test(r.guidelineText))
+    expect(premedication.map((r) => `${r.drugCode} ${r.infantDose?.amount} ${r.infantDose?.per}`)).toEqual(Array(3).fill('Dx5 5 m2'))
+  })
+  test('question 20: favorable high risk starts maintenance on day 64', () => {
+    const late = plans.filter((p) => p.courses.some((_, n) => /Day 64 of delayed intensification/.test(data.plans.get(p.id).courseFacts[n].criteria) && /^Maintenance/.test(data.courses.get(p.courses[n]).name)))
+    expect(ids(late.filter((p) => /favorable/i.test(p.b.riskGroup)))).toHaveLength(6)
+    expect(plans.flatMap((p) => data.plans.get(p.id).courseFacts.filter((f) => /no start day/.test(f.criteria)))).toEqual([])
+  })
+  test('question 25: no day 29 for standard risk Down syndrome in stratum E, and folinate stays', () => {
+    const last = data.courses.get(data.plans.get('ALL-E-COG-D1').courses.at(-1)).rows
+    expect(last.filter((r) => r.drug === 'it-methotrexate').map((r) => r.days)).toEqual(['1'])
+    expect(last.some((r) => r.drug === 'calcium-folinate')).toBe(true)
+  })
+  test('question 27: the white cell limit in BFM stratum E high risk T-cell ALL, not in stratum D', () => {
+    const limited = (id) => rowsOf(data.plans.get(id)).filter((r) => r.drug === 'crt' && /1200/.test(r.drugdose)).every((r) => /WBC ≥100k/.test(words(r)))
+    expect([limited('ALL-E-BFM-T2'), limited('ALL-E-BFM-IT2'), limited('ALL-D-BFM-T2'), limited('ALL-D-BFM-IT2')]).toEqual([true, true, false, false])
+  })
+  test('question 29: infants with T-cell ALL are high risk; the other plans open, say so and are in no tree', () => {
+    const retired = [...data.plans.values()].filter((p) => p.retired)
+    expect(ids(retired)).toEqual(['C', 'D', 'E'].flatMap((s) => [`ALL-${s}-BFM-IT1`, `ALL-${s}-BFM-IT3`]).sort())
+    expect(data.branches.filter((b) => b.backbone === 'BFM' && b.ageGroup === 'Infant' && b.subtype === 'T-cell' && b.riskGroup !== 'High')).toEqual([])
+    for (const p of retired) {
+      expect(p.cards[0].cardDescription).toContain('Not to be used.')
+      expect(data.plans.get(p.retired.instead).retired).toBe(null)
+    }
+  })
+  test('no plan gives radiotherapy twice without saying so', () => {
+    const silent = [...data.plans.values()].filter((p) => {
+      const seen = new Set()
+      return p.courses.some((id, n) => data.courses.get(id).rows.filter((r) => r.drug === 'crt').some((r) => {
+        const key = `${r.guidelineText}|${words(r)}`
+        const again = seen.has(key)
+        seen.add(key)
+        return again && !p.courseFacts[n].reviewNotes.some((x) => /^radiotherapy-(repeat|two-parts)$/.test(x.id))
+      }))
+    })
+    expect(ids(silent)).toEqual([])
+  })
+})

@@ -16,6 +16,8 @@ You can take the work in two ways. Both use the same documents.
 
 `_id` and the list inside follow ARIA's naming. Fields that ARIA does not know (`cycleName`, `when`, `omitIf`, `dose`, `dayList`, `planCourses` and others) are extra; 6.3.0 ignores them.
 
+**Plans that are not to be used** stay in the documents, because an ID is never removed. Their branches are in `retiredTable`, not `stratumTable`, so they are in no tree; `retiredPlans` of the bundle cards says why and which plan instead, and their first card says so in words. With way A, make sure that opening such a plan by its ID shows that card.
+
 | Document | List inside |
 |---|---|
 | `ALL_TREATMENT_STRATUM` | `all_treatment_stratum_val` |

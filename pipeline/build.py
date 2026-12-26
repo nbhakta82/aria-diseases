@@ -156,6 +156,10 @@ class Builder:
         self.tables = json.loads((base / "amg-tables.json").read_text(encoding="utf-8"))
         self.team = json.loads((base / "plans.json").read_text(encoding="utf-8"))
         self.review = json.loads((base / "review.json").read_text(encoding="utf-8"))
+        # Where the content expert's answers depart from the guideline, or fill a gap in it
+        decided = base / "decisions.json"
+        self.decisions = json.loads(decided.read_text(encoding="utf-8")) if decided.exists() else {}
+        self.retired = {plan: {"instead": instead, "note": d["why"], "question": d["question"]} for d in self.decisions.get("retired", []) for plan, instead in d["plans"].items()}
         self.disease = json.loads((ROOT / "content" / code / "disease.json").read_text(encoding="utf-8"))
         self.head = self.disease["head"]
         self.plans = OrderedDict()
@@ -168,6 +172,7 @@ class Builder:
         claims = OrderedDict()
         for name, plan in self.plans.items():
             source, courses = resolver.courses_of(self.tables, plan)
+            self.add_conditions(name, courses)
             ids = match_ids(courses, self.team["courses"].get(name, []))
             self.resolved[name] = (source, courses)
             arm = {"≥10 years": "-GE10", "<10 years": "-LT10"}.get(plan["age"], "-LT10" if "Fav" in plan["risk"] else "")
@@ -194,6 +199,44 @@ class Builder:
             taken[chosen] = sig
             self.course_ids[sig] = chosen
 
+    # ------------------------------------------------------------ the expert's decisions (sources/<CODE>/decisions.json)
+
+    def add_conditions(self, name, courses):
+        """A condition that a decision adds. Before the courses get their IDs: a course that now differs gets an ID of its own."""
+        for d in self.decisions.get("condition", []):
+            if name not in d["plans"]:
+                continue
+            hit = [r for c in courses for r in c["rows"] if r.get("drug") == d["drug"] and any(d["cns"] in w for w in r["when"])]
+            assert hit, f"{name}: nothing for question {d['question']}"
+            for r in hit:
+                if d["add"] not in r["when"]:
+                    r["when"] = [*r["when"], d["add"]]
+
+    def removed(self, row, label, users):
+        for d in self.decisions.get("remove", []):
+            if row.get("drug") == d["drug"] and row.get("dayList") == [d["day"]] and re.search(d["course"], label) and set(users) & set(d["plans"]):
+                assert set(users) <= set(d["plans"]), f"Question {d['question']} would also change {set(users) - set(d['plans'])}"
+                return True
+        return False
+
+    def decided_dose(self, row, infant):
+        for d in self.decisions.get("infantDose", []):
+            if row.get("drug") != d["drug"] or d.get("words", "") not in row["text"]:
+                continue
+            printed = row.get("infantDose") or {}
+            if d["from"] is None and infant and not printed and (row.get("dose") or {}).get("per") == "m2":
+                return {**row, "infantDose": dict(row["dose"]) if d["to"] == "printed" else d["to"]}
+            if d["from"] is not None and printed.get("amount") == d["from"]:
+                return {**row, "infantDose": d["to"]}
+        return row
+
+    def decided_text(self, text):
+        for d in self.decisions.get("text", []):
+            if text.startswith(d["starts"]):
+                assert d["from"] in text, f"Question {d['question']}: '{d['from']}' is not in '{text}'"
+                text = text.replace(d["from"], d["to"])
+        return text
+
     # ------------------------------------------------------------ courses
 
     def in_plan(self, name):
@@ -201,6 +244,9 @@ class Builder:
         Many plans share a course, but it may start on another day in each."""
         plan, (source, courses) = self.plans[name], self.resolved[name]
         starts, counts = timing_of(self.tables, source["section"], source["row"]), self.disease["counts"]["text"]
+        decided = {d["phase"]: (d["day"], d["after"], d["words"]) for d in self.decisions.get("start", []) if name in d["plans"]}
+        starts.update(decided)
+        radiotherapy = set()
         order, walk = [], []  # the phases of this plan: (name, number among those with the same name)
         for course in courses:
             phase = phase_name(course["phase"])
@@ -214,6 +260,15 @@ class Builder:
                 continue
             here, before = keys[at], keys[at - 1] if at else None
             info = {"id": self.course_ids[signature(course, plan)], "phase": here}
+            if here in decided:
+                info["decidedStart"] = True
+            # The same radiotherapy on two pages is one course: on the two parts of a phase, or repeated with the second interim maintenance
+            crt = {(r["text"], tuple(r["when"])) for r in course["rows"] if r["kind"] == "radiotherapy"}
+            if crt and re.search(r"Part \d", course["label"]) and (crt & radiotherapy or any(r.get("wholePhase") for r in course["rows"] if r["kind"] == "radiotherapy")):
+                info["twoParts"] = True
+            elif crt & radiotherapy:
+                info["repeatedRadiotherapy"] = True
+            radiotherapy |= crt
             part = next((re.match(PART_START, plain(r["text"])) for r in course["rows"] if r["kind"] == "note" and re.match(PART_START, plain(r["text"]))), None)
             start = starts.get(here)
             if part:
@@ -283,10 +338,11 @@ class Builder:
                     continue
                 infant = plan["age"] == "Infant"
                 rescue = any("5 mg/m2 every 6 hours" in r["text"] for r in course["rows"])
-                items = [r for r in course["rows"] if r["kind"] != "note"]
+                users = [u.split(" cycle ")[0] for u, _ in uses[cid]]
+                items = [self.decided_dose(r, infant) for r in course["rows"] if r["kind"] != "note" and not self.removed(r, course["label"], users)]
                 notes = [r for r in course["rows"] if r["kind"] == "note" and not re.match(PART_START, plain(r["text"]))]
                 seen[cid] = {"usedBy": [name], "guidelinePages": [source["page"]], "cycleName": course["label"], "phase": course["phase"], "infant": infant,
-                             "notes": [{"when": [plain(w) for w in r["when"]], "text": plain(r["text"])} for r in notes]}
+                             "notes": [{"when": [plain(w) for w in r["when"]], "text": self.decided_text(plain(r["text"]))} for r in notes]}
                 criteria, days = OrderedDict(), OrderedDict()
                 for user, info in uses[cid]:
                     criteria.setdefault(info.get("criteria", ""), []).append(user)
@@ -295,7 +351,7 @@ class Builder:
                     if r["drug"] in ("it-methotrexate", "it-triple") and any(re.search("(after|following) each IT", x["text"]) for x in items) \
                             and not any(re.search("(after|following) each IT", x["text"]) and set(x["when"]) <= set(r["when"]) for x in items):
                         sys.exit(f"{name}, {course['label']}: folinate would not follow every dose: {r['text']}")
-                comment = [("" if not r["when"] else plain(" ".join(r["when"])) + " ") + plain(r["text"]) for r in notes]
+                comment = [("" if not r["when"] else plain(" ".join(r["when"])) + " ") + self.decided_text(plain(r["text"])) for r in notes]
                 for r in items:
                     if r.get("startWords"):
                         comment.append(f"{r['name']}: {plain(r['startWords'])}")
@@ -374,7 +430,13 @@ class Builder:
             match = point["match"]
             if match.get("afterInduction") and (not after or self.disease["counts"]["text"] not in info.get("criteria", "") or re.match("Consolidation|Protocol III", info["phase"])):
                 continue
-            if "before" in match and not (before or "").startswith(match["before"]) or any(match.get(k) and not info.get(k) for k in ("noStart", "partStart")):
+            if "before" in match and not (before or "").startswith(match["before"]) or any(match.get(k) and not info.get(k) for k in ("noStart", "partStart", "decidedStart", "twoParts", "repeatedRadiotherapy")):
+                continue
+            if "plan" in match and plan["plan"] not in match["plan"]:
+                continue
+            if "noteText" in match and not any(r["kind"] == "note" and plain(r["text"]).startswith(match["noteText"]) for r in course["rows"]):
+                continue
+            if "infantAmount" in match and not any(r.get("drug") == match["infantAmount"]["drug"] and (r.get("infantDose") or {}).get("amount") == match["infantAmount"]["amount"] for r in course["rows"]):
                 continue
             if "age" in match and plan["age"] != match["age"]:
                 continue
@@ -466,6 +528,9 @@ class Builder:
                 details.setdefault(code, (crt, []))[1].append(name)
                 out.append({"card": code, "cardType": "Radiotherapy", "cardDescription": words["radiotherapy"], "viewDetails": "Y"})
             out.append({"card": "ETE1", "cardType": "End of Therapy Evaluation", "cardDescription": words["endOfTherapy"], "viewDetails": "Y"})
+            if name in self.retired:
+                # ARIA reads only the cards: the warning has to stand in them too
+                out[0]["cardDescription"] = f"**Not to be used.** {self.retired[name]['note']} Use {self.retired[name]['instead']}. " + out[0]["cardDescription"]
             for card in out:
                 number += 1
                 cards.setdefault(name, []).append({"SNO": str(number), "bundle": name, **card, "chemoCycles": json.dumps(card.get("chemoCycles", []), ensure_ascii=False), **extra})
@@ -484,13 +549,14 @@ class Builder:
         self.resolve()
         low, subs = self.code.lower(), self.disease["subtypes"]
         rows, info = self.cycles()
+        points = {p["id"]: {k: p[k] for k in ("question", "note", "heading", "kind") if k in p} for p in self.review["points"]}
         self.write("CHEMOTHERAPY_CYCLES", f"{low}_chemo_cycles_val",
                    {"diseaseSubCodes": [{"diseaseSubCode": ", ".join(s["code"] for s in subs), "chemoCycles": rows}], "courses": info,
-                    "footnotes": {i: t for t, i in self.note_ids.items()}, "reviewPoints": {p["id"]: {"question": p["question"], "note": p["note"]} for p in self.review["points"]}})
+                    "footnotes": {i: t for t, i in self.note_ids.items()}, "reviewPoints": points})
         cards, details = self.cards()
         shown = {s["code"]: list(OrderedDict.fromkeys(b["plan"] for b in self.team["branches"] if b["backbone"] == s["code"])) for s in subs}
         self.write("TREATMENT_BUNDLE_CARDS", f"{low}_treatment_bundle_cards_val",
-                   {"planReviews": self.review.get("planPoints", []), "planCourses": {n: [{k: v for k, v in i.items() if v and k not in ("phase", "noStart", "partStart")} for i in c] for n, c in self.per_plan.items()}, "diseaseSubCodes": [{"diseaseSubCode": s["code"], "treatmentBundleCards": [c for p in shown[s["code"]] for c in cards[p]]} for s in subs]})
+                   {"planReviews": self.review.get("planPoints", []), "retiredPlans": self.retired, "planCourses": {n: [{k: v for k, v in i.items() if v and k not in ("phase", "noStart", "partStart", "decidedStart", "twoParts", "repeatedRadiotherapy")} for i in c] for n, c in self.per_plan.items()}, "diseaseSubCodes": [{"diseaseSubCode": s["code"], "treatmentBundleCards": [c for p in shown[s["code"]] for c in cards[p]]} for s in subs]})
         everyone = list(self.plans)
         views = []
         for s in subs:
@@ -506,14 +572,15 @@ class Builder:
         self.write("TREATMENT_CARDS_DETAIL", f"{low}_treatment_cards_detail_val", {"diseaseSubCodes": views})
         table = []
         for s in subs:
-            lines = []
+            lines, retired = [], []
             for b in (b for b in self.team["branches"] if b["backbone"] == s["code"]):
-                lines.append({"sNo": len(lines) + 1, "stratum": f"Stratum {b['stratum']}", "TCS": b["tcs"][:1] or "N/A",
+                # A plan that is no longer to be used leaves the tree; its branch is kept apart, so that the plan still opens and says so
+                (retired if b["plan"] in self.retired else lines).append({"sNo": len(lines) + len(retired) + 1, "stratum": f"Stratum {b['stratum']}", "TCS": b["tcs"][:1] or "N/A",
                               "riskClassification": b["risk"] or "Any", "age": self.age_words(b), "histology": b["subtype"],
                               "bioMarkerClinical": ("Down syndrome" if b["down"] else "No Down syndrome") + (f"; blinatumomab {b['blinatumomab'].lower()}" if b["blinatumomab"] else ""),
                               "bundle": b["plan"], "ageGroup": "Infant" if b["age"] == "Infant" else "Child", "downSyndrome": "Yes" if b["down"] else "No", "subtype": b["subtype"],
                               "blinatumomab": b["blinatumomab"], **self.risk_parts(b), "pointer": b["pointer"], "regimen": b["regimen"]})
-            table.append({"diseaseSubCode": s["code"], "stratumTable": lines})
+            table.append({"diseaseSubCode": s["code"], "stratumTable": lines, **({"retiredTable": retired} if retired else {})})
         self.write("TREATMENT_STRATUM", f"{low}_treatment_stratum_val", {"diseaseSubCodes": table})
         report = ROOT / "sources" / self.code / "course-ids.json"
         report.write_text(json.dumps({"comment": "Courses that share one ID in the team's workbook but differ in the guideline. The second gets a letter.", "split": self.split}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

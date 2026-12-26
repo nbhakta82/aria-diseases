@@ -6,7 +6,9 @@ import { detailBlocks } from '../engine/blocks.js'
 import { otherBackbone } from '../engine/documents.js'
 import { relatedTo } from '../engine/related.js'
 import DocBlocks from './DocBlocks.vue'
+import PlanNotes from './PlanNotes.vue'
 import RelatedLinks from './RelatedLinks.vue'
+import RetiredPlan from './RetiredPlan.vue'
 import RichText from './RichText.vue'
 const props = defineProps({ plan: { type: Object, required: true }, details: { type: String, default: null } })
 const data = inject('disease-data')
@@ -30,15 +32,17 @@ const survivorship = computed(() => options.links.survivorship?.(route.params.ca
 <template>
   <template v-if="shown">
     <div class="s-section-head"><h2>{{ shown.title }}</h2></div>
-    <p class="d-none d-print-block s-small">{{ plan.id }}. {{ data.reviewLine }}</p>
-    <div v-for="r in plan.reviewNotes" :key="r.id" class="s-note warn"><strong>Under review.</strong> {{ r.note }} <a v-if="options.review" :href="options.review(r.question)">Question {{ r.question }}</a></div>
+    <p class="d-none d-print-block s-small">{{ plan.retired ? 'NOT TO BE USED. ' : '' }}{{ plan.id }}. {{ data.reviewLine }}</p>
+    <RetiredPlan :plan="plan" />
+    <PlanNotes :notes="plan.reviewNotes" />
     <p v-if="twin && shown.cardDescription"><RichText :text="shown.cardDescription" /></p>
     <div class="s-card"><DocBlocks :blocks="shown.detail" :level="3" /></div>
     <p class="s-small s-muted">{{ plan.id }}. Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }}. {{ data.reviewLine }}</p>
   </template>
   <template v-else>
   <div class="s-section-head"><h2>Treatment Summary: {{ plan.id }}</h2></div>
-  <div v-for="r in plan.reviewNotes" :key="r.id" class="s-note warn"><strong>Under review.</strong> {{ r.note }} <a v-if="options.review" :href="options.review(r.question)">Question {{ r.question }}</a></div>
+  <RetiredPlan :plan="plan" />
+  <PlanNotes :notes="plan.reviewNotes" />
   <ol class="cards">
     <li v-for="(c, n) in cards" :key="c.code" class="s-card card-row" :data-sheet="`${plan.id}. ${data.reviewLine}`">
       <span class="tile" :style="{ background: look(c)[2] }"><i class="fas" :class="look(c)[1]" aria-hidden="true"></i></span>
