@@ -111,7 +111,7 @@ These are decisions, not programming. All but one are open.
 
 | Gate | Owner |
 |---|---|
-| Clinical sign-off (`"reviewed": false` in `disease.json`), and question 30 of the 30 questions | ALL experts, director |
+| Clinical sign-off (`"reviewed": false` in `disease.json`), and questions 30 and 31 of the 31 questions | ALL experts, director |
 | Doses of the answer key signed | Pharmacist |
 | The [differences from ARIA](DIFFERENCES.md) | Decided, 24 December 2026 |
 | All questions are answered before the pages go live (decided by the director, 24 December 2026) | Director |

@@ -9,8 +9,9 @@
 - Standard risk B-cell ALL with Down syndrome, stratum E: no intrathecal methotrexate on day 29 of maintenance.
 - Infants: mercaptopurine 0.8 mg/kg where 0.83 stood; cytarabine 2.5 mg/kg, calcium folinate and dexamethasone before blinatumomab are now calculated.
 - Favorable high risk: maintenance starts on day 64 of delayed intensification.
-- Notes on radiotherapy listed twice (one new question, 30), on nelarabine, on counts after Protocol III and on intrathecal methotrexate after radiotherapy.
-- Questions form: 29 answered, 1 open.
+- Notes on radiotherapy listed twice, on nelarabine, on counts after Protocol III and on intrathecal methotrexate with and without radiotherapy.
+- Plans that are not to be used show no doses, days or calendar.
+- Questions form: 29 answered; 2 new ones open (30, radiotherapy listed twice; 31, intrathecal methotrexate without radiotherapy in BFM stratum E).
 - Every new disease is compared with ARIA page by page before approval: [docs/COMPARE-WITH-ARIA.md](docs/COMPARE-WITH-ARIA.md). A check asks for the written record. Nothing changes on the pages.
 
 ## 0.1.1, December 2026

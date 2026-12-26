@@ -171,6 +171,12 @@ describe("the content expert's decisions of 25 December 2026 (sources/ALL/decisi
   test('question 27: the white cell limit in BFM stratum E high risk T-cell ALL, not in stratum D', () => {
     const limited = (id) => rowsOf(data.plans.get(id)).filter((r) => r.drug === 'crt' && /1200/.test(r.drugdose)).every((r) => /WBC ≥100k/.test(words(r)))
     expect([limited('ALL-E-BFM-T2'), limited('ALL-E-BFM-IT2'), limited('ALL-D-BFM-T2'), limited('ALL-D-BFM-IT2')]).toEqual([true, true, false, false])
+    // Children the limit leaves without radiotherapy: their spinal treatment is not decided yet (question 31), and the pages say so
+    for (const id of ['ALL-E-BFM-T2', 'ALL-E-BFM-IT2']) {
+      const p = data.plans.get(id)
+      expect(p.reviewNotes.map((n) => n.question)).toContain(31)
+      expect(p.courseFacts.at(-1).reviewNotes.map((n) => n.question), id).toContain(31)
+    }
   })
   test('question 29: infants with T-cell ALL are high risk; the other plans open, say so and are in no tree', () => {
     const retired = [...data.plans.values()].filter((p) => p.retired)

@@ -47,7 +47,7 @@ await page.getByRole('link', { name: /View details/ }).first().click(); await pa
 check(await page.locator('.chips .chip').count() === 3 && await page.locator('a.course').count() === 0, '"View details" opens on its own, with its own step, as in ARIA'); await picture('details'); await inspect('details')
 await page.locator('.chips').getByRole('link', { name: /Treatment Summary/ }).click(); check(await page.locator('a.course').count() === 14, 'the step leads back to the summary')
 await go(`${ALL}/treatment-plan/ALL-E-BFM-T2?details=R21`); check(await page.getByText('Expert decision.').count() > 0, '"View details" keeps the plan\'s note')
-await go(`${ALL}/treatment-plan/ALL-D-BFM-IT1/1`); check(await page.getByText('Not to be used.').count() > 0 && await page.getByText('This plan is not to be used').count() > 0, 'a plan that is not to be used says so and gives no doses'); await picture('retired'); await inspect('retired plan')
+await go(`${ALL}/treatment-plan/ALL-D-BFM-IT1/1`); check(await page.getByText('Not to be used.').count() > 0 && await page.locator('table.doses, table.calendar').count() === 0, 'a plan that is not to be used says so and gives no doses'); await picture('retired'); await inspect('retired plan')
 await go(`${ALL}/treatment-plan/ALL-D-BFM-B2`)
 await page.locator('a.course').first().click()
 await page.getByLabel('Height (cm)').fill('110'); await page.getByLabel('Weight (kg)').fill('20'); await page.getByLabel('Years').fill('5')

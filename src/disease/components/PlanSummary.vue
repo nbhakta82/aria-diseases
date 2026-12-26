@@ -30,10 +30,14 @@ const related = computed(() => relatedTo(data.value.disease, props.plan.courses.
 const survivorship = computed(() => options.links.survivorship?.(route.params.cancer, props.plan))
 </script>
 <template>
-  <template v-if="shown">
-    <div class="s-section-head"><h2>{{ shown.title }}</h2></div>
-    <p class="d-none d-print-block s-small">{{ plan.retired ? 'NOT TO BE USED. ' : '' }}{{ plan.id }}. {{ data.reviewLine }}</p>
+  <!-- A plan that is not to be used: its ID and why, nothing to prescribe from -->
+  <template v-if="plan.retired">
+    <div class="s-section-head"><h2>Treatment Summary: {{ plan.id }}</h2></div>
     <RetiredPlan :plan="plan" />
+  </template>
+  <template v-else-if="shown">
+    <div class="s-section-head"><h2>{{ shown.title }}</h2></div>
+    <p class="d-none d-print-block s-small">{{ plan.id }}. {{ data.reviewLine }}</p>
     <PlanNotes :notes="plan.reviewNotes" />
     <p v-if="twin && shown.cardDescription"><RichText :text="shown.cardDescription" /></p>
     <div class="s-card"><DocBlocks :blocks="shown.detail" :level="3" /></div>
@@ -41,7 +45,6 @@ const survivorship = computed(() => options.links.survivorship?.(route.params.ca
   </template>
   <template v-else>
   <div class="s-section-head"><h2>Treatment Summary: {{ plan.id }}</h2></div>
-  <RetiredPlan :plan="plan" />
   <PlanNotes :notes="plan.reviewNotes" />
   <ol class="cards">
     <li v-for="(c, n) in cards" :key="c.code" class="s-card card-row" :data-sheet="`${plan.id}. ${data.reviewLine}`">

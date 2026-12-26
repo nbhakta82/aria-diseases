@@ -38,12 +38,14 @@ describe('the module in a host application', () => {
     expect(app.text()).toContain('Under review.')
     expect(app.findAll('a').filter((a) => /Question/.test(a.text()))).toHaveLength(0)
   })
-  test('a plan that is not to be used says so, gives no doses and is not in the tree (question 29)', async () => {
-    const app = await open(`${ALL}/treatment-plan/ALL-D-BFM-IT1/1`)
-    expect(app.text()).toContain('Not to be used.')
-    expect(app.findAll('table.doses td.dose, table.doses strong.dose')).toHaveLength(0)
-    expect(app.text()).toContain('This plan is not to be used')
-    app.unmount()
+  test('a plan that is not to be used says so, gives nothing to prescribe from and is not in the tree (question 29)', async () => {
+    for (const path of ['ALL-D-BFM-IT1/1', 'ALL-D-BFM-IT1', 'ALL-E-BFM-IT1?details=E2']) {
+      const app = await open(`${ALL}/treatment-plan/${path}`)
+      expect(app.text(), path).toContain('Not to be used.')
+      expect(app.findAll('table.doses, table.calendar, a.course, .cards'), path).toHaveLength(0)
+      expect(app.text(), path).not.toMatch(/mg\/|cGy/)
+      app.unmount()
+    }
     const tree = await open(`${ALL}/treatment-plan?stratum=D&backbone=BFM&ageGroup=Infant`)
     expect(tree.text()).toContain('ALL-D-BFM-IT2')
     expect(tree.text()).not.toContain('ALL-D-BFM-IT1')

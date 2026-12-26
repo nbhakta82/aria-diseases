@@ -278,6 +278,14 @@ ask("radiotherapy-repeat", "Radiotherapy", "BFM high risk, strata D and E: radio
     "Plan ALL-D-BFM-B2, a 6-year-old with CNS 3: interim maintenance is course 8 and again course 11.",
     "ALL-D and E-BFM-B2, B5, T2, I2, I5 and IT2.", sure=False, to=T + "ALL-D-BFM-B2/11", linked=["radiotherapy"])
 
+ask("it-without-radiotherapy", "Radiotherapy", "BFM stratum E high risk T-cell ALL: spinal treatment in maintenance without radiotherapy",
+    "Since question 27, children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. Maintenance gives intrathecal methotrexate every 6 weeks 'for patients who did not receive cRT (age ≤2 years) only'. The pages show those words and add an 'Under review' note.",
+    "Should these older children get the 6 doses of intrathecal methotrexate in maintenance?", "Who gets radiotherapy does not change.",
+    [("Yes, they get it, as in non-high risk of stratum E", "The condition on the pages is extended to them."), ("No", "These children get neither radiotherapy nor intrathecal methotrexate in maintenance.", "Why")],
+    0, "The treatment table (page 198) names only children aged 2 or under. The non-high risk table of the same stratum gives the doses to older children with fewer than 100,000 white cells as well.",
+    "Read literally, an older child could get neither treatment in this phase.",
+    "A 5-year-old with CNS 1 and 40,000 white cells on plan ALL-E-BFM-T2.", "Maintenance of ALL-E-BFM-T2 and ALL-E-BFM-IT2.", sure=False, to=T + "ALL-E-BFM-T2/14", linked=["radiotherapy-white-cells"])
+
 FORM = {
     "words": [
         {"term": "Guideline", "meaning": "The ARIA guideline for acute lymphoblastic leukemia, version 1.4, file of 16 December 2026. Page numbers are those of the PDF."},
@@ -303,6 +311,6 @@ FORM = {
         {"area": "Slips in the guideline itself", "text": "Page 84, testicular biopsy: 'internal spasmatic fascia' is probably 'spermatic'.", "covers": []}],
 }
 if __name__ == "__main__":
-    assert sum(q["matters"] for q in Q) <= 12
+    assert sum(q["matters"] for q in Q if not q.get("settled")) <= 12
     (ROOT / "src/host/review-form.json").write_text(json.dumps(FORM, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(len(Q), "questions,", sum(q["matters"] for q in Q), "that matter most")

@@ -20,7 +20,19 @@
    "id": "radiotherapy-two-parts",
    "heading": "One course of radiotherapy",
    "match": {"twoParts": true},
-   "note": "The cranial radiotherapy is listed on both parts of this phase. It is one course, given once, at the time written."
+   "note": "The cranial radiotherapy is listed on both parts of this phase. It is one course, given once."
+  },
+  {
+   "id": "it-without-radiotherapy",
+   "question": 31,
+   "match": {"plan": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"], "label": "^Maintenance"},
+   "note": "Children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. The line for intrathecal methotrexate here is written for children without radiotherapy 'age ≤2 years'. Whether these older children get it is not yet decided: confirm with the oncologist before treating."
+  },
+  {
+   "id": "it-without-radiotherapy-interim",
+   "question": 31,
+   "match": {"plan": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"], "label": "^IM$", "drug": "crt"},
+   "note": "Children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. Whether they then get intrathecal methotrexate in maintenance is not yet decided."
   },
   {
    "id": "counts-protocol-3",
@@ -93,6 +105,12 @@
    "heading": "Expert decision",
    "plans": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"],
    "note": "Stratum E, CNS 1 or 2: cranial radiotherapy only with a presenting white cell count of 100,000/µL or more (guideline page 109)."
+  },
+  {
+   "id": "it-without-radiotherapy",
+   "question": 31,
+   "plans": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"],
+   "note": "Children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. Whether they get intrathecal methotrexate in maintenance instead is not yet decided: confirm with the oncologist before treating."
   }
  ]
 }

@@ -22,7 +22,6 @@ const NEEDS = { height: 'height', weight: 'weight', age: 'age', days: 'the age i
 const began = ref(false)
 const diagnosed = computed(() => (props.position === 1 ? props.plan.branches[0]?.ageAtDiagnosis : ''))
 const misfit = computed(() => {
-  if (props.plan.retired) return 'This plan is not to be used'
   const age = read.value.patient.ageMonths
   if (age === null) return ''
   if (props.course.infant && age >= 12 && !began.value) return 'Not for a course that starts after the first birthday'
@@ -54,12 +53,14 @@ const tooOld = computed(() => props.course.infant && read.value.patient.ageMonth
 // On paper the fields are gone: say for which child these doses are
 const measured = computed(() => { const p = read.value.patient; const age = ['years', 'months', 'days'].filter((k) => p[k] !== null).map((k) => `${p[k]} ${k}`).join(' '); return [p.height && `Height ${p.height} cm`, p.weight && `weight ${p.weight} kg`, age && `age ${age}`, p.bsa && `BSA ${p.bsa} m²`].filter(Boolean).join(', ').replace(/(.)$/, '$1.') || 'No measurements entered: no doses calculated.' })
 // Sheets of paper get separated: each one says what it belongs to
-const sheet = computed(() => `${props.plan.retired ? 'NOT TO BE USED. ' : ''}${props.plan.id}, ${props.course.name}. ${measured.value} ${data.value.reviewLine}${underReview.value ? ' Part of this course is under review: see the first sheet.' : ''}`)
+const sheet = computed(() => `${props.plan.id}, ${props.course.name}. ${measured.value} ${data.value.reviewLine}${underReview.value ? ' Part of this course is under review: see the first sheet.' : ''}`)
 function clear() { for (const k of Object.keys(input)) input[k] = '' }
 </script>
 <template>
   <div class="s-section-head"><h2>Treatment Order: {{ course.name }} <span class="s-small s-muted">({{ position }} of {{ plan.courses.length }}, {{ plan.id }})</span></h2></div>
   <RetiredPlan :plan="plan" />
+  <!-- A plan that is not to be used gives nothing to prescribe from: no doses, days, calendar or comments -->
+  <template v-if="!plan.retired">
   <dl v-if="facts.criteria || course.length || facts.phaseDays" class="facts"><div v-if="facts.criteria"><dt>Criteria to start:</dt> <dd><RichText :text="facts.criteria" /></dd></div><div v-if="course.length"><dt>Cycle length:</dt> <dd>{{ course.length }}</dd></div><div v-else-if="facts.phaseDays"><dt>{{ course.phase }}{{ course.phase === course.name ? '' : ' in all' }}:</dt> <dd>{{ facts.phaseDays }} days</dd></div></dl>
   <PlanNotes :notes="reviews" />
   <div v-if="tooOld" class="s-note warn"><p><strong>12 months or older.</strong> The guideline changes to doses by body surface area with the start of the next course: use the plan for 12 months or older from then on. Within a course nothing changes (page 127), also not pegaspargase.</p><label class="form-check"><input v-model="began" type="checkbox" class="form-check-input"> <span class="form-check-label">This course began before the first birthday</span></label></div>
@@ -98,6 +99,7 @@ function clear() { for (const k of Object.keys(input)) input[k] = '' }
   <div class="s-grid mt-3"><section v-if="facts.footnoteTexts.length" class="s-card notes"><p class="d-none d-print-block s-small">{{ sheet }}</p><details open><summary>Notes of the guideline ({{ facts.footnoteTexts.length }})</summary><ul class="s-list mt-2"><li v-for="f in facts.footnoteTexts" :key="f">{{ f }}</li></ul></details></section><RelatedLinks :links="related" /></div>
   <nav class="next d-print-none" aria-label="Courses"><RouterLink v-if="near(-1)" :to="near(-1).to">Previous: {{ near(-1).name }}</RouterLink><RouterLink v-if="near(1)" class="ms-auto" :to="near(1).to">Next: {{ near(1).name }}</RouterLink></nav>
   <p class="s-small s-muted">{{ plan.id }}, course {{ course.id }}. Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }}, page{{ (course.guidelinePages || []).length > 1 ? 's' : '' }} {{ (course.guidelinePages || []).join(', ') }}. {{ data.reviewLine }}</p>
+  </template>
 </template>
 <style scoped>
 .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: .6rem .75rem; margin-bottom: 2rem; background: #93959833; } .facts dt, .facts dd { display: inline; margin: 0; } .facts dt { font-weight: 600; }

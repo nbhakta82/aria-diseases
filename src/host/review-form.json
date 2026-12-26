@@ -1053,6 +1053,39 @@
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-B2/11",
    "covers": []
+  },
+  {
+   "number": 31,
+   "id": "it-without-radiotherapy",
+   "area": "Radiotherapy",
+   "matters": false,
+   "type": "choice",
+   "title": "BFM stratum E high risk T-cell ALL: spinal treatment in maintenance without radiotherapy",
+   "now": "Since question 27, children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. Maintenance gives intrathecal methotrexate every 6 weeks 'for patients who did not receive cRT (age ≤2 years) only'. The pages show those words and add an 'Under review' note.",
+   "ask": "Should these older children get the 6 doses of intrathecal methotrexate in maintenance?",
+   "same": "Who gets radiotherapy does not change.",
+   "options": [
+    {
+     "text": "Yes, they get it, as in non-high risk of stratum E",
+     "changes": "The condition on the pages is extended to them."
+    },
+    {
+     "text": "No",
+     "changes": "These children get neither radiotherapy nor intrathecal methotrexate in maintenance.",
+     "note": "Why"
+    }
+   ],
+   "recommended": 0,
+   "sure": false,
+   "why": "The treatment table (page 198) names only children aged 2 or under. The non-high risk table of the same stratum gives the doses to older children with fewer than 100,000 white cells as well.",
+   "more": "Read literally, an older child could get neither treatment in this phase.",
+   "example": "A 5-year-old with CNS 1 and 40,000 white cells on plan ALL-E-BFM-T2.",
+   "detail": "Maintenance of ALL-E-BFM-T2 and ALL-E-BFM-IT2.",
+   "linked": [
+    "radiotherapy-white-cells"
+   ],
+   "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-BFM-T2/14",
+   "covers": []
   }
  ],
  "information": [
