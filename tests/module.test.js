@@ -34,9 +34,21 @@ describe('the module in a host application', () => {
     expect(app.text()).toMatch(/Omit if:\s*CNS 3/)
   })
   test('without a review address, as in production, there is a note but no link to the questions', async () => {
-    const app = await open(`${ALL}/treatment-plan/ALL-C-COG-B2/3`)
+    const app = await open(`${ALL}/treatment-plan/ALL-D-BFM-B2/11`) // radiotherapy listed again: question 30 is open
     expect(app.text()).toContain('Under review.')
     expect(app.findAll('a').filter((a) => /Question/.test(a.text()))).toHaveLength(0)
+  })
+  test('a plan that is not to be used says so, gives nothing to prescribe from and is not in the tree (question 29)', async () => {
+    for (const path of ['ALL-D-BFM-IT1/1', 'ALL-D-BFM-IT1', 'ALL-E-BFM-IT1?details=E2']) {
+      const app = await open(`${ALL}/treatment-plan/${path}`)
+      expect(app.text(), path).toContain('Not to be used.')
+      expect(app.findAll('table.doses, table.calendar, a.course, .cards'), path).toHaveLength(0)
+      expect(app.text(), path).not.toMatch(/mg\/|cGy/)
+      app.unmount()
+    }
+    const tree = await open(`${ALL}/treatment-plan?stratum=D&backbone=BFM&ageGroup=Infant`)
+    expect(tree.text()).toContain('ALL-D-BFM-IT2')
+    expect(tree.text()).not.toContain('ALL-D-BFM-IT1')
   })
   test('the first birthday: an infant plan gives doses only for a course that began before it (page 127)', async () => {
     const app = await open(`${ALL}/treatment-plan/ALL-A-COG-IB/2`)

@@ -61,7 +61,7 @@ The fields that matter for safety:
 | `dayList` | Days as numbers, for the calendar |
 | `guidelineText` | The guideline's own words |
 
-`planCourses` in the bundle document says, for each plan, its courses in order with their start (`criteria`), length (`phaseDays`) and footnotes.
+`planCourses` in the bundle document says, for each plan, its courses in order with their start (`criteria`), length (`phaseDays`), footnotes and notes (`reviews`). `reviewPoints` (in the cycles document) and `planReviews` hold those notes: without a `heading` it is an open point, shown as "Under review"; with one it stays. `retiredPlans` names plans that are not to be used, with the reason and the plan instead; their branches are in `retiredTable` of the stratum document. They open by ID, say so, and give no doses.
 
 ### Settings: `disease.json`
 
@@ -91,4 +91,4 @@ The fields that matter for safety:
 
 ## 8. Reading it by program
 
-`sources/<CODE>/amg-tables.json` holds the guideline's tables word for word, `content/<CODE>/` the documents, `schemas/` the format, `sources/<CODE>/review.json` the open points, `src/host/review-form.json` the questions. `ids.json` lists the plan and course IDs that may never disappear.
+`sources/<CODE>/amg-tables.json` holds the guideline's tables word for word, `content/<CODE>/` the documents, `schemas/` the format, `sources/<CODE>/review.json` the open points and the notes that stay, `sources/<CODE>/decisions.json` where an expert's answer departs from the guideline, `src/host/review-form.json` the questions. `ids.json` lists the plan and course IDs that may never disappear.

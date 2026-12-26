@@ -13,7 +13,10 @@ function groups(doc, key) {
 export function readDisease(disease, docs) {
   const code = disease.code
   const doc = (name) => docs[`${code}_${name}`]
-  const branches = groups(doc('TREATMENT_STRATUM'), 'stratumTable').flatMap(({ sub, rows }) => rows.map((r) => ({ ...r, backbone: sub, plan: trim(r.bundle), stratumCode: trim(r.stratum).slice(-1) })))
+  const toBranches = (key) => groups(doc('TREATMENT_STRATUM'), key).flatMap(({ sub, rows }) => rows.map((r) => ({ ...r, backbone: sub, plan: trim(r.bundle), stratumCode: trim(r.stratum).slice(-1) })))
+  const branches = toBranches('stratumTable')
+  const retiredBranches = toBranches('retiredTable') // of plans that are no longer to be used: not in the tree
+  const retiredPlans = body(doc('TREATMENT_BUNDLE_CARDS'))?.retiredPlans || {}
   const plans = new Map()
   for (const { sub, rows } of groups(doc('TREATMENT_BUNDLE_CARDS'), 'treatmentBundleCards')) {
     for (const r of rows) {
@@ -28,7 +31,8 @@ export function readDisease(disease, docs) {
   const planReviews = body(doc('TREATMENT_BUNDLE_CARDS'))?.planReviews || []
   for (const plan of plans.values()) {
     plan.reviewNotes = planReviews.filter((r) => r.plans.includes(plan.id))
-    plan.branches = branches.filter((b) => b.plan === plan.id && !b.pointer)
+    plan.retired = retiredPlans[plan.id] || null
+    plan.branches = (plan.retired ? retiredBranches : branches).filter((b) => b.plan === plan.id && !b.pointer)
     plan.stratum = plan.branches[0]?.stratumCode
     plan.courses = plan.cards.flatMap((c) => c.courses)
     plan.guidelinePage = plan.cards[0]?.guidelinePage

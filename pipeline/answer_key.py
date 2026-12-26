@@ -36,7 +36,15 @@ def right_dose(words, drug, infant, months, cm, kg):
     if infant and drug == "pegaspargase":
         share = 0.7 if months < 6 else 0.8
     elif infant and drug not in BY_BSA:
-        plain = bracket
+        # The expert's answers, worked out here by this code too (sources/<CODE>/decisions.json)
+        if drug == "calcium-folinate" or drug == "dexamethasone" and "START of BLIN" in words:
+            pass  # questions 26 and 28: by body surface area, as printed
+        elif drug == "cytarabine" and not bracket:
+            plain = re.search(AMOUNT, "2.5 mg/kg")  # question 10
+        elif drug == "mercaptopurine" and bracket and bracket.group(1) == "0.83":
+            plain = re.search(AMOUNT, "0.8 mg/kg")  # question 11
+        else:
+            plain = bracket
     if not plain:
         return None
     amounts = [float(x) * share * (bsa if plain.group(4) == "m2" else kg) for x in plain.groups()[:2] if x]
@@ -66,6 +74,8 @@ def main(code):
             rows.setdefault(r["cycle"], []).append(r)
     path, out, seen = ROOT / f"sources/{code}/answer-key.csv", [], {}
     for plan, courses in cards["planCourses"].items():
+        if plan in cards.get("retiredPlans", {}):
+            continue  # no doses are given from a plan that is not to be used
         for number, info in enumerate(courses, 1):
             infant = cycles["courses"][info["id"]]["infant"]
             for r in rows[info["id"]]:

@@ -29,8 +29,18 @@ for (const code of readdirSync('content')) {
   }
   for (const plan of data.plans.values()) {
     const text = await visit(plan.id, 'Treatment Summary')
-    if (await page.locator('a.course').count() !== plan.courses.length) wrong.push(`${plan.id}: ${plan.courses.length} courses, but not that many buttons`)
     if (!text.includes(`Treatment Summary: ${plan.id}`)) wrong.push(`${plan.id}: another plan is shown`)
+    if (text.includes('Not to be used.') !== Boolean(plan.retired)) wrong.push(`${plan.id}: the warning "Not to be used" is ${plan.retired ? 'missing' : 'there by mistake'}`)
+    if (plan.retired) {
+      // Nothing to prescribe from: no course buttons on the summary, no doses on any course
+      if (await page.locator('a.course').count()) wrong.push(`${plan.id}: course buttons on a plan that is not to be used`)
+      for (const [n, id] of plan.courses.entries()) {
+        const order = await visit(`${plan.id}/${n + 1}`, `Treatment Order: ${data.courses.get(id).name}`)
+        if (!order.includes('Not to be used.') || await page.locator('table.doses, table.calendar').count()) wrong.push(`${plan.id}/${n + 1}: doses on a plan that is not to be used`)
+      }
+      continue
+    }
+    if (await page.locator('a.course').count() !== plan.courses.length) wrong.push(`${plan.id}: ${plan.courses.length} courses, but not that many buttons`)
     for (const [n, id] of plan.courses.entries()) {
       const course = data.courses.get(id)
       await visit(`${plan.id}/${n + 1}`, `Treatment Order: ${course.name}`)

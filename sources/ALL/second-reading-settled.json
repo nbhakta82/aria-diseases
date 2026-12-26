@@ -96,6 +96,14 @@
   {
    "match": "ALL-E-BFM-I3 \\| Protocol M \\| only .* \\| mercaptopurine",
    "why": "0.83 or 0.8 mg/kg (question 11)."
+  },
+  {
+   "match": "ALL-[CDE]-COG-(B3|D7) \\| Maintenance \\| start \\| Day 64 of delayed intensification",
+   "why": "Expert decision (question 20): maintenance on day 64, where the guideline gives no start day."
+  },
+  {
+   "match": "ALL-C-COG-I[45] \\| IM #1 \\| only (ours \\| mercaptopurine \\| 0\\.8 mg/kg|second reader \\| mercaptopurine \\| 0\\.83 mg/kg) ",
+   "why": "Expert decision (question 11): 0.8 mg/kg where the guideline prints 0.83."
   }
  ]
 }

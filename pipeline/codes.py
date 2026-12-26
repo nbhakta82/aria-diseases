@@ -40,6 +40,6 @@ def code_for(row, infant, rescue=False):
     if dose.get("fromIM1"):
         return "IMESC2.1" if infant else "ME2.1"
     if drug == "dexamethasone" and "prior to START of BLIN" in row["text"]:
-        return "Dex0.17" if infant else "Dx5"
+        return "Dex0.17" if infant and not row.get("infantDose") else "Dx5"  # an infant dose here is by body surface area (question 28)
     amount = 0.83 if (drug, dose.get("amount")) == ("mercaptopurine", 0.8) else dose.get("amount")
     return BY_DOSE.get((drug, amount, dose.get("per")))

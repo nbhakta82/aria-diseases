@@ -1,0 +1,25 @@
+{
+ "comment": "Where the pages differ from guideline version 1.4, or fill a gap in it, because the content expert answered a question of the form. build.py applies these; the guideline is to be corrected to match. Numbers are those of the questions form.",
+ "answered": {"by": "Content expert (oncologist)", "date": "2026-12-25"},
+ "infantDose": [
+  {"question": 10, "drug": "cytarabine", "from": null, "to": {"amount": 2.5, "unit": "mg", "per": "kg", "each": false}},
+  {"question": 11, "drug": "mercaptopurine", "from": 0.83, "to": {"amount": 0.8, "unit": "mg", "per": "kg", "each": false}},
+  {"question": 26, "drug": "calcium-folinate", "from": null, "to": "printed"},
+  {"question": 28, "drug": "dexamethasone", "words": "prior to START of BLIN", "from": null, "to": "printed"}
+ ],
+ "remove": [
+  {"question": 25, "plans": ["ALL-E-COG-D1"], "course": "^Maintenance", "drug": "it-methotrexate", "day": 29}
+ ],
+ "condition": [
+  {"question": 27, "plans": ["ALL-E-BFM-T2", "ALL-E-BFM-IT2"], "drug": "crt", "cns": "CNS 1 or 2", "add": "Presenting WBC ≥100k/µL"}
+ ],
+ "start": [
+  {"question": 20, "plans": ["ALL-C-COG-B3", "ALL-C-COG-D7", "ALL-D-COG-B3", "ALL-D-COG-D7", "ALL-E-COG-B3", "ALL-E-COG-D7"], "phase": "Maintenance", "day": 64, "after": "DI", "words": "Day 64 Delayed Intensification"}
+ ],
+ "text": [
+  {"question": 19, "starts": "At least 1 week after completion of cycle", "from": "ANC ≥500/µL and plt ≥50k/µL", "to": "ANC ≥750/µL and plt ≥75k/µL"}
+ ],
+ "retired": [
+  {"question": 29, "plans": {"ALL-C-BFM-IT1": "ALL-C-BFM-IT2", "ALL-C-BFM-IT3": "ALL-C-BFM-IT4", "ALL-D-BFM-IT1": "ALL-D-BFM-IT2", "ALL-D-BFM-IT3": "ALL-D-BFM-IT4", "ALL-E-BFM-IT1": "ALL-E-BFM-IT2", "ALL-E-BFM-IT3": "ALL-E-BFM-IT4"}, "why": "Every infant with T-cell ALL is high risk (guideline Table 24, page 97)."}
+ ]
+}

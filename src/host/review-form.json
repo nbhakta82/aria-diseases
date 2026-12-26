@@ -82,7 +82,7 @@
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-B2/2",
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 2,
@@ -118,7 +118,7 @@
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-T1/2",
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 3,
@@ -195,7 +195,7 @@
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-B1",
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 5,
@@ -269,7 +269,7 @@
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-D4/1",
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 7,
@@ -300,7 +300,8 @@
    "detail": "Courses CC-MNT-016 to 021 and the infant courses 051 to 055.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-D8/7",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 8,
@@ -333,7 +334,8 @@
     "two-schedules"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-T2/7",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 9,
@@ -365,7 +367,8 @@
     "mtx-day57"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-T5/7",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 10,
@@ -396,7 +399,8 @@
    "detail": "Course CC-RIP2-005-INF.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-BFM-I3/5",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 11,
@@ -463,7 +467,7 @@
    "linked": [],
    "to": null,
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 13,
@@ -494,7 +498,8 @@
    "detail": "CC-IND-005-LT10 is missing; CC-IND-004-LT10 is used.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-B5/1",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 14,
@@ -524,7 +529,8 @@
    "detail": "15 courses of IM #1 and Protocol M.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-B2/3",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 15,
@@ -560,7 +566,7 @@
    "linked": [],
    "to": null,
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 16,
@@ -592,7 +598,7 @@
    "linked": [],
    "to": null,
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 17,
@@ -687,7 +693,8 @@
     "counts"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-B2/8",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 20,
@@ -718,7 +725,8 @@
    "detail": "Plans ALL-C, D and E-COG-B3 and D7.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-B3/6",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 21,
@@ -748,7 +756,8 @@
    "detail": "ALL-D and E-COG-D8 and IT3.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-COG-D8/3",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 22,
@@ -780,7 +789,8 @@
     "radiotherapy"
    ],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-B2/14",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 23,
@@ -810,7 +820,8 @@
    "detail": "Delayed intensification part 2 of the COG T-cell plans.",
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-C-COG-T1/5",
-   "covers": []
+   "covers": [],
+   "settled": "25 December 2026"
   },
   {
    "number": 24,
@@ -879,7 +890,7 @@
    "linked": [],
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-COG-D1/7",
    "covers": [],
-   "followup": true
+   "settled": "25 December 2026"
   },
   {
    "number": 26,
@@ -1009,12 +1020,83 @@
    "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-IT1",
    "covers": [],
    "settled": "25 December 2026"
+  },
+  {
+   "number": 30,
+   "id": "radiotherapy-repeat",
+   "area": "Radiotherapy",
+   "matters": false,
+   "type": "choice",
+   "title": "BFM high risk, strata D and E: radiotherapy listed again in the second interim maintenance",
+   "now": "The first and the second interim maintenance are the same course on the pages, so cranial radiotherapy is listed in both, each time 'between Days 8-22 of cycle 1'. The pages add an 'Under review' note on the second.",
+   "ask": "Is cranial radiotherapy given only in the first interim maintenance?",
+   "same": "Who gets radiotherapy, and the dose, do not change.",
+   "options": [
+    {
+     "text": "Yes, only in the first interim maintenance",
+     "changes": "On the second it is crossed out."
+    },
+    {
+     "text": "No",
+     "changes": "Please say when and how much is given.",
+     "note": "Say what"
+    }
+   ],
+   "recommended": 0,
+   "sure": false,
+   "why": "Guideline page 106: cranial radiotherapy is given at the start of maintenance, which for BFM high risk is interim maintenance #1, and the treatment tables say 'cycle 1'.",
+   "more": "A child who is not yet 2 years old then may get it in the first maintenance cycle instead, as the guideline says.",
+   "example": "Plan ALL-D-BFM-B2, a 6-year-old with CNS 3: interim maintenance is course 8 and again course 11.",
+   "detail": "ALL-D and E-BFM-B2, B5, T2, I2, I5 and IT2.",
+   "linked": [
+    "radiotherapy"
+   ],
+   "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-D-BFM-B2/11",
+   "covers": []
+  },
+  {
+   "number": 31,
+   "id": "it-without-radiotherapy",
+   "area": "Radiotherapy",
+   "matters": false,
+   "type": "choice",
+   "title": "BFM stratum E high risk T-cell ALL: spinal treatment in maintenance without radiotherapy",
+   "now": "Since question 27, children of 2 years or older with CNS 1 or 2 and fewer than 100,000 white cells get no cranial radiotherapy. Maintenance gives intrathecal methotrexate every 6 weeks 'for patients who did not receive cRT (age ≤2 years) only'. The pages show those words and add an 'Under review' note.",
+   "ask": "Should these older children get the 6 doses of intrathecal methotrexate in maintenance?",
+   "same": "Who gets radiotherapy does not change.",
+   "options": [
+    {
+     "text": "Yes, they get it, as in non-high risk of stratum E",
+     "changes": "The condition on the pages is extended to them."
+    },
+    {
+     "text": "No",
+     "changes": "These children get neither radiotherapy nor intrathecal methotrexate in maintenance.",
+     "note": "Why"
+    }
+   ],
+   "recommended": 0,
+   "sure": false,
+   "why": "The treatment table (page 198) names only children aged 2 or under. The non-high risk table of the same stratum gives the doses to older children with fewer than 100,000 white cells as well.",
+   "more": "Read literally, an older child could get neither treatment in this phase.",
+   "example": "A 5-year-old with CNS 1 and 40,000 white cells on plan ALL-E-BFM-T2.",
+   "detail": "Maintenance of ALL-E-BFM-T2 and ALL-E-BFM-IT2.",
+   "linked": [
+    "radiotherapy-white-cells"
+   ],
+   "to": "/acute-lymphoblastic-leukemia/treatment-plan/ALL-E-BFM-T2/14",
+   "covers": []
   }
  ],
  "information": [
   {
    "area": "Course list and guideline",
    "text": "All 160 plans were compared, in both directions. Apart from the points asked here, drugs, doses and days are the same.",
+   "covers": []
+  },
+  {
+   "area": "Guideline corrections that follow from the answers",
+   "text": "Page numbers as above. Nelarabine not available: the text says 7 days earlier, the timing table means 21 (question 2). Infant cytarabine on pages 194 and 195 lacks 2.5 mg/kg (10). Infant mercaptopurine: 0.8 mg/kg everywhere (11). Counts after Protocol III: 750 and 75,000 (19). Maintenance in favorable high risk starts on day 64 (20). Down syndrome T-cell: 'Day 43' for part 2 (21). Table 40, page 274, against the treatment tables (22). Page 179: the day 29 dose goes (25). Calcium folinate and dexamethasone before blinatumomab for infants (26, 28). Page 198: the white cell limit (27). Infant doses of the non-high risk T-cell plans go (29).",
    "covers": []
   },
   {
