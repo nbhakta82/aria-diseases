@@ -76,6 +76,7 @@ def main(code):
         names = [(re.sub(r"[ –]+", " ", rows[m["id"]][0]["cycleName"]), m) for m in mine]
         found = [course_name(c["name"]) for c in plan["courses"]]
         lines = []
+        rows_before = compared
         if [n for n, _ in names] != found:
             lines.append(("courses", "", ", ".join(n for n, _ in names), ", ".join(found)))
         for (name, info), course in zip(names, plan["courses"]):
@@ -92,6 +93,8 @@ def main(code):
                     equal += 1
                 else:
                     lines.append((name, "start", info.get("criteria", ""), " ".join(course["notes"])[:120]))
+        if compared == rows_before:  # not to be explained away: an empty reading is no reading
+            open_points.append(f"{plan['plan']}: nothing was compared")
         for line in lines:
             text = " | ".join(map(str, (plan["plan"], *line)))
             why = next((k for k, s in enumerate(settled) if re.search(s["match"], text)), None)
@@ -107,4 +110,6 @@ def main(code):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "ALL"))
+    if len(sys.argv) < 2:
+        sys.exit("Say which disease: python3 pipeline/second_reading.py <CODE>")
+    sys.exit(main(sys.argv[1]))

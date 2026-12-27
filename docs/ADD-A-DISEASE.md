@@ -1,8 +1,60 @@
 # The next disease
 
-## What do the experts send?
+## Start here: what to ask for
 
-**The final guideline: the published PDF, and every Word file that it was made from.** Nothing else.
+For the assistant: when somebody says "build the ... AMG into the ARIA Guide", this is your first reply, in plain words. Ask for these, then wait. Ask for nothing else.
+
+| | What | Why | Without it |
+|---|---|---|---|
+| 1 | **The published guideline as a PDF** (the final, approved one; real text, not a scan) | It is what was approved, and gives the page numbers | Do not start |
+| 2 | **Every Word file that PDF was made from** (.docx), above all the treatment tables. They are often a file of their own | A PDF loses table cells and changes letters | Do not start |
+| 3 | **The lead's yes to show this guideline's content on a public website** (this repository and its test site are public) | Anything saved here can be read by anybody at once | Build nothing into the repository |
+
+Also ask, without waiting for the answer to start:
+
+| What | Needed by |
+|---|---|
+| Who answers clinical questions (a content expert), who approves (the lead), which pharmacist signs the test doses | The questions (step 10) and sharing |
+| Do plan or course IDs already exist for this disease (in ARIA or in a team list)? If yes, the list: an ID never changes | Step 3 |
+| The filled ARIA data template for pre-evaluations, surgery and radiotherapy, if one exists. Without it, those three pages need new code that writes them from the guideline, which has not been tried | Step 5 |
+| The team's list of known problems with this disease's pages or guideline, if there is one, without patient data | Step 8 |
+| ARIA Guide signed in in Chrome, later | The comparison with ARIA (step 12) |
+
+**Do not ask for** a combined spreadsheet, mock-ups, earlier drafts or notes. Do not make one up for them either.
+
+**What the person needs on their computer:** a GitHub account that the lead has invited to this repository, git, the `gh` command signed in, Node.js and Python (versions in [TESTING.md](TESTING.md)). Check these yourself and install what is missing.
+
+**Where the files go:** they stay where the person has them, outside the repository. Never copy a guideline file into it (rule R7).
+
+Then look at the files before promising anything (this writes nothing):
+
+```sh
+pip3 install -r pipeline/requirements.txt
+python3 pipeline/intake.py --pdf "Guideline.pdf" --word "Guideline.docx" "Treatment tables.docx"
+```
+
+Tell the person what it found, what it asks for, and what will need new work. It sees layout, not content: read the files too.
+
+## What is automatic, and what is not
+
+Read [LESSONS.md](LESSONS.md) before you start: every fault made so far, and what stops it next time.
+
+| Runs by itself for a new disease | You write or change it for each disease | Only people |
+|---|---|---|
+| Reading tables laid out like leukemia's (risk group or stratum in the first column, one cell for each phase), comparing Word with PDF, drawing the trees, the pages and calculator, the records that must exist, the dose, tree and coverage checks | `disease.json`, `plans.json`, `risk-plan.json`, `sources/<CODE>/`; the plan rules in `pipeline/plans.py` and `plan_list.py` (they know leukemia's strata); new drugs in `interpret.py` and `codes.py`; other table layouts in `amg_tables.py`; the questions; tests for the guideline's statements | Answering questions, approving, a pharmacist's signature, drug codes from the ARIA team |
+
+**Only one disease (leukemia) has been built. The next one needs new code; do not promise a draft before `intake.py` and a look at the tables.** These parts still assume leukemia:
+
+- `amg_tables.py`, `plan_list.py`, `plans.py`: leukemia's table layout and strata.
+- `answer_key.py` (leukemia's intrathecal and infant doses; it leaves out doses in units, without saying so) and `second_reading.py` (leukemia's course and drug names).
+- `plans.json` (branches, survival groups, plan IDs): no script writes it from the guideline. Write it from the tables, or `export_plans.py` reads it from a team workbook laid out as leukemia's.
+- `template.py`: pre-evaluations, surgery and radiotherapy come from the ARIA data template.
+- The question form, the test site's home page, the browser journeys `e2e/journey.mjs`, `pages.mjs` and `security.mjs`.
+- The tree test expects a tree with at least two branches.
+
+Change shared code so that leukemia's pages stay the same: `npm run clinical:effect` must show no difference.
+
+## What the files are used for
 
 We worked backwards from the finished ALL pages: each field was traced to where it must come from.
 
@@ -52,19 +104,26 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 
 ## Steps
 
-1. Check out `disease/<CODE>`.
-2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF.
-3. `plan_list.py`: the plans, from the tables. If the team has a list with IDs, `export_plans.py` reads it and `plan_list.py ALL --check` compares both.
-4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a start day that does not follow the course before it.
+0. The intake above: the files, the lead's yes, `intake.py`.
+1. Check out the new disease: `python3 tools/work.py start disease/<CODE> "Build the first draft" --new --agent "<your name>"` (a short code in capitals, as ARIA uses). Also check out what else you change: `pipeline` (scripts), `project` (tests), `questions` (the form), `site` (the home page). Each check-out makes a folder of its own: **make all edits in the disease's folder**, so that they stay together; the other check-outs only reserve their areas, and are released after the merge.
+2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF. Write the guideline's version and date in `disease.json`, and ask the lead if it is the final one. **Before the first save, show the lead the list of files that will become public.**
+3. `plan_list.py`: the plans, from the tables. Then `sources/<CODE>/plans.json` (see above). If the team has a list with IDs, `export_plans.py` reads it and `plan_list.py <CODE> --check` compares both.
+4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a course without any start. A start day that does not fit the course before it is left out and listed at the end: read that list.
 5. `node scripts/trees.mjs` draws the decision trees (SVG, as ARIA's own). A test fails when they are out of date. Then `risk_tables.py` and `template.py` for the other pages. Every correction is in `corrections/` with its page and reason.
 6. `compare.py` if the team has a checked list: both directions, every difference is looked up.
 7. **A second, blind reading (rule R8).** Another person or agent gets only the guideline and a sample of plan codes. `second_reading.py` compares row by row. For the pages in words, a reader compares each page with the guideline. At least one reader is an AI model from another company, or a person: models of one company can share a blind spot.
-8. Statements that must stay true become tests, as in `tests/clinical.test.js`. Go through the list of known problems of the disease in the team's issue log, one test for each (`tests/lessons.test.js`).
-9. `answer_key.py`: doses for test children, for a pharmacist to sign. See [TESTING.md](TESTING.md#the-answer-key-waits-for-a-pharmacist).
-10. Questions: see [QUESTIONS.md](QUESTIONS.md).
-11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md). One check still fails here: it asks for the record of step 12.
+8. Statements that must stay true become tests, as in `tests/clinical.test.js`, in a file that reads `content/<CODE>/`. Go through the team's list of known problems of the disease, if there is one, one test for each (`tests/lessons.test.js`).
+9. `answer_key.py`: doses for test children, for a pharmacist to sign. See [TESTING.md](TESTING.md#the-answer-key-waits-for-a-pharmacist), and below for saving the file.
+10. Questions: see [QUESTIONS.md](QUESTIONS.md). A second reader checks every question against its page before anybody sees it.
+11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md), and print every kind of page. One check still fails here: it asks for the record of step 12.
 12. **The draft is now complete: compare it with ARIA, page by page**, as in [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md). At least three diseases of the running ARIA Guide; what the disease needs stays, with its reason in [DIFFERENCES.md](DIFFERENCES.md); everything else is made as ARIA's. Write the record `docs/aria-comparison/<CODE>.md`.
-13. The four final checks of rule R8: two AI models on everything, two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Then approval by the lead.
+13. The four final checks of rule R8: two AI models on everything, also on plans that nobody has sampled yet; two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Every edit made after them is checked again by somebody who did not make it. Then approval by the lead.
+
+**The checks only see that records exist, not that the reviews were done.** The pull request lists steps 7 to 13: who did each (which model or person), what came of it, and what was not done. The lead approves with that list in front of them.
+
+## Saving the test doses
+
+`answer-key.csv` holds made-up children only, but rule R7 refuses every `.csv` file, and so does the save tool. Say this to the lead, with the rule and what the file holds. Only after their yes, in their own words: `git add` that one file and `git commit` it in the work folder, then `save` as usual. The pull request then stops on R7 until the lead overrides it (see [RULES.md](../RULES.md#how-to-override-a-rule)). The same each time the file changes. Never add another file this way.
 
 ## When the guideline changes
 
@@ -76,22 +135,6 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 
 After release in ARIA, the team's regular website checks compare the live pages with the guideline. They need an answer key for the disease: `sources/<CODE>/answer-key.csv` and `sources/<CODE>/amg-tables.json` are the start of it.
 
-## What went wrong with ALL, so that it does not again
+## Every fault found is written down
 
-- "Twice weekly (except Days 8 and 29)" was read as day 8.
-- A typing slip, "CN3 only", took the condition off the drugs below it.
-- A footnote took radiotherapy away from one group; the row above did not show it.
-- A course shared by several plans starts on different days. The start belongs to the plan.
-- A sentence above or below a table ("only for patients with...") was lost with the title.
-- One row of the guideline had a line that no similar row has: a copy. **Compare the same line across all tables**, not only each table with the page.
-- Calculated doses can carry a wrong unit or a wrong maximum. **Recalculate them with other code**, and check that a bigger child never gets less.
-
-- "CNS 3 only: Omit days 15 and 22" was read as a condition for the line below it too: rescue folinate for CNS 3 only. A second reader had seen it, but **one explanation for a whole group of differences covered it up.** Explain a group only if every row in it was looked at.
-- **An abbreviation was guessed.** KMT2A-g means germline, no rearrangement; the page said the opposite. Look up every abbreviation where the guideline defines it.
-- The dose in the line was the goal, and the starting dose stood in the sentence below. The calculator showed the goal.
-- Sentences under every table ("should NOT be held for low counts only") were on no page, because they carry no footnote mark.
-- A comparison of Word and PDF that ignored the decimal point would have let 15 pass for 1.5. No such error was there; now every number is compared exactly.
-- "Identical" was reported from a program that had stopped early. **Look at the end of the output, not only at the result file.**
-- On paper, columns were cut off. **Print every kind of page.**
-
-Every one was found by a second reader, a final reviewer or the comparison, none by the first reading.
+Add it to [LESSONS.md](LESSONS.md) with what stops it next time: a check where one is possible. Do this before the change is sent for approval.

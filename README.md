@@ -8,6 +8,14 @@ Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guid
 - **Answer the questions for experts:** https://nbhakta82.github.io/aria-diseases/#/review
 - **See who is working on what:** https://nbhakta82.github.io/aria-diseases/#/team
 
+## Add a new disease
+
+Say this to your AI assistant, with the disease filled in:
+
+> I want to build the ______ AMG into the ARIA Guide website. The project is https://github.com/nbhakta82/aria-diseases. Follow its AGENTS.md, and tell me first what you need from me.
+
+It will ask for the **final guideline as a PDF, every Word file it was made from**, and Nickhill's yes to show it on a public site. Ask Nickhill to invite your GitHub account first. Only leukemia has been built so far: another disease needs new code before there is a draft, which the assistant writes. See [The next disease](docs/ADD-A-DISEASE.md).
+
 ## For the ARIA software engineer
 
 **Start with the [engineering handoff](docs/HANDOFF.md).** A front-end module for the existing Vue 3 app, and documents in ARIA's own format. No back end, no new packages, no stored data.
@@ -27,7 +35,8 @@ Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guid
 | Read | For |
 |---|---|
 | [Working together](docs/WORKING-TOGETHER.md) | Comment, change something, approve. You do not need to program |
-| [The next disease](docs/ADD-A-DISEASE.md) | **What the experts send: the final guideline as PDF, with its Word files.** The steps from there |
+| [The next disease](docs/ADD-A-DISEASE.md) | What to hand over (**the final guideline as PDF, with its Word files**) and the steps from there |
+| [Lessons](docs/LESSONS.md) | Every fault made so far, and what stops it next time |
 | [Compare with ARIA](docs/COMPARE-WITH-ARIA.md) | Required for every new disease: page by page against the running ARIA Guide |
 | [Differences from ARIA](docs/DIFFERENCES.md) | Where the pages look or behave differently, and why |
 | [Questions for experts](docs/QUESTIONS.md) | How open points are asked and answered |
