@@ -16,7 +16,7 @@
 .ag-dis :where(section, article) { float: none; width: auto; margin-bottom: 0; padding: 0; border: 0; background: none; }
 .ag-dis p.s-small, .ag-dis .s-note p, .ag-dis td p { line-height: 1.5; }
 .ag-dis h1 { color: #343a40; font-size: 2rem; font-weight: 600; margin: 0 0 1rem; line-height: 1.2; }
-.ag-dis h2 { font-size: calc(1.275rem + .3vw); font-weight: 600; margin: 0 0 .75rem; }
+.ag-dis h2 { font-size: calc(1.275rem + .3vw); font-weight: 600; margin: 0 0 1.25rem; }
 @media (min-width: 1200px) { .ag-dis h2 { font-size: 1.5rem; } }
 .ag-dis b, .ag-dis strong { font-weight: 600; }
 .ag-dis h2.h6 { font-size: 1rem; }
@@ -67,7 +67,7 @@
 }
 @media (max-width: 991.98px) {
   :where(.ag-dis) .s-side > .s-dark { padding: 1rem; }
-  :where(.ag-dis) .s-side > .s-dark .s-dark-head { margin: -1rem -1rem 1rem; padding: 1rem; }
+  :where(.ag-dis) .s-side > .s-dark .s-dark-head { margin: -1rem -1rem 1rem; padding: 1.5rem 1rem; }
   :where(.ag-dis) .s-dark .btn { max-width: 100%; white-space: normal; text-align: left; }
 }
 /* A dose stays in the row of its own drug, however narrow the menu */
@@ -75,7 +75,7 @@
 @media (min-width: 576px) and (max-width: 767.98px) {
   :where(.ag-dis) .s-side > :first-child { font-size: .9rem; hyphens: auto; }
   :where(.ag-dis) .s-side > .s-dark { padding: .75rem; }
-  :where(.ag-dis) .s-side > .s-dark .s-dark-head { margin: -.75rem -.75rem .75rem; padding: .75rem; }
+  :where(.ag-dis) .s-side > .s-dark .s-dark-head { margin: -.75rem -.75rem .75rem; padding: 1.5rem .75rem; }
   .ag-dis .s-dark .form-select { font-size: .9rem; padding: .5rem 1.4rem .5rem .4rem; background-position: right .35rem center; }
 }
 @media (min-width: 992px) {
@@ -169,11 +169,11 @@ html:has(.ag-dis dialog[open]) { overflow: hidden; }
 
 /* Parts of ARIA that these pages share: .ag-section-header, .ag-disclaimer, .ag-sidebar .nav, .nav-tabs, .accordion, .alert-warning */
 :where(.ag-dis) .s-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 2rem; border-bottom: 1px solid #ced4da; }
-.ag-dis .s-section-head h2 { margin-bottom: 1rem; }
+.ag-dis .s-section-head h2 { margin-bottom: 1.25rem; }
 :where(.ag-dis) .s-disclaimer { font-size: .8rem; }
 :where(.ag-dis) .s-nav ul { margin: 0; padding: 0; list-style: none; }
-:where(.ag-dis) .s-nav li { margin: 0; padding: 0; line-height: 1.5; }
-.ag-dis .s-nav a:not(.btn):not(.s-tile):not(.s-tab) { display: block; padding: .25rem 0 .25rem 1rem; color: #dee2e6; font-weight: 400; text-decoration: none; }
+:where(.ag-dis) .s-nav li { margin: 0 0 .333rem; padding: 0; line-height: 1.4; }
+.ag-dis .s-nav a:not(.btn):not(.s-tile):not(.s-tab) { display: block; padding: .125rem 0 .125rem 1rem; color: #dee2e6; font-weight: 400; text-decoration: none; }
 .ag-dis .s-nav a[aria-current]:not(.btn):not(.s-tile):not(.s-tab), .ag-dis .s-nav a:hover:not(.btn):not(.s-tile):not(.s-tab) { color: #fff; }
 .ag-dis .s-nav a[aria-current]:not(.btn):not(.s-tile):not(.s-tab) { font-weight: 600; }
 :where(.ag-dis) .s-nav h3 { margin: 1.25rem 0 .35rem; }
@@ -182,5 +182,5 @@ html:has(.ag-dis dialog[open]) { overflow: hidden; }
 :where(.ag-dis) .s-tab:hover { border-color: #adb5bd; } :where(.ag-dis) .s-tab[aria-current] { border-color: #712d91; color: #000; }
 :where(.ag-dis) .s-fold { margin-bottom: 1rem; border-radius: .25rem; background: #fff; box-shadow: 0 .2rem .4rem #00000026; }
 .ag-dis .s-fold h3 { margin: 0; font-size: 1rem; }
-:where(.ag-dis) .s-fold button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .75rem 1rem; border: 0; background: none; color: #712d91; font-weight: 600; text-align: left; }
+:where(.ag-dis) .s-fold button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .75rem 1rem; border: 0; background: none; color: #712d91; font-weight: 600; line-height: 1.5; text-align: left; }
 :where(.ag-dis) .s-fold-body { padding: 1rem; border-top: 1px solid #ced4da; }
