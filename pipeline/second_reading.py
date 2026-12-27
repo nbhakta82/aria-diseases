@@ -107,4 +107,6 @@ def main(code):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "ALL"))
+    if len(sys.argv) < 2:
+        sys.exit("Say which disease: python3 pipeline/second_reading.py <CODE>")
+    sys.exit(main(sys.argv[1]))

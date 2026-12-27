@@ -7,6 +7,7 @@ import { layoutTree, rowsOf } from '../src/disease/engine/tree.js'
 import { readDisease } from '../src/disease/engine/documents.js'
 import { treeFiles } from '../scripts/trees.mjs'
 
+const CODES = readdirSync('content')
 const disease = JSON.parse(readFileSync('content/ALL/disease.json', 'utf8'))
 const dose = (row, input, infant = false) => doseFor(row, { infant, patient: readPatient(input).patient, disease })
 const five = { height: '110', weight: '20', years: '5' }
@@ -99,8 +100,8 @@ describe('days, text and tree', () => {
     expect(t.plans).toHaveLength(2)
     expect(t.heads.map((h) => h.text)).toEqual(['A', 'Treatment Plan'])
   })
-  test('in every tree of the pages no line runs through a box, and no two boxes touch', () => {
-    const files = treeFiles('ALL')
+  test.each(CODES)('%s: in every tree of the pages no line runs through a box, and no two boxes touch', (code) => {
+    const files = treeFiles(code)
     const wrong = []
     for (const [name, svg] of Object.entries(files)) {
       const tags = (tag) => [...svg.matchAll(new RegExp(`<${tag} ([^>]*)>`, 'g'))].map((m) => Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((a) => [a[1], Number(a[2])])))
@@ -113,13 +114,14 @@ describe('days, text and tree', () => {
     }
     expect(wrong).toEqual([])
   })
-  test('following the lines from a plan back to the diagnosis reads exactly the path of that plan', () => {
-    const data = readDisease(JSON.parse(readFileSync('content/ALL/disease.json', 'utf8')), Object.fromEntries(readdirSync('content/ALL').filter((f) => f.startsWith('ALL_')).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`content/ALL/${f}`, 'utf8'))])))
-    const disease = JSON.parse(readFileSync('content/ALL/disease.json', 'utf8'))
+  test.each(CODES)('%s: following the lines from a plan back to the diagnosis reads exactly the path of that plan', (code) => {
+    const disease = JSON.parse(readFileSync(`content/${code}/disease.json`, 'utf8'))
+    const data = readDisease(disease, Object.fromEntries(readdirSync(`content/${code}`).filter((f) => f.startsWith(`${code}_`)).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`content/${code}/${f}`, 'utf8'))])))
     const wrong = []
     let checked = 0
-    for (const stratum of disease.strata) for (const s of disease.subtypes.filter((x) => x.strata.includes(stratum))) for (const age of disease.filters[0].options) {
-      const rows = rowsOf(data, stratum, s.code, { [disease.filters[0].field]: age.value })
+    const filter = disease.filters?.[0]
+    for (const stratum of disease.strata) for (const s of disease.subtypes.filter((x) => x.strata.includes(stratum))) for (const age of filter?.options || [null]) {
+      const rows = rowsOf(data, stratum, s.code, age ? { [filter.field]: age.value } : {})
       const t = layoutTree(rows, disease.tree.columns, { root: disease.tree.root })
       const right = (n) => [n.x + n.w, n.y + n.h / 2]
       // A line leads from left to right, or along a fork up or down. Walking back: left along a level line, then to where the fork is fed
@@ -146,15 +148,15 @@ describe('days, text and tree', () => {
         const expected = disease.tree.columns.filter((c) => p.row[c.field]).map((c) => c.words?.[p.row[c.field]] || p.row[c.field])
         const read = back(p.x, p.y + p.h / 2)
         checked++
-        if (JSON.stringify(read) !== JSON.stringify(expected)) wrong.push(`${stratum} ${s.code} ${age.value} ${p.row.plan}: the lines say ${read}, the list says ${expected}`)
+        if (JSON.stringify(read) !== JSON.stringify(expected)) wrong.push(`${stratum} ${s.code} ${age?.value || ''} ${p.row.plan}: the lines say ${read}, the list says ${expected}`)
       }
     }
     expect(wrong).toEqual([])
     expect(checked).toBe(data.branches.length)
   })
-  test('the SVG files of content/ are the trees of today (node scripts/trees.mjs writes them)', () => {
-    const files = treeFiles('ALL')
-    expect(readdirSync('content/ALL/trees').sort()).toEqual(Object.keys(files).sort())
-    for (const [name, svg] of Object.entries(files)) expect(readFileSync(`content/ALL/trees/${name}`, 'utf8'), name).toBe(svg)
+  test.each(CODES)('%s: the SVG files of content/ are the trees of today (node scripts/trees.mjs writes them)', (code) => {
+    const files = treeFiles(code)
+    expect(readdirSync(`content/${code}/trees`).sort()).toEqual(Object.keys(files).sort())
+    for (const [name, svg] of Object.entries(files)) expect(readFileSync(`content/${code}/trees/${name}`, 'utf8'), name).toBe(svg)
   })
 })

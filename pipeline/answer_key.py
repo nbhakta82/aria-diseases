@@ -108,4 +108,6 @@ def main(code):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "ALL")
+    if len(sys.argv) < 2:
+        sys.exit("Say which disease: python3 pipeline/answer_key.py <CODE>")
+    main(sys.argv[1])

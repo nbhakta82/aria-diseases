@@ -13,6 +13,7 @@
 - Plans that are not to be used show no doses, days or calendar.
 - Questions form: 29 answered; 2 new ones open (30, radiotherapy listed twice; 31, intrathecal methotrexate without radiotherapy in BFM stratum E).
 - Every new disease is compared with ARIA page by page before approval: [docs/COMPARE-WITH-ARIA.md](docs/COMPARE-WITH-ARIA.md). A check asks for the written record. Nothing changes on the pages.
+- Adding the next disease is repeatable: what to ask for, a first look at the files (`pipeline/intake.py`), every lesson so far ([docs/LESSONS.md](docs/LESSONS.md)), and checks that run for every disease, not only leukemia. Nothing changes on the pages.
 
 ## 0.1.1, December 2026
 

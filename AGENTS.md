@@ -15,6 +15,10 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 - Never weaken a check, a test or a rule so that something passes. Never merge around a check.
 <!-- /fixed -->
 
+## Asked to add a disease?
+
+"Build the AML AMG into the ARIA Guide website", or anything like it: follow [.agents/skills/add-disease/SKILL.md](.agents/skills/add-disease/SKILL.md). Your first reply asks for the files and the yes listed in [docs/ADD-A-DISEASE.md](docs/ADD-A-DISEASE.md#start-here-what-to-ask-for). Build nothing before you have them.
+
 ## Before anything
 
 1. Read `RULES.md` and `docs/WORKING-TOGETHER.md`.
