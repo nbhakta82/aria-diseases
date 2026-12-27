@@ -14,7 +14,7 @@ Say this to your AI assistant, with the disease filled in:
 
 > I want to build the ______ AMG into the ARIA Guide website. The project is https://github.com/nbhakta82/aria-diseases. Follow its AGENTS.md, and tell me first what you need from me.
 
-It will ask for the **final guideline as a PDF, every Word file it was made from**, and Nickhill's yes to show it on a public site. Ask Nickhill to invite your GitHub account first. Only leukemia has been built so far, so a new disease usually needs some new code as well: see [The next disease](docs/ADD-A-DISEASE.md).
+It will ask for the **final guideline as a PDF, every Word file it was made from**, and Nickhill's yes to show it on a public site. Ask Nickhill to invite your GitHub account first. Only leukemia has been built so far: another disease needs new code before there is a draft, which the assistant writes. See [The next disease](docs/ADD-A-DISEASE.md).
 
 ## For the ARIA software engineer
 

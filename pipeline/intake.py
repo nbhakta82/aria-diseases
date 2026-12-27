@@ -81,7 +81,7 @@ def judge(pdf, words):
         ask.append("The Word file with the treatment tables: none of these files has a table with doses. It is often a file of its own.")
     elif not any(w["regimens"] for w in words):
         headings = sorted({h for w in words for h in w["headings"]})[:8]
-        work.append("The treatment tables are laid out differently: pipeline/amg_tables.py finds no regimen table. First cells of the tables with doses: " + " | ".join(headings))
+        work.append("THE PIPELINE CANNOT READ THESE TREATMENT TABLES YET, so there is no draft without new code: they are laid out differently and pipeline/amg_tables.py finds no regimen table. First cells of the tables with doses: " + " | ".join(headings))
     for w in words:
         if w["problem"]:
             work.append(f"{w['name']}: a table needs a look in Word ({w['problem']})")

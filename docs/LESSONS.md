@@ -12,7 +12,8 @@ Read this before building a disease, and add to it whenever something goes wrong
 | A Word file can be an earlier draft than the PDF | Step 0: `pipeline/intake.py` compares the text |
 | Nobody has to make a combined spreadsheet for us. If plan IDs already exist, ask for that list: an ID never changes | Step 0 |
 | Mock-ups, drafts and notes are ideas, not sources | Rule R1 |
-| Anything saved to this repository is public at once, also on a branch | Step 0: the lead says yes before the first save; guideline files stay outside the repository |
+| Anything saved to this repository is public at once, also on a branch | Step 0: the lead says yes before the first save; step 2: the lead sees the list of files. Check: PDF and Word files are ignored, spreadsheets refused |
+| The newest file is not always the final one: drafts, failed downloads and later revisions all turned up | Step 2: record version and date, the lead confirms; a new file is compared with `amg-tables.json` |
 
 ## Reading the guideline
 
@@ -59,7 +60,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 |---|---|
 | Some drafted questions said things the guideline does not say | Step 10: a second reader checks every question against its page |
 | An answer that can be read two ways was not clear enough | [QUESTIONS.md](QUESTIONS.md): ask again, narrower |
-| The expert needs one place to answer and see what is still open | The question form; answered ones are folded away |
+| The expert needs one place to answer and see what is still open | The question form; answered ones are folded away. For a document to fill in, `pipeline/questions_page.py` (words still leukemia's) |
 | An answer changes more than the plan it was asked about | Step: rebuild, read `npm run clinical:effect`, have the changes read a second time |
 | Answers can arrive before the form is updated | Check which numbers are answered before asking again |
 
@@ -69,6 +70,8 @@ Read this before building a disease, and add to it whenever something goes wrong
 |---|---|
 | A broad final check by new readers still found real faults after all earlier checks | Rule R8: four final checks |
 | "Identical" was reported by a program that had stopped early | Step: read the end of the output, not only the result file |
+| A green check does not mean that anybody reviewed anything | Step 13: the pull request says who did each review. Check: a reading that compares nothing fails |
+| The signed-in ARIA is for looking only. Use another browser for tests, one reader on ARIA at a time, and write findings down page by page | [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md) |
 | Spreadsheet and data files are refused (they may hold patient data) | Rule R7. A test-dose file needs the lead's override each time it changes |
 | An expert's own AI agent can open a change that waits for the automatic checks to be allowed | The lead, or the lead's assistant when asked, allows the run on GitHub |
 | Nothing is sent to an expert in the lead's name without the lead seeing it | Person |

@@ -1,7 +1,9 @@
 """The pipeline from the guideline tables to ARIA's documents. Each case is a way of writing in the guideline that was once misread."""
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -96,6 +98,23 @@ class Intake(unittest.TestCase):
     """The first look at the files somebody hands over (pipeline/intake.py)."""
     PDF = {"pages": 100, "letters": 200000, "plain": ""}
 
+    def test_a_guideline_file_cannot_be_saved_by_accident(self):
+        for name in ("Guideline.pdf", "docs/Treatment tables.DOCX", "slides.pptx", "old.doc"):
+            with self.subTest(name=name):
+                self.assertEqual(subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode, 0)
+
+    def test_a_reading_that_compares_nothing_does_not_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copytree(ROOT / "pipeline", Path(folder) / "pipeline")
+            for part in ("content/ALL", "sources/ALL"):
+                shutil.copytree(ROOT / part, Path(folder) / part)
+            plan = json.loads((ROOT / "sources/ALL/second-reading.json").read_text(encoding="utf-8"))["plans"][0]["plan"]
+            (Path(folder) / "sources/ALL/second-reading.json").write_text(json.dumps({"plans": [{"plan": plan, "courses": []}]}), encoding="utf-8")
+            (Path(folder) / "sources/ALL/second-reading-settled.json").write_text('{"settled": [{"match": "courses", "why": "explained away"}]}', encoding="utf-8")
+            run = subprocess.run([sys.executable, "pipeline/second_reading.py", "ALL"], cwd=folder, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 1, run.stdout[-500:] + run.stderr)
+            self.assertIn("nothing was compared", run.stdout)
+
     def word(self, **facts):
         return {"name": "guideline.docx", "regimens": 0, "strata": 0, "doseTables": 0, "headings": [], "lines": [], "stops": [], "samples": 100, "inPdf": 95, "problem": "", **facts}
 
@@ -111,7 +130,7 @@ class Intake(unittest.TestCase):
 
     def test_new_layouts_and_new_drugs_are_named(self):
         work = " ".join(intake.judge(self.PDF, [self.word(doseTables=3, lines=["Vinblastine 6 mg/m2 Days 1, 15", "Max 2 mg/m2", "VCR 1.5 mg/m2 Day 1"])])[2])
-        self.assertIn("laid out differently", work)
+        self.assertIn("CANNOT READ", work)
         self.assertIn("does not know: vinblastine.", work)
 
 

@@ -470,8 +470,9 @@ class Builder:
 
     def eligibility(self, plan):
         age = {"Infant": "age under 12 months", "Child": "age 12 months or older", "<10 years": "age 1 to under 10 years", "≥10 years": "age 10 years or older"}[plan["age"]]
-        parts = [plan["subtype"].replace("Ph positive B-cell", "Philadelphia chromosome-positive (or other ABL-class fusion)") + " ALL",
-                 "Down syndrome" if plan["down"] else "no Down syndrome", age]
+        parts = [plan["subtype"].replace("Ph positive B-cell", "Philadelphia chromosome-positive (or other ABL-class fusion)") + " " + self.disease["code"], age]
+        if any(c["field"] == "downSyndrome" for c in self.disease["tree"]["columns"]):
+            parts.insert(1, "Down syndrome" if plan["down"] else "no Down syndrome")
         risk = re.sub(r"\s*\(.*\)|<10 years|≥10 years", "", plan["risk"]).replace("Fav", "risk favorable").strip()
         if risk and risk != "All":
             parts.insert(0, risk if "risk" in risk.lower() else risk + " risk")
