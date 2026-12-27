@@ -9,7 +9,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | Lesson | Applied by |
 |---|---|
 | Two kinds of file are needed: the published PDF (what was approved) and every Word file (where the table cells are). The treatment tables may be a Word file of their own | Step 0: `pipeline/intake.py` |
-| A Word file can be an earlier draft than the PDF | Step 0: `pipeline/intake.py` compares the text |
+| A Word file can be an earlier draft than the PDF | Step 0: `pipeline/intake.py` compares the long paragraphs; step 2 compares every number in the tables |
 | Nobody has to make a combined spreadsheet for us. If plan IDs already exist, ask for that list: an ID never changes | Step 0 |
 | Mock-ups, drafts and notes are ideas, not sources | Rule R1 |
 | Anything saved to this repository is public at once, also on a branch | Step 0: the lead says yes before the first save; step 2: the lead sees the list of files. Check: PDF and Word files are ignored, spreadsheets refused |
@@ -27,22 +27,22 @@ Read this before building a disease, and add to it whenever something goes wrong
 | A copied row had a line no similar row has. Compare the same line across all tables | Step 7 |
 | An abbreviation was guessed and said the opposite of what it means | Step: look up every abbreviation where the guideline defines it |
 | The dose in the line was the goal; the starting dose stood in the sentence below | Step 9: the answer key, then a pharmacist |
-| A comparison that ignored the decimal point would have let 15 pass for 1.5 | Check: `pipeline/amg_tables.py` compares every number exactly |
+| A comparison that ignored the decimal point would have let 15 pass for 1.5 | Step 2: `pipeline/amg_tables.py` compares every number exactly |
 | A calculated dose can have a wrong unit or maximum, and a bigger child must never get less | Check: `tests/answer-key.test.js` |
-| One course is shared by plans that start it on different days | Check: `pipeline/build.py` stops at a start day that does not follow |
+| One course is shared by plans that start it on different days | Step 4: `pipeline/build.py` lists every start day that does not fit, and leaves it out: read the list |
 | The first reading found none of these faults itself | Rule R8: two blind readings. Check: `tests/every-disease.test.js` (the sample covers every group) |
 
 ## Building the pages
 
 | Lesson | Applied by |
 |---|---|
-| Never type into the finished documents | Check: `tests_tools/test_pipeline.py` rebuilds them |
+| Never type into the finished documents | Check: `tests_tools/test_pipeline.py` rebuilds the four treatment documents. The other pages: step 5, change the source or `corrections/` and run the script |
 | A plan that is not to be used still showed its doses | Built into the pages; check: it names the plan to use instead |
 | A limit added after an expert's answer left one group of children with no treatment | Step: after any change of a condition, ask who now meets none of them |
 | Courses repeated by shared plans can give radiotherapy twice on paper | Step 7: read each plan's courses in order, as one treatment |
 | A screen that moved lost its warning, source line and print view | Step 12: [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md) |
 | On paper, columns were cut off | Step 11: print every kind of page |
-| A statement that is true today must still be true after the next change | Check: each disease has tests of its own (`tests/every-disease.test.js` asks for them) |
+| A statement that is true today must still be true after the next change | Step 8. Check: a test file reads the disease's content (`tests/every-disease.test.js`); whether it says the right things is for the builder and the readers |
 
 ## Looking like ARIA
 
@@ -72,7 +72,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | "Identical" was reported by a program that had stopped early | Step: read the end of the output, not only the result file |
 | A green check does not mean that anybody reviewed anything | Step 13: the pull request says who did each review. Check: a reading that compares nothing fails |
 | The signed-in ARIA is for looking only. Use another browser for tests, one reader on ARIA at a time, and write findings down page by page | [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md) |
-| Spreadsheet and data files are refused (they may hold patient data) | Rule R7. A test-dose file needs the lead's override each time it changes |
+| Spreadsheet and data files are refused (they may hold patient data), also the file of made-up test doses | Rule R7. [ADD-A-DISEASE.md](ADD-A-DISEASE.md#saving-the-test-doses) |
 | An expert's own AI agent can open a change that waits for the automatic checks to be allowed | The lead, or the lead's assistant when asked, allows the run on GitHub |
 | Nothing is sent to an expert in the lead's name without the lead seeing it | Person |
 | Opening pictures or very long output can end an AI session | Helpers open pictures; read long files in parts |

@@ -96,7 +96,7 @@ def judge(pdf, words):
         if found and found.group(1).lower() not in ("max", "maximum", "dose", "total", "or", "to", "of", "at", "by") and not read_drug(line.strip()):
             drugs.setdefault(found.group(1).lower(), line.strip()[:70])
     if drugs:
-        work.append(f"Drugs, or ways of writing them, that pipeline/interpret.py does not know: {', '.join(sorted(drugs))}. Add them there and in codes.py; a new drug needs its code from the ARIA team.")
+        work.append(f"Drugs, or ways of writing them, that pipeline/interpret.py does not know: {', '.join(sorted(drugs))}. Add them there and in codes.py; a new drug needs its code from the ARIA team. There may be more: only drugs written on one line with their dose are seen.")
     stops = sorted({s.split("\n")[0][:160] for w in words for s in w["stops"]})
     if stops:
         work.append(f"The build would stop at {len(stops)} places, for example: " + " | ".join(stops[:3]))
@@ -110,11 +110,13 @@ def main():
     parser.add_argument("--word", nargs="*", default=[])
     options = parser.parse_args()
     ask, unusable = [], []
-    for path in filter(None, [options.pdf, *options.word]):
+    for path, kind in [(options.pdf, ".pdf"), *((w, ".docx") for w in options.word)]:
+        if not path:
+            continue
         if not Path(path).is_file():
             unusable.append(f"A file that can be opened: {path} is not there.")
-        elif path != options.pdf and not path.lower().endswith(".docx"):
-            unusable.append(f"{Path(path).name} saved as .docx: only that kind of Word file can be read.")
+        elif Path(path).suffix.lower() != kind:
+            unusable.append(f"The right kind of file: {Path(path).name} is not a {kind}. --pdf takes the published PDF, --word takes Word files saved as .docx.")
     if unusable:
         print("Ask for:\n  - " + "\n  - ".join(unusable))
         return 1

@@ -46,6 +46,7 @@ Read [LESSONS.md](LESSONS.md) before you start: every fault made so far, and wha
 **Only one disease (leukemia) has been built. The next one needs new code; do not promise a draft before `intake.py` and a look at the tables.** These parts still assume leukemia:
 
 - `amg_tables.py`, `plan_list.py`, `plans.py`: leukemia's table layout and strata.
+- `answer_key.py` (leukemia's intrathecal and infant doses; it leaves out doses in units, without saying so) and `second_reading.py` (leukemia's course and drug names).
 - `plans.json` (branches, survival groups, plan IDs): no script writes it from the guideline. Write it from the tables, or `export_plans.py` reads it from a team workbook laid out as leukemia's.
 - `template.py`: pre-evaluations, surgery and radiotherapy come from the ARIA data template.
 - The question form, the test site's home page, the browser journeys `e2e/journey.mjs`, `pages.mjs` and `security.mjs`.
@@ -104,21 +105,25 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 ## Steps
 
 0. The intake above: the files, the lead's yes, `intake.py`.
-1. Check out the new disease: `python3 tools/work.py start disease/<CODE> "Build the first draft" --new --agent "<your name>"` (a short code in capitals, as ARIA uses). Also check out what else you change: `pipeline` (scripts), `project` (tests), `questions` (the form), `site` (the home page).
+1. Check out the new disease: `python3 tools/work.py start disease/<CODE> "Build the first draft" --new --agent "<your name>"` (a short code in capitals, as ARIA uses). Also check out what else you change: `pipeline` (scripts), `project` (tests), `questions` (the form), `site` (the home page). Each check-out makes a folder of its own: **make all edits in the disease's folder**, so that they stay together; the other check-outs only reserve their areas, and are released after the merge.
 2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF. Write the guideline's version and date in `disease.json`, and ask the lead if it is the final one. **Before the first save, show the lead the list of files that will become public.**
 3. `plan_list.py`: the plans, from the tables. Then `sources/<CODE>/plans.json` (see above). If the team has a list with IDs, `export_plans.py` reads it and `plan_list.py <CODE> --check` compares both.
-4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a start day that does not follow the course before it.
+4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a course without any start. A start day that does not fit the course before it is left out and listed at the end: read that list.
 5. `node scripts/trees.mjs` draws the decision trees (SVG, as ARIA's own). A test fails when they are out of date. Then `risk_tables.py` and `template.py` for the other pages. Every correction is in `corrections/` with its page and reason.
 6. `compare.py` if the team has a checked list: both directions, every difference is looked up.
 7. **A second, blind reading (rule R8).** Another person or agent gets only the guideline and a sample of plan codes. `second_reading.py` compares row by row. For the pages in words, a reader compares each page with the guideline. At least one reader is an AI model from another company, or a person: models of one company can share a blind spot.
 8. Statements that must stay true become tests, as in `tests/clinical.test.js`, in a file that reads `content/<CODE>/`. Go through the team's list of known problems of the disease, if there is one, one test for each (`tests/lessons.test.js`).
-9. `answer_key.py`: doses for test children, for a pharmacist to sign. See [TESTING.md](TESTING.md#the-answer-key-waits-for-a-pharmacist).
+9. `answer_key.py`: doses for test children, for a pharmacist to sign. See [TESTING.md](TESTING.md#the-answer-key-waits-for-a-pharmacist), and below for saving the file.
 10. Questions: see [QUESTIONS.md](QUESTIONS.md). A second reader checks every question against its page before anybody sees it.
 11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md), and print every kind of page. One check still fails here: it asks for the record of step 12.
 12. **The draft is now complete: compare it with ARIA, page by page**, as in [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md). At least three diseases of the running ARIA Guide; what the disease needs stays, with its reason in [DIFFERENCES.md](DIFFERENCES.md); everything else is made as ARIA's. Write the record `docs/aria-comparison/<CODE>.md`.
 13. The four final checks of rule R8: two AI models on everything, also on plans that nobody has sampled yet; two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Every edit made after them is checked again by somebody who did not make it. Then approval by the lead.
 
 **The checks only see that records exist, not that the reviews were done.** The pull request lists steps 7 to 13: who did each (which model or person), what came of it, and what was not done. The lead approves with that list in front of them.
+
+## Saving the test doses
+
+`answer-key.csv` holds made-up children only, but rule R7 refuses every `.csv` file, and so does the save tool. Say this to the lead, with the rule and what the file holds. Only after their yes, in their own words: `git add` that one file and `git commit` it in the work folder, then `save` as usual. The pull request then stops on R7 until the lead overrides it (see [RULES.md](../RULES.md#how-to-override-a-rule)). The same each time the file changes. Never add another file this way.
 
 ## When the guideline changes
 

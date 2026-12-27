@@ -24,7 +24,7 @@ describe.each(readdirSync('content'))('%s', (code) => {
     expect(missing).toEqual([])
   })
   test('statements of its guideline are tests of their own', () => {
-    const own = readdirSync('tests').filter((f) => f.endsWith('.test.js') && !['every-disease.test.js', 'answer-key.test.js', 'engine.test.js'].includes(f))
+    const     own = readdirSync('tests').filter((f) => f.endsWith('.test.js') && !['every-disease.test.js', 'answer-key.test.js', 'engine.test.js', 'instructions.test.js'].includes(f))
     expect(own.filter((f) => readFileSync(`tests/${f}`, 'utf8').includes(`content/${code}/`))).not.toEqual([])
   })
   test('a plan that is not to be used names one that is', () => {
