@@ -43,7 +43,6 @@ Not a choice of look, but work for the ARIA team or for a next version.
 | Explanations behind headings (`TREATMENT_POPUPS`) | The document is there; the signs are not shown |
 | Calendar sheet to fill in by hand (date planned, date given, initials) | Not built. Print shows the calendar and a line for the signature |
 | Radiology sections that fold; selector with search | Radiology is shown open; the browser's own selector |
-| St. Jude Sans | Comes with ARIA. The test site uses Open Sans |
 
 ## Only on the test site
 

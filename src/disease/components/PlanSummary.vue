@@ -69,8 +69,8 @@ const survivorship = computed(() => options.links.survivorship?.(route.params.ca
 .cards { padding: 0; list-style: none; }
 @media print { .cards > li::before { content: attr(data-sheet); grid-column: 1 / -1; font-size: .8rem; } } .cards > li { position: relative; margin-bottom: 2.25rem; } .arrow { position: absolute; bottom: -2.1rem; left: 50%; font-size: 2rem; color: #ced4da; line-height: 1; }
 .card-row { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem; } .tile { display: grid; place-items: center; height: 6.25rem; border-radius: .25rem; color: #495057; font-size: 2.5rem; }
-.courses { display: flex; flex-wrap: wrap; gap: .25rem .3rem; margin: 0 0 .5rem; padding: 0; list-style: none; } .courses li { display: flex; flex-direction: column; padding: 0; text-align: center; } .number { color: #000; font-weight: 800; }
-.course { border: 0; border-radius: 15px; background: #4871b7; color: #fff; font-size: .9rem; } .course:hover { background: #2f4e82; color: #fff; }
+.courses { display: flex; flex-wrap: wrap; gap: .25rem .3rem; margin: 0 0 .5rem; padding: 0; list-style: none; } .courses li { display: flex; flex-direction: column; padding: 0; text-align: center; } .number { color: #000; font-weight: 800; line-height: 1.5; }
+.ag-dis .course { border: 1px solid transparent; border-radius: 15px; background: #4871b7; color: #fff; font-size: .9rem; font-weight: 400; } .ag-dis .course:hover { background: #2f4e82; color: #fff; }
 .ag-dis .card-row h3 { margin-bottom: 1rem; font-size: 1.2rem; }
 @media (max-width: 575.98px) { .card-row { grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem; } .tile { height: 5rem; font-size: 2rem; } }
 </style>

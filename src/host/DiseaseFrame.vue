@@ -26,7 +26,7 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 
 <template>
   <div class="container disease-frame">
-    <div class="disease-frame__title">
+    <div class="disease-frame__title" :class="{ 'disease-frame__title--alone': alone }">
       <h1>{{ diseaseName }}<template v-if="alone">: {{ current.label }}</template></h1>
       <span v-if="!alone" class="badge disease-frame__badge">Beta</span>
       <button v-if="!alone" type="button" class="disease-frame__info d-print-none" aria-haspopup="dialog" aria-label="About this page" @click="about = true"><i class="fas fa-info-circle" aria-hidden="true"></i></button>
@@ -75,10 +75,13 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 }
 .disease-frame__title {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.25rem 2px;
   margin-bottom: 1.75rem;
+}
+/* ARIA leaves more room under the title on the pages without the five steps */
+.disease-frame__title--alone {
+  margin-bottom: 2.75rem;
 }
 .disease-frame__title h1 {
   margin: 0;
@@ -87,6 +90,8 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 /* ARIA's label for a new disease */
 .disease-frame__badge {
   background: #712d91;
+  margin-top: 0.5rem;
+  padding-block: 0.25rem;
   font-size: 1rem;
   white-space: normal;
 }
@@ -128,6 +133,7 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 56px;
   padding: 1rem 0.5rem;
   color: #712d91;
   font-weight: 600;

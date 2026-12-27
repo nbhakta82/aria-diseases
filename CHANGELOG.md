@@ -2,6 +2,8 @@
 
 ## Not yet released
 
+**Look** (nothing changes for patients): the test site is in St. Jude Sans, ARIA's own font, on the approval of the ARIA director, with ARIA's rule for the words in the decision trees. Heading spacing, accordions, plan tabs, course buttons, side menus, the header and the surgery and radiotherapy pages have ARIA's sizes; on a tablet the pages use the full width; on a phone the header is arranged as ARIA's. The Open Sans stand-in is removed.
+
 **Recommendations change for patients** (the content expert's answers of 25 December 2026; each place where the pages now differ from guideline 1.4 says so on the page):
 
 - Infants with T-cell ALL: high risk only. Six BFM non-high risk plans are marked "not to be used" and left the tree.
