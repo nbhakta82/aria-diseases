@@ -4,10 +4,13 @@ Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guid
 
 **A prototype for testing. Not for clinical use, and not yet reviewed by clinicians.** Points where the guideline and the team's course list differ are marked "Under review".
 
-- **Try it:** https://nbhakta82.github.io/aria-diseases/
-- **Answer the questions for experts:** https://nbhakta82.github.io/aria-diseases/#/review
+- **Try it (acute lymphoblastic leukemia, ALL):** https://nbhakta82.github.io/aria-diseases/
+- **Test rebuild, neuroblastoma:** [open the pages](https://nbhakta82.github.io/aria-diseases/test/neuroblastoma/#/neuroblastoma/treatment-plan) or [the questions the AI left for experts](https://nbhakta82.github.io/aria-diseases/test/neuroblastoma/#/review/NBL) (guideline version of 17 November 2026)
+- **Test rebuild, medulloblastoma:** [open the pages](https://nbhakta82.github.io/aria-diseases/test/medulloblastoma/#/medulloblastoma/treatment-plan) or [the questions the AI left for experts](https://nbhakta82.github.io/aria-diseases/test/medulloblastoma/#/review/MB) (guideline version 1.4, Word file of 23 December 2026)
+- **Answer the questions for experts (ALL):** https://nbhakta82.github.io/aria-diseases/#/review
 - **See who is working on what:** https://nbhakta82.github.io/aria-diseases/#/team
-- **AI test builds (neuroblastoma, medulloblastoma):** https://nbhakta82.github.io/aria-diseases/test/ . Not for clinical use: built by AI from the guideline alone to test the method, published as built, and checked by no clinician or pharmacist. They are not part of the module and are not kept up to date.
+
+**The test rebuilds are not for clinical use.** An AI built them to test the method, from the guideline alone and without seeing ARIA's pages for that disease; it did look at other diseases there to copy their layout. No clinician or pharmacist has checked the pages or their dose calculators. They are shown as built, are not part of the module and are not kept up to date; the leukemia pages inside them are an old copy. Found a mistake? [Write it down here](https://github.com/nbhakta82/aria-diseases/issues/new?title=Test%20rebuild%3A%20&labels=comment) with the plan code, what you saw and the guideline page. Do not include patient information.
 
 ## Add a new disease
 
