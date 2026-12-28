@@ -26,8 +26,8 @@ Every number, dose, interval and recommendation names its source and page. What 
 
 ### R3. Only the named experts approve content
 
-Content needs the approval of Nickhill. `"reviewed": true` stands only beside a record of who reviewed it, in which role and when.
-Everything else needs the approval of one other person.
+Clinical content, the questions for experts, the programs that write them and the safeguards need the approval of Nickhill, or of a publisher he trusts (`.github/CODEOWNERS`; the trusted list is in `.github/team.json`). `"reviewed": true` stands only beside a record of who reviewed it, in which role and when.
+Everything else publishes once the checks pass.
 
 ### R4. The look is fixed
 
@@ -69,9 +69,11 @@ A change of content says in words what a reader or patient would now be told dif
 
 Only Nickhill can. It is meant to be rare.
 
-1. The pull request shows which rule stops it and why.
-2. Nickhill writes a **new comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`. One line for each rule.
+1. **Before the work starts**, his assistant says which rule the request would break and why, and asks once. A colleague's assistant says it needs Nickhill.
+2. A yes is written as a **new comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`, with the words of the yes. One line for each rule.
 3. The check runs again by itself and records who overrode what, and why.
+
+For a change of look (R4) by a colleague, Nickhill's **Approve** is enough: no line is needed.
 
 An override counts for that pull request only, and only for the version that was there when it was written. If the files change afterwards, or the comment is edited, it must be written again.
 

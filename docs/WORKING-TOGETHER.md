@@ -4,77 +4,76 @@ For everybody who takes part. You do not need to program. Project page: https://
 
 **Never include patient information**, also not in screenshots.
 
-## Three ways to take part
+## Your part
 
-| You want to | You need |
-|---|---|
-| Say what is wrong or missing | A free GitHub account (and an invitation, if the project is private) |
-| Change something yourself | An account, an invitation, and an AI agent that can open files and run commands on your computer |
-| Approve a change | An account and an invitation |
+| You are | You do | You need |
+|---|---|---|
+| **A reviewer** (most people) | Answer the question form, or comment | A free GitHub account to send it; none if you download and email it |
+| **An editor** | Tell your AI agent what to change | An account, an invitation, and an AI agent that can open files and run commands |
+| **A trusted publisher** (named by Nickhill) | As an editor, but your changes publish without waiting, and you may approve others' | As an editor |
+| **The lead** (Nickhill) | Approve colleagues' clinical changes, settle disagreements between experts, invite and trust people | |
 
-**To comment:** project page, **Issues**, **New issue**, then **Comment on the content** or **Comment on the design**. Say what is wrong, what you suggest, and the source.
+**What waits for the lead:** [changes to approve](https://github.com/pulls/review-requested) and [answers assigned to him](https://github.com/issues/assigned).
 
-## Once per computer
+## Reviewers
 
-1. Make a free account at https://github.com/signup and send Nickhill your username. Accept the invitation in GitHub's email within 7 days.
-2. Give your AI agent this:
+Choose your answers on the question form and press **Send through GitHub**, then **Submit new issue**. Within a few minutes GitHub replies under it: what arrived, what is still open, and anything that differs from what you said before. Answer in a comment there, on the website; a reply by email would publish your signature.
+
+To say something else is wrong or missing: project page, **Issues**, **New issue**, then **Comment on the content** or **Comment on the design**. Say what is wrong, what you suggest, and the source.
+
+## Editors
+
+**Try it first:** https://nbhakta82.github.io/aria-diseases/ shows the pages as they are now.
+
+### Once per computer
+
+Make a free account at https://github.com/signup and send Nickhill your username. Accept the invitation in GitHub's email within 7 days. Then give your AI agent this:
 
 > Set up my computer for the project https://github.com/nbhakta82/aria-diseases.
-> Install git, Python 3 and the GitHub command line tool (gh) if they are missing, help me sign in with
+> Install git, Python 3, Node.js 22 and the GitHub command line tool (gh) if they are missing, help me sign in with
 > `gh auth login`, and download the project into my home folder (not into Documents, Desktop, OneDrive, iCloud or
 > Dropbox). Then read AGENTS.md and tell me in plain English who is working on what.
 
-## Each time
+### Each time
 
-Copy a prompt, fill in the gaps, and paste it to your agent.
+Say what you want in your own words:
 
-| You want to | Prompt |
+| You want to | Say |
 |---|---|
-| See what is going on | "Open the ARIA disease pages project, follow AGENTS.md, and tell me who is working on what." |
-| Change something | "Follow AGENTS.md. I want to change ______. The change: ______. The source: ______. Check the area out in my name first. Show me the change before you save it." |
-| Deal with a comment | "Follow AGENTS.md. Look at comment number ___ on the project page and propose a change." |
-| Send it for approval | "Save, run the checks, and send it for approval. Give me the link." |
-| Stop without finishing | "Release my check-out. Tell me what stays on my computer." |
+| Change something | "Open the ARIA disease pages project and follow AGENTS.md. Change ______. The source is ______." |
+| See it before it goes live | add: "Show me first." |
+| Deal with a comment | "Look at comment number ___ and propose a change." |
+| Know where things stand | "What is waiting for me, and who is working on what?" |
+| Take back something that is live | "Revert pull request number ___." |
+| Stop without finishing | "Release my check-out." |
 
-## How it works
+## What happens after you ask
 
-GitHub holds the one approved version, called `main`. Everybody works on a copy of their own.
+1. Your agent **checks out** the part, so that nobody else changes it at the same time. You do not have to do anything.
+2. It makes the change in a copy of its own and **saves** it on GitHub. Nothing is live yet.
+3. It **publishes**: GitHub runs the checks once (a few minutes).
+4. Then:
 
-| Step | What happens |
+| What changed | What happens |
 |---|---|
-| **Start** | Your agent checks out one **area** in your name and makes a work folder from the newest approved version. Others see it and leave that area alone |
-| **Save** | Your changes go to your own branch on GitHub. Nothing is live |
-| **Sync** | Changes that others got approved come into your folder. If two people changed the same lines, the tool stops and says where |
-| **Finish** | The checks run, and a **pull request** opens: a change waiting for approval |
-| **Approve and merge** | The change becomes part of `main`, and the area is free again |
+| Look, layout, the test site, instructions | Live once the checks pass |
+| Clinical content, questions for experts, the programs that write them, the checks and rules | Live once the checks pass **and Nickhill (or a trusted publisher) approves**. Their own changes need no second step |
 
-Some things do not change in passing: see [RULES.md](../RULES.md). If your change breaks a rule, GitHub says which. Only Nickhill can make an exception, in writing, for that one change.
+Every earlier version is kept, and any change can be taken back in one sentence.
 
-## When somebody else has the area
+Some things do not change in passing: see [RULES.md](../RULES.md). Your agent tells you **before it starts** if what you ask would break one. Only Nickhill can make an exception.
 
-1. **Ask them**, in a comment on their check-out. Your suggestion may fit into their change.
-2. **Work elsewhere** in the meantime.
-3. **Take over** only if they agree, or if nothing has happened for 48 hours. Their saved work is kept.
+## When somebody else has the part
 
-## Approving a change
+Your agent says who. **Ask them** in a comment on their check-out, or work on something else meanwhile. If they agree, or after 48 quiet hours with no change sent, it can be taken over; their saved work is kept.
 
-1. Open the link, or the **Pull requests** tab. Read the description; the exact wording is under **Files changed**.
-2. Choose **Review changes**, then **Approve** or **Request changes**, and write why.
+## Approving a change (the lead)
 
-## Going back
-
-| You want | Say to your agent |
-|---|---|
-| Undo what I have not saved | "Put this file back to my last save." |
-| Go back to an earlier save | "Show me my saves, and bring back the one from ___." |
-| Take back something that is live | "Revert pull request number ___ and send it for approval." |
-
-## OneDrive
-
-A OneDrive folder may hold a copy to read. It is not where we work together: changes there reach nobody, and such services can damage the project's history. Do not share the project folder through OneDrive, iCloud or Dropbox. The tools refuse to work there.
+Open the link GitHub sends you (or [changes to approve](https://github.com/pulls/review-requested)). Read the summary and try the preview link. Choose **Review changes**, then **Approve**: it publishes itself. To refuse, choose **Request changes** and say why. Your Approve also covers a change of look.
 
 ## If something goes wrong
 
-- **A red cross** means a check failed. Nothing is lost: "The checks failed on my pull request. Find out why and fix it."
+- **A red cross** means a check failed. Nothing is lost: "The checks failed on my change. Find out why and fix it."
 - **"Two versions cannot be combined"** means somebody changed the same lines. Ask your agent to combine them, keeping what both meant.
+- Do not keep the project in OneDrive, iCloud or Dropbox: it damages the history, and the tools refuse to work there.
 - Anything else: comment on your check-out, or ask Nickhill.
