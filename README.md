@@ -1,5 +1,7 @@
 # ARIA disease pages
 
+**New to working together on this? [Start here](https://nbhakta82.github.io/multiplayer-guide/):** a short video and plain answers. No programming needed.
+
 Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guidelines so that ARIA's developers can take them over. First disease: acute lymphoblastic leukemia (ALL), from guideline version 1.4, June 2026.
 
 **A prototype for testing. Not for clinical use, and not yet reviewed by clinicians.** Points where the guideline and the team's course list differ are marked "Under review".
