@@ -20,7 +20,7 @@ const pages = createDiseasePages({
     tool: (code) => (code === 'ALLCNS' ? `${ARIA}/care-tools/acute-leukemia-cns` : null),
     survivorship: (slug) => `https://nbhakta82.github.io/aria-survivorship/#/${slug}/survivorship`
   },
-  review: (number) => `#/review?q=${number}`
+  review: (number, code) => `#/review${code === 'ALL' ? '' : `/${code}`}?q=${number}`
 })
 
 const router = createRouter({
@@ -29,7 +29,7 @@ const router = createRouter({
     { path: '/', name: 'host-home', component: HomeView },
     ...pages.routes,
     { path: '/team', name: 'host-team', component: () => import('./TeamView.vue'), meta: { title: 'Who is working' } },
-    { path: '/review', name: 'host-review', component: () => import('./ReviewView.vue'), meta: { title: 'Questions for clinical experts' } },
+    { path: '/review/:code?', name: 'host-review', component: () => import('./ReviewPage.vue'), meta: { title: 'Questions for clinical experts' } },
     { path: '/:pathMatch(.*)*', name: 'host-missing', component: NotInPrototype }
   ],
   scrollBehavior: (to, from, saved) => saved || (to.path.split('/')[2] !== from.path.split('/')[2] ? { top: 0 } : false)

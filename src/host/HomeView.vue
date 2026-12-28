@@ -1,5 +1,8 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { DISEASES } from '../disease/index.js'
+import { FORMS } from './forms.js'
+import { moreGroups } from './several.js'
 
 const all = '/acute-lymphoblastic-leukemia'
 const choices = [
@@ -10,25 +13,31 @@ const choices = [
   { to: '/review', icon: 'fa-check-double', title: 'Questions for experts', text: 'Points where the guideline and the course list differ. They wait for an answer.' },
   { to: '/team', icon: 'fa-users', title: 'Who is working', text: 'The people building and checking this section.' }
 ]
+// With a second disease the page has one group of cards for each
+const more = moreGroups(DISEASES, FORMS)
+const groups = more.length ? [{ title: 'Leukemia', choices }, ...more] : [{ title: '', choices }]
 </script>
 
 <template>
   <div class="container py-4">
-    <h1>Acute lymphoblastic leukemia in the ARIA Guide: a prototype</h1>
+    <h1>{{ more.length ? 'Disease pages' : 'Acute lymphoblastic leukemia' }} in the ARIA Guide: a prototype</h1>
     <p class="lead">
-      This site shows the leukemia guideline (version 1.4) in the place it would have in the ARIA Guide, so that
+      This site shows {{ more.length ? 'the guidelines of each disease below in the place they would have' : 'the leukemia guideline (version 1.4) in the place it would have' }} in the ARIA Guide, so that
       clinicians can try it and say what should change. The menus and page frame are a stand-in, not the real ARIA Guide.
       <strong>Do not use it to care for patients.</strong>
     </p>
+    <section v-for="group in groups" :key="group.title">
+    <h2 v-if="group.title" class="home-group">{{ group.title }}</h2>
     <ul class="home-choices">
-      <li v-for="choice in choices" :key="choice.to" class="card">
+      <li v-for="choice in group.choices" :key="choice.to" class="card">
         <span class="home-choices__icon" aria-hidden="true"><i class="fas" :class="choice.icon"></i></span>
-        <h2>
+        <component :is="group.title ? 'h3' : 'h2'" class="home-title">
           <RouterLink class="stretched-link" :to="choice.to">{{ choice.title }}</RouterLink>
-        </h2>
+        </component>
         <p>{{ choice.text }}</p>
       </li>
     </ul>
+    </section>
   </div>
 </template>
 
@@ -61,7 +70,10 @@ const choices = [
   color: #712d91;
   font-size: 2rem;
 }
-.home-choices h2 {
+.home-group {
+  margin-top: 2rem;
+}
+.home-title {
   font-size: 1.2rem;
   font-weight: 600;
 }

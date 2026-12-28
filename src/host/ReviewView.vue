@@ -7,11 +7,13 @@
  */
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import form from './review-form.json'
 import { answered, asksFirst, blank, report, stamp, waiting } from './review.js'
 
 const REPO = 'https://github.com/nbhakta82/aria-diseases'
-const KEY = 'aria-diseases-review-all-1'
+const props = defineProps({ form: { type: Object, required: true } }) // one form for each disease: ReviewPage.vue
+const form = props.form
+const code = form.code || 'ALL', name = form.disease || 'leukemia'
+const KEY = `aria-diseases-review-${code.toLowerCase()}-1`
 const ROLES = ['Oncologist', 'Radiation oncologist', 'Surgeon', 'Pathologist', 'Nurse', 'Pharmacist', 'ARIA portal team', 'Other']
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
@@ -78,12 +80,12 @@ const text = () => report(form, person, answers, new Date())
 async function copy() { try { await navigator.clipboard.writeText(text()); return true } catch { return false } }
 function download() {
   const url = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' }))
-  Object.assign(document.createElement('a'), { href: url, download: `leukemia-review-${(person.name || 'answers').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt` }).click()
+  Object.assign(document.createElement('a'), { href: url, download: `${name}-review-${(person.name || 'answers').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt` }).click()
   setTimeout(() => URL.revokeObjectURL(url), 10000)
   message.value = 'The file is in your downloads. Attach it to an email to Nickhill Bhakta, or to the person who invited you.'
 }
 async function send() {
-  const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${open.length} open questions`
+  const title = `[review${code === 'ALL' ? '' : ` ${code}`}] ${person.name || 'Answers'}: ${done.value} of ${open.length} open questions`
   const address = (body) => `${REPO}/issues/new?${new URLSearchParams({ title, labels: 'comment', body })}`
   const full = address(text())
   if (full.length < 7500) { window.open(full, '_blank', 'noopener'); message.value = 'GitHub has opened in a new tab. Press "Submit new issue" there, or nothing is sent.'; return }
@@ -105,7 +107,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
   <div class="ag-dis container review">
     <h1>Questions for clinical experts</h1>
     <p v-if="changed.length" class="alert alert-warning">The words of question {{ changed.join(', ') }} have changed since you answered. Please answer again.</p>
-    <p class="s-lead">The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} {{ open.length === 1 ? 'is' : 'are' }} still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
+    <p class="s-lead"><template v-if="form.lead">{{ form.lead }} There are {{ form.items.length }} questions.</template><template v-else>The leukemia pages are a draft. In {{ form.items.length }} places the guideline and the team's course list differ, or the guideline leaves a point open.</template>{{ ' ' }}<template v-if="settled.length">{{ settled.length }} have an answer; <strong>{{ open.length }} {{ open.length === 1 ? 'is' : 'are' }} still open</strong>. </template>Please tell us what is right. You can answer as many or as few as you like.</p>
 
     <section class="s-card" aria-labelledby="how">
       <h2 id="how">How to answer</h2>
@@ -147,7 +149,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
         <div v-else class="mb-3"><label class="form-label" :for="`${i.id}-text`">Your answer</label><textarea :id="`${i.id}-text`" v-model="answers[i.id].text" class="form-control" rows="4" maxlength="3000"></textarea></div>
 
         <p class="s-small mb-2"><strong>{{ i.recommended === null ? 'Why we suggest nothing:' : i.sure ? 'Why we suggest this:' : 'Why we suggest this (the sources do not settle it):' }}</strong> {{ i.why }}</p>
-        <details><summary>More information and an example</summary><p class="mt-2">{{ i.more }}</p><p class="s-note"><strong>Example.</strong> {{ i.example }}</p></details>
+        <details v-if="i.more || i.example"><summary>{{ [i.more && 'More information', i.example && 'an example'].filter(Boolean).join(' and ').replace(/^a/, 'A') }}</summary><p v-if="i.more" class="mt-2">{{ i.more }}</p><p v-if="i.example" class="s-note" :class="{ 'mt-2': !i.more }"><strong>Example.</strong> {{ i.example }}</p></details>
         <details><summary>Technical detail</summary><p class="mt-2 s-small s-muted">{{ i.detail }}</p></details>
         <details :open="Boolean(answers[i.id].comment)"><summary>Add a comment or a source</summary><label class="visually-hidden" :for="`${i.id}-comment`">Comment on question {{ i.number }}</label><textarea :id="`${i.id}-comment`" v-model="answers[i.id].comment" class="form-control mt-2" rows="2" maxlength="1500"></textarea></details>
         <p class="s-small mt-2 mb-0 no-print"><RouterLink v-if="link(i.to)" :to="link(i.to)" target="_blank">See it in the tool<span class="visually-hidden"> (new tab)</span></RouterLink><template v-if="i.linked.length"><span v-if="link(i.to)"> | </span>Goes together with <template v-for="(l, n) in i.linked" :key="l">{{ n ? ', ' : '' }}<button type="button" class="btn btn-link s-small" @click="goTo(l)">question {{ byId[l].number }}</button></template></template></p>

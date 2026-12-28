@@ -1,0 +1,14 @@
+{
+ "_id": "ZZ_PREEVALUATIONS",
+ "_rev": "1",
+ "type": "ref-data",
+ "zz_preevaluations_val": [
+  {
+   "diseaseCode": "ZZ",
+   "preEvaluation": [
+    { "evaluationType": "Background Information", "evaluationSubType": "1", "evalSections": [{ "section": "1", "evalDescriptions": [{ "subSection": "Definition", "subSectionDetails": [{ "displayType": "Paragraph", "sNo": 1, "Description": "A made-up disease, at made-up ages, with made-up criteria." }] }] }] },
+    { "evaluationType": "Recommended Tests", "evaluationSubType": "1", "evalSections": [{ "section": "1", "evalDescriptions": [{ "subSection": "1", "subSectionDetails": [{ "displayType": "Bullet", "sNo": 2, "Description": "A made-up test." }] }] }] }
+   ]
+  }
+ ]
+}

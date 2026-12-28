@@ -1,0 +1,4 @@
+{
+  "comment": "Kinds of page that are not built, with the reason, for a disease that has no sources/<CODE>/pages.json of its own (scripts/check-content.mjs).",
+  "ALL": { "supportiveCare": "Supportive care is ARIA's Care Book: the plans and courses link to its topics." }
+}

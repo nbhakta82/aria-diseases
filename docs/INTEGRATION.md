@@ -64,7 +64,7 @@ const diseasePages = createDiseasePages({
     tool: (code) => (code === 'ALLCNS' ? '/care-tools/acute-leukemia-cns' : null),
     survivorship: (slug, plan) => `/${slug}/survivorship/${plan.id}`
   }
-  // review: leave out in production, then no page links to the questions
+  // review: (number, code) => an address. Leave out in production, then no page links to the questions
 })
 const router = createRouter({ history, routes: [...diseasePages.routes, ...ariaRoutes] }) // before ARIA's /:cancer routes
 app.use(router).use(diseasePages)

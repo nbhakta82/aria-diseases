@@ -1,0 +1,31 @@
+{
+ "guideline": "Made-up guideline, not a real document",
+ "regimens": [
+  { "name": "Regimen One", "page": 4, "strata": ["B"], "tables": [
+    { "title": "One: cycle (21-Day Cycle)", "page": 4, "before": ["Stratum B", "Cycles are 21 days.", "Regimen One has two made-up cycles."], "notes": [], "rows": [
+      { "drug": "Drugamine", "route": "IV", "dose": "10 mg/m²", "day": "1, 8", "notes": "" }
+    ] }
+  ] },
+  { "name": "Regimen Two", "page": 5, "strata": ["B"], "tables": [
+    { "title": "Two: induction (21-Day Cycle)", "page": 5, "before": ["Stratum B", "Induction is one made-up cycle, then focal radiotherapy."], "notes": [], "rows": [
+      { "drug": "Drugamine", "route": "IV", "dose": "20 mg/m²", "day": "1", "notes": "" },
+      { "drug": "Rescuol", "route": "IV", "dose": "5 mg/m²/dose", "day": "2", "notes": "Every 6 hours for 11 doses." }
+    ] },
+    { "title": "Two: during focal radiotherapy (42-Day Cycle)", "page": 6, "before": ["Drugamine is given with focal radiotherapy."], "notes": [], "rows": [
+      { "drug": "Drugamine", "route": "IV", "dose": "2 mg/kg", "day": "1", "notes": "" }
+    ] }
+  ] }
+ ],
+ "bands": [],
+ "assign": [
+  { "table": 1, "title": "Stratum B", "stratum": "B", "notes": [], "rowPages": [2, 2, 2], "rows": [
+    { "Age": "≥36 months", "Stage": "Localized", "Type": "Kind K (age <16 years)", "Principal Chemotherapy": "Regimen One", "Alternate Chemotherapy": "Regimen Two", "RT": "Made-up RT 10 Gy", "TCS": "G" },
+    { "Age": "≥36 months", "Stage": "Localized", "Type": "Kind L (age >16 years)", "Principal Chemotherapy": "Regimen One", "Alternate Chemotherapy": "Regimen Two", "RT": "Made-up RT 10 Gy", "TCS": "G" },
+    { "Age": "<36 months", "Stage": "Localized", "Type": "Kind K", "Principal Chemotherapy": "Regimen One", "Alternate Chemotherapy": "", "RT": "", "TCS": "A" }
+  ] },
+  { "table": 2, "title": "Stratum A", "stratum": "A", "notes": [], "rowPages": [3], "rows": [
+    { "Age": "<36 months", "Stage": "Any", "Type": "Any", "Principal Chemotherapy": "Referral", "Alternate Chemotherapy": "", "RT": "", "TCS": "", "Treatment Plan": "Refer elsewhere." }
+  ] }
+ ],
+ "differences": []
+}

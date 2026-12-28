@@ -73,6 +73,12 @@ def main():
     parser.add_argument("code")
     parser.add_argument("--check", action="store_true")
     options = parser.parse_args()
+    import cycle_build
+    import words_build
+    if words_build.in_words(options.code):
+        return words_build.check_plans(options.code)
+    if cycle_build.is_cycle_layout(options.code):
+        return cycle_build.check_plans(options.code)
     ours = derive(options.code)
     if not options.check:
         for plan, row in ours.items():

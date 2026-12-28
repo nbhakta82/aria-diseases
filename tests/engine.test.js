@@ -94,7 +94,7 @@ describe('days, text and tree', () => {
     expect(c.days).toHaveLength(8)
     expect(c.lines[1].words).toBe('twice weekly')
   })
-  test("ARIA's text marks", () => { expect(pieces('5 g/m^2^ **now**').map((p) => p.tag)).toEqual([undefined, 'sup', undefined, 'strong']) })
+  test("ARIA's text marks", () => { expect(pieces('5 g/m^2^ **now**').map((p) => p.tag)).toEqual([undefined, 'sup', undefined, 'strong']); expect(pieces('~6.5% stroke risk; ~10% later').map((p) => p.tag)).toEqual([undefined]) })
   test('every plan of the tree gets a box, and an unused column takes no room', () => {
     const t = layoutTree([{ a: 'x', plan: 1 }, { a: 'y', plan: 2 }], [{ field: 'a', label: 'A' }, { field: 'b', label: 'B' }], { root: 'R' })
     expect(t.plans).toHaveLength(2)

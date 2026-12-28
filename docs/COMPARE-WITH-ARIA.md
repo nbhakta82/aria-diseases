@@ -29,6 +29,10 @@
 
 For AI agents: let helpers open the pictures, not the main conversation; in some tools opening a picture ends the session. Keep ARIA's screen unlocked while it is being read.
 
+If Chrome is needed and somebody is using it, **ask once for a quiet window**, saying how long it takes, and carry on with other work meanwhile. Do not retry again and again.
+
+**ARIA's drawn trees show ≥ and ≤ as underlined > and <.** A copy of the text loses the line, so "≥18 months" reads as ">18 months". Read the limits of a tree from a picture, or check them in the guideline.
+
 ## Pages to compare
 
 | Page | Look at |

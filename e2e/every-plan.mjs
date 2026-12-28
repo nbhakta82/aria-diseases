@@ -2,6 +2,7 @@
 // npm run build && npm run e2e:plans
 import { readdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
+import { earliestDays } from '../src/disease/engine/ages.js'
 import { readDisease } from '../src/disease/engine/documents.js'
 import { doseFor, readPatient } from '../src/disease/engine/dose.js'
 import { units } from '../src/disease/engine/text.js'
@@ -40,12 +41,27 @@ for (const code of readdirSync('content')) {
       }
       continue
     }
-    if (await page.locator('a.course').count() !== plan.courses.length) wrong.push(`${plan.id}: ${plan.courses.length} courses, but not that many buttons`)
+    // One regimen is shown at a time: the principal one, then each alternative by its own address
+    let buttons = await page.locator('a.course').count()
+    for (const r of plan.alternatives) {
+      await page.goto(`${site.url}#/${disease.slug}/treatment-plan/${plan.id}?regimen=${encodeURIComponent(r)}`)
+      await page.getByRole('button', { name: 'View principal chemotherapy' }).waitFor()
+      const own = await page.locator('a.course').count()
+      if (own !== plan.regimens.filter((x) => x === r).length) wrong.push(`${plan.id}, ${r}: ${own} buttons`)
+      buttons += own
+    }
+    if (buttons !== plan.courses.length) wrong.push(`${plan.id}: ${plan.courses.length} courses, but ${buttons} buttons`)
     for (const [n, id] of plan.courses.entries()) {
       const course = data.courses.get(id)
-      await visit(`${plan.id}/${n + 1}`, `Treatment Order: ${course.name}`)
-      const child = course.infant ? { height: 66, weight: 7.5, years: 0, months: 7 } : /^≥10/.test(plan.branches[0].ageAtDiagnosis || '') ? { height: 150, weight: 42, years: 12, months: '' } : { height: 128, weight: 26, years: 8, months: '' }
+      await visit(`${plan.id}/${n + 1}`, `Treatment Order: ${plan.courseFacts[n].label || course.name}`)
+      const limits = plan.ageLimits
+      // A later course needs a child old enough to have had the courses before it (engine/ages.js)
+      const need = code === 'ALL' ? 0 : Math.ceil(earliestDays(plan, data.courses, n) / 30.4375)
+      const months = limits && Math.max(limits.below ? Math.min(limits.below - 6, (limits.from || 0) + 60) : limits.from + 60, limits.from || 0, need)
+      const child = course.infant ? { height: 66, weight: 7.5, years: 0, months: 7 } : plan.courseFacts[n].ageCap ? { height: 57, weight: 5, years: 0, months: Math.max(2, need) } : limits ? { ...(months < 24 ? { height: 80, weight: 10 } : months < 60 ? { height: 100, weight: 15 } : months < 120 ? { height: 128, weight: 26 } : { height: 160, weight: 50 }), years: Math.floor(months / 12), months: months % 12 } : /^≥10/.test(plan.branches[0].ageAtDiagnosis || '') ? { height: 150, weight: 42, years: 12, months: '' } : { height: 128, weight: 26, years: 8, months: '' }
       for (const [label, value] of [['Height (cm)', child.height], ['Weight (kg)', child.weight], ['Years', child.years], ['Months', child.months]]) await page.getByLabel(label, { exact: true }).fill(String(value))
+      // An age limit that this child does not meet is asked about: confirm it, to compare the doses
+      for (const box of await page.locator('.age-question input').all()) await box.check()
       const seen = await page.locator('table.doses tbody tr').evaluateAll((list) => list.map((tr) => [...tr.children].map((c) => c.innerText)))
       courses++; rows += seen.length
       if (seen.length !== course.rows.length) { wrong.push(`${plan.id}/${n + 1}: ${course.rows.length} drugs, ${seen.length} on the page`); continue }

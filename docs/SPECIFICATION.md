@@ -22,6 +22,7 @@ From `src/disease/index.js`, or `dist-lib/disease-pages.js` after `npm run build
 |---|---|---|
 | `createDiseasePages` | `(options?) => { routes, context, install(app) }` | A Vue plugin and its routes. Options: [INTEGRATION.md](INTEGRATION.md#way-b-the-module) |
 | `load(code)` | option, may return a Promise | `{ ALL_TREATMENT_STRATUM: {...}, ... }`. Without plans in it the page says that it could not be loaded |
+| `review(number, code)` | option | Address of a question for experts of that disease |
 | `DISEASES` | list of settings | The diseases in `content/` |
 | `PAGES` | symbol | Key of the injected `context` |
 
@@ -59,9 +60,26 @@ The fields that matter for safety:
 | `when`, `omitIf`, `omit` | Given only if; not given if; never given in this plan |
 | `limit` | Only in some cycles |
 | `dayList` | Days as numbers, for the calendar |
+| `bands` | Fixed doses for a small body surface area; above the last band `dose` applies, below the first there is no dose |
+| `ages` | Fixed doses by age in months, instead of `dose` |
+| `divide` | `dose` is for the whole day, given in this many parts |
+| `later` | `dose` has two amounts: the first is given, the second only later and under this condition |
+| `goesOn` | Only the first day is fixed. A number of doses stated in the order stands on the calendar |
+| `byWeight` | Instead of `dose`: one dose up to a weight, another above it |
+| `round` | A rounding rule that the guideline states for the drug (`to`, `unit`, `mode`): the calculated dose is rounded so |
 | `guidelineText` | The guideline's own words |
 
-`planCourses` in the bundle document says, for each plan, its courses in order with their start (`criteria`), length (`phaseDays`), footnotes and notes (`reviews`). `reviewPoints` (in the cycles document) and `planReviews` hold those notes: without a `heading` it is an open point, shown as "Under review"; with one it stays. `retiredPlans` names plans that are not to be used, with the reason and the plan instead; their branches are in `retiredTable` of the stratum document. They open by ID, say so, and give no doses.
+`planCourses` in the bundle document says, for each plan, its courses in order with their name on the button (`label`), start (`criteria`), length (`phaseDays`), footnotes and notes (`reviews`). A course can stand there several times, once for each cycle. `ageCap` (below so many months), `notFor` (not for these infants) and `mayBeSkipped` say more about one course of one plan.
+
+A card with `regimen` belongs to that regimen. A treatment given in steps names each step in `regimen`; `forRegimens` on a card about changes of dose or giving the drugs lists every step it holds for; `instead` says that a card is for other patients than the card before it ("OR" stands between them). Regimens of one plan are choices: the page shows one at a time (`?regimen=<name>`), and "Next" never leads from one into another. A radiotherapy card with `regimen` stands instead of the plan's own when that regimen is chosen; `alsoFor` names alternative regimens for which the plan's card holds too. A card with `noCourse` says, with its page, that the guideline names no regimen.
+
+Age limits are read from what a plan states (its rows of the tree, eligibility, titles and course names) and from `ageLimits` of a branch: months of age on the day of first surgery, or at the moment named in `at`. A limit that the typed age does not meet is asked about, and no dose is shown until it is confirmed. A plan with a limit shows no dose before an age is typed. A strict limit (">", "over", "<", "under") leaves its boundary out: at exactly a strict lower limit nothing can be confirmed (`ageLimits.over` keeps the guideline's "over"). Where the guideline's own rows overlap at the boundary, the order says "Under review" instead.
+
+A later course needs a child old enough to have had the courses before it, even if the first began at birth. Counted are only courses that cannot be left out: the same regimen line, not another branch of patients, not a step under a condition, not a course that may be skipped; and by its number ("Cycle 8" needs seven before it). Younger than that gives no dose; where only the days can tell, it is asked.
+
+Leukemia alone keeps what was approved for it: doses before an age is typed, its first birthday left to its infant rule, and no rule on earlier courses or boundaries. `open` on a course: the guideline does not say where its regimen ends. `reviewPoints` (in the cycles document) and `planReviews` hold those notes: without a `heading` it is an open point, shown as "Under review"; with one it stays. `retiredPlans` names plans that are not to be used, with the reason and the plan instead; their branches are in `retiredTable` of the stratum document. They open by ID, say so, and give no doses.
+
+The calendar marks a day once, and says beside the drug how many times a day it is given. Under each tree stand the survival groups with their cut-offs. A shortened label of a tree (`words` of a column, or `marker` beside the full words in `histology`) that carries or drops a negation gives way to the guideline's own words.
 
 ### Settings: `disease.json`
 
@@ -69,9 +87,12 @@ The fields that matter for safety:
 |---|---|
 | `code`, `slug`, `name`, `head`, `guideline`, `reviewed` | What it is, the source, whether experts approved it |
 | `strata`, `strataDefinition`, `subtypes`, `filters`, `tree` | How a plan is chosen |
+| `guideline.plansIn`, `guideline.survivalIn` | Where the plans and survival groups stand in the guideline, for the source line |
 | `counts`, `cards` | Blood counts to start a course; cards before and after chemotherapy; advice for a group |
 | `ageDoses`, `infantRule`, `infantAsparaginase` | Dose tables by age |
+| `notBuilt` in `sources/<CODE>/pages.json` | Kinds of page that are not built, each with its reason |
 | `backboneNote`, `related` | A note beside the choice; links to other parts of ARIA |
+| `ages` | `upTo`: the oldest age the guideline is for; `boundary`: an age at which rows overlap or leave a gap, with its words |
 
 ## 6. Dose rules
 
@@ -79,8 +100,8 @@ The fields that matter for safety:
 2. The plan decides: plans for infants use the infant dose, and blinatumomab and imatinib by surface area, as the guideline says. If age and plan do not fit, there is no dose but a reason. From the first birthday an infant plan gives doses only if the user confirms that the course began before it; pegaspargase then stays the same, and intrathecal doses follow the age.
 3. Intrathecal doses go by age, from the guideline's table.
 4. The maximum applies to one dose or to the day, as the row says; then the division.
-5. If a measurement is outside its limits, or height, weight and age do not fit each other, there is a message and no dose at all. These are checks for typing errors, not clinical judgement.
-6. The number shown is rounded for reading, not to vials or tablets.
+5. If a measurement is outside its limits, or height, weight and age are far from fitting each other (limits against typing errors only, wide for older children), there is a message and no dose at all. These are checks for typing errors, not clinical judgement.
+6. Where the guideline states a rounding rule for a drug, each dose is rounded so, never above the maximum; where that would leave nothing, no dose is shown. "May be rounded to vial size" is no rule. Otherwise the number shown is rounded for reading, not to vials or tablets.
 
 ## 7. Sizes
 

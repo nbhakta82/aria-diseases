@@ -1,6 +1,6 @@
 # Questions for experts
 
-Written in `pipeline/questions_<CODE>.py`, shown at `#/review`.
+Written in `pipeline/questions_<CODE>.py`, shown at `#/review` (leukemia) and `#/review/<CODE>` (another disease, from `src/host/review-form-<CODE>.json`).
 
 - One decision for each question. Say what the pages do now, what is asked, what stays the same, and what each answer changes for a patient.
 - Suggest an answer only if the guideline supports it. If it contradicts itself, suggest nothing and say why.

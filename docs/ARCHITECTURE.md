@@ -25,6 +25,8 @@ flowchart TB
   B -.->|"stops at a line it cannot read"| X["A person looks it up"]
 ```
 
+Two other layouts have builders of their own: one table for each kind of cycle (`cycle_build.py`), and treatments written as sentences (`words_build.py`). See [ADD-A-DISEASE.md](ADD-A-DISEASE.md).
+
 Each row keeps the words of the guideline (`guidelineText`) beside what was read from them.
 
 ## The checks around it

@@ -1,0 +1,9 @@
+{
+ "comment": "Made-up words behind the cards.",
+ "cards": {
+  "eligibility": [{ "type": "Paragraph", "text": "Made-up criteria." }],
+  "surgery": [{ "type": "Paragraph", "text": "Made-up care around the operation." }],
+  "radiotherapy": [{ "type": "Paragraph", "text": "Made-up radiotherapy words." }],
+  "followUp": [{ "type": "Paragraph", "text": "Made-up follow-up." }]
+ }
+}

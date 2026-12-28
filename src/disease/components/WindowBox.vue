@@ -12,7 +12,7 @@ const close = () => { if (box.value.close) box.value.close(); else emit('close')
   <dialog ref="box" tabindex="-1" class="window" :class="`window-${size}`" :aria-label="title" @close="emit('close')" @click.self="close">
     <div class="window-head"><h2>{{ title }}</h2><button type="button" class="btn-close" aria-label="Close" @click="close"></button></div>
     <div class="window-body"><slot /></div>
-    <div class="window-foot"><button type="button" class="btn btn-sm btn-primary" @click="close">OK</button></div>
+    <div class="window-foot"><slot name="foot" :close="close"><button type="button" class="btn btn-sm btn-primary" @click="close">OK</button></slot></div>
   </dialog>
 </template>
 <style scoped>
