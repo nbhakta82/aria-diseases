@@ -7,6 +7,7 @@ Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guid
 - **Try it:** https://nbhakta82.github.io/aria-diseases/
 - **Answer the questions for experts:** https://nbhakta82.github.io/aria-diseases/#/review
 - **See who is working on what:** https://nbhakta82.github.io/aria-diseases/#/team
+- **AI test builds (neuroblastoma, medulloblastoma):** https://nbhakta82.github.io/aria-diseases/test/ . Not for clinical use: built by AI from the guideline alone to test the method, published as built, and checked by no clinician or pharmacist. They are not part of the module and are not kept up to date.
 
 ## Add a new disease
 
