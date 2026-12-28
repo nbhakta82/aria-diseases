@@ -1,0 +1,699 @@
+"""Step 5 for a guideline with one table for each kind of cycle (sources/<CODE>/layout.json says so). Run through build.py:
+
+    python3 pipeline/build.py <CODE>
+    python3 pipeline/build.py <CODE> --assign-ids     # only when the guideline has a new row of patients: gives it the next ID
+
+One plan for each row of the tables that say which patient gets what. Its principal and alternate regimens are cards of their own:
+they are choices, never a sequence. The build stops at a dose, a day, a drug or a regimen that it cannot read.
+Nothing here knows a disease: what differs from guideline to guideline stands in sources/<CODE>/regimens.json (docs/ADD-A-DISEASE.md).
+"""
+import json
+import re
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MARKS = "*†‡§¶#ǂ"
+COLUMNS = {"age": "Age", "survival": "TCS", "plan": "Treatment Plan", "principal": "Principal Chemotherapy", "alternate": "Alternate Chemotherapy", "radiotherapy": "RT"}
+RADIOTHERAPY = re.compile(r"(?i:radio[- ]?therapy|irradiat|radiation)|\b(RT|CSI|XRT)\b")
+bare = lambda t: re.sub(r"[^a-z0-9<>≥≤%.]+", "", t.lower().translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")))
+
+
+def stop(*words):
+    sys.exit(" ".join(map(str, words)))
+
+
+def number(text):
+    return float(text) if "." in text else int(text)
+
+
+# A word that turns a finding round; engine/tree.js has the same list
+NEGATION = re.compile(r"(?i)\b(no|not|non|without|none|neither|nor|never|absent|absence|cannot)\b|\bnon-?[a-z]|\bun-?(?:favou?rable|differentiated|resect|amplif)|\bincomplete")
+# "Round the dose to the nearest 10 mg". "May be rounded ... per institutional policy" leaves it to the hospital and is no rule
+ROUNDING = re.compile(r"(?i)\bround(?:ed)?\b(?:\s+(?:the|each)\s+(?:calculated\s+)?doses?)?(?:\s+(?:of\s+)?[\w-]+){0,3}?(?:\s+(up|down))?\s+to\s+(?:the\s+)?(?:nearest\s+)(\d+(?:\.\d+)?)\s*(mg|mcg|g|units?|IU)\b")
+
+
+def negates(text):
+    return bool(NEGATION.search(text or ""))
+
+
+def rounding_in(text):
+    """{(to, unit, mode)} of the rounding rules that a text states."""
+    out = set()
+    for found in ROUNDING.finditer(text):
+        if re.search(r"(?i)\bmay\b[^.;]*$", text[: found.start()]):
+            continue
+        to, unit = number(found.group(2)), found.group(3).lower()
+        unit = {"iu": "IU", "unit": "units"}.get(unit, unit)
+        if unit == "g":
+            to, unit = to * 1000, "mg"
+        out.add((to, unit, (found.group(1) or "nearest").lower()))
+    return out
+
+
+def age_of(text):
+    """"<36 mos", "≥10 years", "1 to <10 years" -> months: {"below": 36}, {"from": 120}, {"from": 12, "below": 120}. {} for any age.
+    A strict lower limit leaves its boundary out: ">18 months" is {"from": 19, "over": 18}."""
+    t = text.strip(MARKS + " ")
+    size = lambda unit: 12 if unit.startswith("y") else 1
+    one = re.fullmatch(r"(<|≤|<=|>|≥|>=)\s*(\d+)\s*(mos?|months?|years?)", t)
+    if one:
+        months = int(one.group(2)) * size(one.group(3))
+        if one.group(1) == ">":
+            return {"from": months + 1, "over": months}
+        # "≤18 months": to the last day before 19 months
+        return {"below": months + (one.group(1) != "<")} if one.group(1)[0] in "<≤" else {"from": months}
+    two = re.fullmatch(r"(\d+)\s*(?:to|-|–)\s*(?:(<)|≤)?\s*(\d+)\s*(mos?|months?|years?)", t)
+    if two:
+        unit = size(two.group(4))
+        return {"from": int(two.group(1)) * unit, "below": (int(two.group(3)) + (0 if two.group(2) else 1)) * unit}
+    if t.lower() in ("", "any", "all"):
+        return {}
+    stop("Another way of writing an age:", text)
+
+
+def age_words(limits, cell):
+    unit, size = ("years", 12) if "year" in cell else ("months", 1)
+    lower = f"over {limits['over'] // size}" if "over" in limits else f"{limits['from'] // size}" if "from" in limits else None
+    if lower and "below" in limits:
+        return f"{lower} to under {limits['below'] // size} {unit}"
+    if "below" in limits:
+        return f"under {limits['below'] // size} {unit}"
+    if "over" in limits:
+        return f"{lower} {unit}"
+    return f"{lower} {unit} or older" if "from" in limits else "any age"
+
+
+def days_of(text, row):
+    """"1, 8, 15", "2-15, 30-44" -> the days as numbers. "5+", "A*, B" and "Once weekly ..." keep their words."""
+    plain = text.strip(MARKS + " ")
+    if re.fullmatch(r"\d+(-\d+)?(,\s*\d+(-\d+)?)*", plain):
+        out = []
+        for part in plain.split(","):
+            a, _, b = part.strip().partition("-")
+            out += range(int(a), int(b or a) + 1)
+        return re.sub(r"\s*,\s*", ", ", plain), out
+    if re.fullmatch(r"\d+\+", plain):
+        return f"From day {plain[:-1]} on", None
+    if re.fullmatch(r"[A-D]\*?(, [A-D])*|D\+", plain):
+        letters = plain.replace("*", "")
+        return ("From day D on" if letters == "D+" else f"Day {letters}" if len(letters) == 1 else f"Days {letters}"), None
+    if re.match(r"(Once weekly|Daily)[ ,]", plain):
+        return plain, None
+    stop("Days that are not understood:", row)
+
+
+def dose_of(row, bands):
+    """The dose of a cell, as numbers. Stops at anything else."""
+    text = " ".join(row["dose"].split("\n"))
+    plain = re.sub(r"[‡§†]", "", text)
+    out, shown = {}, None
+    ages = re.match(r"Age-based dosing: (.+)$", plain)
+    if ages:
+        out["ages"] = []
+        for words, dose in re.findall(r"((?:\d+-\d+|>\d+|<\d+) (?:months|years?)): (\d+ mg)", ages.group(1)):
+            low, high = (re.findall(r"\d+", words) + [None])[:2]
+            year = 12 if "year" in words else 1
+            if words.startswith(">"):
+                limit = None
+            elif words.startswith("<"):
+                limit = int(low) * year
+            else:
+                limit = (int(high) + 1) if year == 1 else int(high) * year  # "0-5 months": to the last day before 6 months; "1-2 years": from birthday to birthday
+            out["ages"].append({"below": limit, "dose": dose, "words": words})
+        if len(out["ages"]) != ages.group(1).count(":"):
+            stop("Ages that are not understood:", row)
+        return out, "; ".join(f"{a['words']}: {a['dose']}" for a in out["ages"])
+    top = re.search(r"\s*\(Maximum dose: ([\d.]+) (mg|grams)\)", plain)
+    if top:
+        out["max"] = {"amount": number(top.group(1)) * (1000 if top.group(2) == "grams" else 1), "unit": "mg", "perDay": False}
+        plain = plain.replace(top.group(0), "")
+    # "Weight >12 kg: 10 mg/m²/day Weight ≤12 kg: 0.33 mg/kg/day": one drug, dosed by surface or by weight
+    two = re.fullmatch(r"Weight >(\d+) kg: ([\d.]+) mg/m²/day Weight ≤(\d+) kg: ([\d.]+) mg/kg/day", plain)
+    if two:
+        if two.group(1) != two.group(3):
+            stop("Two limits:", row)
+        out["byWeight"] = [{"upTo": number(two.group(1)), "dose": {"amount": number(two.group(4)), "unit": "mg", "per": "kg", "each": False}},
+                           {"upTo": None, "dose": {"amount": number(two.group(2)), "unit": "mg", "per": "m2", "each": False}}]
+        out["wholeDay"] = True
+        return out, plain.replace(" Weight ≤", "; weight ≤")
+    banded = re.match(r"<([\d.]+) BSA: (?:Refer to|See) .*?dose banding\.? ≥([\d.]+) BSA: ", plain)
+    if banded:
+        if banded.group(1) != banded.group(2):
+            stop("Two limits:", row)
+        plain = plain[banded.end():]
+    every = re.search(r" every (\d+) hours$", plain)
+    if every:
+        out["frequency"] = every.group(0).strip()
+        plain = plain[:every.start()]
+    if plain.endswith("/dose twice daily"):
+        out["frequency"] = "twice daily"
+        plain = plain[:-len(" twice daily")]
+    cells = re.fullmatch(r"(\d+) x 10⁶/kg", plain)
+    found = re.fullmatch(r"([\d.]+)(?: to ([\d.]+))? (mg|mcg)/(m²|kg)(/dose|/day)?", plain)
+    if cells:
+        out["dose"], shown = {"amount": number(cells.group(1)), "unit": "× 10⁶ cells", "per": "kg", "each": False}, plain.replace(" x ", " × ")
+    elif found:
+        amount = [number(x) for x in found.groups()[:2] if x]
+        out["dose"] = {"amount": amount if len(amount) > 1 else amount[0], "unit": found.group(3), "per": found.group(4).replace("²", "2"), "each": found.group(5) == "/dose"}
+        if found.group(5) == "/day":
+            out["wholeDay"] = True
+        shown = plain
+    else:
+        stop("A dose that is not understood:", row)
+    if banded:
+        table = next((b for b in bands if b["drug"].lower() == re.sub(r"[*†‡]", "", row["drug"]).lower() and b["amount"] == out["dose"]["amount"]), None)
+        if not table:
+            stop("No table of dose bands for:", row)
+        out["bands"], limit = [], None
+        for size, dose in ((r + [""])[:2] for r in table["rows"]):
+            if size.startswith("Maximum dose"):
+                if "max" not in out or f"{out['max']['amount']} mg" not in size:
+                    stop("Another maximum in the dose bands:", row)
+            elif size.startswith("≥"):
+                limit = float(re.findall(r"[\d.]+", size)[0])
+                if bare(dose) != bare(shown.replace("/dose", "")) and dose != table.get("contradicts"):
+                    stop("Another dose above the bands:", dose, row)
+            else:
+                low, high = map(float, re.fullmatch(r"([\d.]+)-([\d.]+) m²", size).groups())
+                out["bands"].append({"from": low, "to": high, "dose": float(re.fullmatch(r"([\d.]+) mg(?: twice daily)?", dose).group(1))})
+                if ("twice daily" in dose) and out.get("frequency") != "twice daily":
+                    stop("The bands say twice daily, the regimen does not:", row)
+        gaps = [b for a, b in zip(out["bands"], out["bands"][1:]) if round(b["from"] - a["to"], 2) != 0.01]
+        if limit != float(banded.group(1)) or gaps or round(limit - out["bands"][-1]["to"], 2) != 0.01:
+            stop("The dose bands do not fit the table of the regimen:", row, limit, gaps)
+        out["bandPage"] = table["page"]
+        shown = f"BSA ≥{limit:g} m²: {shown}. BSA <{limit:g} m²: dose band"
+    return out, shown
+
+
+def drug_of(row, drugs):
+    """The settings of a drug, as the guideline writes its name; "byRoute" says what another route changes."""
+    name = row["drug"].rstrip(MARKS + " ")
+    if name not in drugs:
+        stop("A drug that is not known (regimens.json, drugs):", row)
+    drug = drugs[name]
+    if "byRoute" in drug:
+        drug = {**drug, **drug["byRoute"].get(row["route"], {})}
+    if not drug.get("key") or not drug.get("name"):
+        stop("No key and name for this drug and route:", row)
+    return drug
+
+
+def row_of(row, bands, drugs, table_notes=()):
+    drug = drug_of(row, drugs)
+    key = drug["key"]
+    fields, dosage = dose_of(row, bands)
+    days, day_list = days_of(row["day"], row)
+    notes = " ".join(row["notes"].split("\n"))
+    out = {"drug": key, "drugName": drug["name"], "drugdose": dosage, "route": row["route"], "days": days, **fields}
+    if day_list:
+        out["dayList"] = day_list
+    if drug.get("goesOn") and re.search(r"(?i)every 6 hours", row["dose"] + notes):
+        out["frequency"] = "every 6 hours"
+    elif re.search(r"Given once daily|with RT daily", notes) or days.startswith("Daily"):
+        out["frequency"] = "once daily"
+    elif days.startswith("Once weekly"):
+        out["frequency"] = "once a week"
+    if drug.get("divide"):
+        if drug["divide"]["requires"] not in notes or not fields.get("wholeDay"):
+            stop("A dose in parts that is written in another way:", row)
+        out["divide"] = drug["divide"]["parts"]
+    out.pop("wholeDay", None)
+    if notes and notes != "See footnote":
+        out["instructions"] = [notes]
+    if drug.get("goesOn"):
+        if not re.search(r"for (?:a minimum of )?\d+ doses|until ", notes) or not day_list or len(day_list) != 1:
+            stop("A drug that goes on, without an end:", row)
+        out["days"], out["goesOn"] = f"From day {day_list[0]} on", True  # printed is the first day only
+    # A mark beside the day, or beside a range of doses, leads to a condition: it stands with the drug, not only at the end of the table
+    spread = isinstance(fields.get("dose", {}).get("amount"), list)
+    for mark in dict.fromkeys(re.findall(f"[{MARKS}]", row["day"]) + (re.findall(f"[{MARKS}]", row["dose"]) if spread else [])):
+        out.setdefault("instructions", []).extend(n.lstrip(MARKS) for n in table_notes if n.startswith(mark))
+    if spread:
+        later = drug.get("later")
+        if not later or not any(later["requires"] in i for i in out.get("instructions", [])):
+            stop("A range of doses without a known condition:", row)
+        out["later"] = later["words"]
+    out["guidelineText"] = "; ".join(filter(None, (" ".join(row[k].split("\n")) for k in ("drug", "route", "dose", "day", "notes"))))
+    amount = fields.get("dose", {}).get("amount", "AGE")
+    amount = "-".join(map(str, amount)) if isinstance(amount, list) else amount
+    out["drugCode"] = f"NEW-{key.upper()}-{amount}{'' if 'dose' not in fields else '-' + fields['dose']['per'].upper()}"
+    return out
+
+
+def branches_of(tables, settings):
+    """Every row of the tables of patients, with its branches for the tree. The words are the guideline's."""
+    columns, names = settings.get("columns", {}), {**COLUMNS, **settings.get("names", {})}
+    mark = settings.get("markNote")
+    out = []
+    for table in tables["assign"]:
+        for row, on_page in zip(table["rows"], table["rowPages"]):
+            cell = {k: v.rstrip(MARKS) if k != names["radiotherapy"] else re.sub(r"[¶§]", "", v) for k, v in row.items()}
+            limits = age_of(cell[names["age"]])
+            b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": cell.get(names["survival"], ""), "cells": cell}
+            for title, field in columns.items():
+                b[field] = cell.get(title, "").replace("/ ", "/")
+            for split in settings.get("splits", []):
+                if b.get(split["field"], "").endswith(split["ending"]):
+                    b[split["field"]] = b[split["field"]][: -len(split["ending"])]
+                    b[split["to"]] = split["as"]
+                b.setdefault(split["to"], "")
+            for field, values in settings.get("replace", {}).items():
+                b[field] = values.get(b.get(field, ""), b.get(field, ""))
+            for field, values in settings.get("allowed", {}).items():
+                if b.get(field, "") not in values:
+                    stop(f"Another value of {field}:", row)
+            # A mark in a cell leads to a footnote that changes the treatment: it must not get lost with the mark
+            b["markText"] = next((n[1:] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and row.get(mark["column"], "").endswith(mark["mark"]) else ""
+            b["key"] = " | ".join([f"Table {b['table']}", cell[names["age"]].replace("mos", "months"), *(cell.get(t, "") for t in columns)]).strip(" |")
+            out.append(b)
+    keys = [b["key"] for b in out]
+    if len(set(keys)) != len(keys):
+        stop("Two rows for the same patients:", {k for k in keys if keys.count(k) > 1})
+    return out
+
+
+def limited(rule, b):
+    """A rule of the settings for some patients: {"below": 36, "strata": ["A"]}. Any one of them is enough."""
+    if not rule:
+        return False
+    return "below" in rule and b["age"].get("below", 10**6) <= rule["below"] or b["stratum"] in rule.get("strata", [])
+
+
+class Builder:
+    def __init__(self, code, root=ROOT):
+        self.code, self.root = code, Path(root)
+        base = self.root / "sources" / code
+        load = lambda p: json.loads(p.read_text(encoding="utf-8"))
+        self.tables, self.settings, self.review = load(base / "amg-tables.json"), load(base / "regimens.json"), load(base / "review.json")
+        self.texts, self.disease = load(base / "card-texts.json")["cards"], load(self.root / "content" / code / "disease.json")
+        self.ids = load(base / "plans.json") if (base / "plans.json").exists() else {"plans": []}
+        self.names = {**COLUMNS, **self.settings.get("names", {})}
+        self.head, self.low = self.disease["head"], code.lower()
+
+    def text(self, key):
+        if key not in self.texts:
+            stop("No card text of this name (guide-plan.json, cards):", key)
+        return self.texts[key]
+
+    # ------------------------------------------------------------ plans
+
+    def plan_ids(self, assign=False):
+        rows, known = branches_of(self.tables, self.settings), {p["patients"]: p["plan"] for p in self.ids["plans"]}
+        if assign:
+            for b in rows:
+                if b["key"] not in known:
+                    stem = f"{self.code}-{b['stratum']}-"  # ARIA's pattern for a disease without backbones
+                    used = [int(p[len(stem):]) for p in known.values() if p.startswith(stem)]
+                    known[b["key"]] = f"{stem}{max(used, default=0) + 1}"
+            path = self.root / "sources" / self.code / "plans.json"
+            path.write_text(json.dumps({"comment": "The plan ID of every row of patients. Provisional until the ARIA team confirms them; after that never renamed or reused. ARIA's pattern: disease, stratum, number, in the order of the guideline's tables.",
+                                        "plans": [{"plan": known[b["key"]], "patients": b["key"]} for b in rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        missing = [b["key"] for b in rows if b["key"] not in known]
+        gone = set(known) - {b["key"] for b in rows}
+        if missing or gone:
+            stop("The guideline and plans.json differ.", "Only in the guideline:", missing, "Only in plans.json:", gone)
+        for b in rows:
+            b["plan"] = known[b["key"]]
+        return rows
+
+    def rounding(self, item, row, table_notes=()):
+        """A rounding rule that the guideline states for this drug, wherever it stands, goes with the dose: the pages apply it."""
+        name = item["drugName"].lower()
+        texts = [item["drugdose"], item["guidelineText"], *item.get("instructions", []), *(n for n in table_notes if name in n.lower())]
+
+        def walk(x):
+            if isinstance(x, str):
+                if name in x.lower():
+                    texts.append(x)
+            elif isinstance(x, (list, tuple, dict)):
+                for v in x.values() if isinstance(x, dict) else x:
+                    walk(v)
+        walk(self.texts)
+        flat = lambda t: re.sub(r"\W", "", t).lower()
+        for table in self.tables["bands"]:
+            if flat(table["drug"]) == flat(item["drugName"]) and item.get("dose", {}).get("amount") == table["amount"]:
+                texts += [" ".join(r) for r in table["rows"]] + [table.get("contradicts", "")]
+        found = set().union(*(rounding_in(t) for t in texts))
+        if not found:
+            return
+        if len(found) > 1:
+            stop("Two rounding rules for one drug:", item["drugName"], found)
+        to, unit, mode = found.pop()
+        if unit != item.get("dose", {}).get("unit"):
+            stop("A rounding rule in another unit than the dose:", item["drugName"], row)
+        item["round"] = {"to": to, "unit": unit, "mode": mode}
+
+    def spread_rounding(self):
+        """A rule found beside one row of a drug holds for that drug in every table."""
+        rules = {}
+        for row in self.rows:
+            if "round" in row:
+                rules.setdefault(row["drugName"].lower(), set()).add(tuple(sorted(row["round"].items())))
+        for row in self.rows:
+            found = rules.get(row["drugName"].lower(), set())
+            if len(found) > 1:
+                stop("Two rounding rules for one drug:", row["drugName"], found)
+            if found and dict(next(iter(found)))["unit"] == row.get("dose", {}).get("unit"):
+                row["round"] = dict(next(iter(found)))
+
+    # ------------------------------------------------------------ courses
+
+    def courses(self):
+        self.regimens, self.rows, self.info, notes = OrderedDict(), [], OrderedDict(), OrderedDict()
+        note_id = lambda t: notes.setdefault(t, f"n{len(notes) + 1}")
+        skip = re.compile(self.settings.get("skipLines", r"^(Strat|Refer to)"))
+        once = self.settings.get("onceOnly")
+        tested = self.settings.get("testsBeforeCycle")
+        read = {}
+        for r in self.settings["regimens"]:
+            source = [x for x in self.tables["regimens"] if re.search(r["match"], x["name"])]
+            if len(source) != 1 or len(r["tables"]) != len(r["courses"]):
+                stop(f"{r['name']}: {len(source)} regimens in the guideline, or another number of tables")
+            source = source[0]
+            read.setdefault(source["name"], set()).update(r["tables"])
+            said = bare(" ".join(line for t in source["tables"] for line in t["before"]))
+            for sentence in [r.get("aboutFrom", "")] + [q for c in r["courses"] for q in c["from"]]:
+                if bare(sentence) not in said:
+                    stop(f"{r['name']}: this sentence is not in the guideline: {sentence}")
+            out = {"name": r["name"], "as": r["as"], "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
+                   "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"], "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
+            general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
+            own = []
+            for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
+                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"]) for x in t["rows"]]
+                for item, x in zip(items, t["rows"]):
+                    self.rounding(item, x, t["notes"])
+                days = re.search(r"\((\d+)-Day Cycle\)", t["title"])
+                if days and int(days.group(1)) != c.get("days"):
+                    stop(f"{c['id']}: the table says {days.group(1)} days")
+                out["drugs"] |= {x["drug"] for x in items}
+                out["bands"] |= {(x["drug"], x["dose"]["amount"]) for x in items if x.get("bands")}
+                tests = [n for n in t["notes"] if tested and re.search(tested, n)]
+                own.append([note_id(n) for n in t["notes"] if n not in tests])
+                if c["id"] in self.info:
+                    continue
+                lines = list(OrderedDict.fromkeys(general + [x for x in t["before"] if x.endswith(".") and not skip.match(x)]))
+                self.info[c["id"]] = {"usedBy": [], "guidelinePages": [t["page"]], "cycleName": c["name"], "phase": c["phase"], "infant": False, "notes": [{"when": [], "text": re.sub(r"\b(\d{2,3}) ?000/mm³", r"\1,000/mm³", x)} for x in lines]}
+                comment = [f"{x['drugName']}: {i}" for x in items for i in x.get("instructions", [])] + t["notes"]
+                for k, x in enumerate(items):
+                    row = {"sNo": str(len(self.rows) + 1), "cycle": c["id"], "cycleName": c["name"], "drugCode": x.pop("drugCode"), **x, "specialFormatFlag": "S"}
+                    if k == 0:
+                        if c.get("days"):
+                            row["cycleLength"] = f"{c['days']} days"
+                        if tests:  # what is done before the cycle stands above the doses, as in ARIA
+                            row["RecommendedEvaluation"] = tests[0].lstrip(MARKS)
+                        if comment:
+                            row["additionalComment"] = "\n".join(OrderedDict.fromkeys(comment))
+                    self.rows.append(row)
+            out["courses"] = self.sequence(r, own)
+            said_of = [out["about"], r.get("start", "")] + [w for c in r["courses"] for w in (c["name"], c["phase"], c["label"], c.get("start", ""), *c["from"])]
+            out["speaksOfRadiotherapy"] = any(RADIOTHERAPY.search(w) for w in said_of)
+            for i in out["courses"]:  # ARIA's own page has one text for the start of a course: the first one
+                first = next(x for x in self.rows if x["cycle"] == i["id"])
+                first.setdefault("criteriatoStart", i["criteria"])
+            self.regimens[r["name"]] = out
+        for x in self.tables["regimens"]:
+            if read.get(x["name"]) != set(range(len(x["tables"]))):
+                stop(f"{x['name']}: not every table of its chapter is used")
+        self.notes = {i: t for t, i in notes.items()}
+        self.spread_rounding()
+
+    @staticmethod
+    def sequence(r, footnotes):
+        """Every cycle that is given, one after the other, as ARIA shows them: its name on the button, and when it starts."""
+        out, cycle, seen = [], 0, set()
+        kinds = len(r["courses"])
+        phase = None
+        for n, k in enumerate(r["sequence"], 1):
+            c = r["courses"][k - 1]
+            if c["phase"] != phase and c["phase"] != "Chemotherapy":
+                cycle = 0 if c["phase"] in ("Induction", "Maintenance", "Consolidation") else cycle
+            phase = c["phase"]
+            cycle += c.get("counts") is not False
+            label = c["label"].format(n=cycle, r=(n - 1) // kinds + 1)
+            before = r["courses"][r["sequence"][n - 2] - 1] if n > 1 else None
+            if n == 1:
+                start = r["start"]
+            elif c.get("start") and c["id"] not in seen:
+                start = c["start"]
+            else:
+                start = f"After {out[-1]['label'][0].lower()}{out[-1]['label'][1:]}, which lasts {before['days']} days."
+            counts = "" if c.get("counts") is False or n == 1 and r.get("firstWithoutCounts") else c.get("counts") if isinstance(c.get("counts"), str) else "To start: " + r["counts"]
+            after = r["courses"][r["sequence"][n] - 1] if n < len(r["sequence"]) else {}
+            if after.get("mayBeSkipped") and after["id"] != c["id"]:
+                counts += " After this cycle: " + after["mayBeSkipped"]
+            if r.get("open"):
+                counts += " " + r["open"]
+            if r.get("optionalFrom") and n >= r["optionalFrom"]:
+                counts += " " + r["optional"]
+            seen.add(c["id"])
+            counts = re.sub(r"\b(\d{2,3}) ?000/mm³", r"\1,000/mm³", counts)  # five zeros are easily misread
+            out.append({"id": c["id"], "label": label, "criteria": f"{start} {counts}".strip(), **({"phaseDays": c["days"]} if c.get("days") else {}), **({"open": True} if r.get("open") else {}), "footnotes": footnotes[k - 1],
+                        # the course before says that this one may be left out: it is not counted for the earliest age (engine/ages.js)
+                        **({"mayBeSkipped": True} if c.get("mayBeSkipped") and n > 1 and before["id"] != c["id"] else {})})
+        return out
+
+    def regimen(self, words, stratum):
+        found = [r for r in self.regimens.values() if words.lower() in [a.lower() for a in r["as"]]]
+        if len(found) != 1:
+            stop("A regimen that is not known:", words)
+        if stratum not in found[0]["strata"]:
+            stop(f"{words} is given in stratum {stratum}, but its own chapter names only {found[0]['strata']}")
+        return found[0]
+
+    def offered(self, b):
+        """The regimens of a row of patients, principal first. A row that says "Referral" has none."""
+        out = []
+        for kind in ("principal", "alternate"):
+            for name in filter(None, (x.strip() for x in re.split(r",\s*", b["cells"].get(self.names[kind], "")))):
+                if not name.startswith("Referral"):
+                    r = self.regimen(name, b["stratum"])
+                    out += [r] + [x for x in self.regimens.values() if x["with"] == r["name"]]
+        return out
+
+    # ------------------------------------------------------------ cards
+
+    def at(self, b):
+        ages = self.settings.get("ageAt", {})
+        return ages.get(b["stratum"], ages.get("default", "diagnosis"))
+
+    def words_of(self, b):
+        """Who gets this plan, in words."""
+        cell = b["cells"]
+        when = " on the day of first surgery" if self.at(b) == "first surgery" else " at diagnosis"
+        parts = [f"{self.disease['name']}, {age_words(b['age'], cell[self.names['age']])}{when if b['age'] else ''}"]
+        for title, field in self.settings.get("columns", {}).items():
+            value = cell.get(title, "").replace("/ ", "/")
+            if field in self.settings.get("lower", []):
+                value = value.lower()
+            for pattern, to in self.settings.get("words", []):
+                value = re.sub(pattern, to, value)
+            if value:
+                parts.append(self.settings.get("prefix", {}).get(field, "") + value)
+        return ", ".join(parts)
+
+    def modifications(self, drugs):
+        out = [x for k in self.settings.get("modifyAlways", []) for x in self.text(k)]
+        keys = OrderedDict.fromkeys(k for d in sorted(drugs) for k in self.drug(d).get("modify", []))
+        return out + [x for k in keys for x in self.text(k)]
+
+    def giving(self, drugs):
+        keys = OrderedDict.fromkeys(k for d in sorted(drugs) for k in self.drug(d).get("give", []))
+        return [x for k in keys for x in self.text(k)]
+
+    def drug(self, key):
+        for entry in self.settings["drugs"].values():
+            for d in [entry] + [{**entry, **v} for v in entry.get("byRoute", {}).values()]:
+                if d.get("key") == key:
+                    return d
+        return {}
+
+    def band_tables(self, regimen):
+        """The tables of dose bands that a regimen needs: for a child whose size is not typed in, and for paper."""
+        out = []
+        for t in self.tables["bands"]:
+            if any(self.drug(d).get("name", "").lower() == t["drug"].lower() or d == t["drug"].lower() for d, a in regimen["bands"] if float(a) == t["amount"]):
+                out += [{"type": "Table", "title": f"{t['drug']}, {t['amount']:g} mg/m²/dose", "rows": [("Table Header", ["BSA", "Dose"])] + [("Record", (r + [""])[:2]) for r in t["rows"]]},
+                        {"type": "Footnote", "text": f"Guideline page {t['page']}."}]
+        return out
+
+    def regimen_cards(self, r, kind, number_):
+        """A regimen with what belongs to it alone: changes of dose, monitoring, how to give it. ARIA shows one regimen at a time."""
+        letter = chr(65 + list(self.regimens).index(r["name"]))
+        own = {"regimen": r["name"], "of": r}
+        text = f"**{r['name']}.**" + (f" {r['about']}" if r["about"] else "") + (f" **{r['open']}**" if r["open"] else "")
+        cards = [{"card": f"C{number_}", "cardType": kind, "cardDescription": text, "chemoCycles": [x["id"] for x in r["courses"]], **own}]
+        changes = self.modifications(r["drugs"])
+        if changes:
+            cards.append({"card": f"D{letter}", "cardType": "Dose Modifications", "cardDescription": f"{r['name']}: when to reduce, delay or leave out a dose. The doses calculated on these pages are not changed for these reasons.", "detail": changes, **own})
+        if r["monitor"]:
+            cards.append({"card": f"M{letter}", "cardType": "Monitoring", "cardDescription": f"{r['name']}: what is monitored during this regimen.", "detail": self.text(r["monitor"]), **own})
+        bands, giving = self.band_tables(r), self.giving(r["drugs"])
+        if bands or giving:
+            cards.append({"card": f"G{letter}", "cardType": "Chemotherapy Administration", "cardDescription": f"{r['name']}: how to give the drugs" + (", and the dose bands for a small body surface area." if bands else "."),
+                          "detail": giving + ([{"type": "header", "text": "Dose bands"}] + bands if bands else []), **own})
+        return cards
+
+    def radiotherapy_card(self, b):
+        """The card of the radiotherapy column of the tables of patients."""
+        rt = b["cells"].get(self.names["radiotherapy"], "")
+        if not rt:
+            return None
+        rule = next((x for x in self.settings.get("radiotherapy", []) if re.search(x["match"], rt)), None)
+        if not rule:
+            stop("Another radiotherapy (regimens.json, radiotherapy):", rt)
+        text = rt
+        for short, long in self.settings.get("expand", {}).items():
+            text = text.replace(short, long, 1)
+        text += "."
+        if rule.get("add"):
+            text += " " + rule["add"]
+        if b["markText"]:
+            text += f" **{b['markText']}**"
+        return {"card": rule["card"], "cardType": "Radiotherapy", "cardDescription": text, "detail": [x for k in rule.get("texts", []) for x in self.text(k)]}
+
+    def plan_cards(self, b):
+        c, cards = b["cells"], []
+        stratum = b["stratum"]
+        before = self.disease["cards"].get("beforePlan", {}).get(stratum)
+        first = f"**{c[self.names['plan']]}** {before} " if before else ""
+        cards.append({"card": "E1", "cardType": "Evaluation", "cardDescription": f"{first}Eligibility: {self.words_of(b)}.", "detail": self.text("eligibility")})
+        if self.disease["cards"].get("surgery") and stratum not in self.settings.get("noSurgeryCard", []):
+            cards.append({"card": "S1", "cardType": "Surgery", "cardDescription": self.disease["cards"]["surgery"], "detail": self.text("surgery")})
+        chosen = self.offered(b)
+        b["regimens"] = chosen
+        radio = [x for x in [self.radiotherapy_card(b)] if x]
+        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{c.get(self.names['principal'], '')}. The guideline gives no regimen and no dose for this.", "noCourse": f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']})."}]
+        later = []
+        for n, r in enumerate(chosen[1:], 2):
+            later += self.regimen_cards(r, "Alternative Chemotherapy", n)
+            # What an alternative regimen plans as radiotherapy must be said on a radiotherapy card, not only beside its cycles
+            said = r["radiotherapy"]
+            if not said:
+                if r["speaksOfRadiotherapy"]:
+                    stop(f"{r['name']} is an alternative that speaks of radiotherapy: write \"radiotherapy\" for it in regimens.json (its own words, or \"as the plan\")")
+            elif said == "as the plan":
+                if not radio:
+                    stop(f"{r['name']}: \"as the plan\", but the plan of {b['plan']} has no radiotherapy")
+                radio[0].setdefault("alsoFor", []).append(r["name"])
+            else:
+                radio.append({"card": f"R{chr(65 + list(self.regimens).index(r['name']))}", "cardType": "Radiotherapy", "cardDescription": f"**{r['name']}.** {said}", "regimen": r["name"], "of": r})
+        after = limited(self.settings.get("radiotherapyAfterChemo"), b)
+        cards += (chemo + radio if after else radio + chemo) + later
+        cards.append({"card": "ETE1", "cardType": "End of Therapy Evaluation", "cardDescription": self.disease["cards"]["endOfTherapy"], "detail": self.text("followUp")})
+        return cards
+
+    @staticmethod
+    def detail(card, users, items):
+        sections, at = [], 0
+        for x in items:
+            if x["type"] == "header" or not sections:
+                sections.append({"subSection": x["text"] if x["type"] == "header" else str(len(sections) + 1), "subSectionSNo": len(sections) + 1, "cardViewSubSectionDtl": []})
+            if x["type"] == "header":
+                continue
+            at += 1
+            line = {"sNo": at, "displayType": x["type"]}
+            if x["type"] == "Table":
+                line["CardViewExtension"] = [{"displayCode": code, "tableTitle": x["title"], **{f"col{n}": v for n, v in enumerate(cells, 1)}} for code, cells in x["rows"]]
+            else:
+                text = x["text"] + (f" (page {x['page']})" if x["type"] == "Bullet" and x.get("quoted") else "")
+                line.update(description=text, **({"bulletHierarchy": str(x.get("level", 1))} if x["type"] == "Bullet" else {}))
+            sections[-1]["cardViewSubSectionDtl"].append(line)
+        return {"bundle": ",".join(users), "card": card, "cardViewSection": [{"section": "1", "SectionSNo": 1, "cardViewSubSection": sections}]}
+
+    # ------------------------------------------------------------ writing
+
+    def write(self, name, body):
+        key = {"CHEMOTHERAPY_CYCLES": "chemo_cycles", "TREATMENT_BUNDLE_CARDS": "treatment_bundle_cards", "TREATMENT_CARDS_DETAIL": "treatment_cards_detail", "TREATMENT_STRATUM": "treatment_stratum"}[name]
+        document = {"_id": f"{self.code}_{name}", "_rev": "1", "type": "ref-data", f"{self.low}_{key}_val": [{**self.head, **body}]}
+        path = self.root / "content" / self.code / f"{self.code}_{name}.json"
+        text = re.sub(r'(\},)(?=\{"(?:sNo|SNO|bundle)")', r"\1\n", re.sub(r'(,)(?="CC-[^"]+":\{)', r"\1\n", json.dumps(document, ensure_ascii=False, separators=(",", ":"))))
+        path.write_text(text + "\n", encoding="utf-8")
+        print(f"  {path.relative_to(self.root)}  {path.stat().st_size // 1024} kB")
+
+    def matches(self, point, b, course=None):
+        m = point["match"]
+        if "plan" in m and not re.search(m["plan"], b["plan"]):
+            return False
+        return bool(course and re.search(m["course"], course)) if "course" in m else course is None
+
+    def build(self, assign=False):
+        plans = self.plan_ids(assign)
+        self.courses()
+        cards, details, plan_courses, reviews, used, serial = OrderedDict(), OrderedDict(), OrderedDict(), OrderedDict(), set(), 0
+        for b in plans:
+            plan_courses[b["plan"]], cards[b["plan"]] = [], []
+            for card in self.plan_cards(b):
+                items, regimen = card.pop("detail", None), card.pop("of", None)
+                serial += 1
+                courses = card.pop("chemoCycles", [])
+                record = {"SNO": str(serial), "bundle": b["plan"], **card, "chemoCycles": json.dumps(courses), "guidelinePage": b["page"], "guidelineSection": f"Table {b['table']}"}
+                if items:
+                    record["viewDetails"] = "Y"
+                    details.setdefault((card["card"], json.dumps(items, ensure_ascii=False)), []).append(b["plan"])
+                cards[b["plan"]].append(record)
+                for n, x in enumerate(regimen["courses"] if regimen and courses else []):
+                    if n == 0 and regimen["startWithoutRadiotherapy"] and limited(self.settings.get("startWithoutRadiotherapy"), b):
+                        x = {**x, "criteria": regimen["startWithoutRadiotherapy"] + " " + x["criteria"].split(". ", 1)[1]}
+                    points = [p["id"] for p in self.review["points"] if self.matches(p, b, x["id"])]
+                    used |= set(points)
+                    plan_courses[b["plan"]].append({**x, **({"reviews": points} if points else {})})
+                    if b["plan"] not in self.info[x["id"]]["usedBy"]:
+                        self.info[x["id"]]["usedBy"].append(b["plan"])
+            for p in self.review["points"]:
+                if self.matches(p, b):
+                    used.add(p["id"])
+                    reviews.setdefault(p["id"], []).append(b["plan"])
+        unused = {p["id"] for p in self.review["points"]} - used
+        if unused:
+            stop("Open points that match no plan and no course:", unused)
+        idle = [c for c, i in self.info.items() if not i["usedBy"]]
+        if idle:
+            stop("Courses that no plan uses:", idle)
+        points = {p["id"]: {k: p[k] for k in ("question", "note", "heading", "kind", "onOrders") if k in p} for p in self.review["points"]}
+        self.write("CHEMOTHERAPY_CYCLES", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "chemoCycles": self.rows}], "courses": self.info, "footnotes": self.notes, "reviewPoints": points})
+        self.write("TREATMENT_BUNDLE_CARDS", {"planReviews": [{"id": i, **points[i], "plans": p} for i, p in reviews.items()], "retiredPlans": {}, "planCourses": plan_courses,
+                                              "diseaseSubCodes": [{"diseaseSubCode": "NA", "treatmentBundleCards": [c for p in cards.values() for c in p]}]})
+        self.write("TREATMENT_CARDS_DETAIL", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "cardViewDetails": [self.detail(card, users, json.loads(items)) for (card, items), users in details.items()]}]})
+        tree = self.settings.get("tree", {})
+        table = []
+        for n, b in enumerate(plans, 1):
+            limits, cell = b["age"], b["cells"][self.names["age"]].replace("mos", "months")
+            row = {"sNo": n, "stratum": f"Stratum {b['stratum']}", "TCS": b["tcs"], "riskClassification": ", ".join(filter(None, (b.get(f, "") for f in tree.get("riskClassification", [])))) or "Any", "age": cell,
+                   "histology": b.get(tree.get("histology"), "") or "Any", "bioMarkerClinical": b.get(tree.get("bioMarkerClinical"), ""), "bundle": b["plan"], "pointer": False,
+                   "ageGroup": f"Under{limits['below']}" if "below" in limits and "from" not in limits else f"From{limits['from']}" if "from" in limits else "Any", "subtype": self.disease["name"], "ageBox": cell}
+            fields = [*self.settings.get("columns", {}).values(), *(s["to"] for s in self.settings.get("splits", []))]
+            row.update({k: b[k] for k in fields if b.get(k)})
+            if limits:
+                row["ageLimits"] = {**limits, "at": self.at(b)}
+            row["regimen"] = ", ".join(r["name"] for r in b.get("regimens", []))
+            table.append(row)
+        self.write("TREATMENT_STRATUM", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "stratumTable": table}]})
+        report = self.root / "sources" / self.code / "course-ids.json"
+        report.write_text(json.dumps({"comment": "Course IDs are given in regimens.json. None had to be split.", "split": []}, indent=1) + "\n", encoding="utf-8")
+        print(f"{len(plans)} plans, {len(self.info)} courses, {len(self.rows)} rows, {len(self.review['points'])} open points")
+
+
+def is_cycle_layout(code):
+    return (ROOT / "sources" / code / "layout.json").exists()
+
+
+def check_plans(code, root=ROOT):
+    """The guideline's rows of patients against the list of plan IDs, both directions, and each regimen against the strata of its own chapter."""
+    b = Builder(code, root)
+    rows = b.plan_ids()
+    b.courses()
+    offered = {}
+    for row in rows:
+        for r in b.offered(row):
+            offered.setdefault(r["name"], set()).add(row["stratum"])
+    for name, r in b.regimens.items():
+        if r["with"]:
+            continue
+        if set(r["strata"]) != offered.get(name, set()):
+            stop(f"{name}: its chapter says strata {r['strata']}, the tables of patients {sorted(offered.get(name, set()))}")
+    print(f"{len(rows)} from the guideline, {len(b.ids['plans'])} in the list, all the same; {len(b.regimens)} regimens stand in the strata of their own chapters")
+    return 0

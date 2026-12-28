@@ -36,3 +36,7 @@ const toggle = (n) => router.replace({ query: { ...route.query, section: open.va
     <p class="s-small s-muted mt-3">Source: {{ data.disease.guideline.name }}, version {{ data.disease.guideline.version }} ({{ data.disease.guideline.date }}). {{ data.reviewLine }}</p>
   </div>
 </template>
+<style scoped>
+/* The tabs of one topic stay in one line; where they do not fit, the line scrolls */
+@media (max-width: 991.98px) { .s-tabs { flex-wrap: nowrap; overflow-x: auto; } .s-tabs .s-tab { flex: none; } }
+</style>

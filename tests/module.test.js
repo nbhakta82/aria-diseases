@@ -1,5 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import form from '../src/host/review-form.json'
 import { blank, report, stamp } from '../src/host/review.js'
@@ -15,12 +15,15 @@ async function open(path, options) {
   router.push(path)
   await router.isReady()
   const app = mount(RouterView, { global: { plugins: [router, pages] }, attachTo: document.body })
-  for (let i = 0; i < 80 && !app.find('h2').exists() && !app.find('[role=alert]').exists(); i++) {
+  // By the clock, not by a number of tries: on a very busy computer a page takes long the first time
+  for (const end = Date.now() + 60000; Date.now() < end && !app.find('h2').exists() && !app.find('[role=alert]').exists();) {
     await flushPromises()
     await new Promise((r) => setTimeout(r, 25))
   }
   return app
 }
+
+vi.setConfig({ testTimeout: 200000 }) // one test opens four pages
 
 describe('the module in a host application', () => {
   test("opens at the stratum of the user's hospital and tells the host which disease is open", async () => {

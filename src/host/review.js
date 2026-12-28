@@ -30,7 +30,7 @@ export function report(form, person, answers, now) {
   const items = form.items.filter((i) => !i.settled)
   const done = items.filter((i) => answered(i, answers[i.id]))
   const lines = [
-    'Answers to the questions for clinical experts, ARIA disease pages, acute lymphoblastic leukemia', `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
+    `Answers to the questions for clinical experts, ARIA disease pages, ${form.disease || 'acute lymphoblastic leukemia'}`, `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
     `Answered: ${done.length} of ${items.length} open questions`, ''
   ]
   // An answer given before a question was folded away is still sent; only open questions are counted

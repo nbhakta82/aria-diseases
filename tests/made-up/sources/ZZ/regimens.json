@@ -1,0 +1,23 @@
+{
+ "comment": "Made-up settings for a made-up disease: they show what a guideline of this layout needs (docs/ADD-A-DISEASE.md).",
+ "columns": { "Stage": "stage", "Type": "kind" },
+ "tree": { "riskClassification": ["stage"], "histology": "kind" },
+ "ageAt": { "default": "first surgery", "A": "diagnosis" },
+ "noSurgeryCard": ["A"],
+ "radiotherapy": [{ "match": "Gy", "card": "R1", "texts": ["radiotherapy"] }],
+ "drugs": {
+  "Drugamine": { "key": "drugamine", "name": "Drugamine" },
+  "Rescuol": { "key": "rescuol", "name": "Rescuol", "goesOn": true }
+ },
+ "regimens": [
+  { "name": "Regimen One", "match": "^Regimen One$", "as": ["Regimen One"], "tables": [0], "start": "After the operation.", "counts": "Made-up counts.", "sequence": [1, 1],
+    "courses": [{ "id": "CC-ONE-001", "name": "One: cycles", "phase": "Maintenance", "days": 21, "label": "Cycle {n}", "from": ["Cycles are 21 days."] }] },
+  { "name": "Regimen Two", "match": "^Regimen Two$", "as": ["Regimen Two"], "tables": [0, 1], "start": "After the operation.", "counts": "Made-up counts.", "sequence": [1, 2],
+    "about": "With focal radiotherapy after induction.", "open": "The made-up guideline gives no end.",
+    "radiotherapy": "Focal radiotherapy after induction.",
+    "courses": [
+      { "id": "CC-TWO-001", "name": "Two: induction", "phase": "Induction", "days": 21, "label": "Induction {n}", "from": ["Induction is one made-up cycle, then focal radiotherapy."] },
+      { "id": "CC-TWO-002", "name": "Two: during focal radiotherapy", "phase": "During radiotherapy", "days": 42, "label": "During focal RT", "from": ["Drugamine is given with focal radiotherapy."] }
+    ] }
+ ]
+}

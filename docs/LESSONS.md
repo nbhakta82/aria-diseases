@@ -1,6 +1,6 @@
 # Lessons, and what makes each one happen next time
 
-Read this before building a disease, and add to it whenever something goes wrong. A new line needs its "applied by": a check where one is possible, otherwise a step in [ADD-A-DISEASE.md](ADD-A-DISEASE.md), or a person. All of these were learned building leukemia (ALL).
+Read this before building a disease, and add to it whenever something goes wrong. A new line needs its "applied by": a check where one is possible, otherwise a step in [ADD-A-DISEASE.md](ADD-A-DISEASE.md), or a person. The lessons were learned building leukemia (ALL), except the last list, from building a second disease.
 
 **Check** = runs by itself for every folder in `content/`. **Step** = the builder must do it. **Person** = only a human can.
 
@@ -76,4 +76,35 @@ Read this before building a disease, and add to it whenever something goes wrong
 | An expert's own AI agent can open a change that waits for the automatic checks to be allowed | The lead, or the lead's assistant when asked, allows the run on GitHub |
 | Nothing is sent to an expert in the lead's name without the lead seeing it | Person |
 | Opening pictures or very long output can end an AI session | Helpers open pictures; read long files in parts |
+| Large batches of pictures ended helpers with an error of the service (302) | Step 7: helpers that look at pictures work in small batches and write notes after each |
 | The person may not program | Plain words, one clear question at a time, say what is not done |
+
+## Found building a second disease
+
+| Lesson | Applied by |
+|---|---|
+| A PDF with tracked-change balloons and comments is not a clean final copy, and its cover date differed from the file name | Step 0: ask for a clean PDF; compare the cover date with the file name |
+| A Word file can hold tracked changes that nobody accepted. The usual reader loses the inserted words without a sign | Step 0: `pipeline/intake.py` counts them; `pipeline/word_text.py` reads them as accepted. Check: `tests_tools/test_pipeline.py` |
+| A guideline figure that is not shown looked as if nothing were there | Step 5: the page says that the figure is in the guideline, and which |
+| A plan "over 16 years" gave a young child doses without a question: only one age limit was guarded | Check: `tests/every-page.test.js`, every limit a plan states; `scripts/check-content.mjs` stops at an age it cannot read |
+| The planned radiotherapy of an alternative regimen was missing from its radiotherapy card | Check: `scripts/check-content.mjs`; `pipeline/cycle_build.py` stops without it |
+| A calendar said "no last day" for a drug whose order states a number of doses | Check: `tests/every-page.test.js` |
+| Raw `**` marks showed on screen | Check: `tests/every-page.test.js` opens every kind of page |
+| A whole page (background information) was missing and nothing noticed | Check: `scripts/check-content.mjs`: every kind of page is built or has its reason in `sources/<CODE>/pages.json` |
+| A guideline can have Word styles of its own: no chapter was found | Step 0: `headings` in `layout.json` |
+| Treatment written as sentences with conditions: a list of regimens would have lost them | `pipeline/words_build.py` stops at a sentence without its steps; the plan shows the guideline's sentences |
+| A table whose first line spans its columns lost the columns below it | `guide_pages.py` takes the widest line; Step 7: a reader compares every table |
+| "Next" led past a decision | Steps with a decision between them are steps of their own. Check: a test of the disease |
+| A confirmation could switch off the age limit of doses for young infants | `ageCap`: past it there is no dose, whatever is confirmed |
+| A repair of one cycle left its neighbours as they were | Step 13: a rule of the regimen is tested on every cycle, not on the one reported |
+| A page said "the guideline gives no cycle length"; an appendix stated it | Check: `scripts/check-content.mjs`: every such statement needs `pipeline/absences.py`, a search of the whole guideline |
+| The calendar showed one mark a day for drugs given twice daily | Check: `tests/every-page.test.js` |
+| "Over" a number of months could be confirmed at exactly that age | Check: `tests/every-page.test.js` and `scripts/check-content.mjs`; rows that overlap there say "Under review" |
+| A later course of infant doses was calculated for a child too young to have had the earlier ones | Check: `tests/every-page.test.js` |
+| A rounding rule stood beside a dose that was not rounded | Check: `scripts/check-content.mjs` |
+| The survival cut-offs could not be seen with the tree, and a shortened label lost a "no" | Check: `tests/every-page.test.js` |
+| Seen on an existing website: dose bands that fall as children grow, a course of another regimen, a cycle length that differs between screens, words and calculator that differ | Check: `scripts/check-content.mjs` |
+| Order pages or plans need the guideline's own reminders: when to check the response, when to start at once | Step 7: readers look for them |
+| ARIA comparison: somebody was using Chrome, and tries were refused one after another | Step 12: ask once for a quiet window and carry on meanwhile |
+| ARIA opens the last disease for an address it does not know | Step 12: check the title of the page before reading it |
+| ARIA's drawn trees show ≥ and ≤ as underlined > and <; a text copy loses the line | Step 12: read limits from a picture or the guideline |

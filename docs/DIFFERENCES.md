@@ -26,10 +26,29 @@ Rule R4: the look is ARIA's. Every difference stands here with its reason. Two r
 | 20 | The dose, with the reference dose in another column | Beside the dose: how it was calculated, the maximum, and that nothing is rounded to tablets or vials; starting dose and goal apart | safety | A reader can check it | keep | keep |
 | 21 | No dashed borders in the trees | Dashed border: a second way to the same plan | disease | Favorable risk gets the plan without blinatumomab | keep | keep |
 | 22 | Light blue when a course button is touched; pale rings for the keyboard; pale words for steps that are not available | Darker blue; 3 px line, white on the dark panel; darker grey | reading | Contrast under 3 or 4.5 to 1 | keep | keep |
+| 23 | The running number of a cycle above each course button | Where the name on the button has the number of the cycle, no second number stands above it | safety | A course during radiotherapy comes first, so the running number would be one higher than the guideline's | | open |
+| 24 | Cards for changes of dose, monitoring and administration are not there | Such cards for the regimen on the screen, where the guideline gives them in appendices | disease | The drug tables point there | | open |
+| 25 | "Use band dosing", without the bands | The dose of the band is calculated and named; the tables of all bands stand under Chemotherapy Administration | safety | A small child gets a dose that is not the dose per square metre | | open |
+| 26 | Plans by age without a check of the age | A limit that the typed age does not meet is asked about, and no dose is shown until it is confirmed; a patient too young for a plan gets none | safety | A plan limited by age must not give doses without a question | | open |
+| 27 | "The use of an alternative regimen is a complete, permanent change ..." | "The guideline offers these instead of the principal chemotherapy ... do not combine cycles of different regimens" | disease | A guideline may not say ARIA's sentence | | open |
+| 28 | "Cycle n" of the plan's whole number | A regimen without a stated end says "block n of a sequence that may be repeated" | safety | "4 of 4" would look like the end | | open |
+| 29 | One radiotherapy card for the plan | An alternative regimen with other radiotherapy has a radiotherapy card of its own | safety | What it plans must not stand only beside its cycles | | open |
+| 30 | On a phone and a tablet not compared | Each drug is a block with its dose, dosage, route and days | reading | Side by side they do not fit, and a dose without its route is dangerous | | open |
+| 31 | An arrow between all cards | "OR" where the next card is for other patients than the one before | safety | An arrow would make two groups of patients look like two steps | | open |
+| 32 | No card for a transplant seen | "Autologous Stem Cell Transplant", with the look of the radiotherapy card | disease | Where a guideline plans a transplant | | open |
+| 33 | The first card has a few words | Where a guideline writes treatments as sentences, those sentences: on the card if short, else first in its details | safety | The steps below are our reading of them | | open |
+| 34 | | More than two open points of a plan show their subjects, and each opens on a click; on paper all are written out | test | They would push the treatment off the screen | | open |
+| 35 | Trees without survival cut-offs beside them; a window explains the groups | The cut-offs also stand in a line under each tree and table | safety | They are needed where the tree is read | | open |
+| 36 | Short words in the boxes of a tree | A box grows for a long finding; a shortened label with a negation gives way to the guideline's words | safety | "No" lost from a label turns the finding round | | open |
+| 37 | The calendar marks a day | Beside the drug also how many times a day | safety | One mark would read as once a day | | open |
+
+Rows 23 to 30 came with the general abilities for a second disease, rows 31 to 37 with what a further trial disease taught. All wait for the director.
+
+**Open point for the director: metric units only (ARIA also offers US units).** The calculator takes kilograms and centimetres only.
 
 A plan, a course or a topic has an address of its own here, so it can be sent as a link and survives a reload. ARIA switches inside one page.
 
-Numbers 2, 8, 15 and 16 are free. ARIA does the same as 2 and 8 (COG and SIOPEN for neuroblastoma; names on the course buttons). For 15 the label beside the title is now ARIA's "Beta". For 16 the director chose ARIA's way: Table View and the definition of the strata open in a window.
+Numbers 2, 8, 15 and 16 are free. ARIA does the same as 2 and 8. For 15 the label beside the title is now ARIA's "Beta". For 16 the director chose ARIA's way: Table View and the definition of the strata open in a window.
 
 ## In ARIA, not built here
 

@@ -616,4 +616,10 @@ class Builder:
 
 
 if __name__ == "__main__":
+    import cycle_build
+    if len(sys.argv) > 1 and cycle_build.is_cycle_layout(sys.argv[1]):
+        import words_build
+        builder = words_build.WordsBuilder if words_build.in_words(sys.argv[1]) else cycle_build.Builder
+        builder(sys.argv[1]).build(assign="--assign-ids" in sys.argv)
+        sys.exit()
     Builder(sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)).build()

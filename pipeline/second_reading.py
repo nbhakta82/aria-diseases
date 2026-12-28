@@ -60,6 +60,14 @@ def ours(row, infant):
 
 
 def main(code):
+    import cycle_second_reading
+    from cycle_build import is_cycle_layout
+    import words_build
+    if words_build.in_words(code):
+        import words_second_reading
+        return words_second_reading.compare(code)
+    if is_cycle_layout(code):
+        return cycle_second_reading.compare(code)
     body = lambda name: next(v for v in json.loads((ROOT / "content" / code / f"{code}_{name}.json").read_text(encoding="utf-8")).values() if isinstance(v, list))[0]
     cycles, cards = body("CHEMOTHERAPY_CYCLES"), body("TREATMENT_BUNDLE_CARDS")
     rows = {}

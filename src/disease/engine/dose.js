@@ -28,7 +28,7 @@ export function readPatient(input) {
   p.bmi = p.height && p.weight ? Math.round(p.weight / (p.height / 100) ** 2 * 10) / 10 : null
   // 75 kg typed for 7.5 kg: each number is possible, together they are not
   if (p.bmi && (p.bmi < 7 || p.bmi > 70)) problems.push(`Height and weight do not fit each other (BMI ${p.bmi} kg/m²).`)
-  const fits = p.ageMonths === null ? true : p.ageMonths < 12 ? !(p.weight > 16 || p.height > 95) : p.ageMonths >= 120 ? !((p.weight && p.weight < 14) || (p.height && p.height < 100)) : p.ageMonths >= 60 ? !((p.weight && p.weight < 9) || (p.height && p.height < 80)) : !((p.weight && p.weight < 4) || (p.height && p.height < 55))
+  const fits = p.ageMonths === null ? true : p.ageMonths < 12 ? !(p.weight > 16 || p.height > 95) : p.ageMonths < 60 && (p.weight > 40 || p.height > 130) ? false : p.ageMonths >= 120 ? !((p.weight && p.weight < 14) || (p.height && p.height < 100)) : p.ageMonths >= 60 ? !((p.weight && p.weight < 9) || (p.height && p.height < 80)) : !((p.weight && p.weight < 4) || (p.height && p.height < 55))
   if (!fits) problems.push('Height and weight do not fit the age.')
   p.wrong = problems.length > 0
   return { patient: p, problems }
@@ -56,10 +56,17 @@ export function doseFor(row, { infant, patient, disease }) {
   if (!row.drug) return { none: 'See the dosage' }
   if (patient.wrong) return { none: 'Correct the measurements first' }
   const { ageMonths, bsa, weight } = patient
-  if (ageMonths !== null && infant !== ageMonths < 12) {
+  // Only a disease that has doses of its own for infants divides its plans at the first birthday
+  if (disease.infantRule && ageMonths !== null && infant !== ageMonths < 12) {
     // An infant who turns one goes on with doses per kilogram until the next course (page 127)
     if (!infant) return { none: 'This plan is for age 12 months or older' }
     if (ageMonths >= 18) return { none: 'This plan is for age under 12 months' }
+  }
+  if (row.ages) {
+    if (ageMonths === null) return { needs: ['age'] }
+    const step = row.ages.find((a) => a.below === null || ageMonths < a.below)
+    const last = row.ages.at(-1).below
+    return step ? { text: step.dose, how: `Age ${ageMonths < 24 ? `${Math.floor(ageMonths)} months` : `${Math.floor(ageMonths / 12)} years`}: ${step.words}` } : { none: `The guideline gives no dose from ${last % 12 ? `${last} months` : `${last / 12} years`} on` }
   }
   const table = disease.ageDoses?.[row.drug]
   if (table) {
@@ -82,30 +89,54 @@ export function doseFor(row, { infant, patient, disease }) {
   } else if (infant && dose?.per === 'm2' && !FULL_FOR_INFANTS.includes(row.drug)) {
     return { none: 'The guideline prints no dose for age under 12 months here' }
   }
+  // One drug by weight up to a limit, by body surface area above it
+  if (row.byWeight) {
+    if (!weight) return { needs: ['height', 'weight'] }
+    dose = row.byWeight.find((b) => b.upTo === null || weight <= b.upTo).dose
+  }
   if (!dose) return { none: 'See the dosage' }
   const base = dose.per === 'kg' ? weight : dose.per === 'm2' ? bsa : 1
   if (!base) return { needs: dose.per === 'kg' ? ['weight'] : ['height', 'weight'] }
+  // Small children: the dose of their band, not a dose per square metre
+  if (row.bands && bsa < row.bands[0].from) return { none: `The guideline gives no dose below ${row.bands[0].from} m²` }
+  const band = row.bands?.find((b) => bsa >= b.from && bsa <= b.to)
+  if (band) return { text: `${show(band.dose)} ${dose.unit}${{ 'once a week': ' once a week', 'once daily': ' once daily', 'twice daily': ' twice daily' }[row.frequency] || ''}`, how: `Dose band for ${band.from}-${band.to} m²`, capped: false, values: [band.dose], perDay: row.frequency === 'twice daily' ? 2 : 1 }
   const amounts = [dose.amount].flat().map((a) => a * base * factor)
   const cap = row.max?.amount
   const perDay = row.max?.perDay && row.frequency === 'twice daily' ? 2 : 1
   const capped = cap && amounts.some((a) => a * perDay > cap)
-  const values = amounts.map((a) => (cap ? Math.min(a, cap / perDay) : a))
+  const exact = amounts.map((a) => (cap ? Math.min(a, cap / perDay) : a))
+  // A rounding rule of the guideline for this drug is applied to what is given at one time
+  const rule = row.round?.unit === dose.unit ? row.round : null
+  const steps = { up: (x) => Math.ceil(x - 1e-9), down: (x) => Math.floor(x + 1e-9), nearest: (x) => Math.round(x + 1e-9) }
+  const round = (v) => (rule ? Math.min(steps[rule.mode](v / rule.to) * rule.to, cap ? cap / perDay : Infinity) : v)
+  const rounded = (before) => (rule ? ` = ${show(before)} ${dose.unit}, rounded ${{ up: 'up to a multiple of', down: 'down to a multiple of', nearest: 'to the nearest' }[rule.mode]} ${rule.to} ${rule.unit}` : '')
+  const values = exact.map(round)
+  if (rule && values.some((v) => !(v > 0))) return { none: `The guideline rounds to steps of ${rule.to} ${rule.unit}, which leaves nothing of ${show(exact[0])} ${dose.unit}: work it out by hand` }
   const unit = dose.unit
   const per = dose.per === 'kg' ? `${weight} kg` : dose.per === 'm2' ? `${bsa} m²` : ''
   const rate = `${unit}${dose.per ? `/${dose.per === 'm2' ? 'm²' : 'kg'}` : ''}`
   // "daily. If dose is above 600 mg, divide dose into twice daily": the amount is that of the whole day
-  if (row.divideAbove && values[0] > row.divideAbove) return { text: `${show(values[0] / 2)} ${unit} twice daily`, how: `${dose.amount} ${rate} x ${per}${capped ? `, limited to ${cap} ${row.max.unit} a day` : ''} = ${show(values[0])} ${unit} a day`, capped: Boolean(capped), values: [values[0] / 2], perDay: 2 }
-  const each = { 'twice daily': 'twice daily', 'every 12 hours': 'every 12 hours', 'every 6 hours x 2': 'every 6 hours, 2 doses', 'once a week': 'once a week', 'continuous infusion': 'over 24 hours', 'once daily': 'once daily' }[row.frequency]
+  if (row.divideAbove && exact[0] > row.divideAbove) return { text: `${show(round(exact[0] / 2))} ${unit} twice daily`, how: `${dose.amount} ${rate} x ${per}${capped ? `, limited to ${cap} ${row.max.unit} a day` : ''} = ${show(exact[0])} ${unit} a day${rule ? `, each half rounded to steps of ${rule.to} ${rule.unit}` : ''}`, capped: Boolean(capped), values: [round(exact[0] / 2)], perDay: 2 }
+  const each = { 'twice daily': 'twice daily', 'every 12 hours': 'every 12 hours', 'every 6 hours x 2': 'every 6 hours, 2 doses', 'every 6 hours': 'every 6 hours', 'once a week': 'once a week', 'continuous infusion': 'over 24 hours', 'once daily': 'once daily' }[row.frequency]
+  // Mesna: the dose of a day, given in parts
+  if (row.divide) {
+    const part = round(exact[0] / row.divide)
+    const day = rule ? part * row.divide : values[0]
+    return { text: `${show(day)} ${unit} a day, in ${row.divide} doses of ${Math.abs(Number(show(part)) * row.divide - Number(show(day))) > 0.001 ? 'about ' : ''}${show(part)} ${unit}`, how: `${dose.amount} ${rate} a day x ${per}${rule ? `, each dose rounded to steps of ${rule.to} ${rule.unit}` : ''}`, capped: false, values: [day], perDay: 1 }
+  }
+  // Two doses, the second only later and under a condition: never a range to choose from
+  if (row.later) return { text: `${show(values[0])} ${unit}`, how: `${dose.amount[0]} ${rate} x ${per}${rounded(exact[0])}. Later ${show(values[1])} ${unit} (${dose.amount[1]} ${rate}), ${row.later}`, capped: Boolean(capped), values, perDay: 1 }
   // "Start at 25-50 mg/m2 then escalate": the dose above is the goal
   let start = null
   if (row.start) {
     const [amount, by, sign] = infant && row.start.infant ? [row.start.infant, weight, 'kg'] : [row.start.amount, bsa, 'm²']
-    if (by) start = { text: `${[amount].flat().map((a) => show(a * by)).join('-')} ${row.start.unit}${each ? ` ${each}` : ''}`, how: `${[amount].flat().join('-')} ${row.start.unit}/${sign} x ${by} ${sign}`, if: row.start.if || '' }
+    if (by) start = { text: `${[amount].flat().map((a) => show(round(a * by))).join('-')} ${row.start.unit}${each ? ` ${each}` : ''}`, how: `${[amount].flat().join('-')} ${row.start.unit}/${sign} x ${by} ${sign}`, if: row.start.if || '' }
   }
   return {
     start,
     text: `${values.map(show).join('-')} ${unit}${each ? ` ${each}` : ''}`,
-    how: `${[dose.amount].flat().join('-')} ${rate} x ${per}${factor < 1 ? ` x ${factor * 100}% for age` : ''}${capped ? `, limited to ${cap} ${row.max.unit}${row.max.perDay ? ' a day' : ''}` : ''}`,
-    capped: Boolean(capped), values, perDay: { 'twice daily': 2, 'every 12 hours': 2 }[row.frequency] || 1
+    how: `${[dose.amount].flat().join('-')} ${rate} x ${per}${factor < 1 ? ` x ${factor * 100}% for age` : ''}${capped ? `, limited to ${cap} ${row.max.unit}${row.max.perDay ? ' a day' : ''}` : ''}${rounded(exact[0])}`,
+    capped: Boolean(capped), values, perDay: { 'twice daily': 2, 'every 12 hours': 2, 'every 6 hours': 4 }[row.frequency] || 1
   }
 }

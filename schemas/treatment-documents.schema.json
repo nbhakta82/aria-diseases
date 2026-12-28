@@ -312,6 +312,106 @@
               "type": "string"
             }
           }
+        },
+        "bands": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Fixed doses for small body surface areas, in the unit of 'dose'. Above the last band 'dose' applies; below the first there is none",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "dose"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "number"
+              },
+              "to": {
+                "type": "number"
+              },
+              "dose": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "bandPage": {
+          "type": "integer",
+          "description": "PDF page of the dose bands"
+        },
+        "ages": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Fixed doses by age, instead of 'dose'. After the last 'below' there is none, unless it is null",
+          "items": {
+            "type": "object",
+            "required": [
+              "below",
+              "dose",
+              "words"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "below": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Months"
+              },
+              "dose": {
+                "type": "string"
+              },
+              "words": {
+                "type": "string",
+                "description": "The age as the guideline writes it"
+              }
+            }
+          }
+        },
+        "later": {
+          "type": "string",
+          "description": "'dose' has two amounts: the first is given, the second only later and under this condition"
+        },
+        "RecommendedEvaluation": {
+          "type": "string",
+          "description": "First row only: what is checked before the course, shown above the doses"
+        },
+        "goesOn": {
+          "type": "boolean",
+          "description": "Only the first day is fixed. The end is in 'instructions'"
+        },
+        "divide": {
+          "type": "integer",
+          "description": "'dose' is for a whole day, given in this many parts"
+        },
+        "round": {
+          "type": "object",
+          "required": ["to", "unit", "mode"],
+          "additionalProperties": false,
+          "properties": {
+            "to": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string" },
+            "mode": { "enum": ["nearest", "up", "down"] }
+          },
+          "description": "A rounding rule that the guideline states for this drug: the calculated dose is rounded so"
+        },
+        "byWeight": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["upTo", "dose"],
+            "additionalProperties": false,
+            "properties": {
+              "upTo": { "type": ["number", "null"] },
+              "dose": { "$ref": "#/$defs/amount" }
+            }
+          },
+          "description": "Instead of 'dose': another dose up to this weight in kg. The last one, null, is for every weight above"
         }
       }
     },
@@ -336,7 +436,7 @@
         "bundle": {
           "type": "string",
           "description": "Plan ID. Permanent",
-          "pattern": "^[A-Z]+-[A-Z]-[A-Z]+-[A-Z0-9]+$"
+          "pattern": "^[A-Z]+-[A-Z](-[A-Z]+)?-[A-Z0-9]+$"
         },
         "card": {
           "type": "string",
@@ -374,6 +474,32 @@
             "type": "string"
           },
           "description": "Plans this card opens instead"
+        },
+        "regimen": {
+          "type": "string",
+          "description": "Name of the regimen. Regimens of a plan are choices, not a sequence"
+        },
+        "noCourse": {
+          "type": "string",
+          "description": "Why there is no course: the guideline names no regimen, with the page"
+        },
+        "alsoFor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Radiotherapy cards: alternative regimens for which this card holds too"
+        },
+        "instead": {
+          "type": "boolean",
+          "description": "This card is for other patients than the card before it: OR stands between them, not an arrow"
+        },
+        "forRegimens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cards on changes of dose and on giving the drugs: every step of the treatment for which the card holds"
         }
       }
     },
@@ -461,6 +587,27 @@
         "nelarabine": {
           "type": "string",
           "description": "Branch of the decision tree. disease.json says which branches a disease has"
+        },
+        "ageLimits": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Months on the day of first surgery, or at the moment named in 'at'",
+          "properties": {
+            "at": {
+              "type": "string",
+              "enum": ["first surgery", "diagnosis"]
+            },
+            "from": {
+              "type": "integer"
+            },
+            "below": {
+              "type": "integer"
+            },
+            "over": {
+              "type": "integer",
+              "description": "The guideline writes a strict lower limit, 'over' so many months: 'from' is the month after it"
+            }
+          }
         }
       }
     }

@@ -30,9 +30,12 @@ def look_at_word(path, pdf_plain):
     """What one Word file holds: regimen tables the pipeline can read, other tables with doses, and whether it is the PDF's text."""
     import docx
 
-    found = {"name": Path(path).name, "regimens": 0, "strata": 0, "doseTables": 0, "headings": [], "lines": [], "stops": [], "samples": 0, "inPdf": 0, "problem": ""}
+    found = {"name": Path(path).name, "regimens": 0, "strata": 0, "doseTables": 0, "headings": [], "lines": [], "stops": [], "samples": 0, "inPdf": 0, "problem": "", "cycleTables": 0, "changes": 0}
     document = docx.Document(str(path))
+    found["changes"] = sum(1 for x in document.element.body.iter(W + "ins", W + "del"))
     for table in document.tables:
+        head = [re.sub(r"\W", "", c.text).lower() for c in table.rows[0].cells]
+        found["cycleTables"] += head[:1] in (["drug"], ["medication"]) and {"route", "dose", "day"} <= set(head)
         lines = [line for row in table.rows for cell in row.cells for line in cell_text(cell).split("\n")]
         if any(DOSE.search(line) for line in lines):
             found["doseTables"] += 1
@@ -75,10 +78,14 @@ def judge(pdf, words):
     for w in words:
         share = f", {w['inPdf']} of {w['samples']} sampled paragraphs found in the PDF" if pdf and w["samples"] else ""
         there.append(f"{w['name']}: {w['regimens']} regimen rows the pipeline can read, {w['doseTables']} tables with doses{share}.")
+        if w.get("changes"):
+            work.append(f"{w['name']} still holds {w['changes']} tracked changes that nobody accepted. Ask the lead whether it is final. The scripts of pipeline/word_text.py read it as if all were accepted; python-docx alone loses the inserted words.")
         if pdf and pdf["letters"] >= 200 * pdf["pages"] and w["samples"] >= 10 and w["inPdf"] < 0.6 * w["samples"]:
             ask.append(f"The Word file that matches the published PDF: of {w['samples']} sentences from {w['name']}, only {w['inPdf']} are in the PDF. Is it an earlier draft?")
     if not any(w["doseTables"] for w in words):
         ask.append("The Word file with the treatment tables: none of these files has a table with doses. It is often a file of its own.")
+    elif any(w.get("cycleTables") for w in words):
+        work.append(f"The treatment tables are laid out with one table for each kind of cycle ({sum(w.get('cycleTables', 0) for w in words)} of them). Read them with pipeline/cycle_tables.py and build with pipeline/cycle_build.py; write sources/<CODE>/layout.json, regimens.json and guide-plan.json for the disease (docs/ADD-A-DISEASE.md).")
     elif not any(w["regimens"] for w in words):
         headings = sorted({h for w in words for h in w["headings"]})[:8]
         work.append("THE PIPELINE CANNOT READ THESE TREATMENT TABLES YET, so there is no draft without new code: they are laid out differently and pipeline/amg_tables.py finds no regimen table. First cells of the tables with doses: " + " | ".join(headings))

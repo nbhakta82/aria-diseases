@@ -1,0 +1,21 @@
+{
+ "comment": "The plan ID of every row of patients. Provisional until the ARIA team confirms them; after that never renamed or reused. ARIA's pattern: disease, stratum, number, in the order of the guideline's tables.",
+ "plans": [
+  {
+   "plan": "ZZ-B-1",
+   "patients": "Table 1 | ≥36 months | Localized | Kind K (age <16 years)"
+  },
+  {
+   "plan": "ZZ-B-2",
+   "patients": "Table 1 | ≥36 months | Localized | Kind L (age >16 years)"
+  },
+  {
+   "plan": "ZZ-B-3",
+   "patients": "Table 1 | <36 months | Localized | Kind K"
+  },
+  {
+   "plan": "ZZ-A-1",
+   "patients": "Table 2 | <36 months | Any | Any"
+  }
+ ]
+}

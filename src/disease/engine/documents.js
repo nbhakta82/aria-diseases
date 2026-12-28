@@ -35,14 +35,20 @@ export function readDisease(disease, docs) {
     plan.branches = (plan.retired ? retiredBranches : branches).filter((b) => b.plan === plan.id && !b.pointer)
     plan.stratum = plan.branches[0]?.stratumCode
     plan.courses = plan.cards.flatMap((c) => c.courses)
+    // Regimens are choices: a course is followed only by a course of the same regimen. Plans without regimens are one sequence
+    plan.regimens = plan.cards.flatMap((c) => c.courses.map(() => c.regimen || ''))
+    plan.alternatives = [...new Set(plan.cards.filter((c) => c.regimen && /^Altern/.test(c.title)).map((c) => c.regimen))]
+    plan.ageLimits = plan.branches[0]?.ageLimits || null
     plan.guidelinePage = plan.cards[0]?.guidelinePage
   }
   const cyclesBody = body(doc('CHEMOTHERAPY_CYCLES'))
   const courses = new Map()
-  for (const { rows } of groups(doc('CHEMOTHERAPY_CYCLES'), 'chemoCycles')) {
+  for (const { sub, rows } of groups(doc('CHEMOTHERAPY_CYCLES'), 'chemoCycles')) {
     for (const r of rows) {
       const id = trim(r.cycle)
-      const course = courses.get(id) || { id, name: r.cycleName || id, rows: [], ...(cyclesBody.courses?.[id] || {}) }
+      const course = courses.get(id) || { id, name: r.cycleName || id, rows: [], backbones: [], ...(cyclesBody.courses?.[id] || {}) }
+      // A list of courses can serve several backbones at once: "COG, BFM"
+      for (const b of sub.split(',').map(trim)) if (b !== 'NA' && !course.backbones.includes(b)) course.backbones.push(b)
       course.rows.push(r)
       courses.set(id, course)
     }
@@ -59,8 +65,8 @@ export function readDisease(disease, docs) {
     plan.courseFacts = plan.courses.map((id, n) => {
       const own = planCourses[plan.id]?.[n]
       const course = courses.get(id)
-      if (!own || own.id !== id) return { criteria: course?.criteria || '', footnoteTexts: [], reviewNotes: [], phaseDays: null }
-      return { criteria: own.criteria || '', phaseDays: own.phaseDays || null, reviewNotes: notes(own.reviews), footnoteTexts: (own.footnotes || []).map((f) => cyclesBody.footnotes?.[f]).filter(Boolean) }
+      if (!own || own.id !== id) return { label: '', criteria: course?.criteria || '', footnoteTexts: [], reviewNotes: [], phaseDays: null }
+      return { label: own.label || '', criteria: own.criteria || '', phaseDays: own.phaseDays || null, open: Boolean(own.open), ageCap: own.ageCap || null, notFor: own.notFor || null, mayBeSkipped: Boolean(own.mayBeSkipped), reviewNotes: notes(own.reviews), footnoteTexts: (own.footnotes || []).map((f) => cyclesBody.footnotes?.[f]).filter(Boolean) }
     })
   }
   const details = groups(doc('TREATMENT_CARDS_DETAIL'), 'cardViewDetails').flatMap(({ sub, rows }) => rows.map((r) => ({ ...r, sub, plans: trim(r.bundle).split(',').map(trim), code: trim(r.card) })))

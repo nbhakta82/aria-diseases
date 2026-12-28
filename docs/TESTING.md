@@ -8,6 +8,7 @@
 | `node e2e/journey.mjs` | The way a clinician goes, in a browser. Add `webkit` or `firefox` for another one | Every change |
 | `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | Every change |
 | `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | Every change |
+| `node e2e/diseases.mjs` | Every disease after leukemia: each kind of page at 7 widths, each part of an accordion, accessibility, paper | By hand, before approval |
 | `npm run clinical:effect` | What a change means for each plan, compared with the approved version. A difference must be explained in words | Every change |
 | `python3 -m unittest discover -s tests_tools` | The pipeline, the second reading, and the tools for working together | Every change |
 
@@ -22,6 +23,9 @@ Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install
 | `tests/answer-key.test.js` | Doses for test children, against `sources/ALL/answer-key.csv` |
 | `tests/schema.test.js` | Every field of the documents is in the published format |
 | `tests/engine.test.js` | Dose, day and tree functions |
+| `tests/every-page.test.js` | For every disease: every kind of page, every age limit (none confirmed at a strict limit, none for a child too young for a later course), stated numbers of doses, times a day on the calendar, cut-offs and labels of the trees, radiotherapy of alternative regimens, no raw marks on screen |
+| `tests/general.test.js` | Abilities that leukemia does not use (dose bands, alternative regimens, age limits), on the made-up disease in `tests/made-up/`, and planted faults |
+| `tests/guards.test.js` | The checks of `scripts/guards.mjs` and of the pages, each against a planted fault: bands, courses, lengths, dose words, ages, earlier courses, rounding, times a day, trees, "the guideline gives no ..." |
 | `tests/module.test.js` | The module inside another application; the questions for experts |
 | `tests/design.test.js`, `tests/rules.test.js` | ARIA's text sizes, weights and colors; no network, no storage, no raw HTML |
 | `tests/instructions.test.js` | Numbers, commands, files and links in these documents |
