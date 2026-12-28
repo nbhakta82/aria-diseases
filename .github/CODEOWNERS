@@ -1,5 +1,6 @@
-# These parts need the approval of the project lead
+# Clinical content, the questions for experts and the safeguards need the approval of the lead or a publisher he trusts.
 /content/ @nbhakta82
+/src/host/review-form.json @nbhakta82
 /sources/ @nbhakta82
 /corrections/ @nbhakta82
 /pipeline/ @nbhakta82

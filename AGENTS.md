@@ -22,24 +22,42 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 ## Before anything
 
 1. Read `RULES.md` and `docs/WORKING-TOGETHER.md`.
-2. Run `python3 tools/work.py status`. Tell the person who is working on what.
-3. **Check out before editing**: `python3 tools/work.py start <area> "what will be done" --agent "<your name>"`. Areas: `python3 tools/work.py areas`.
+2. Run `python3 tools/work.py status`. Tell your person only what concerns them: somebody else on the same part, something waiting for them, expert answers not yet handled.
+3. **Check out before editing, without asking and without ceremony**: `python3 tools/work.py start <area> "what will be done" --agent "<your name>"`, with the area where most of the task lies (`python3 tools/work.py areas`). One check-out for each task: free areas the change reaches into are added by `save`.
 4. Edit only inside the work folder that `start` prints (under `.worktrees/`).
 
 **Which GitHub account.** `tools/work.py` chooses it: your person's, or your own if `.github/team.json` names one under `assistants`. For other GitHub commands (a comment, for example) use `python3 tools/work.py gh ...`, never plain `gh`, so that they run under the same account. If the tool says that your account is not signed in, stop and tell your person. Do not work under theirs instead.
 
+## Publishing: a request to change is a request to publish
+
+- **When the change is done: `python3 tools/work.py publish "what changed, for a reader"`.** Do not ask whether to send or merge. It sends the change, waits for GitHub's checks and puts it live. A colleague's change to clinical content, the questions or the safeguards waits for the lead's Approve and then publishes itself.
+- **Hold it if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new disease, or a new source that becomes public, is always shown first and needs the lead's yes.
+- **A fixed rule in the way is settled before you start, not after.** Say so then, in one question. If your person is the lead and says yes, post the override line yourself after `finish` or a failed `publish`, quoting their words. Anybody else: tell them it needs the lead.
+- Then report in a few lines: what changed, what a reader is now told differently, where to see it, and how to take it back ("revert pull request N").
+
 ## While working
 
-- One area at a time. If the task needs a second one, check it out too, or ask the person.
-- If an area is taken, stop. Say who has it and give the link. Do not edit it "just a little".
+- If another person holds a part you need, stop. Say who has it and give the link. Do not edit it "just a little".
 - `takeover` only if the check-out is stale (48 hours without activity). Add `--agreed` only when the person tells you the holder said yes.
 - Never edit or commit on `main`. Never force-push. Never rewrite history. Never touch another person's work folder or branch.
-- Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your area.
-- To get the latest version: `python3 tools/work.py sync`. If it reports a clash, keep both people's intent; if unsure, ask. Never discard the other person's lines.
+- Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your check-out.
+- To get the latest version: `python3 tools/work.py sync` (`publish` does this itself). If it reports a clash, keep both people's intent; if unsure, ask. Never discard the other person's lines.
 - For a long piece of work, keep `python3 tools/snapshot.py --every 10` running in the background, started in the work folder. It keeps safety copies on this computer; `--list` and `--restore ID` bring one back.
-- To take back a change that is live: check out its area, then in the work folder `git revert --no-commit -m 1 <merge commit>`, look at the result, and `save` and `finish` as always.
+- To take back a change that is live: check out its area, then in the work folder `git revert --no-commit -m 1 <merge commit>`, look at the result, and `save` and `publish`.
 
 - **A new disease or guideline version:** follow `.agents/skills/add-disease/SKILL.md`. If your tool does not load skills from there, open the file.
+
+## Keep GitHub quiet
+
+Every comment sends somebody an email. Comment only when a person has to decide or answer something, once, saying what you need from them.
+
+## Trusted publishers
+
+Only when the lead asks ("let NAME publish without my approval", or stop it): check out `project`, run `python3 tools/work.py trust LOGIN` (or `--stop`), then publish with the `OVERRIDE R9` line in the lead's words. Check the username with the lead by name first. The automatic checks still apply to a trusted person; only the lead can override a rule.
+
+## Answers from experts
+
+`status` lists answers sent from the question form that are not yet handled; GitHub has already replied with what is missing or differs from an earlier answer. When asked to handle them: use clear answers to make the change, record who answered and when, and use `finish`, not `publish`, so that the lead sees it. Ask about unclear or contradicting answers; never choose for the expert. Comment on the issue what was done, and close it when nothing is left.
 
 ## At every save
 
@@ -60,10 +78,8 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 - When a page and the guideline differ, the guideline is right until an expert says otherwise. If the guideline contradicts itself, write a question (`docs/QUESTIONS.md`).
 - Adding a disease: `docs/ADD-A-DISEASE.md`. When the draft is complete, it is compared with ARIA page by page before anybody is asked to approve it: `docs/COMPARE-WITH-ARIA.md`.
 
-## Sending for approval
+## Ending
 
-- `python3 tools/work.py finish "summary for the reviewer"`. It runs the checks and shows whether a fixed rule stands in the way.
-- Do not merge it yourself unless the person asks and is allowed to.
-- If the work is abandoned: `python3 tools/work.py release`.
+If the work is abandoned: `python3 tools/work.py release`.
 
-End with a short plain-English note: what changed, where to see it, what an expert should check, what is not done, and whether you still hold the check-out.
+End with a short plain-English note: what changed, whether it is live or who it waits for, where to see it, what an expert should check, and what is not done.

@@ -63,6 +63,14 @@ class Rules(Scratch):
         words = comment("OVERRIDE R4: the style guide allows this blue", edited="2026-12-23T10:05:00Z")
         self.assertEqual(rules.overrides([words], SETTINGS["owners"], SINCE), {})
 
+    def test_the_leads_approval_of_this_version_covers_the_listed_rules_only(self):
+        review = lambda state, sha="v2", who="lead": {"state": state, "commit_id": sha, "user": {"login": who}}
+        given = lambda *r: sorted(rules.approvals(r, SETTINGS["owners"], "v2", ["R4"]))
+        self.assertEqual(given(review("APPROVED"), review("COMMENTED")), ["R4"])
+        self.assertEqual(given(review("APPROVED", sha="v1")), [])
+        self.assertEqual(given(review("APPROVED", who="maria")), [])
+        self.assertEqual(given(review("APPROVED"), review("CHANGES_REQUESTED")), [])
+
     def test_the_time_a_version_arrived_comes_from_github(self):
         class Fake:
             repo = "lead/project"
