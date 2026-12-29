@@ -5,11 +5,14 @@
 | `npm run check:content` | The documents: every plan, course and code fits together, and ARIA can read them | Every change |
 | `npm test` | Doses, clinical statements, look, rules, questions, and that these documents match the code | Every change |
 | `npm run build`, `npm run build:lib` | The test site and the module for ARIA | Every change |
-| `node e2e/journey.mjs` | The way a clinician goes, in a browser. Add `webkit` or `firefox` for another one | Every change |
-| `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | Every change |
-| `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | Every change |
-| `npm run clinical:effect` | What a change means for each plan, compared with the approved version. A difference must be explained in words | Every change |
+| `node e2e/journey.mjs` | The way a clinician goes, in a browser. Add `webkit` or `firefox` for another one | When something a page is made of changes |
+| `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | When something a page is made of changes |
+| `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | When something a page is made of changes |
+| `node e2e/diseases.mjs` | Every disease after leukemia: each kind of page at 7 widths, each part of an accordion, accessibility, paper | By hand, before approval |
+| `npm run clinical:effect` | What a change means for each plan, compared with the approved version, each version worked out with its own calculator. A difference must be explained in words | Every change |
 | `python3 -m unittest discover -s tests_tools` | The pipeline, the second reading, and the tools for working together | Every change |
+
+`npm run clinical:effect` works out doses for two children (8 years, 26 kg; 16 years, 78 kg) and, in courses for infants, two infants (7 months, 7.5 kg; 2 months, 5 kg). It does **not** cover ages and sizes between and beyond these: a maximum, rounding or age step that none of them reaches does not show. Nor does it compare the calculation written under a dose, or apply the age questions of the page: a dose is listed also where the page would ask or refuse first. If the approved version's calculator cannot be run, or a disease cannot be compared at all, the check on GitHub fails, whatever words were given: repair `scripts/clinical-effect.mjs`, or the cause it names, in the same change.
 
 Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install -r pipeline/requirements.txt`; the checks on GitHub do not. The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
 
@@ -22,9 +25,13 @@ Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install
 | `tests/answer-key.test.js` | Doses for test children, against `sources/ALL/answer-key.csv` |
 | `tests/schema.test.js` | Every field of the documents is in the published format |
 | `tests/engine.test.js` | Dose, day and tree functions |
+| `tests/every-page.test.js` | For every disease: every kind of page, every age limit (none confirmed at a strict limit, none for a child too young for a later course), stated numbers of doses, times a day on the calendar, cut-offs and labels of the trees, radiotherapy of alternative regimens, no raw marks on screen |
+| `tests/general.test.js` | Abilities that leukemia does not use (dose bands, alternative regimens, age limits), on the made-up disease in `tests/made-up/`, and planted faults |
+| `tests/guards.test.js` | The checks of `scripts/guards.mjs` and of the pages, each against a planted fault: bands, courses, lengths, dose words, ages, earlier courses, rounding, times a day, trees, "the guideline gives no ..." |
 | `tests/module.test.js` | The module inside another application; the questions for experts |
 | `tests/design.test.js`, `tests/rules.test.js` | ARIA's text sizes, weights and colors; no network, no storage, no raw HTML |
 | `tests/instructions.test.js` | Numbers, commands, files and links in these documents |
+| `tests/effect.test.js` | The list of what changes for patients: it shows a change of the calculator alone, and says when the approved calculator could not be run; the check then fails |
 
 **Add a test whenever a wrong plan is found.**
 
@@ -52,7 +59,7 @@ The person who signs must not be the one who wrote the row. Signatures stay when
 | Two final reviewers, models of different companies, each alone | Each 48 plans that no second reader had seen, all pages, calculator, print, questions, tests, documents | Both found that rescue folinate stood under a condition in 6 courses, that KMT2A-g was explained the wrong way round, and that infants with T-cell ALL are offered a non-high risk plan (now question 29). Also: the goal dose of mercaptopurine shown without the starting dose, columns cut off on paper, no warning for 75 kg instead of 7.5 kg. All repaired and now tests |
 | Two reviewers of the look | Every kind of page against ARIA 6.3.0 at three screen widths | A calendar that marked an omitted drug as given and ended too early; tabs, steps, headings. Repaired. What differs on purpose is in [DIFFERENCES.md](DIFFERENCES.md) |
 
-**No clinician or pharmacist has reviewed the content yet.** That is the first gate before any clinical use.
+**Experts have given partial input; there is no full sign-off.** A content expert answered 29 of the 31 questions of the form, and those answers are applied. No clinician or pharmacist has reviewed the content as a whole, and no pharmacist has signed any of the 362 doses of the answer key. That is the first gate before any clinical use.
 
 ## Acceptance test in ARIA
 

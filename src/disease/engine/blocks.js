@@ -17,6 +17,14 @@ export function tableOf(rows, stem = 'tableCol') {
   return table
 }
 
+/** The survival groups with their cut-offs in one line, from the table that explains them. -> { title, text } or null */
+export function survivalCutoffs(popup) {
+  if (!popup?.RenderDetails) return null
+  const table = tableOf(popup.RenderDetails)
+  const rows = table.rows.filter((r) => r.cells?.[0] && r.cells.slice(1).some(Boolean))
+  return rows.length ? { title: table.head.slice(1).filter(Boolean).join(', ') || popup.tableTitle, text: rows.map((r) => `${r.cells[0]}: ${r.cells.slice(1).filter(Boolean).join(', ')}`).join(' · ') } : null
+}
+
 /** items: [{ displayType, description, bulletHierarchy, table }] */
 export function blocksOf(items) {
   const out = []
@@ -46,7 +54,7 @@ export function preEvaluationPages(doc) {
     if (!types.has(type)) types.set(type, [])
     types.get(type).push({ title: real(e.evaluationSubType), blocks: blocksOf(items) })
   }
-  return [...types].map(([title, parts]) => ({ title, parts })).sort((a, b) => b.title.localeCompare(a.title)) // ARIA's order: Z to A
+  return [...types].map(([title, parts]) => ({ title, parts })).sort((a, b) => (b.title === 'Recommended Tests') - (a.title === 'Recommended Tests') || b.title.localeCompare(a.title)) // ARIA's order: Z to A, and the page opens on the tests
 }
 
 const inner = (x) => { const d = x.details || x; return Array.isArray(d) ? d : [d] }

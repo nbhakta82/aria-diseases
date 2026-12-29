@@ -5,8 +5,10 @@ import { readDisease } from '../src/disease/engine/documents.js'
 
 /* Test children: the dose on the page against the dose that other code works out from the guideline's words (pipeline/answer_key.py). */
 const read = (f) => JSON.parse(readFileSync(f, 'utf8'))
-const disease = read('content/ALL/disease.json')
-const data = readDisease(disease, Object.fromEntries(readdirSync('content/ALL').filter((f) => f.startsWith('ALL_')).map((f) => [f.replace('.json', ''), read(`content/ALL/${f}`)])))
+const load = (code) => {
+  const disease = read(`content/${code}/disease.json`)
+  return { disease, data: readDisease(disease, Object.fromEntries(readdirSync(`content/${code}`).filter((f) => f.startsWith(`${code}_`)).map((f) => [f.replace('.json', ''), read(`content/${code}/${f}`)]))) }
+}
 const csv = (text) => {
   const rows = [...text.matchAll(/(?:^|,|\n)(?:"((?:[^"]|"")*)"|([^,\n]*))/g)]
   const out = [[]]
@@ -14,12 +16,13 @@ const csv = (text) => {
   const [head, ...body] = out.filter((r) => r.length > 1)
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])))
 }
-const key = csv(readFileSync('sources/ALL/answer-key.csv', 'utf8'))
 const numbers = (t) => (t.match(/[\d.]+/g) || []).map(Number)
 
-describe('test children', () => {
+describe.each(readdirSync('content'))('test children: %s', (code) => {
+  const { disease, data } = load(code)
   test('every dose on the pages is the one worked out from the guideline', () => {
-    expect(key.length).toBeGreaterThan(150)
+    const key = csv(readFileSync(`sources/${code}/answer-key.csv`, 'utf8'))
+    expect(key.length).toBeGreaterThan(code === 'ALL' ? 150 : 0)
     const wrong = []
     for (const k of key) {
       const course = data.courses.get(data.plans.get(k.plan).courses[k.course_number - 1])
@@ -49,6 +52,10 @@ describe('test children', () => {
     // Where the guideline prints no infant dose and no expert has decided one, the page says so instead of calculating. All are decided now
     expect([...silent].sort()).toEqual([])
   })
+})
+
+describe('leukemia doses', () => {
+  const { disease, data } = load('ALL')
   test('imatinib: 340 mg/m² is the dose of a whole day, divided above 600 mg (page 235)', () => {
     const row = [...data.courses.values()].flatMap((c) => c.rows).find((r) => r.drug === 'imatinib')
     const at = (height, weight) => doseFor(row, { infant: false, patient: readPatient({ height, weight, years: 8 }).patient, disease }).text

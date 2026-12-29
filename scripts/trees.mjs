@@ -22,7 +22,7 @@ export function treeFiles(code) {
         const rows = rowsOf(data, stratum, backbone.code, values)
         if (!rows.length) continue
         const drawing = drawTree(layoutTree(rows, disease.tree.columns, { root: disease.tree.root }), {
-          label: `${disease.name}: decision tree, Stratum ${stratum}, ${backbone.name} backbone`,
+          label: `${disease.name}: decision tree, Stratum ${stratum}${disease.subtypes.length > 1 ? `, ${backbone.name} backbone` : ''}`,
           plan: (row) => ({ tag: 'g', attrs: { id: row.plan, 'data-name': row.plan, style: 'cursor:pointer' } }),
           define: { 'data-modal': `${code}-tcs-modal`, style: 'cursor:pointer' }
         })

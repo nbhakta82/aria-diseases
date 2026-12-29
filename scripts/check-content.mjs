@@ -1,15 +1,13 @@
 /* Checks the documents of every disease in content/: do all parts fit together, and can ARIA 6.3.0 read them? node scripts/check-content.mjs */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { readDisease } from '../src/disease/engine/documents.js'
+import { existsSync, readdirSync, writeFileSync } from 'node:fs'
+import { ageTexts, readAges } from '../src/disease/engine/ages.js'
+import { pageFaults } from '../src/disease/engine/pagekinds.js'
+import { radiotherapyGaps } from '../src/disease/engine/radiotherapy.js'
+import { absenceFaults, ageRowFaults, bandFaults, courseFaults, forms, lengthFaults, LEUKEMIA_OWED, roundingFaults, statementsOf, wordFaults } from './guards.mjs'
+import { load, read } from './load.mjs'
 
 const faults = []
 const fault = (code, text) => faults.push(`${code}: ${text}`)
-const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
-export function load(code) {
-  const dir = `content/${code}`
-  const docs = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'disease.json' && f !== 'ids.json').map((f) => [f.replace('.json', ''), read(`${dir}/${f}`)]))
-  return readDisease(read(`${dir}/disease.json`), docs)
-}
 
 for (const code of readdirSync('content')) {
   const dir = `content/${code}`
@@ -27,7 +25,8 @@ for (const code of readdirSync('content')) {
   for (const b of data.branches) if (!data.plans.has(b.plan)) fault(code, `branch ${b.sNo} leads to ${b.plan}, which does not exist`)
   for (const p of data.plans.values()) {
     if (!p.branches.length) fault(code, `${p.id} stands in no branch of the tree`)
-    if (!p.courses.length) fault(code, `${p.id} has no course`)
+    // Only where the guideline itself names no regimen, and the card says so with its page
+    if (!p.courses.length && !p.cards.some((c) => /page \d+/.test(c.noCourse || ''))) fault(code, `${p.id} has no course`)
     const cards = p.cards.map((c) => c.code)
     if (new Set(cards).size !== cards.length) fault(code, `${p.id}: a card code stands twice, ARIA would mix up their details`)
     p.courses.forEach((id, n) => {
@@ -52,7 +51,28 @@ for (const code of readdirSync('content')) {
     }
     if ((c.notes || []).some((n) => /only:$|years:$/i.test(n.text))) fault(code, `${c.id}: a condition stands among the comments, so its drugs look unconditional`)
   }
-  // 4. Codes that others rely on never disappear (R6): ids.json is the record of them, and tools/rules.py guards it
+  // 4. What a clinician must not miss: every kind of page is built or has its reason, every age limit can be read,
+  // and an alternative regimen with radiotherapy says so on a radiotherapy card
+  const why = `sources/${code}/pages.json`
+  for (const f of pageFaults(data, existsSync(why) ? read(why).notBuilt : read('scripts/not-built.json')[code] || {})) fault(code, f)
+  for (const g of radiotherapyGaps(data)) fault(code, g)
+  // Mistakes seen on websites of guidelines (guards.mjs): bands, courses, lengths, the dose in words, strict ages, rounding
+  const source = (name) => (existsSync(`sources/${code}/${name}`) ? read(`sources/${code}/${name}`) : undefined)
+  for (const f of [...bandFaults(data, source('amg-tables.json')), ...courseFaults(data, source('regimens.json')), ...lengthFaults(data), ...wordFaults(data), ...ageRowFaults(data), ...roundingFaults(data)]) fault(code, f)
+  // and no word on what the guideline does not say without a search of the whole of it
+  const statements = statementsOf(data, forms(code))
+  for (const f of absenceFaults(statements, source('absences.json'), data.disease)) fault(code, f)
+  const owed = data.disease.code === 'ALL' ? statements.filter((s) => LEUKEMIA_OWED.includes(s.says)).length : 0
+  if (owed) console.log(`${code}: ${owed} statements on what the guideline does not say are still owed a search (guards.mjs, LEUKEMIA_OWED)`)
+  for (const p of data.plans.values()) {
+    const texts = ageTexts(p)
+    for (const [n] of p.courses.entries()) texts.all.push(...ageTexts(p, data.courses.get(p.courses[n]), n).all)
+    for (const t of new Set([...texts.rows.flat(), ...texts.all])) {
+      const { unread } = readAges(t)
+      if (unread.length) fault(code, `${p.id}: an age that the pages cannot ask about (engine/ages.js): "${t.slice(0, 120)}"`)
+    }
+  }
+  // 5. Codes that others rely on never disappear (R6): ids.json is the record of them, and tools/rules.py guards it
   const now = [...data.plans.keys(), ...data.courses.keys()].sort()
   const path = `${dir}/ids.json`
   const kept = existsSync(path) ? read(path).ids.map((x) => x.id) : []

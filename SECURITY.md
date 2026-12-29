@@ -43,8 +43,9 @@ flowchart LR
 
 - Public. No patient data, no passwords, no confidential documents.
 - The test site has no sign-in. It asks GitHub's public interface who is working on what, on the page "Who is working" only.
-- The question form (test site only) keeps the expert's name, role and answers in that browser until they are deleted there, also after sending. The module itself has no field for a name and stores nothing.
-- **The limit:** an AI agent that works through the director's account could write an override. The rules forbid it; a separate account for agents would prevent it.
+- The question form (test site only) keeps the expert's name, role and answers in that browser until they are deleted there, also after sending. It sends them only when the expert presses **Send**, through a small service on Cloudflare to a private inbox only the director can read. The module itself has no field for a name and stores nothing.
+- Nobody can force-push to `main` or delete it. Everybody but Nickhill goes through a pull request and the required checks; he may commit straight to `main` (29 December 2026).
+- **The limit:** an AI agent that works through the director's account could write an override, or commit straight to `main`. The rules forbid it; a separate account for agents would prevent it.
 
 ## Checklist before production
 

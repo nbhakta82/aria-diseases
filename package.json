@@ -9,7 +9,7 @@
     "build": "vite build",
     "build:lib": "vite build --config vite.lib.config.js",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --exclude tests/every-page.test.js && vitest run tests/every-page.test.js",
     "e2e": "node e2e/journey.mjs",
     "check:content": "node scripts/check-content.mjs",
     "check": "npm run check:content && npm test && npm run build && npm run build:lib",

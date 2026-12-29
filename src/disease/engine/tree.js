@@ -28,11 +28,25 @@ export function wrap(text, most = 11) {
   return lines
 }
 
-/** columns: [{ field, label, words }]. A column nobody uses is left out; an empty value lets the line run through. */
+// A word that turns a finding round; pipeline/cycle_build.py has the same list
+const NEGATION = /\b(no|not|non|without|none|neither|nor|never|absent|absence|cannot)\b|\bnon-?[a-z]|\bun-?(?:favou?rable|differentiated|resect|amplif)|\bincomplete/i
+export const negates = (text) => NEGATION.test(String(text || ''))
+
+/** The words of a column for a row. A shortened label (`words` of the column, or a marker whose full words stand in `histology`)
+ * that carries or drops a negation could be read the wrong way round: then the guideline's own words stand. */
+export function labelOf(column, row) {
+  const value = String(row[column.field] || '')
+  if (!value) return ''
+  const full = String((column.field === 'marker' && row.histology) || value)
+  const label = column.words?.[value] || value
+  return label.length < full.length && (negates(label) || negates(full)) ? full : label
+}
+
+/** columns: [{ field, label, words, wide }]. wide: letters in a line of a box, 11 if not given. A column nobody uses is left out; an empty value lets the line run through. */
 export function layoutTree(rows, columns, { root = '' } = {}) {
   const used = columns.filter((c) => rows.some((r) => r[c.field]))
-  const word = (c, v) => c.words?.[v] || v
-  const widths = used.map((c) => Math.max(70, Math.round(Math.max(...rows.flatMap((r) => (r[c.field] ? wrap(word(c, r[c.field])).map((l) => l.length) : [0]))) * CHAR) + 24))
+  const cut = (c, row) => wrap(labelOf(c, row), c.wide)
+  const widths = used.map((c) => Math.max(70, Math.round(Math.max(...rows.flatMap((r) => (r[c.field] ? cut(c, r).map((l) => l.length) : [0]))) * CHAR) + 24))
   // A column is at least as wide as its title; the box stands in its middle
   const slots = used.map((c, i) => Math.max(widths[i], Math.round(c.label.length * 7.8)))
   const rootRight = root ? EDGE + ROOT : EDGE
@@ -41,7 +55,32 @@ export function layoutTree(rows, columns, { root = '' } = {}) {
   const left = widths.map((w, i) => rootRight + gap * (i + 1) + slots.slice(0, i).reduce((a, b) => a + b, 0) + (slots[i] - w) / 2)
   // Lines divide halfway between the boxes of two columns, as in ARIA. The first one divides on a line through the middle of the diagnosis box
   const fork = (level) => ((level ? left[level - 1] + widths[level - 1] : rootRight) + (level < used.length ? left[level] : planLeft)) / 2
-  const y = rows.map((_, i) => FIRST + ROW * i)
+  const same = (level, i, j) => labelOf(used[level], rows[i]).toLowerCase() === labelOf(used[level], rows[j]).toLowerCase()
+  const groups = (from, to, level) => {
+    const parts = []
+    for (let i = from; i < to;) {
+      let j = i + 1
+      while (j < to && same(level, j, i)) j++
+      parts.push([i, j])
+      i = j
+    }
+    return parts
+  }
+  // A box of more than three lines needs room: the rows it stands beside grow
+  const tall = (lines) => (lines > 3 ? lines * 13 + 10 : BOX)
+  const heights = rows.map(() => ROW)
+  const spread = (from, to, level) => {
+    if (level === used.length) return
+    for (const [a, b] of groups(from, to, level)) {
+      spread(a, b, level + 1)
+      if (!rows[a][used[level].field]) continue
+      const more = tall(cut(used[level], rows[a]).length) + (ROW - BOX) - heights.slice(a, b).reduce((x, y) => x + y, 0)
+      if (more > 0) for (let i = a; i < b; i++) heights[i] += more / (b - a)
+    }
+  }
+  spread(0, rows.length, 0)
+  const top = heights.map((_, i) => FIRST - ROW / 2 + heights.slice(0, i).reduce((a, b) => a + b, 0))
+  const y = heights.map((h, i) => top[i] + h / 2)
   const nodes = [], lines = []
   const round = (v) => Math.round(v * 2) / 2
   const line = (x1, y1, x2, y2) => lines.push([[round(x1), round(y1)], [round(x2), round(y2)]])
@@ -59,13 +98,7 @@ export function layoutTree(rows, columns, { root = '' } = {}) {
       return middle
     }
     const { field } = used[level]
-    const parts = []
-    for (let i = from; i < to;) {
-      let j = i + 1
-      while (j < to && (rows[j][field] || '') === (rows[i][field] || '')) j++
-      parts.push([i, j])
-      i = j
-    }
+    const parts = groups(from, to, level)
     // Nothing to choose in this column: the line runs straight through it
     if (parts.length === 1 && !rows[from][field]) return branch(from, to, level + 1, startX)
     const spine = root && level === 0
@@ -73,8 +106,11 @@ export function layoutTree(rows, columns, { root = '' } = {}) {
     const entry = parts.map(([a, b]) => {
       const text = rows[a][field] || ''
       if (!text) return { h: branch(a, b, level + 1, joint), x: joint }
-      const h = branch(a, b, level + 1, left[level] + widths[level])
-      nodes.push({ x: round(left[level]), y: round(h - BOX / 2), w: widths[level], h: BOX, lines: wrap(word(used[level], text)) })
+      let h = branch(a, b, level + 1, left[level] + widths[level])
+      const label = cut(used[level], rows[a])
+      const high = tall(label.length)
+      if (high > BOX) h = Math.min(Math.max(h, top[a] + (ROW - BOX) / 2 + high / 2), top[b - 1] + heights[b - 1] - (ROW - BOX) / 2 - high / 2)
+      nodes.push({ x: round(left[level]), y: round(h - high / 2), w: widths[level], h: high, lines: label })
       return { h, x: left[level] }
     })
     const middle = (entry[0].h + entry.at(-1).h) / 2
@@ -88,7 +124,7 @@ export function layoutTree(rows, columns, { root = '' } = {}) {
   }
   const middle = rows.length ? branch(0, rows.length, 0, rootRight) : 0 // the box of the diagnosis stands in the middle of its branches
   if (root && rows.length) nodes.unshift({ x: EDGE, y: round(middle - 29), w: ROOT, h: 58, lines: wrap(root, 10), root: true })
-  const bottom = FIRST + ROW * (rows.length - 1) + BOX / 2
+  const bottom = (y.at(-1) ?? FIRST - ROW) + BOX / 2
   return {
     width: WIDTH, height: bottom + 62, legend: bottom + 14, nodes, lines,
     heads: [...used.map((c, i) => ({ x: round(left[i] + widths[i] / 2), text: c.label })), { x: WIDTH - EDGE - PLAN / 2, text: 'Treatment Plan' }],
@@ -99,8 +135,8 @@ export function layoutTree(rows, columns, { root = '' } = {}) {
 /** The branches of one tree: a stratum, a backbone and the choices made before the tree. */
 export const rowsOf = (data, stratum, backbone, choices = {}) => data.branches.filter((b) => b.stratumCode === stratum && b.backbone === backbone && Object.entries(choices).every(([field, value]) => b[field] === value))
 
-/** One sentence for screen readers and for the table: what leads to this plan. */
-export const pathOf = (row, columns) => columns.filter((c) => row[c.field]).map((c) => `${c.label}: ${row[c.field]}`).join(', ')
+/** One sentence for screen readers and for the table: what leads to this plan. In the guideline's own words where a label was not safe (labelOf). */
+export const pathOf = (row, columns) => columns.filter((c) => row[c.field]).map((c) => `${c.label}: ${labelOf(c, row) === (c.words?.[row[c.field]] || String(row[c.field])) ? row[c.field] : labelOf(c, row)}`).join(', ')
 
 const el = (tag, attrs, ...children) => ({ tag, attrs, children: children.flat().filter((c) => c !== null && c !== false && c !== undefined) })
 const text = (x, y, content, more = {}) => el('text', { x, y, 'font-family': FONT, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: '#000000', ...more }, content)

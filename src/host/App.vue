@@ -76,6 +76,12 @@ watch(
     max-width: 1270px;
   }
 }
+/* ARIA uses the whole width of a tablet */
+@media (max-width: 991.98px) {
+  #app .container {
+    max-width: 100%;
+  }
+}
 .skip-link {
   position: absolute;
   top: -10rem;

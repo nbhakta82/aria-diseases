@@ -1,0 +1,14 @@
+{
+ "code": "ZZ",
+ "slug": "made-up-tumor",
+ "name": "Made-up tumor",
+ "head": { "diseaseCode": "ZZ", "cancerTypeCode": "ZZ", "cancerTypeName": "Made-up tumor", "cancerClassCode": "SOL", "cancerclassName": "Solid Tumor" },
+ "guideline": { "name": "Made-up guideline", "version": "0", "date": "not a real document", "pages": 10, "plansIn": "Tables 1 and 2", "survivalIn": "Tables 1 and 2" },
+ "reviewed": false,
+ "strata": ["A", "B"],
+ "subtypes": [{ "code": "NA", "name": "Made-up tumor", "strata": ["A", "B"] }],
+ "filters": [],
+ "tree": { "root": "Made-up diagnosis", "columns": [{ "field": "ageBox", "label": "Age" }, { "field": "stage", "label": "Stage" }, { "field": "kind", "label": "Kind" }] },
+ "counts": { "text": "See the course.", "guidelinePage": 3 },
+ "cards": { "beforePlan": { "A": "Made-up advice before the plan." }, "surgery": "This plan begins after the made-up operation.", "endOfTherapy": "End of therapy evaluation." }
+}

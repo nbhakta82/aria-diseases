@@ -60,6 +60,18 @@
       "review": [
         "docs/SPECIFICATION.md"
       ]
+    },
+    {
+      "changed": [
+        "tests/**",
+        "e2e/**",
+        "tests_tools/**",
+        "scripts/**"
+      ],
+      "review": [
+        "docs/TESTING.md",
+        "docs/LESSONS.md"
+      ]
     }
   ]
 }

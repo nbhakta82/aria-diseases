@@ -3,6 +3,7 @@
   "owners": [
     "nbhakta82"
   ],
+  "approval_covers": ["R4"],
   "fixed": [
     {
       "rule": "R9",
@@ -15,7 +16,9 @@
         "tools/guard.py",
         "tools/instructions.py",
         "tools/checks.py",
-        "tools/work.py"
+        "tools/work.py",
+        "tools/answers.py",
+        ".github/team.json"
       ]
     },
     {
@@ -30,7 +33,8 @@
     {
       "rule": "R5",
       "files": [
-        "tests/rules.test.js"
+        "tests/rules.test.js",
+        "tests/design.test.js"
       ]
     }
   ],

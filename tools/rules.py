@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from work import RISKY_FILE, GitHub, Stop, glob_re, repo_name, run
+from work import GitHub, Stop, glob_re, may_hold_data, repo_name, run
 
 RULES = ".github/rules.json"
 MARK = "<!-- team-rules -->"
@@ -76,7 +76,7 @@ def evaluate(files, before, after, rules):
             if matches(path, group["files"]):
                 out.append((group["rule"], f"{path} is fixed."))
         old, new = before(path), after(path)
-        if new is not None and RISKY_FILE.search(path):
+        if new is not None and may_hold_data(path, after):
             out.append(("R7", f"{path} is a kind of file that may hold patient data or passwords."))
         if path.endswith(".json") and matches(path, rules["content"]):
             a, b = parse(old), parse(new)
@@ -115,7 +115,17 @@ def overrides(comments, owners, since):
     return out
 
 
-def report(breaches, given, titles):
+def approvals(reviews, owners, sha, covered):
+    """{rule: (who, reason, link)} for the rules that an owner's Approve of this very version also covers."""
+    latest = {}
+    for r in reviews:
+        if r["state"] != "COMMENTED" and r["user"]["login"].lower() in {o.lower() for o in owners}:
+            latest[r["user"]["login"]] = r
+    return {rule: (who, "approved this version", r.get("html_url", "")) for who, r in latest.items()
+            if r["state"] == "APPROVED" and r["commit_id"] == sha for rule in covered}
+
+
+def report(breaches, given, titles, covered=()):
     if not breaches:
         return "**The fixed rules are kept.**"
     open_rules = [r for r in dict.fromkeys(r for r, _ in breaches) if r not in given]
@@ -124,7 +134,10 @@ def report(breaches, given, titles):
         who = f"overridden by {given[rule][0]}: {given[rule][1]}" if rule in given else "stops this change"
         lines.append(f"**{rule}. {titles.get(rule, '')}** ({who})")
         lines += [f"- {text}" for r, text in breaches if r == rule][:12] + [""]
-    if open_rules:
+    if open_rules and set(open_rules) <= set(covered):  # a colleague's change: one click, nothing to type
+        lines += ["The project lead's **Approve** of this version is enough; nothing needs to be typed. "
+                  "Or undo the change."]
+    elif open_rules:
         lines += ["Undo the change, or ask the project lead. Only the lead can override, for this version of the change, with a new comment here (an edited one does not count):", "",
                   "```", *[f"OVERRIDE {r}: the reason in a few words" for r in open_rules], "```", "",
                   "Agents: never write this comment unless the lead has just said yes to it in their own words. See RULES.md."]
@@ -194,18 +207,21 @@ def check_pull(args):
         last = run(["git", "log", "-1", "--format=%cI", head], cwd=args.root).stdout.strip()
         since = max([utc(last), *arrived(gh, head)])
         comments = gh.comments(args.pull)
-        given = overrides(comments, rules["owners"], since)
+        reviews = gh._list(f"repos/{gh.repo}/pulls/{args.pull}/reviews")
+        given = {**approvals(reviews, rules["owners"], head, rules.get("approval_covers", [])),
+                 **overrides(comments, rules["owners"], since)}
         open_rules = [r for r in dict.fromkeys(r for r, _ in found) if r not in given]
         state = "failure" if open_rules else "success"
         used = [r for r in dict.fromkeys(r for r, _ in found) if r in given]
         words = f"Stopped by {', '.join(open_rules)}. See the comment" if open_rules else f"Overridden: {', '.join(used)}" if used else "The fixed rules are kept"
-        text = report(found, given, names(args.root))
+        theirs = pull["user"]["login"].lower() not in {o.lower() for o in rules["owners"]}
+        text = report(found, given, names(args.root), rules.get("approval_covers", []) if theirs else [])
         print(text)
         mine = next((c for c in comments if c["body"].startswith(MARK)), None)
         body = f"{MARK}\n{text}"
         if mine and mine["body"] != body:
             gh._api(f"repos/{gh.repo}/issues/comments/{mine['id']}", "PATCH", {"body": body})
-        elif not mine and found:
+        elif not mine and open_rules:  # a new comment sends email, so only when something is stopped
             gh.comment(args.pull, body)
     finally:
         gh._api(f"repos/{gh.repo}/statuses/{head}", "POST", {"state": state, "context": "rules", "description": words[:140]})

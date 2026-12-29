@@ -86,11 +86,11 @@ function print() {
       </nav>
 
       <div class="ag-top__icons">
-        <RouterLink class="ag-icon d-none d-sm-flex" to="/site-settings" aria-label="Account" title="Account">
+        <RouterLink class="ag-icon" to="/site-settings" aria-label="Account" title="Account">
           <i class="fas fa-user-circle" aria-hidden="true"></i>
         </RouterLink>
         <RouterLink
-          class="ag-icon d-none d-sm-flex"
+          class="ag-icon"
           to="/notifications"
           aria-label="Notifications"
           title="Notifications"
@@ -115,10 +115,6 @@ function print() {
                 </li>
                 <li class="d-sm-none">
                   <button type="button" class="dropdown-item" @click="print">Print or save as PDF</button>
-                </li>
-                <li class="d-sm-none"><RouterLink class="dropdown-item" to="/site-settings">Account</RouterLink></li>
-                <li class="d-sm-none">
-                  <RouterLink class="dropdown-item" to="/notifications">Notifications</RouterLink>
                 </li>
               </ul>
               <hr class="dropdown-divider" />
@@ -180,7 +176,7 @@ function print() {
 }
 .ag-notice p {
   margin-bottom: 0;
-  padding-block: 0.5rem;
+  padding-block: 0.5625rem;
   font-size: 0.9rem;
   text-align: center;
 }
@@ -211,7 +207,7 @@ function print() {
   height: auto;
 }
 .ag-top :deep(.ag-disease-toggle) {
-  padding: 0.4rem 1rem;
+  padding: 0.4375rem 1rem;
   border: 0;
   border-radius: 1rem;
   background: #e3d5e9;
@@ -249,22 +245,14 @@ function print() {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: #495057;
   font-size: 1.4rem;
   text-decoration: none;
-}
-.ag-top__icons :deep(.ag-icon.d-none) {
-  display: none;
-}
-@media (min-width: 576px) {
-  .ag-top__icons :deep(.ag-icon.d-sm-flex) {
-    display: flex;
-  }
 }
 
 .ag-bar {
@@ -289,7 +277,7 @@ function print() {
   font-size: 1.4rem;
 }
 .ag-bar :deep(.ag-export) {
-  padding: 0.15rem 0.9rem;
+  padding: 0.25rem 0.9rem;
   border: 1px solid #fff;
   border-radius: 1rem;
   background: transparent;
@@ -311,23 +299,35 @@ function print() {
   }
 }
 @media (max-width: 575.98px) {
+  /* As in ARIA on a phone: the owl alone, the three signs beside it, and the disease on a row of its own */
   .ag-top {
-    gap: 0.5rem;
+    align-content: center;
+    gap: 0;
+    min-height: 114px;
+    padding-block: 0.5rem;
+  }
+  .ag-top__logo {
+    width: 50px;
+    overflow: hidden;
   }
   .ag-top__logo img {
-    width: 126px;
+    width: 180px;
+    max-width: none;
   }
-  .ag-top :deep(.ag-disease-toggle) {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.8rem;
-    white-space: normal;
+  .ag-top__icons {
+    margin-left: 2px;
   }
-  /* the disease menu opens across the header row so it never leaves the screen; a long name wraps, so the menu sign stays beside it */
   .ag-top__disease {
+    order: 1;
     position: static;
-    flex: 1 1 0;
+    flex: 0 0 100%;
     min-width: 0;
   }
+  .ag-top :deep(.ag-disease-toggle) {
+    padding: 0.25rem 1rem;
+    white-space: normal;
+  }
+  /* the disease menu opens across the header row so it never leaves the screen */
   .ag-top__disease :deep(.host-menu__panel) {
     top: 100%;
     right: 12px;
@@ -340,18 +340,6 @@ function print() {
   }
   .ag-bar .ag-plan-nav {
     column-gap: 1rem;
-  }
-}
-@media (max-width: 359.98px) {
-  .ag-top {
-    gap: 0.25rem;
-  }
-  .ag-top__logo img {
-    width: 100px;
-  }
-  .ag-top :deep(.ag-disease-toggle) {
-    padding: 0.3rem 0.5rem;
-    font-size: .8rem;
   }
 }
 </style>

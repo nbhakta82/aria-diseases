@@ -1,0 +1,10 @@
+[
+ { "name": "length", "when": "no (cycle )?length|how long|no last day|no end\\b|no duration|no interval|how many (days|weeks)|no time",
+   "find": ["\\d+\\s*(-\\s*)?(day|week|month)s?[\\s-]+(cycle|interval|course|block)", "every\\s+\\d+\\s*(days?|weeks?)", "\\d+\\s*(days?|weeks?)\\s+(each|long|apart|after)", "(cycle|course|block|interval)s?\\b[^.]{0,60}?\\b\\d+\\s*(days?|weeks?)"] },
+ { "name": "dose", "when": "no doses?\\b(?! below)|no infant dose|which dose", "find": ["\\d+(\\.\\d+)?\\s*(mg|mcg|g|units?|IU)\\s*/\\s*(m2|m²|kg|dose|day)"] },
+ { "name": "small child", "when": "no doses? below", "find": ["(<|below|under|less than)\\s*0\\.\\d+\\s*m(2|²)", "(infant|months? of age)[^.]{0,80}?(mg|mcg)\\s*/\\s*kg", "(mg|mcg)\\s*/\\s*kg[^.]{0,80}?(infant|months? of age)"] },
+ { "name": "radiotherapy", "when": "radiotherap|radiation|irradiat", "find": ["\\d+(\\.\\d+)?\\s*c?Gy\\b"] },
+ { "name": "regimen", "when": "no regimen|names? no\\b|does not name", "find": ["regimen", "protocol"] },
+ { "name": "counts", "when": "blood counts?", "find": ["\\bANC\\b", "platelets?", "neutrophils?"] },
+ { "name": "order", "when": "before or after|which comes first|which order|does not say when|no start", "find": ["\\b(start|begin|initiat)\\w*", "\\balternat\\w*", "\\bfollow(ed|ing)? by\\b"] }
+]

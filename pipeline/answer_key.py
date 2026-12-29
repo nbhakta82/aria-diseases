@@ -66,6 +66,10 @@ def schedule(words, drug, dose):
 
 
 def main(code):
+    import cycle_answer_key
+    from cycle_build import is_cycle_layout
+    if is_cycle_layout(code):
+        return cycle_answer_key.write(code, FIELDS)
     body = lambda n: next(v for v in json.loads((ROOT / f"content/{code}/{code}_{n}.json").read_text(encoding="utf-8")).values() if isinstance(v, list))[0]
     cycles, cards = body("CHEMOTHERAPY_CYCLES"), body("TREATMENT_BUNDLE_CARDS")
     rows = {}
@@ -108,4 +112,6 @@ def main(code):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "ALL")
+    if len(sys.argv) < 2:
+        sys.exit("Say which disease: python3 pipeline/answer_key.py <CODE>")
+    main(sys.argv[1])

@@ -21,7 +21,8 @@ const Drawing = () => node(drawTree(layout.value, { label: props.label, plan: li
   <div class="tree table-scroll" tabindex="0" role="region" :aria-label="label"><Drawing /></div>
 </template>
 <style scoped>
-.tree { margin: 0; } .tree :deep(svg) { display: block; width: 100%; min-width: 46rem; height: auto; }
+.tree { margin: 0; } .tree :deep(svg) { display: block; width: 100%; height: auto; } /* Beside the dark panel of a tablet the words of a tree would be too small: it keeps its size and scrolls */
+@media screen and (max-width: 1199.98px) { .tree :deep(svg) { min-width: 60rem; } }
 /* ARIA underlines every link; the boxes of its trees are not underlined */
 .tree :deep(a.plan) { text-decoration: none !important; cursor: pointer; }
 .tree :deep(a.plan:hover rect) { stroke: #491367; stroke-width: 2; }
