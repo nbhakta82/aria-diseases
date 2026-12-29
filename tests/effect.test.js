@@ -1,0 +1,65 @@
+// @vitest-environment node
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { describe, expect, test } from 'vitest'
+import { approved, at, compare, loadEngine, now, outcome, today } from '../scripts/clinical-effect.mjs'
+
+/* The list of what changes for patients (RULES.md, R10). A difference that it misses lets a change of doses pass unsaid. */
+const current = outcome(now, 'ALL')
+
+describe('what would change for patients', () => {
+  test('the same documents and the same calculator: no difference', () => {
+    const found = compare(current, outcome(now, 'ALL'))
+    expect([...found.groups, ...found.texts]).toEqual([])
+    expect(found.touched + found.added).toBe(0)
+  })
+
+  // The script used to work out both versions with today's calculator, and could not see this
+  test('a change of the calculator alone is listed, with the plans that use the drug', () => {
+    const halved = (row, patient) => today.doseFor(row.drug === 'vincristine' && row.max ? { ...row, max: { ...row.max, amount: row.max.amount / 2 } } : row, patient)
+    const found = compare(current, outcome(now, 'ALL', { ...today, doseFor: halved }))
+    expect(found.touched).toBeGreaterThan(0)
+    expect([...found.groups.keys()].filter((g) => !/vincristine/i.test(g.split('\n')[0]))).toEqual([])
+    expect([...found.groups.values()].flat()).toContain('ALL-A-COG-B1')
+  })
+
+  // 2 mg lowered to 1.8 mg: the 8-year-old's 1.44 mg stays, so only a large patient shows it
+  test('a lower maximum that only the large adolescent reaches is listed', () => {
+    const lower = (row, patient) => today.doseFor(row.drug === 'vincristine' && row.max ? { ...row, max: { ...row.max, amount: 1.8 } } : row, patient)
+    const found = compare(current, outcome(now, 'ALL', { ...today, doseFor: lower }))
+    expect([...found.groups.values()].flat()).toContain('ALL-A-COG-B1')
+    for (const group of found.groups.keys()) {
+      const [, was, is] = group.split('\n')
+      expect(was).toContain('8 years, 26 kg: 1.44 mg; 16 years, 78 kg: 2 mg')
+      expect(is).toContain('8 years, 26 kg: 1.44 mg; 16 years, 78 kg: 1.8 mg')
+    }
+  })
+
+  test('the calculator of a committed version is loaded, works, and leaves no folder behind', async () => {
+    const engine = await loadEngine('HEAD')
+    expect(engine.failed).toBeUndefined()
+    expect(engine.doseFor).not.toBe(today.doseFor)
+    expect(existsSync(engine.temp)).toBe(false)
+    const version = at('HEAD')
+    const read = (name) => version.read(`content/ALL/${name}.json`)
+    const row = Object.values(read('ALL_CHEMOTHERAPY_CYCLES')).find(Array.isArray)[0].diseaseSubCodes
+      .flatMap((s) => s.chemoCycles).find((r) => r.drug === 'vincristine' && r.dose?.per === 'm2')
+    const { patient } = engine.readPatient({ height: 128, weight: 26, years: 8 })
+    expect(engine.doseFor(row, { infant: false, patient, disease: read('disease') }).text).toMatch(/^[\d.]+ mg/)
+    expect(approved(version, 'ALL', engine).reason).toBeUndefined()
+  })
+
+  test('a calculator that cannot be loaded or fails is reported, and today\'s is used instead', async () => {
+    const engine = await loadEngine('no-such-version')
+    expect(engine.failed).toContain('no-such-version')
+    expect(approved(now, 'ALL', engine)).toEqual({ outcome: current, reason: engine.failed })
+    const broken = { ...today, doseFor: () => { throw new Error('broken calculator') } }
+    expect(approved(now, 'ALL', broken)).toEqual({ outcome: current, reason: 'broken calculator' })
+  })
+
+  test('run as a command, the script prints the list', () => {
+    const text = execFileSync(process.execPath, ['scripts/clinical-effect.mjs', '--base', 'HEAD'], { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } })
+    expect(text).toContain('## What changes for patients')
+    expect(text).not.toContain('could not be run')
+  })
+})

@@ -9,8 +9,10 @@
 | `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | When something a page is made of changes |
 | `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | When something a page is made of changes |
 | `node e2e/diseases.mjs` | Every disease after leukemia: each kind of page at 7 widths, each part of an accordion, accessibility, paper | By hand, before approval |
-| `npm run clinical:effect` | What a change means for each plan, compared with the approved version. A difference must be explained in words | Every change |
+| `npm run clinical:effect` | What a change means for each plan, compared with the approved version, each version worked out with its own calculator. A difference must be explained in words | Every change |
 | `python3 -m unittest discover -s tests_tools` | The pipeline, the second reading, and the tools for working together | Every change |
+
+`npm run clinical:effect` works out doses for two children (8 years, 26 kg; 16 years, 78 kg) and, in courses for infants, two infants (7 months, 7.5 kg; 2 months, 5 kg). It does **not** cover ages and sizes between and beyond these: a maximum, rounding or age step that none of them reaches does not show. Nor does it compare the calculation written under a dose, or apply the age questions of the page: a dose is listed also where the page would ask or refuse first.
 
 Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install -r pipeline/requirements.txt`; the checks on GitHub do not. The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
 
@@ -29,6 +31,7 @@ Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install
 | `tests/module.test.js` | The module inside another application; the questions for experts |
 | `tests/design.test.js`, `tests/rules.test.js` | ARIA's text sizes, weights and colors; no network, no storage, no raw HTML |
 | `tests/instructions.test.js` | Numbers, commands, files and links in these documents |
+| `tests/effect.test.js` | The list of what changes for patients: it shows a change of the calculator alone, and says when the approved calculator could not be run |
 
 **Add a test whenever a wrong plan is found.**
 
