@@ -8,7 +8,7 @@ For everybody who takes part. You do not need to program. Project page: https://
 
 | You are | You do | You need |
 |---|---|---|
-| **A reviewer** (most people) | Answer the question form, or comment | A free GitHub account to send it; none if you download and email it |
+| **A reviewer** (most people) | Answer the question form, or comment | Nothing to send the form; a free GitHub account to comment |
 | **An editor** | Tell your AI agent what to change | An account, an invitation, and an AI agent that can open files and run commands |
 | **A trusted publisher** (named by Nickhill) | As an editor, but your changes publish without waiting, and you may approve others' | As an editor |
 | **The lead** (Nickhill) | Approve colleagues' clinical changes, settle disagreements between experts, invite and trust people | |
@@ -17,7 +17,7 @@ For everybody who takes part. You do not need to program. Project page: https://
 
 ## Reviewers
 
-Choose your answers on the question form and press **Send through GitHub**, then **Submit new issue**. Within a few minutes GitHub replies under it: what arrived, what is still open, and anything that differs from what you said before. Answer in a comment there, on the website; a reply by email would publish your signature.
+Choose your answers on the question form, type your name and role, and press **Send**. No account is needed; the answers go privately to Nickhill, and the form says what is still unanswered. If Send does not work, press **Download my answers** and email the file to Nickhill. To change an answer, send again with the same name.
 
 To say something else is wrong or missing: project page, **Issues**, **New issue**, then **Comment on the content** or **Comment on the design**. Say what is wrong, what you suggest, and the source.
 

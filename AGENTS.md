@@ -57,7 +57,9 @@ Only when the lead asks ("let NAME publish without my approval", or stop it): ch
 
 ## Answers from experts
 
-`status` lists answers sent from the question form that are not yet handled; GitHub has already replied with what is missing or differs from an earlier answer. When asked to handle them: use clear answers to make the change, record who answered and when, and use `finish`, not `publish`, so that the lead sees it. Ask about unclear or contradicting answers; never choose for the expert. Comment on the issue what was done, and close it when nothing is left.
+The question form's **Send** button files answers in the private repository `nbhakta82/review-inbox` (only the lead can read it), one issue each, label `aria-diseases`: `gh issue list -R nbhakta82/review-inbox -l aria-diseases`. The title names the disease (`review` alone is ALL). Do not copy an answer into this public project beyond what the change needs, and record who answered only by name and role.
+
+`status` also lists answers opened as issues in this project; GitHub has already replied with what is missing or differs from an earlier answer. When asked to handle answers: use clear answers to make the change, record who answered and when, and use `finish`, not `publish`, so that the lead sees it. Ask about unclear or contradicting answers; never choose for the expert. Comment on the issue what was done, and close it when nothing is left.
 
 ## At every save
 
