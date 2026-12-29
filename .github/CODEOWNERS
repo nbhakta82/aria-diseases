@@ -1,13 +1,14 @@
-# Clinical content, the questions for experts and the safeguards need the approval of the lead or a publisher he trusts.
-/content/ @nbhakta82 @mbhakta-cmd
-/src/host/review-form.json @nbhakta82 @mbhakta-cmd
-/sources/ @nbhakta82 @mbhakta-cmd
-/corrections/ @nbhakta82 @mbhakta-cmd
-/pipeline/ @nbhakta82 @mbhakta-cmd
-/schemas/ @nbhakta82 @mbhakta-cmd
-/scripts/ @nbhakta82 @mbhakta-cmd
-/src/disease/engine/ @nbhakta82 @mbhakta-cmd
-/tests/ @nbhakta82 @mbhakta-cmd
-/RULES.md @nbhakta82 @mbhakta-cmd
-/.github/ @nbhakta82 @mbhakta-cmd
-/tools/ @nbhakta82 @mbhakta-cmd
+# Clinical content, the questions for experts and the safeguards need the approval of a publisher the lead trusts.
+# Only they are named: GitHub asks everybody named here to review each change. The lead can still merge anything.
+/content/ @mbhakta-cmd
+/src/host/review-form.json @mbhakta-cmd
+/sources/ @mbhakta-cmd
+/corrections/ @mbhakta-cmd
+/pipeline/ @mbhakta-cmd
+/schemas/ @mbhakta-cmd
+/scripts/ @mbhakta-cmd
+/src/disease/engine/ @mbhakta-cmd
+/tests/ @mbhakta-cmd
+/RULES.md @mbhakta-cmd
+/.github/ @mbhakta-cmd
+/tools/ @mbhakta-cmd

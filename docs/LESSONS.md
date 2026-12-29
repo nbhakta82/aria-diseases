@@ -74,6 +74,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | A check that asked "does every review have its fields" passed for an empty list of reviews | Check: `tests/rules.test.js` requires at least one review |
 | The signed-in ARIA is for looking only. Use another browser for tests, one reader on ARIA at a time, and write findings down page by page | [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md) |
 | Spreadsheet and data files are refused (they may hold patient data). Every disease needs the file of made-up test doses, so that one file is let through | Rule R7. [ADD-A-DISEASE.md](ADD-A-DISEASE.md#saving-the-test-doses) |
+| Naming the lead in `CODEOWNERS` made GitHub ask him to approve every change of a trusted publisher | Only trusted publishers are named there. Check: `tests_tools/test_work.py` |
 | An expert's own AI agent can open a change that waits for the automatic checks to be allowed | The lead, or the lead's assistant when asked, allows the run on GitHub |
 | Nothing is sent to an expert in the lead's name without the lead seeing it | Person |
 | Opening pictures or very long output can end an AI session | Helpers open pictures; read long files in parts |
