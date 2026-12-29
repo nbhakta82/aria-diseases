@@ -168,5 +168,10 @@
  "regimens": [],
  "ageNotParsed": [
   19
- ]
+ ],
+ "ageAs": {
+  "23": {
+   ">2 years": "≥2 years"
+  }
+ }
 }

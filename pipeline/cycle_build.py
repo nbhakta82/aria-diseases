@@ -375,7 +375,8 @@ def branches_of(tables, settings):
             cell = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in row.items()}
             age = pick(cell, names["age"])
             text_only = table["table"] in settings.get("ageNotParsed", [])  # the content expert: no age limits from this table
-            limits = age_of(age) if age and not text_only else {}
+            read_as = settings.get("ageAs", {}).get(str(table["table"]), {}).get(age, age)  # the expert reads an age limit another way than it is printed
+            limits = age_of(read_as) if age and not text_only else {}
             b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": pick(cell, names["survival"]), "cells": cell, "ageText": age if text_only else "",
                  **{k: table[k] for k in ("approach", "phase") if k in table}}
             for title, field in columns.items():

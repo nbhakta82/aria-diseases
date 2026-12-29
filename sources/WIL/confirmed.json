@@ -68,5 +68,14 @@
    "guidelineSays": "Delay dactinomycin and doxorubicin if ANC ≤1000/mm³ and platelets ≤100000/mm³ (SIOP metastatic regimen); elsewhere: initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
    "note": "The metastatic sentence is shown as printed. Its wording differs from the general rule at exactly 1000 and 100000, and in 'and' against 'or': to be corrected in the guideline."
   }
+ ],
+ "ageBoundaries": [
+  {
+   "question": 7,
+   "table": 23,
+   "answer": "A child of exactly 2 years belongs to the older row: read '>2 years' as '≥2 years'.",
+   "guidelineSays": "Table 23 (COG, Stratum C, post-nephrectomy) has the rows '<2 years' and '>2 years': a child of exactly 2 years fits neither.",
+   "note": "A gap in the guideline, ruled by the content expert on 29 December 2026: to be corrected in the guideline."
+  }
  ]
 }
