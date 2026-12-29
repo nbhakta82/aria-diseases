@@ -57,3 +57,7 @@ Most of this is now part of the shared pages, so a new disease starts with it. L
 - On a phone, condition notes were squeezed into a narrow column, and a floating button lay over a control.
 - A window stayed open after going to a plan and back; a mistyped address gave a blank page.
 - A screen that was moved lost its "Under review" warning.
+
+## A fault on a live ARIA page
+
+**If a live ARIA page says something that could harm a child** (a drug, dose or condition that the guideline does not support, or a missing condition), tell the lead at once and privately, naming the page and the line. Do not leave it for the record. Do not report it in an issue or a pull request, which are public, and no picture of the signed-in ARIA goes there or into this repository (step 1).
