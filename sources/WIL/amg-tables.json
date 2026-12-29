@@ -1,5 +1,5 @@
 {
- "guideline": "Full Draft, Version 1.1, November 2026",
+ "guideline": "Full Draft, Version 1.1, November 2026 (not final)",
  "regimens": [
   {
    "name": "Wilms Africa AV Pre-Nephrectomy Regimen",
@@ -2173,6 +2173,139 @@
     ]
    ],
    "page": 135
+  }
+ ],
+ "reductions": [
+  {
+   "approach": "SIOP Approach",
+   "title": "Weight-Based Chemotherapy Dose Reductions",
+   "head": [
+    "Medication",
+    "<5 kg",
+    "5-12 kg"
+   ],
+   "rows": [
+    [
+     "DACTINomycin",
+     "Omit",
+     "0.03 mg/kg"
+    ],
+    [
+     "VinCRIStine",
+     "0.033 mg/kg",
+     "0.05 mg/kg"
+    ],
+    [
+     "DOXOrubicin",
+     "1.1 mg/kg",
+     "1.7 mg/kg"
+    ],
+    [
+     "CycloPHOSphamide",
+     "10 mg/kg",
+     "15 mg/kg"
+    ],
+    [
+     "Etoposide",
+     "3.3 mg/kg/dose",
+     "5 mg/kg"
+    ],
+    [
+     "Irinotecan",
+     "1.1 mg/kg",
+     "1.7 mg/kg"
+    ]
+   ],
+   "page": 130
+  },
+  {
+   "approach": "COG Approach",
+   "title": "Chemotherapy Dose Reductions for Infants <1 year",
+   "head": [
+    "Medication",
+    "Dose for infants ≥1 year",
+    "Dose reduction calculation for infants <1 year"
+   ],
+   "rows": [
+    [
+     "DACTINomycin",
+     "0.045 mg/kg",
+     "0.023 mg/kg/dose"
+    ],
+    [
+     "DOXOrubicin",
+     "35 mg/m²",
+     "1.17 mg/kg/dose"
+    ],
+    [
+     "CycloPHOSphamide",
+     "440 mg/m²",
+     "14.7 mg/kg/dose"
+    ]
+   ],
+   "page": 130
+  },
+  {
+   "approach": "AHOPCA Approach: Weight-Based Chemotherapy Dose Reductions",
+   "title": "<1 year",
+   "head": [
+    "Medication",
+    "Dose calculation"
+   ],
+   "rows": [
+    [
+     "DACTINomycin",
+     "0.023 mg/kg/dose"
+    ],
+    [
+     "VinCRIStine (V)",
+     "0.025 mg/kg/dose"
+    ],
+    [
+     "VinCRIStine (V+)",
+     "0.034 mg/kg/dose"
+    ],
+    [
+     "DOXOrubicin (D)",
+     "1.5 mg/kg/dose"
+    ],
+    [
+     "DOXOrubicin (D-)",
+     "1 mg/kg/dose"
+    ],
+    [
+     "CycloPHOSphamide",
+     "14.7 mg/kg/dose"
+    ],
+    [
+     "Etoposide",
+     "3.3 mg/kg/dose"
+    ]
+   ],
+   "page": 136
+  },
+  {
+   "approach": "AHOPCA Approach: Weight-Based Chemotherapy Dose Reductions",
+   "title": "Children >1 year and <3 years",
+   "head": [
+    "Medication",
+    "Dose calculation"
+   ],
+   "rows": [
+    [
+     "DACTINomycin",
+     "0.045 mg/kg/dose"
+    ],
+    [
+     "VinCRIStine (V)",
+     "0.05 mg/kg/dose"
+    ],
+    [
+     "VinCRIStine (V+)",
+     "0.067 mg/kg/dose"
+    ]
+   ],
+   "page": 136
   }
  ],
  "assign": [

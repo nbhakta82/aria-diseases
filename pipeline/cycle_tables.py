@@ -61,7 +61,8 @@ def expand(row, spans):
 
 
 def read(path, layout):
-    regimens, bands, assign, others = [], [], [], []
+    regimens, bands, assign, others, reductions = [], [], [], [], []
+    approach_line = None
     chapter = regimen = table = caption = drug = band_line = None
     pending = []
     spans = spans_of(path) if layout.get("spanned") else {}
@@ -84,6 +85,8 @@ def read(path, layout):
                 caption = [int(found.group(1)), found.group(2), 0]
             if chapter == "bands":
                 band_line = text
+                if re.match(layout.get("approachLine", r"^$a"), text):
+                    approach_line = text
             if chapter == "regimens" and regimen is not None:
                 if re.match(layout.get("notNotes", r"^(References?:|Abbreviations:)"), text):
                     continue
@@ -107,6 +110,8 @@ def read(path, layout):
             table = {"title": title_of(regimen, pending, layout.get("tableTitle", r"."), layout.get("titleFromHeading")), "before": pending, "rows": [dict(zip(names, map(for_reading, r))) for r in rows[1:]], "notes": [], "raw": rows}
             regimen["tables"].append(table)
             pending = []
+        elif chapter == "bands" and layout.get("approachLine") and first == "medication":
+            reductions.append({"approach": approach_line, "title": band_line, "head": [for_reading(c) for c in rows[0]], "rows": [[for_reading(c) for c in r] for r in rows[1:]], "raw": rows})
         elif chapter == "bands" and layout.get("bandLine"):
             found = re.search(layout["bandLine"], band_line or "")
             if found and re.match(r"^BSA", rows[0][0]):
@@ -138,7 +143,7 @@ def read(path, layout):
                     sys.exit(f"Table {caption[0]}: a row of {len(r)} cells under {len(head)} headings")
                 part["rows"].append(dict(zip(head, ("\n".join(map(for_reading, c.split("\n"))) if layout.get("treatmentInWords") else for_reading(c.replace("\n", " ")) for c in r))))
             part["raw"] += rows
-    return regimens, bands, assign, others
+    return regimens, bands, assign, others, reductions
 
 
 def nums(text):
@@ -180,7 +185,7 @@ def main():
 
     layout = json.loads((ROOT / "sources" / options.code / "layout.json").read_text(encoding="utf-8"))
     layout["assign"] = {int(k): v for k, v in layout["assign"].items()}
-    regimens, bands, assign, others = read(options.word, layout)
+    regimens, bands, assign, others, reductions = read(options.word, layout)
     document = fitz.open(options.pdf)
     # lineNumbers: a draft with numbers of lines in the margin (x < 45): the text of a page is read to the right of them
     page_text = (lambda q: q.get_text(clip=fitz.Rect(45, 0, q.rect.width, q.rect.height))) if layout.get("lineNumbers") else (lambda q: q.get_text())
@@ -190,11 +195,14 @@ def main():
     differences, cells = [], 0
     everything = [("Table %s" % a["table"], a) for a in assign] + [(r["name"], t) for r in regimens for t in r["tables"]] + [("Dose bands " + b["drug"], b) for b in bands]
     everything[len(assign):len(assign)] = [(f"Table {o['table']}", o) for o in others]
+    everything += [("Dose reductions " + (x["title"] or ""), x) for x in reductions]
     pages, at = [squash(page_text(p).translate(PLAIN)) for p in document], layout["firstPage"]
     for name, t in everything:
         raw = t.pop("raw")
         cells += len({c for r in raw for c in r})
-        titles = [t["title"]] if t in others else [f"Table {t['table']}. {t['title']}"] if "table" in t else [t["title"]] if "drug" not in t else [t.pop("heading", raw[0][0].translate(PLAIN))]
+        if "head" in t:  # a table of reduced doses: from the page where the dose chapter starts, named by its approach and its own line
+            at = layout.get("reductionsFrom", at)
+        titles = [x.translate(PLAIN) for x in (t["approach"], t["title"]) if x] if "head" in t else ([t["title"]] if t in others else [f"Table {t['table']}. {t['title']}"] if "table" in t else [t["title"]] if "drug" not in t else [t.pop("heading", raw[0][0].translate(PLAIN))])
         if t in others:  # its title can be named earlier in the text: from the page in layout.json on
             at = layout["others"][str(t["table"])]
         t["page"], missing = look_up(pdf, pages, raw, titles, at)
@@ -213,7 +221,7 @@ def main():
             r["strata"] = [] if layout.get("treatmentInWords") else re.findall(r"\b([A-E])\b", r["tables"][0]["before"][0])
         r["page"] = r["tables"][0]["page"]
     target = ROOT / "sources" / options.code / "amg-tables.json"
-    target.write_text(json.dumps({"guideline": options.version, "regimens": regimens, "bands": bands, "assign": assign, **({"others": others} if others else {}), "differences": differences}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    target.write_text(json.dumps({"guideline": options.version, "regimens": regimens, "bands": bands, **({"reductions": reductions} if reductions else {}), "assign": assign, **({"others": others} if others else {}), "differences": differences}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(regimens)} regimens with {sum(len(r['tables']) for r in regimens)} tables, {len(bands)} tables of dose bands, {sum(len(a['rows']) for a in assign)} rows of patients")
     print(f"{cells} different cells looked up in the PDF, {len(differences)} not the same there")
     for d in differences:

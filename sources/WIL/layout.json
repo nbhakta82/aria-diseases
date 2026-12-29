@@ -127,5 +127,7 @@
  ],
  "spanned": true,
  "lineNumbers": true,
- "textFallback": true
+ "textFallback": true,
+ "approachLine": "^(SIOP|COG|AHOPCA) Approach",
+ "reductionsFrom": 130
 }
