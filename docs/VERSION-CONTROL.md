@@ -62,7 +62,7 @@ To make one: "Prepare release ___". The agent brings `CHANGELOG.md`, `package.js
 ## For engineers
 
 - Trunk-based: short branches `work/<area>-<login>-<date>`, pull request, merge commit. Branches are deleted after the merge.
-- `main` has two GitHub rulesets. **Checks**, without exception for anybody: pull request, required checks `project`, `journey`, `tools`, `guard`, `instructions`, `effect`, `rules`; no force-push, no deletion. **Approval**: one review, and the owner's for content and engine; repository admins may bypass this one, because GitHub does not let an author approve his own change.
+- `main` has two GitHub rulesets. **Checks**, without exception for anybody: pull request, required checks `project`, `journey`, `tools`, `guard`, `instructions`, `effect`, `rules`; no force-push, no deletion. **Approval**: one review, and the owner's for content, engine, checks and rules (the folders in `.github/CODEOWNERS`); repository admins may bypass this one, because GitHub does not let an author approve his own change.
 - `rules` is a commit status written by `.github/workflows/rules.yml`. It starts after `guard` (`workflow_run`) or when somebody comments an override, always in the approved version, and only reads the change. The others are jobs of `checks.yml` and `guard.yml`.
 - Worktrees: `tools/work.py` makes one for each check-out, under `.worktrees/`.
 - `gh-pages` is written by the workflow only. A preview of a pull request appears as soon as the site can be built, also when other checks fail: it is for looking, not proof.

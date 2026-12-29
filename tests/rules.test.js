@@ -26,9 +26,17 @@ describe('fixed rules', () => {
     expect(found(code, /ALL-[A-E]-|ALL_[A-Z]|ALLCNS|lymphoblastic|\b(?:COG|BFM)\b/g)).toEqual([])
   })
   test('R3: nothing is called reviewed without a record', () => {
+    // [].every() is true, so the list must also hold at least one review
+    const recorded = (d) => !d.reviewed || (Array.isArray(d.reviews) && d.reviews.length > 0 && d.reviews.every((r) => r.by && r.role && r.date && r.kept))
     for (const code of readdirSync('content')) {
       const d = JSON.parse(readFileSync(`content/${code}/disease.json`, 'utf8'))
-      if (d.reviewed) expect(d.reviews?.every((r) => r.by && r.role && r.date && r.kept)).toBe(true)
+      expect(recorded(d), `content/${code}/disease.json`).toBe(true)
     }
+    const whole = { by: 'Made-up name', role: 'Made-up role', date: '2000-01-01', kept: 'made-up record' }
+    expect(recorded({ reviewed: true })).toBe(false)
+    expect(recorded({ reviewed: true, reviews: [] })).toBe(false)
+    for (const field of Object.keys(whole)) expect(recorded({ reviewed: true, reviews: [whole, { ...whole, [field]: undefined }] })).toBe(false)
+    expect(recorded({ reviewed: true, reviews: [whole] })).toBe(true)
+    expect(recorded({ reviewed: false })).toBe(true)
   })
 })

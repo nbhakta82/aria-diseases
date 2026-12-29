@@ -33,7 +33,8 @@
     {
       "rule": "R5",
       "files": [
-        "tests/rules.test.js"
+        "tests/rules.test.js",
+        "tests/design.test.js"
       ]
     }
   ],
