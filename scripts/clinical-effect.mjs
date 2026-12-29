@@ -1,7 +1,8 @@
 // What would change for patients? Compares every plan of every disease in the approved version with this version, and says each difference in words.
 //   npm run clinical:effect                      compare with origin/main
 //   npm run clinical:effect -- --base v0.1.0     compare with another version
-//   ... --require-words                          fail if there is a difference and no save explains it (used on GitHub, RULES.md R10)
+//   ... --require-words                          fail if there is a difference and no save explains it (used on GitHub, RULES.md R10),
+//                                                or if the comparison could not be made, whatever was said
 // Each version is worked out with its own calculator (src/disease/engine/), so that a change of the calculator alone shows too.
 // Doses: two children (8 years, 26 kg; 16 years, 78 kg) and, in courses for infants, two infants (7 months, 7.5 kg; 2 months, 5 kg).
 // NOT covered: ages and sizes between and beyond these (a maximum, rounding or age step that none of them reaches does not show),
@@ -118,6 +119,11 @@ export function compare(a, b, groups = new Map(), texts = []) {
   return { groups, texts, touched, added }
 }
 
+/** The exit code. fallback, notCompared: diseases whose comparison is incomplete, which no words can make up for. */
+export function exitCode({ listed = 0, fallback = 0, notCompared = 0, words = 0 }, requireWords) {
+  return requireWords && (fallback || notCompared || (listed && !words)) ? 1 : 0
+}
+
 async function report() {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback }
   const base = arg('--base', 'origin/main')
@@ -138,9 +144,10 @@ async function report() {
     touched += found.touched
     added += found.added
   }
+  const notCompared = unsure.length
   if (fallback.length) unsure.unshift(`**The approved version's calculator could not be run for ${fallback.map((f) => f.code).join(', ')} (${fallback[0].reason}), so both versions were worked out with today's calculator: a change of the calculator alone would not show here.**`)
   const lines = ['## What changes for patients', '', `${total} treatment plans, compared with ${base}. ${touched ? `**${touched} plans are different.**` : unsure.length ? 'No difference is listed.' : 'No plan is different.'}${added ? ` ${added} are new.` : ''}`, '']
-  if (unsure.length) lines.push(...unsure, '')
+  if (unsure.length) lines.push(...unsure, '', '**The comparison of the calculators could not be made. Repair `scripts/clinical-effect.mjs` (or the cause named above) in the same change, so that both versions can be worked out; words alone do not pass this.**', '')
   if (groups.size) {
     // The two texts from where they begin to differ, so that a change in a long card can be seen
     const apart = (x, y) => { let i = 0; while (i < x.length && x[i] === y[i]) i++; const s = Math.max(0, i - 70); return [x, y].map((t) => `${s ? '... ' : ''}${t.slice(s, s + 260)}`.replace(/\|/g, '/')) }
@@ -155,8 +162,8 @@ async function report() {
   // What could not be worked out may have changed
   if ((groups.size || texts.length || unsure.length) && !said.length) {
     lines.push('', '**Nobody has said in words what this changes for patients (RULES.md, R10).** Save again with: `python3 tools/work.py save "what you changed" --effect "what changes, for whom, and why"`')
-    if (process.argv.includes('--require-words')) process.exitCode = 1
   }
+  process.exitCode = exitCode({ listed: groups.size + texts.length, fallback: fallback.length, notCompared, words: said.length }, process.argv.includes('--require-words'))
   console.log(lines.join('\n'))
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`)
 }

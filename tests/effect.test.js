@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { approved, at, compare, loadEngine, now, outcome, today } from '../scripts/clinical-effect.mjs'
+import { approved, at, compare, exitCode, loadEngine, now, outcome, today } from '../scripts/clinical-effect.mjs'
 
 /* The list of what changes for patients (RULES.md, R10). A difference that it misses lets a change of doses pass unsaid. */
 const current = outcome(now, 'ALL')
@@ -83,5 +83,25 @@ describe('what would change for patients', () => {
     const text = execFileSync(process.execPath, ['scripts/clinical-effect.mjs', '--base', 'HEAD'], { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } })
     expect(text).toContain('## What changes for patients')
     expect(text).not.toContain('could not be run')
+  })
+
+  test('words explain a listed difference, but cannot make up for a comparison that was not made', () => {
+    expect(exitCode({ fallback: 1, words: 1 }, true)).toBe(1)
+    expect(exitCode({ fallback: 1 }, false)).toBe(0)
+    expect(exitCode({ notCompared: 1, words: 1 }, true)).toBe(1)
+    expect(exitCode({ listed: 3, words: 1 }, true)).toBe(0)
+    expect(exitCode({ listed: 3 }, true)).toBe(1)
+    expect(exitCode({}, true)).toBe(0)
+  })
+
+  // With no folder for temporary files the approved calculator cannot be loaded
+  test('run as a command without the approved calculator, the script fails only with --require-words', () => {
+    const nowhere = 'no-such-folder'
+    const env = { ...process.env, TMPDIR: nowhere, TMP: nowhere, TEMP: nowhere, GITHUB_STEP_SUMMARY: '' }
+    const run = (...more) => spawnSync(process.execPath, ['scripts/clinical-effect.mjs', '--base', 'HEAD', ...more], { encoding: 'utf8', env })
+    const [required, byHand] = [run('--require-words'), run()]
+    expect([required.status, byHand.status]).toEqual([1, 0])
+    expect(required.stdout).toContain('words alone do not pass this')
+    expect(byHand.stdout).toBe(required.stdout)
   })
 })

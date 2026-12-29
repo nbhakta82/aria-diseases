@@ -81,6 +81,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | The person may not program | Plain words, one clear question at a time, say what is not done |
 | A test that starts or closes the person's own browser opens windows and "download in progress" questions on their screen (a rule of the survivorship tool) | AGENTS.md: tests use Playwright's own browsers |
 | A list of what changes for patients that used today's calculator for both versions could not show a change of the calculator alone (found by review, 28 December 2026) | Check: `scripts/clinical-effect.mjs` runs the approved version's own calculator; `tests/effect.test.js` |
+| A check that could not make its comparison passed once somebody had explained in words (found by review) | Check: it now fails (`tests/effect.test.js`) |
 
 ## Found building a second disease
 

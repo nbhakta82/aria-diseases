@@ -4,7 +4,7 @@
 
 Working pages for the [ARIA Guide](https://aria.stjude.org), built from its guidelines so that ARIA's developers can take them over. First disease: acute lymphoblastic leukemia (ALL), from guideline version 1.4, June 2026.
 
-**A prototype for testing. Not for clinical use, and not yet reviewed by clinicians.** Points where the guideline and the team's course list differ are marked "Under review".
+**A prototype for testing. Not for clinical use. Experts have given partial input; there is no full sign-off.** Points where the guideline and the team's course list differ are marked "Under review".
 
 - **Try it (acute lymphoblastic leukemia, ALL):** https://nbhakta82.github.io/aria-diseases/
 - **Test rebuild, neuroblastoma:** [open the pages](https://nbhakta82.github.io/aria-diseases/test/neuroblastoma/#/neuroblastoma/treatment-plan) (guideline version of 17 November 2026)
