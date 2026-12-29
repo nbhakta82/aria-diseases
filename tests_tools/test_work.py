@@ -92,6 +92,12 @@ class SaveSyncFinish(Project):
             self.work(self.folder).save("oops")
         self.assertEqual(sh(self.remote, "branch", "--list", "work/*"), "")
 
+    def test_save_takes_the_made_up_test_doses(self):
+        write(self.folder, "sources/WT/answer-key.csv", work.TEST_DOSES_HEADINGS + "\n")
+        self.work(self.folder).save("test doses")
+        branch = work.checkouts(self.gh)[0]["branch"]
+        self.assertIn("sources/WT/answer-key.csv", sh(self.remote, "ls-tree", "-r", "--name-only", branch))
+
     def test_sync_conflict_is_explained_and_undone(self):
         write(self.folder, CARDIAC, "mine\n")
         self.work(self.folder).save("mine")

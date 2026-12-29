@@ -181,7 +181,7 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 
 ## Saving the test doses
 
-`answer-key.csv` holds made-up children only, but rule R7 refuses every `.csv` file, and so does the save tool. Say this to the lead, with the rule and what the file holds. Only after their yes, in their own words: `git add` that one file and `git commit` it in the work folder, then `save` as usual. The pull request then stops on R7 until the lead overrides it (see [RULES.md](../RULES.md#how-to-override-a-rule)). The same each time the file changes. Never add another file this way.
+`answer-key.csv` holds made-up children only. It is the one `.csv` file that rule R7 lets through: at `sources/<CODE>/answer-key.csv`, with the column headings that `answer_key.py` writes, `save` takes it as usual and nobody has to override anything. The check reads the headings, not the rows: never put anything about a real child into it. Every other spreadsheet or data file is still refused.
 
 ## When the guideline changes
 
