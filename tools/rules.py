@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from work import RISKY_FILE, GitHub, Stop, glob_re, repo_name, run
+from work import GitHub, Stop, glob_re, may_hold_data, repo_name, run
 
 RULES = ".github/rules.json"
 MARK = "<!-- team-rules -->"
@@ -76,7 +76,7 @@ def evaluate(files, before, after, rules):
             if matches(path, group["files"]):
                 out.append((group["rule"], f"{path} is fixed."))
         old, new = before(path), after(path)
-        if new is not None and RISKY_FILE.search(path):
+        if new is not None and may_hold_data(path, after):
             out.append(("R7", f"{path} is a kind of file that may hold patient data or passwords."))
         if path.endswith(".json") and matches(path, rules["content"]):
             a, b = parse(old), parse(new)

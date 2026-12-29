@@ -46,6 +46,7 @@ An `id` in the content is never renamed, reused or removed. Links and printed co
 ### R7. No patient data, no passwords
 
 Nothing about a real person, in files, comments or screenshots, also not in a private repository. Spreadsheets and data files are refused, because they may hold such data.
+One file is let through (decided by Nickhill, 29 December 2026): `sources/<CODE>/answer-key.csv`, the doses for made-up test children, with exactly the column headings that `pipeline/answer_key.py` writes. The check reads the headings, not the rows: nothing about a patient ever goes into it.
 
 ### R8. Two readers for everything clinical
 

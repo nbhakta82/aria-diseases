@@ -24,6 +24,17 @@ ME = "python3 tools/work.py"
 SAFE_BRANCH = re.compile(r"work/(?!.*\.\.)[A-Za-z0-9._/-]+")
 # Files that may hold passwords or patient data. They never belong on GitHub, also not in a private repository.
 RISKY_FILE = re.compile(r"(^|/)(\.env(\..*)?|id_rsa[^/]*)$|\.(pem|key|p12|xlsx?|xlsm|csv|sav|dta|sas7bdat|rds)$", re.I)
+# The one exception (RULES.md, R7): the doses of made-up test children, with the headings pipeline/answer_key.py writes.
+TEST_DOSES = re.compile(r"sources/[A-Za-z0-9_-]+/answer-key\.csv")
+TEST_DOSES_HEADINGS = ("child,age_years,age_months,height_cm,weight_kg,bsa_m2,plan,course_number,course,drug,"
+                       "guideline_words,guideline_page,right_dose,times_a_day,signed_by,signed_on,note")
+
+
+def may_hold_data(path, read):
+    """Whether a file is refused. `read(path)` gives its text; only the test doses are read."""
+    if not RISKY_FILE.search(path):
+        return False
+    return not (TEST_DOSES.fullmatch(path) and (read(path) or "").split("\n", 1)[0].rstrip("\r") == TEST_DOSES_HEADINGS)
 
 
 class Stop(Exception):
@@ -686,7 +697,8 @@ class Work:
             raise Stop("Please say what you changed, in quotes.")
         login = self.gh.login()
         changed = self.unsaved(folder)
-        risky = [path for state, path in changed if "D" not in state and RISKY_FILE.search(path)]
+        read = lambda path: (Path(folder) / path).read_text(encoding="utf-8", errors="replace")
+        risky = [path for state, path in changed if "D" not in state and may_hold_data(path, read)]
         if risky:
             raise Stop("Not saved. These files could hold passwords or patient data, which never go to GitHub:\n  "
                        + "\n  ".join(risky) + "\nMove them out of the project folder and save again.")

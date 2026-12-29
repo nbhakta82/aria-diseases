@@ -11,6 +11,12 @@ HEART = "content/heart.json"
 SINCE = "2026-12-23T09:00:00Z"
 
 
+def rules_headings():
+    """As the program that writes the test doses has them, so that the two cannot drift apart."""
+    text = (ROOT / "pipeline/answer_key.py").read_text(encoding="utf-8")
+    return ",".join(json.loads(re.search(r"^FIELDS = (\[.*\])$", text, re.M)[1]))
+
+
 def comment(body, who="lead", at="2026-12-23T10:00:00Z", edited=None):
     return {"user": {"login": who}, "created_at": at, "updated_at": edited or at, "body": body, "html_url": "x"}
 
@@ -48,6 +54,15 @@ class Rules(Scratch):
     def test_files_that_may_hold_patients_are_stopped(self):
         for path in ("content/patients.xlsx", "data/export.csv", ".env"):
             self.assertEqual(self.broken(path, None, "x"), ["R7"], path)
+
+    def test_only_the_made_up_test_doses_get_through(self):
+        doses = rules_headings() + "\nChild of 3 years,3\n"
+        self.assertEqual(self.broken("sources/WT/answer-key.csv", None, doses), [])
+        for path, text in (("sources/WT/answer-key.csv", "name,mrn\n"),
+                           ("sources/WT/answer-key.csv", doses.replace(",note", ",note,mrn")),
+                           ("sources/WT/patients.csv", doses), ("answer-key.csv", doses),
+                           ("sources/WT/more/answer-key.csv", doses), ("content/WT/answer-key.csv", doses)):
+            self.assertEqual(self.broken(path, None, text), ["R7"], (path, text))
 
     def test_an_override_needs_the_lead_a_reason_and_the_present_version(self):
         given = lambda *c: sorted(rules.overrides(c, SETTINGS["owners"], SINCE))
