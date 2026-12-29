@@ -77,7 +77,7 @@ Check and review **what changed**, not everything. Before you start, propose the
 - **Who decides the size.** You propose it; your person may always ask for more. A change to what everything rests on is always major.
 - **Unsure between two sizes: take the larger.** A change that grows gets the checks of its new size. After `sync` brought in somebody else's change to the same part, check again.
 - **Focused means chosen before, never narrowed after.** When a check fails, repair the fault and run at least the same checks again.
-- **A review has limits.** Give the reviewer the change itself, a frozen copy, and the question. It reviews that and not the rest. One round; a second only on the points the first found. One page.
+- **The second look at a routine change has limits.** Give the reviewer the change itself, a frozen copy, and the question. It reviews that and not the rest. One round; a second only on the points the first found. One page. The readings of rule R8 and of steps 7 to 13 have their own rules.
 - **Before a release:** everything once, whatever the size of the changes in it.
 - **Say what ran,** and what did not, in your save and in the summary you give to `publish`.
 - Which model: a different one from the model that built the change.
@@ -104,7 +104,7 @@ Nothing here removes or loosens a check. The whole set stays, and the checks on 
 - **Two readers (R8).** Whatever you or a helper takes from a guideline is read a second time by somebody who has not seen the first result. Compare by script, and look up every difference on the page.
 - When a page and the guideline differ, the guideline is right until an expert says otherwise. If the guideline contradicts itself, write a question (`docs/QUESTIONS.md`).
 - Adding a disease: `docs/ADD-A-DISEASE.md`. When the draft is complete, it is compared with ARIA page by page before anybody is asked to approve it: `docs/COMPARE-WITH-ARIA.md`.
-- Every fault found is written into `docs/LESSONS.md` with what stops it next time, before the change is sent for approval.
+- Every fault found in this project's own pages or process is written into `docs/LESSONS.md` with what stops it next time, before the change is sent for approval. Something on a live ARIA page that could harm a child is not written there, as it is public: tell the lead at once and privately (`docs/COMPARE-WITH-ARIA.md`, "A fault on a live ARIA page").
 
 ## Ending
 

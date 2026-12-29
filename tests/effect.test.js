@@ -35,6 +35,28 @@ describe('what would change for patients', () => {
     }
   })
 
+  // The children of the list cannot show this: in courses for infants the script must work out doses for infants
+  test('a change of the calculator that only reaches infants is listed, in courses for infants only', () => {
+    const calculator = (change) => outcome(now, 'ALL', { ...today, doseFor: (row, given) => today.doseFor(row, given.infant ? change(given) : given) })
+    expect([...compare(current, calculator((given) => given)).groups]).toEqual([])
+    const heavier = (given) => ({ ...given, patient: { ...given.patient, weight: given.patient.weight * 2 } })
+    const found = compare(current, calculator(heavier))
+    expect(found.texts).toEqual([])
+    expect(found.touched).toBeGreaterThan(0)
+    for (const group of found.groups.keys()) {
+      const [, was, is] = group.split('\n')
+      for (const text of [was, is]) {
+        expect(text).toContain('7 months, 7.5 kg: ')
+        expect(text).toContain('2 months, 5 kg: ')
+        expect(text).not.toContain('8 years, 26 kg')
+      }
+    }
+    const files = now.list('content/ALL').filter((f) => f.startsWith('ALL_'))
+    const data = today.readDisease(now.read('content/ALL/disease.json'), Object.fromEntries(files.map((f) => [f.replace('.json', ''), now.read(`content/ALL/${f}`)])))
+    const forInfants = [...data.plans.values()].filter((p) => p.courses.some((id) => data.courses.get(id).infant)).map((p) => p.id)
+    expect([...new Set([...found.groups.values()].flat())].sort()).toEqual(forInfants.sort())
+  })
+
   test('the calculator of a committed version is loaded, works, and leaves no folder behind', async () => {
     const engine = await loadEngine('HEAD')
     expect(engine.failed).toBeUndefined()
