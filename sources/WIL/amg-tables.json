@@ -1,0 +1,4002 @@
+{
+ "guideline": "Full Draft, Version 1.1, November 2026",
+ "regimens": [
+  {
+   "name": "Wilms Africa AV Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AV Pre-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "If surgical delay is anticipated, the treating physician may elect to prolong the pre-nephrectomy treatment regimen to a duration of no more than 12 weeks to “bridge” the patient to surgery.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 94
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 94
+  },
+  {
+   "name": "Wilms Africa AVD6 Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AVD6 Pre-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "If surgical delay is anticipated or if the tumor is large (≥15 cm) at initial evaluation, the treating physician may elect to prolong the pre-nephrectomy treatment regimen to a duration of no more than 12 weeks to “bridge” the patient to surgery.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3, 5",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-6",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 30 mg/m²",
+       "day": "1",
+       "week": "1, 5",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 95
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 95
+  },
+  {
+   "name": "Wilms Africa AVD9 Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AVD9 Pre-Nephrectomy Regimen",
+     "before": [
+      "On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks. The additional 3 weeks of therapy may also be beneficial to “bridge” therapy if there is an anticipated surgical delay. For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3, 5, 7, 9",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-9",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 30 mg/m²",
+       "day": "1",
+       "week": "1, 5, 7",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 96
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 96
+  },
+  {
+   "name": "Wilms Africa AV4 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AV4 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 97
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 97
+  },
+  {
+   "name": "Wilms Africa AV14 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AV14 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 5, 8, 11, 14",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 98
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 98
+  },
+  {
+   "name": "Wilms Africa AV26 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AV26 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 99
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 99
+  },
+  {
+   "name": "Wilms Africa AVD14 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AVD14 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 5, 8, 11, 14",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 30 mg/m²",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 100
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 100
+  },
+  {
+   "name": "Wilms Africa AVD26 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "Wilms Africa AVD26 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 30 mg/m²",
+       "day": "1",
+       "week": "2, 8, 14, 20, 26",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 101
+    }
+   ],
+   "strata": [
+    "A",
+    "B"
+   ],
+   "page": 101
+  },
+  {
+   "name": "AHOPCA WT-A-01 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "AHOPCA WT-A-01 Post-Nephrectomy Regimen",
+     "before": [
+      "This post-nephrectomy regimen used in the AHOPCA protocol is based on the COG EE-4A regimen and is indicated for patients with histologically confirmed low-risk stage I, II, and III disease and histologically confirmed intermediate-risk stage I disease according to the AHOPCA protocol. The regimen lasts 19 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 1.35 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 4, 7, 10, 13, 16, 19",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine (V)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-11",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "VinCRIStine (V+)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 19",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 102
+    }
+   ],
+   "strata": [
+    "C"
+   ],
+   "page": 102
+  },
+  {
+   "name": "AHOPCA WT-A-02 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "AHOPCA WT-A-02 Post-Nephrectomy Regimen",
+     "before": [
+      "This post-nephrectomy regimen is based on the COG DD-4A regimen and is indicated for patients with histologically confirmed intermediate-risk stage II and III disease and histologically confirmed high-risk stage I disease according to the AHOPCA protocol. The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 1.35 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 7, 13, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine (V)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-11",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "VinCRIStine (V+)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 19, 22, 25",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin (D)",
+       "route": "IV over 1-15 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 45 mg/m²",
+       "day": "1",
+       "week": "4, 10",
+       "notes": ""
+      },
+      {
+       "drug": "DOXOrubicin (D-)",
+       "route": "IV over 1-15 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 30 mg/m²",
+       "day": "1",
+       "week": "16, 22",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*RT to be given starting at week 3. Reduce doses of dactinomycin and doxorubicin by 50% during RT. Refer to Appendix VIII for RT indications and doses."
+     ],
+     "page": 103
+    }
+   ],
+   "strata": [
+    "C"
+   ],
+   "page": 103
+  },
+  {
+   "name": "AHOPCA WT-A-03 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "AHOPCA WT-A-03 Post-Nephrectomy Regimen",
+     "before": [
+      "This post-nephrectomy regimen is based on COG Regimen I and is indicated for patients with histologically confirmed high-risk stage II and III disease according to the AHOPCA protocol. The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details, including malnutrition guidance, in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "VinCRIStine (V)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-11",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "VinCRIStine (V+)",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<3 years of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥3 years of age: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 19, 22, 25",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin (D)",
+       "route": "IV over 1-15 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 45 mg/m²",
+       "day": "1",
+       "week": "1, 7, 13, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-5",
+       "week": "4, 10, 16, 22",
+       "notes": ""
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 100 mg/m²",
+       "day": "1-5",
+       "week": "4, 10, 16, 22",
+       "notes": ""
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for AHOPCA weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-3",
+       "week": "7, 13, 19, 25",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*RT to be given starting at week 3. Reduce doses of dactinomycin and doxorubicin by 50% during RT. Refer to Appendix VIII for RT indications and doses."
+     ],
+     "page": 104
+    }
+   ],
+   "strata": [
+    "C"
+   ],
+   "page": 104
+  },
+  {
+   "name": "SIOP AV Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AV Pre-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For localized unilateral disease, pre-nephrectomy chemotherapy treatment lasts 4 weeks, followed by disease response imaging. Plan surgery for week 5 or 6. If there is an anticipated surgical delay, administer an extra dose of vincristine. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 105
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 105
+  },
+  {
+   "name": "SIOP AVD Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AVD Pre-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For metastatic unilateral disease, pre-nephrectomy chemotherapy treatment lasts 6 weeks, followed by disease response imaging. Plan surgery for week 7 (preferably) or week 8. If there is an anticipated surgical delay, administer an extra dose of vincristine. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3, 5",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-6",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 4-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "1, 5",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 106
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 106
+  },
+  {
+   "name": "SIOP Bilateral Pre-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP Bilateral: Course 1",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For bilateral disease, proceed with Course 1 (dactinomycin and vincristine lasting 6 weeks) followed by disease response imaging. If nephron-sparing surgery is available, the MDC team should then plan for surgery.",
+      "If the initial disease response assessment shows PR, repeat Course 1 (dactinomycin and vincristine for an additional 6 weeks). Then, continue with preoperative imaging and surgery planning through MDC team consultations.",
+      "If the initial disease response assessment shows stable disease or progressive disease, or if nephron-sparing surgery is not possible, initiate Course 2 (2 cycles of etoposide and carboplatin). Then, continue with preoperative imaging and surgery planning through MDC team consultations.",
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "SIOP Bilateral: Course 1"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 3, 5",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4, 5, 6",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 107
+    },
+    {
+     "title": "SIOP Bilateral: Course 2",
+     "before": [
+      "SIOP Bilateral: Course 2"
+     ],
+     "rows": [
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 150 mg/m²",
+       "day": "1, 2, 3",
+       "week": "1, 4",
+       "notes": ""
+      },
+      {
+       "drug": "CARBOplatin*",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 200 mg/m²",
+       "day": "1, 2, 3",
+       "week": "1, 4",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 107
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 107
+  },
+  {
+   "name": "SIOP AV1 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AV1 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For SIOP stage I, intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 4 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 108
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 108
+  },
+  {
+   "name": "SIOP Localized/Bilateral AVD Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP Localized/Bilateral AVD Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-8, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "2, 8, 14, 26",
+       "notes": ""
+      }
+     ],
+     "notes": [],
+     "page": 109
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 109
+  },
+  {
+   "name": "SIOP AV2 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AV2 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "For SIOP stage II/III, low and intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-8, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [],
+     "page": 110
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 110
+  },
+  {
+   "name": "SIOP HR-1 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP HR-1 Regimen: Course 1 (Cycles 1, 3, 5)",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "The SIOP post-nephrectomy HR-1 regimen is for SIOP stage II/III, high-risk histology and consists of 2 alternating courses. Course 1 is composed of 3 cycles of 21 days each; course 2 has 2 cycles of 21 days each. The first course starts as soon as the patient has recovered from surgery and clinical condition allows. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³. If chemotherapy is delayed >7 days due to myelosuppression, granulocyte colony-stimulating factor (G-CSF) is recommended for subsequent cycles of chemotherapy.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "SIOP HR-1 Regimen: Course 1 (Cycles 1, 3, 5)"
+     ],
+     "rows": [
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 450 mg/m²",
+       "day": "1, 2, 3",
+       "week": "1, 7, 13, 19, 25, 31",
+       "notes": ""
+      },
+      {
+       "drug": "DOXOrubicin†",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "1, 7, 13, 19, 25, 31",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*RT to be given during weeks 1-4. Refer to Appendix VIII for RT doses.",
+      "†Perform echocardiogram at the start of treatment, before weeks 19 and 31, and at the end of treatment to assess cardiac function."
+     ],
+     "page": 111
+    },
+    {
+     "title": "SIOP HR-1 Regimen: Course 2 (Cycles 2, 4)",
+     "before": [
+      "SIOP HR-1 Regimen: Course 2 (Cycles 2, 4)"
+     ],
+     "rows": [
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 150 mg/m²",
+       "day": "1, 2, 3",
+       "week": "4, 10, 16, 22, 28, 34",
+       "notes": ""
+      },
+      {
+       "drug": "CARBOplatin*",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 200 mg/m²",
+       "day": "1, 2, 3",
+       "week": "4, 10, 16, 22, 28, 34",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Assess GFR at least every third dose. Refer to Appendix III for dose modification criteria for renal impairment. For hematotoxicity, consider dose reduction to 150 mg/m²."
+     ],
+     "page": 111
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 111
+  },
+  {
+   "name": "SIOP AVD150 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AVD150 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery. Continue vincristine, when given alone in the weekly schedules, without regard to ANC or platelet count if there are no other contraindications; however, delay dactinomycin and doxorubicin if ANC ≤1000/mm³ and platelets ≤100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-8, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin†",
+       "route": "IV over 4-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "2",
+       "notes": "Total cumulative dose including pre-nephrectomy treatment: 150 mg/m²"
+      }
+     ],
+     "notes": [
+      "*Patients with SIOP local stage III receive abdominal/flank RT to be given during weeks 2-5. Reduce dose of dactinomycin by 1/3 when RT is given within 14 days of its administration. Avoid doxorubicin administration within 14 days of RT. Refer to Appendix VIII for RT doses and indications for metastatic disease.",
+      "†Perform echocardiogram in week 1 and at the end of treatment to assess cardiac function."
+     ],
+     "page": 112
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 112
+  },
+  {
+   "name": "SIOP AVD250 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP AVD250 Post-Nephrectomy Regimen",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery. Continue vincristine, when given alone in the weekly schedules, without regard to ANC or platelet count if there are no other contraindications; however, delay dactinomycin and doxorubicin if ANC ≤1000/mm³ and platelets ≤100000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 0.045 mg/kg\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 5, 8, 11, 14, 17, 20, 23, 26",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1-8, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin†",
+       "route": "IV over 4-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "2, 8, 14",
+       "notes": "Total cumulative dose including pre-nephrectomy treatment: 250 mg/m²"
+      }
+     ],
+     "notes": [
+      "*Patients with SIOP local stage III receive abdominal/flank RT to be given during weeks 2-5. Reduce dose of dactinomycin by 1/3 when RT is given within 14 days of its administration. Avoid doxorubicin administration within 14 days of RT. Refer to Appendix VIII for RT doses and indications for metastatic disease.",
+      "†Perform echocardiogram in week 1 and at the end of treatment to assess cardiac function."
+     ],
+     "page": 113
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 113
+  },
+  {
+   "name": "SIOP HR-2 Post-Nephrectomy Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "SIOP HR-2 Regimen: Course 1 (Cycles 1, 3)",
+     "before": [
+      "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "The SIOP post-nephrectomy HR-2 regimen for metastatic disease consists of 2 alternating courses administered in the following sequence: 1, 2, 1, 2, 2. Course 1 is composed of 2 cycles of 21 days each; course 2 has 3 cycles of 21 days each. The first course starts as soon as the patient has recovered from surgery and clinical condition allows. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³. If chemotherapy is delayed >7 days due to myelosuppression, G-CSF is recommended for subsequent cycles of chemotherapy.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "SIOP HR-2 Regimen: Course 1 (Cycles 1, 3)"
+     ],
+     "rows": [
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 450 mg/m²",
+       "day": "1, 2, 3",
+       "week": "1, 7, 19, 31",
+       "notes": ""
+      },
+      {
+       "drug": "DOXOrubicin†",
+       "route": "IV over 2-6 hours",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 50 mg/m²",
+       "day": "1",
+       "week": "1, 7, 19, 31",
+       "notes": "Total cumulative dose including pre-nephrectomy treatment: 300 mg/m²"
+      }
+     ],
+     "notes": [
+      "*RT for SIOP local stage III disease is postponed to week 10 to allow for pulmonary RT if required. Refer to Appendix VIII for RT doses and indications for metastatic disease.",
+      "†Perform echocardiogram at the start of treatment and at the end of treatment to assess cardiac function."
+     ],
+     "page": 114
+    },
+    {
+     "title": "SIOP HR-2 Regimen: Course 2 (Cycles 2, 4, 5)",
+     "before": [
+      "SIOP HR-2 Regimen: Course 2 (Cycles 2, 4, 5)"
+     ],
+     "rows": [
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 150 mg/m²",
+       "day": "1, 2, 3",
+       "week": "4, 10, 13, 16, 22, 25, 28, 34",
+       "notes": ""
+      },
+      {
+       "drug": "CARBOplatin†",
+       "route": "IV over 1 hour",
+       "dose": "<12 kg: Refer to Appendix II for SIOP weight-based dose reductions.\n≥12 kg: 200 mg/m²",
+       "day": "1, 2, 3",
+       "week": "4, 10, 13, 16, 22, 25, 28, 34",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*RT for SIOP local stage III disease is postponed to week 10 to allow for pulmonary RT if required. Refer to Appendix VIII for RT doses and indications for metastatic disease.",
+      "†Refer to the Appendix III for dose modification criteria for renal impairment. For hematotoxicity, consider dose reduction to 150 mg/m²."
+     ],
+     "page": 114
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 114
+  },
+  {
+   "name": "COG EE-4A Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "COG EE-4A Regimen: Course 1",
+     "before": [
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "The COG EE-4A regimen consists of 3 courses. Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each, and Course 3 (weeks 13-22) has 3 cycles of 21 days each. Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+      "Continue vincristine, when given alone in the weekly schedules, without regard to ANC or platelet count if there are no other contraindications; however, hold vincristine at the start of a cycle along with dactinomycin if ANC <750/mm³ or platelets <75000/mm³. Administer both agents as soon as count criteria are met.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "COG EE-4A Regimen: Course 1"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.5 mg",
+       "day": "1",
+       "week": "1, 4",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.*\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4, 5, 6",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [
+      "*For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 115
+    },
+    {
+     "title": "COG EE-4A Regimen: Course 2",
+     "before": [
+      "COG EE-4A Regimen: Course 2"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "7, 10",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.*\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "7, 8, 9, 10",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [
+      "*For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 115
+    },
+    {
+     "title": "COG EE-4A Regimen: Course 3",
+     "before": [
+      "COG EE-4A Regimen: Course 3"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "13, 16, 19",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.*\n≥0.6 m² BSA: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 19",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      }
+     ],
+     "notes": [
+      "*For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 116
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 115
+  },
+  {
+   "name": "COG DD-4A Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "DD-4A Regimen: Course 1",
+     "before": [
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "The DD-4A regimen consists of 3 courses. Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each. Initiate myelosuppressive therapy only when the ANC ≥750/ mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "DD-4A Regimen: Course 1"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin*",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "1",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4, 5, 6",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "4",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Patients who receive whole abdominal RT or whole lung RT should have their dose of dactinomycin reduced by 50% if dactinomycin is to be given during the course of RT or within 6 weeks of the completion of RT. The full dactinomycin dose may be given if it coincides with the start of RT. Whole lung RT is indicated only for patients with initial stratification of mVLR with lung recurrence now receiving DD-4A. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 117
+    },
+    {
+     "title": "DD-4A Regimen: Course 2",
+     "before": [
+      "DD-4A Regimen: Course 2"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin*",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "7",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "7, 8, 9, 10",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "10",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Patients who receive whole abdominal RT or whole lung RT should have their dose of dactinomycin reduced by 50% if dactinomycin is to be given during the course of RT or within 6 weeks of the completion of RT. The full dactinomycin dose may be given if it coincides with the start of RT. Whole lung RT is indicated only for patients with initial stratification of mVLR with lung recurrence now receiving DD-4A. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 118
+    },
+    {
+     "title": "DD-4A Regimen: Course 3",
+     "before": [
+      "DD-4A Regimen: Course 3"
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin*",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "13, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 19, 22, 25",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 30 mg/m²",
+       "day": "1",
+       "week": "16, 22",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Patients who receive whole abdominal RT or whole lung RT should have their dose of dactinomycin reduced by 50% if dactinomycin is to be given during the course of RT or within 6 weeks of the completion of RT. The full dactinomycin dose may be given if it coincides with the start of RT. Whole lung RT is indicated only for patients with initial stratification of mVLR with lung recurrence now receiving DD-4A. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 118
+    },
+    {
+     "title": "COG Regimen M",
+     "before": [
+      "Ehrlich P, Chi YY, Chintagumpala MM, et al. Results of the first prospective multi-institutional treatment study in children with bilateral Wilms tumor (AREN0534): a report from the Children's Oncology Group. Ann Surg. 2017;266(3):470-478. doi:10.1097/SLA.0000000000002356. Correction in: Ann Surg 2018;267:e64.",
+      "COG Regimen M",
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "Treatment with Regimen M is reserved for patients who have stage IV disease with favorable histology. To receive treatment with Regimen M, patients must receive Course 1 of the DD-4A regimen and either show a stable disease or progressive disease at the week 6 disease response evaluation or have combined LOH at 1p and 16q. Regimen M starts at week 7 (after weeks 1-6 of the DD-4A regimen) and consists of 9 cycles of 21 days each, completing after 33 weeks of treatment in total. Initiate myelosuppressive therapy only when the ANC ≥750/ mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 400 mg/m²",
+       "day": "1-5",
+       "week": "7, 10, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 100 mg/m²",
+       "day": "1-5",
+       "week": "7, 10, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "8, 9, 11, 12",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 16, 22, 28, 31",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DACTINomycin",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.025 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "13, 16, 22, 28, 31",
+       "notes": ""
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 30 mg/m²",
+       "day": "1",
+       "week": "13, 16, 22, 28, 31",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Treatment with RT starts at week 7. RT is indicated for local stage III tumors; in cases of preoperative tumor rupture, cytology-positive ascites, or diffuse peritoneal seeding; and metastatic lung disease with incomplete response. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 119
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 117
+  },
+  {
+   "name": "COG Regimen I",
+   "intro": [],
+   "tables": [
+    {
+     "title": "COG Regimen I",
+     "before": [
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "Treatment with Regimen I is reserved for those patients with stages III and IV disease with diffuse anaplastic histology. Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks. Initiate myelosuppressive therapy only when the ANC ≥750/ mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "1, 7, 13, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "2, 3, 5, 6, 7, 8, 9, 11, 12",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 2 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 14, 19, 25",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-3",
+       "week": "4, 10, 16, 22",
+       "notes": ""
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 100 mg/m²",
+       "day": "1-5",
+       "week": "4, 9, 16, 22",
+       "notes": ""
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-5",
+       "week": "7, 13, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "Granulocyte colony-stimulating factor \n(G-CSF)‡",
+       "route": "Subcutaneous",
+       "dose": "5 mcg/kg§",
+       "day": "Begin 24 hours after completion of the last dose of myelosuppressive chemotherapy (eg, doxorubicin and etoposide-containing cycles); continue daily for a minimum of 5 days until post-nadir ANC ≥750/mm³ or per institutional policy.¶",
+       "week": "",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Treatment with RT starts at week 1. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing.",
+      "‡If not available, consider alternative less intensive regimen. Note: May give long-acting G-CSF if appropriate and is determined per institutional policy.",
+      "§Dose may be capped and/or rounded to vial size per institutional policy.",
+      "¶Myeloid growth factor support may be continued without regard to vincristine; for other chemotherapy agents, discontinue G-CSF a minimum of 24 hours before administration of the next chemotherapy cycle."
+     ],
+     "page": 120
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 120
+  },
+  {
+   "name": "ARIA Guide-modified WT COG Revised UH-1 Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "ARIA Guide-modified WT Revised UH-1 Regimen: Course 1",
+     "before": [
+      "This adapted COG Revised UH-1 chemotherapy regimen was developed by the ARIA Guide WT Working Group. The adaptation to this chemotherapy regimen occurs in Course 1 and involves the omission of doxorubicin and carboplatin within 6 weeks after RT ends to minimize toxicity.",
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. The regimen consists of 2 courses: Course 1 (weeks 1-12) consists of 4 cycles of 21 days each and Course 2 (weeks 13-31) consists of 6 cycles of 21 days each. Initiate myelosuppressive therapy only when the ANC ≥750/ mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "ARIA Guide-modified WT Revised UH-1 Regimen: Course 1"
+     ],
+     "rows": [
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 10, 11,\n12",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "1, 10",
+       "notes": "ARIA Guide modification: Omit doxorubicin if scheduled within 6 weeks after RT ends."
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 1200 mg/m²",
+       "day": "1",
+       "week": "1, 10",
+       "notes": "Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis. Refer to the Supportive Care Recommendations section for recommended hydration schedule."
+      },
+      {
+       "drug": "Mesna‡",
+       "route": "IV",
+       "dose": "1200 mg/m²/day",
+       "day": "1",
+       "week": "1, 10",
+       "notes": "May be administered in 4 divided doses given at hours 0, 3, 6, and 9 from the start of the cyclophosphamide infusion or as a continuous infusion. Refer to the Supportive Care Recommendations section for administration details."
+      },
+      {
+       "drug": "CARBOplatin",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 560 mg/m²",
+       "day": "1",
+       "week": "4, 7",
+       "notes": "ARIA Guide modification: Omit carboplatin if scheduled within 6 weeks after RT ends.\nRefer to Appendix III for dose modifications due to renal impairment."
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-4",
+       "week": "4, 7",
+       "notes": ""
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 100 mg/m²",
+       "day": "1-4",
+       "week": "4, 7",
+       "notes": ""
+      },
+      {
+       "drug": "Granulocyte colony-stimulating factor \n(G-CSF)§",
+       "route": "Subcutaneous",
+       "dose": "5 mcg/kg¶",
+       "day": "Begin 24 hours after completion of the last dose of myelosuppressive chemotherapy (eg, doxorubicin and carboplatin/etoposide-containing cycles); continue daily for a minimum of 5 days until post-nadir ANC ≥750/mm³ or per institutional policy.",
+       "week": "",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Treatment with RT starts at week 1. Refer to Appendix VIII for RT doses. This ARIA Guide-modified chemotherapy regimen recommends the omission of doxorubicin and carboplatin within 6 weeks after RT ends.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing.",
+      "‡Mesna dose, route, and administration may be modified per institutional standard of care.",
+      "§If not available, consider alternative less intensive regimen. Note: May give long-acting G-CSF if appropriate and is determined per institutional policy.",
+      "¶Dose may be capped and/or rounded to vial size per institutional policy."
+     ],
+     "page": 122
+    },
+    {
+     "title": "Revised UH-1 Regimen: Course 2",
+     "before": [
+      "Revised UH-1 Regimen: Course 2"
+     ],
+     "rows": [
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "13, 14, 15, 22, 23, 24, 28, 29, 30",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "13, 22, 28",
+       "notes": ""
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 1200 mg/m²",
+       "day": "1",
+       "week": "13, 22, 28",
+       "notes": "Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis. Refer to the Supportive Care Recommendations section for recommended hydration schedule."
+      },
+      {
+       "drug": "Mesna‡",
+       "route": "IV",
+       "dose": "1200 mg/m²/day",
+       "day": "1",
+       "week": "13, 22, 28",
+       "notes": "May be administered in 4 divided doses given at hours 0, 3, 6, and 9 from the start of the cyclophosphamide infusion or as a continuous infusion. Refer to the Supportive Care Recommendations section for administration details."
+      },
+      {
+       "drug": "CARBOplatin",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 560 mg/m²",
+       "day": "1",
+       "week": "16, 19, 25",
+       "notes": "Refer to Appendix III for dose modifications due to renal impairment."
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 440 mg/m²",
+       "day": "1-4",
+       "week": "16, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 100 mg/m²",
+       "day": "1-4",
+       "week": "16, 19, 25",
+       "notes": ""
+      },
+      {
+       "drug": "Granulocyte colony-stimulating factor \n(G-CSF)§",
+       "route": "Subcutaneous",
+       "dose": "5 mcg/kg¶",
+       "day": "Begin 24 hours after completion of the last dose of chemotherapy; continue daily for a minimum of 5 days until post-nadir ANC ≥750/mm³ or per institutional policy.",
+       "week": "",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Treatment with RT starts at week 1. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing.",
+      "‡Mesna dose, route, and administration may be modified per institutional standard of care.",
+      "§If not available, consider alternative less intensive regimen. Note: May give long-acting G-CSF if appropriate and is determined per institutional policy.",
+      "¶Dose may be capped and/or rounded to vial size per institutional policy."
+     ],
+     "page": 124
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 122
+  },
+  {
+   "name": "COG UH-3 Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "UH-3 Regimen: Cycles 1, 5, 7, 10, 13",
+     "before": [
+      "As of the ARIA Guide WT AMG initial draft, this regimen is currently open in the COG AREN1921 clinical trial for patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology. Safety monitoring of the COG AREN1921 clinical trial indicates that it is a safer alternative to the Revised UH-1 Regimen with no toxic deaths in >100 patients. The ARIA Guide WT Working Group opted to include this regimen prior to published results, given its safety profile thus far on the COG AREN1921 clinical trial. Refer to https://www.clinicaltrials.gov/study/NCT04322318 for additional information.",
+      "If pre-nephrectomy chemotherapy is not administered, adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT. Treatment consists of 14 cycles, repeating every 21 days, for 40 weeks in the absence of disease progression or unacceptable toxicity. Initiate myelosuppressive therapy only when the ANC is ≥1500/mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section.",
+      "UH-3 Regimen: Cycles 1, 5, 7, 10, 13"
+     ],
+     "rows": [
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.*\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 13, 14, 15, 19, 20, 21, 28, 29, 30, 37, 38, 39",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 45 mg/m²",
+       "day": "1",
+       "week": "1, 13, 19, 28, 37",
+       "notes": ""
+      },
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 1200 mg/m²",
+       "day": "1",
+       "week": "1, 13, 19, 28, 37",
+       "notes": "Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis. Refer to the Supportive Care Recommendations section for recommended hydration schedule."
+      },
+      {
+       "drug": "Mesna†",
+       "route": "IV",
+       "dose": "1200 mg/m²/day",
+       "day": "1",
+       "week": "1, 13, 19, 28, 37",
+       "notes": "May be administered in 4 divided doses given at hours 0, 3, 6, and 9 from the start of the cyclophosphamide infusion or as a continuous infusion. Refer to the Supportive Care Recommendations section for administration details."
+      },
+      {
+       "drug": "Granulocyte colony-stimulating factor \n(G-CSF)‡",
+       "route": "Subcutaneous",
+       "dose": "5 mcg/kg§",
+       "day": "Begin 24 hours after completion of the last dose of chemotherapy; continue daily for a minimum of 5 days until post-nadir ANC ≥1500/mm³ or per institutional policy.",
+       "week": "",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing.",
+      "†Mesna dose, route, and administration may be modified per institutional standard of care.",
+      "‡If not available, consider alternative less intensive regimen. Note: May give long-acting G-CSF if appropriate and is determined per institutional policy.",
+      "§Dose may be capped and/or rounded to vial size per institutional policy."
+     ],
+     "page": 126
+    },
+    {
+     "title": "UH-3 Regimen: Cycles 2, 6, 9, 12, 14",
+     "before": [
+      "UH-3 Regimen: Cycles 2, 6, 9, 12, 14"
+     ],
+     "rows": [
+      {
+       "drug": "CycloPHOSphamide",
+       "route": "IV over 15-30 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 400 mg/m²",
+       "day": "1-4",
+       "week": "4, 16, 25, 34, 40",
+       "notes": ""
+      },
+      {
+       "drug": "CARBOplatin",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 500 mg/m²",
+       "day": "1",
+       "week": "4, 16, 25, 34, 40",
+       "notes": "Refer to Appendix III for dose modifications for renal impairment."
+      },
+      {
+       "drug": "Etoposide",
+       "route": "IV over 1 hour",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.\n≥0.6 m² BSA: 100 mg/m²",
+       "day": "1-4",
+       "week": "4, 16, 25, 34, 40",
+       "notes": ""
+      },
+      {
+       "drug": "Granulocyte colony-stimulating factor \n(G-CSF)*",
+       "route": "Subcutaneous",
+       "dose": "5 mcg/kg†",
+       "day": "Begin 24 hours after completion of the last dose of chemotherapy; continue daily for a minimum of 5 days until post-nadir ANC ≥1500/mm³ or per institutional policy.",
+       "week": "",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*If not available, consider alternative less intensive regimen. Note: May give long-acting G-CSF if appropriate and is determined per institutional policy.",
+      "†Dose may be capped and/or rounded to vial size per institutional policy."
+     ],
+     "page": 128
+    },
+    {
+     "title": "UH-3 Regimen: Cycles 3*, 4, 8, 11",
+     "before": [
+      "UH-3 Regimen: Cycles 3*, 4, 8, 11"
+     ],
+     "rows": [
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "7, 8, 10, 11, 22, 23, 31, 32",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "Irinotecan",
+       "route": "IV over 90 minutes",
+       "dose": "50 mg/m²\nRefer to Appendix II for COG dosing of children with BSA <0.6 m².",
+       "day": "1-5",
+       "week": "7, 10, 22, 31",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Patients undergo RT at Week 7 of Cycle 3 as clinically indicated. Refer to Appendix VIII for RT indications and doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 128
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 126
+  },
+  {
+   "name": "COG VAD Regimen",
+   "intro": [],
+   "tables": [
+    {
+     "title": "COG VAD Regimen",
+     "before": [
+      "The COG VAD regimen is offered in the pre-nephrectomy setting in patients treated according to the COG approach with certain indications. Refer to Table 29 for its indications in predisposing conditions and Table 24 and Table 31 for its indications in bilateral disease. Adhere to COG guidelines for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+      "This regimen consists of repeating 21-day cycles given 4 times total lasting 12 weeks. Initiate myelosuppressive therapy only when the ANC ≥750/ mm³ and platelets ≥75000/mm³.",
+      "See Appendix III for information on dose modification for organ toxicity. See treatment and supportive care details in the Supportive Care section."
+     ],
+     "rows": [
+      {
+       "drug": "DACTINomycin*",
+       "route": "Slow IV push over 1-5 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 0.045 mg/kg\nMaximum dose: 2.3 mg",
+       "day": "1",
+       "week": "1, 4, 7, 10",
+       "notes": ""
+      },
+      {
+       "drug": "VinCRIStine",
+       "route": "IV via minibag over 5-15 minutes",
+       "dose": "<0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.†\n≥0.6 m² BSA: 1.5 mg/m²\nMaximum dose: 2 mg",
+       "day": "1",
+       "week": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
+       "notes": "Can also be given IV push over 1 minute. See Vincristine Administration, Monitoring, and Precautions section."
+      },
+      {
+       "drug": "DOXOrubicin",
+       "route": "IV over 1-15 minutes",
+       "dose": "<1 year of age: Refer to Appendix II for COG weight-based dose reductions.\n≥1 year of age: 35 mg/m²",
+       "day": "1",
+       "week": "1, 4, 7, 10",
+       "notes": ""
+      }
+     ],
+     "notes": [
+      "*Patients who receive whole abdominal RT or whole lung RT should have their dose of dactinomycin reduced by 50% if dactinomycin is to be given during the course of RT or within 6 weeks of the completion of RT. The full dactinomycin dose may be given if it coincides with the start of RT. Refer to Appendix VIII for RT doses.",
+      "†For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing."
+     ],
+     "page": 129
+    }
+   ],
+   "strata": [
+    "C",
+    "D"
+   ],
+   "page": 129
+  }
+ ],
+ "bands": [
+  {
+   "drug": "CARBOplatin",
+   "amount": 500.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "80 mg"
+    ],
+    [
+     "0.3-0.34",
+     "110 mg"
+    ],
+    [
+     "0.35-0.39",
+     "150 mg"
+    ],
+    [
+     "0.4-0.44",
+     "180 mg"
+    ],
+    [
+     "0.45-0.49",
+     "210 mg"
+    ],
+    [
+     "0.5-0.54",
+     "250 mg"
+    ],
+    [
+     "0.55-0.59",
+     "280 mg"
+    ],
+    [
+     "≥0.6",
+     "500 mg"
+    ]
+   ],
+   "page": 131
+  },
+  {
+   "drug": "CARBOplatin",
+   "amount": 560.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "90 mg"
+    ],
+    [
+     "0.3-0.34",
+     "120 mg"
+    ],
+    [
+     "0.35-0.39",
+     "150 mg"
+    ],
+    [
+     "0.4-0.44",
+     "190 mg"
+    ],
+    [
+     "0.45-0.49",
+     "235 mg"
+    ],
+    [
+     "0.5-0.54",
+     "270 mg"
+    ],
+    [
+     "0.55-0.59",
+     "310 mg"
+    ],
+    [
+     "≥0.6",
+     "560 mg"
+    ]
+   ],
+   "page": 131
+  },
+  {
+   "drug": "CycloPHOSphamide",
+   "amount": 400.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "68 mg"
+    ],
+    [
+     "0.3-0.34",
+     "100 mg"
+    ],
+    [
+     "0.35-0.39",
+     "124 mg"
+    ],
+    [
+     "0.4-0.44",
+     "148 mg"
+    ],
+    [
+     "0.45-0.49",
+     "180 mg"
+    ],
+    [
+     "0.5-0.54",
+     "200 mg"
+    ],
+    [
+     "0.55-0.59",
+     "220 mg"
+    ],
+    [
+     "≥0.6",
+     "400 mg"
+    ]
+   ],
+   "page": 132
+  },
+  {
+   "drug": "CycloPHOSphamide",
+   "amount": 1200.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "220 mg"
+    ],
+    [
+     "0.3-0.34",
+     "280 mg"
+    ],
+    [
+     "0.35-0.39",
+     "360 mg"
+    ],
+    [
+     "0.4-0.44",
+     "440 mg"
+    ],
+    [
+     "0.45-0.49",
+     "520 mg"
+    ],
+    [
+     "0.5-0.54",
+     "600 mg"
+    ],
+    [
+     "0.55-0.59",
+     "660 mg"
+    ],
+    [
+     "≥0.6",
+     "1200 mg"
+    ]
+   ],
+   "page": 132
+  },
+  {
+   "drug": "DOXOrubicin",
+   "amount": 30.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "5.6 mg"
+    ],
+    [
+     "0.3-0.34",
+     "7.2 mg"
+    ],
+    [
+     "0.35-0.39",
+     "9.2 mg"
+    ],
+    [
+     "0.4-0.44",
+     "11.2 mg"
+    ],
+    [
+     "0.45-0.49",
+     "13.2 mg"
+    ],
+    [
+     "0.5-0.54",
+     "14.8 mg"
+    ],
+    [
+     "0.55-0.59",
+     "16.2 mg"
+    ],
+    [
+     "≥0.6",
+     "30 mg"
+    ]
+   ],
+   "page": 133
+  },
+  {
+   "drug": "DOXOrubicin",
+   "amount": 45.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "8 mg"
+    ],
+    [
+     "0.3-0.34",
+     "11.2 mg"
+    ],
+    [
+     "0.35-0.39",
+     "14 mg"
+    ],
+    [
+     "0.4-0.44",
+     "16 mg"
+    ],
+    [
+     "0.45-0.49",
+     "20 mg"
+    ],
+    [
+     "0.5-0.54",
+     "22 mg"
+    ],
+    [
+     "0.55-0.59",
+     "24 mg"
+    ],
+    [
+     "≥0.6",
+     "45 mg"
+    ]
+   ],
+   "page": 133
+  },
+  {
+   "drug": "Etoposide",
+   "amount": 100.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "16 mg"
+    ],
+    [
+     "0.3-0.34",
+     "24 mg"
+    ],
+    [
+     "0.35-0.39",
+     "30 mg"
+    ],
+    [
+     "0.4-0.44",
+     "36 mg"
+    ],
+    [
+     "0.45-0.49",
+     "42 mg"
+    ],
+    [
+     "0.5-0.54",
+     "48 mg"
+    ],
+    [
+     "0.55-0.59",
+     "56 mg"
+    ],
+    [
+     "≥0.6",
+     "100 mg"
+    ]
+   ],
+   "page": 134
+  },
+  {
+   "drug": "Irinotecan",
+   "amount": 50.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "8 mg"
+    ],
+    [
+     "0.3-0.34",
+     "12 mg"
+    ],
+    [
+     "0.35-0.39",
+     "15 mg"
+    ],
+    [
+     "0.4-0.44",
+     "18 mg"
+    ],
+    [
+     "0.45-0.49",
+     "22 mg"
+    ],
+    [
+     "0.5-0.54",
+     "24 mg"
+    ],
+    [
+     "0.55-0.59",
+     "28 mg"
+    ],
+    [
+     "≥0.6",
+     "50 mg"
+    ]
+   ],
+   "page": 134
+  },
+  {
+   "drug": "VinCRIStine",
+   "amount": 1.5,
+   "rows": [
+    [
+     "0.25-0.29",
+     "0.24 mg"
+    ],
+    [
+     "0.3-0.34",
+     "0.34 mg"
+    ],
+    [
+     "0.35-0.39",
+     "0.44 mg"
+    ],
+    [
+     "0.4-0.44",
+     "0.55 mg"
+    ],
+    [
+     "0.45-0.49",
+     "0.65 mg"
+    ],
+    [
+     "0.5-0.54",
+     "0.74 mg"
+    ],
+    [
+     "0.55-0.59",
+     "0.8 mg"
+    ],
+    [
+     "≥0.6",
+     "1.5 mg"
+    ]
+   ],
+   "page": 135
+  },
+  {
+   "drug": "VinCRIStine",
+   "amount": 2.0,
+   "rows": [
+    [
+     "0.25-0.29",
+     "0.32 mg"
+    ],
+    [
+     "0.3-0.34",
+     "0.46 mg"
+    ],
+    [
+     "0.35-0.39",
+     "0.6 mg"
+    ],
+    [
+     "0.4-0.44",
+     "0.72 mg"
+    ],
+    [
+     "0.45-0.49",
+     "0.85 mg"
+    ],
+    [
+     "0.5-0.54",
+     "1 mg"
+    ],
+    [
+     "0.55-0.59",
+     "1.1 mg"
+    ],
+    [
+     "≥0.6",
+     "1.5 mg"
+    ]
+   ],
+   "page": 135
+  }
+ ],
+ "assign": [
+  {
+   "table": 15,
+   "title": "Resource Stratum A – Wilms Africa Pre-Nephrectomy Treatment Recommendations",
+   "stratum": "A",
+   "approach": "Wilms Africa",
+   "phase": "pre",
+   "rows": [
+    {
+     "Imaging": "US and CXR only",
+     "Initial Evaluation": "Localized",
+     "Age": "<6 months",
+     "Chemotherapy Regimen": "No pre-nephrectomy chemotherapy; nephrectomy only"
+    },
+    {
+     "Imaging": "US and CXR only",
+     "Initial Evaluation": "Localized",
+     "Age": "≥6 months",
+     "Chemotherapy Regimen": "Wilms Africa AV"
+    },
+    {
+     "Imaging": "US and CXR only",
+     "Initial Evaluation": "Bilateral renal tumors",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP Bilateral Course 1"
+    },
+    {
+     "Imaging": "US and CXR only",
+     "Initial Evaluation": "Metastatic† disease or large‡ tumors",
+     "Age": "All",
+     "Chemotherapy Regimen": "Wilms Africa AVD6 or Wilms Africa AVD9§"
+    }
+   ],
+   "notes": [
+    "*If surgical delay is anticipated or if the tumor is large (≥15 cm) at initial evaluation, the treating physician may elect to prolong the pre-nephrectomy treatment regimen to a duration of no more than 12 weeks to “bridge” the patient to surgery.",
+    "†Pulmonary and/or liver metastases.",
+    "‡Defined as ≥15 cm in longest diameter.",
+    "§On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks."
+   ],
+   "page": 54,
+   "rowPages": [
+    54,
+    54,
+    54,
+    54
+   ]
+  },
+  {
+   "table": 16,
+   "title": "Resource Stratum A – Wilms Africa Post-Nephrectomy Treatment Recommendations",
+   "stratum": "A",
+   "approach": "Wilms Africa",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "Standard",
+     "Surgical Resection": "CSR, <15 cm†",
+     "Principal Chemotherapy Regimen": "Wilms Africa AV26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AV14"
+    },
+    {
+     "TCS": "M",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Surgical Resection": "CSR, ≥15 cm†",
+     "Principal Chemotherapy Regimen": "Wilms Africa AVD26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AVD14"
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Surgical Resection": "ISR‡ or difficult resection§",
+     "Principal Chemotherapy Regimen": "Wilms Africa AVD26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AVD14"
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Surgical Resection": "Metastatic",
+     "Principal Chemotherapy Regimen": "Wilms Africa AVD26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AVD14"
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Bilateral Vascular extension",
+     "Risk": "Not applicable",
+     "Surgical Resection": "Refer to higher-resourced stratum for nephron-sparing surgery¶",
+     "Principal Chemotherapy Regimen": "Wilms Africa AVD26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AVD14"
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Measured by the longest diameter at diagnosis.",
+    "‡Includes: incomplete resection of the tumor; intravascular extension, tumor not removed; tumor rupture; suspicious lymph nodes.",
+    "§Difficult resection, as reported by the surgeon.",
+    "¶Refer to the Principles of Surgery section for details."
+   ],
+   "page": 55,
+   "rowPages": [
+    55,
+    57,
+    57,
+    57,
+    57
+   ]
+  },
+  {
+   "table": 17,
+   "title": "Resource Stratum B – Wilms Africa Pre-Nephrectomy Treatment Recommendations",
+   "stratum": "B",
+   "approach": "Wilms Africa",
+   "phase": "pre",
+   "rows": [
+    {
+     "Imaging": "US and CXR; CT available or accessible",
+     "Initial Evaluation": "Localized",
+     "Age": "<6 months",
+     "Chemotherapy Regimen": "No pre-nephrectomy chemotherapy; nephrectomy only"
+    },
+    {
+     "Imaging": "US and CXR; CT available or accessible",
+     "Initial Evaluation": "Localized",
+     "Age": "≥6 months",
+     "Chemotherapy Regimen": "Wilms Africa AV"
+    },
+    {
+     "Imaging": "US and CXR; CT available or accessible",
+     "Initial Evaluation": "Bilateral renal tumors",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP Bilateral Course 1"
+    },
+    {
+     "Imaging": "US and CXR; CT available or accessible",
+     "Initial Evaluation": "Metastatic† disease or large‡ tumors and IVC thrombus",
+     "Age": "All",
+     "Chemotherapy Regimen": "Wilms Africa AVD6 or Wilms Africa AVD9§"
+    }
+   ],
+   "notes": [
+    "*If surgical delay is anticipated or if the tumor is large (≥15 cm) at initial evaluation, the treating physician may elect to prolong the pre-nephrectomy treatment regimen to a duration of no more than 12 weeks to “bridge” the patient to surgery.",
+    "†Pulmonary and/or liver metastases.",
+    "‡Defined as ≥15 cm in longest diameter.",
+    "§On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks."
+   ],
+   "page": 56,
+   "rowPages": [
+    56,
+    56,
+    56,
+    56
+   ]
+  },
+  {
+   "table": 18,
+   "title": "Resource Stratum B – Wilms Africa Post-Nephrectomy Treatment Recommendations",
+   "stratum": "B",
+   "approach": "Wilms Africa",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "Standard",
+     "Stage": "Localized, stage I",
+     "Principal Chemotherapy Regimen": "Wilms Africa AV4",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "M",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "Intermediate",
+     "Stage": "Localized, stage II",
+     "Principal Chemotherapy Regimen": "Wilms Africa AV26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AV14"
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Stage": "Localized, stage III",
+     "Principal Chemotherapy Regimen": "Wilms Africa AVD26",
+     "Alternative Chemotherapy Regimen": "Wilms Africa AVD14"
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Stage": "Blastemal or diffuse anaplasia‡",
+     "Principal Chemotherapy Regimen": "SIOP AVD250",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Unilateral",
+     "Risk": "High",
+     "Stage": "Metastatic, stage IV",
+     "Principal Chemotherapy Regimen": "SIOP AVD250",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "U",
+     "RT": "Not available",
+     "Laterality": "Bilateral",
+     "Risk": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
+     "Stage": "",
+     "Principal Chemotherapy Regimen": "",
+     "Alternative Chemotherapy Regimen": ""
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†If the pathology report has inadequate information (eg, no mention of diffuse anaplasia, no assessment of lymph nodes) or if the treating physician is unsure of the pathology report, the ARIA Guide Working Group recommends upstaging the patient and initiating treatment with (at least) stage II chemotherapy regimen.",
+    "‡Includes any stage with histological blastemal or diffuse anaplastic disease."
+   ],
+   "page": 57,
+   "rowPages": [
+    57,
+    57,
+    57,
+    57,
+    57,
+    57
+   ]
+  },
+  {
+   "table": 19,
+   "title": "Resource Stratum C – AHOPCA Pre-Nephrectomy Principal Treatment Recommendations for Local Disease",
+   "stratum": "C",
+   "approach": "AHOPCA",
+   "phase": "pre",
+   "rows": [
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Diagnosis of renal mass",
+     "Age": "<6 months",
+     "Chemotherapy Regimen": "No pre-nephrectomy chemotherapy; nephrectomy only"
+    },
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Clinical and radiologic diagnosis of WT",
+     "Age": ">6 months and <10 years",
+     "Chemotherapy Regimen": "SIOP AV"
+    },
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Histologically confirmed WT",
+     "Age": ">10 years",
+     "Chemotherapy Regimen": "SIOP AV"
+    }
+   ],
+   "notes": [],
+   "page": 58,
+   "rowPages": [
+    58,
+    58,
+    58
+   ]
+  },
+  {
+   "table": 20,
+   "title": "Resource Stratum C – AHOPCA Post-Nephrectomy Principal Treatment Recommendations for Local Disease",
+   "stratum": "C",
+   "approach": "AHOPCA",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "Low-risk",
+     "Stage": "I, II, III",
+     "Chemotherapy Regimen": "WT-A-01 (based on COG EE-4A)",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "Intermediate-risk",
+     "Stage": "I",
+     "Chemotherapy Regimen": "WT-A-01 (based on COG EE-4A)",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "Intermediate-risk",
+     "Stage": "II",
+     "Chemotherapy Regimen": "WT-A-02 (based on COG DD-4A)",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "Intermediate-risk",
+     "Stage": "III",
+     "Chemotherapy Regimen": "WT-A-02 (based on COG DD-4A)",
+     "RT": "Flank or whole abdomen RT indicated"
+    },
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "High-risk",
+     "Stage": "I",
+     "Chemotherapy Regimen": "WT-A-02 (based on COG DD-4A)",
+     "RT": "Flank RT"
+    },
+    {
+     "TCS": "G",
+     "SIOP Histology Classification": "High-risk",
+     "Stage": "II, III",
+     "Chemotherapy Regimen": "WT-A-03 (based on COG Regimen I)",
+     "RT": "Flank or whole abdomen RT indicated"
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†The post-nephrectomy chemotherapy regimens used in the AHOPCA experience draws from established COG post-nephrectomy chemotherapy regimens. Refer to the Stratum C Treatment Approach section for more details. The AHOPCA WT-A-01 regimen is based on COG EE-4A; the AHOPCA WT-A-02 regimen is based on COG DD-4A; the AHOPCA WT-A-03 regimen is based on COG Regimen I.",
+    "‡Refer to Appendix VIII for expanded RT guidelines."
+   ],
+   "page": 59,
+   "rowPages": [
+    59,
+    59,
+    59,
+    59,
+    59,
+    59
+   ]
+  },
+  {
+   "table": 21,
+   "title": "Resource Stratum C – SIOP Pre-Nephrectomy Alternative Treatment Recommendations",
+   "stratum": "C",
+   "approach": "SIOP",
+   "phase": "pre",
+   "rows": [
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Localized",
+     "Age": "<6 months",
+     "Chemotherapy Regimen": "No pre-nephrectomy chemotherapy; nephrectomy only"
+    },
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Localized",
+     "Age": "≥6 months",
+     "Chemotherapy Regimen": "SIOP AV"
+    },
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Bilateral renal tumors",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP Bilateral Course 1*"
+    },
+    {
+     "Imaging": "US, CXR, and CT required Variable MRI availability",
+     "Initial Evaluation": "Metastatic† disease and IVC thrombus",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP AVD"
+    }
+   ],
+   "notes": [
+    "*If MRI can be performed at pre-nephrectomy week 7 and shows stable disease or progressive disease, or if nephron-sparing surgery is not possible: switch to SIOP Bilateral Course 2. If MRI can be performed at pre-nephrectomy week 7 and shows PR, continue SIOP Bilateral Course 1 for an additional 6 weeks.",
+    "†Pulmonary and/or liver metastases."
+   ],
+   "page": 60,
+   "rowPages": [
+    60,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "table": 22,
+   "title": "Resource Stratum C – SIOP Post-Nephrectomy Alternative Treatment Recommendations for Local, Metastatic, and Bilateral Disease",
+   "stratum": "C",
+   "approach": "SIOP",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "Not indicated",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AV1",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "≤500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, stromal/ epithelial type",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": ">500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, non-stromal/ non-epithelial type",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": ">500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "F",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Pulmonary Metastases": "None",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low and intermediate, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic CR¶",
+     "Local Stage": "I, II",
+     "Chemotherapy Regimen": "SIOP AVD150",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low and intermediate, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic CR¶",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AVD150",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low and intermediate, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic residual#",
+     "Local Stage": "I, II",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "RT": "Pulmonary"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic residual#",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "RT": "Pulmonary"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic residual#",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "RT": "Pulmonary and flank or whole abdomen"
+    },
+    {
+     "TCS": "M",
+     "Risk Classification": "High, diffuse anaplasia, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic CR¶ or metastatic residual#",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "RT": "Pulmonary"
+    },
+    {
+     "TCS": "M",
+     "Risk Classification": "High, diffuse anaplasia, metastatic",
+     "Pulmonary Metastases": "Yes",
+     "Tumor Volume and Pulmonary Metastases Response": "Any volume, metastatic CR¶ or metastatic residual#",
+     "Local Stage": "II, III",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "RT": "Pulmonary and flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Bilateral",
+     "Pulmonary Metastases": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
+     "Tumor Volume and Pulmonary Metastases Response": "",
+     "Local Stage": "",
+     "Chemotherapy Regimen": "",
+     "RT": ""
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†As assessed at initial evaluation",
+    "‡Assessed after administration of pre-nephrectomy chemotherapy and before nephrectomy",
+    "§Refer to Appendix VIII for expanded RT guidelines.",
+    "¶Metastatic CR: complete response of all metastatic lesions on CT.",
+    "#Metastatic residual: stable or partial response of metastatic lesions on CT."
+   ],
+   "page": 60,
+   "rowPages": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61
+   ]
+  },
+  {
+   "table": 23,
+   "title": "Resource Stratum C – COG Post-Nephrectomy Alternative Treatment Recommendations for Patients Treated with Upfront Nephrectomy",
+   "stratum": "C",
+   "approach": "COG",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Stage": "I",
+     "Age": "<2 years",
+     "Tumor Weight": "<550 g",
+     "Lung Nodule Response": "N/A",
+     "EPM": "N/A",
+     "Risk Group": "Very Low Risk¶",
+     "Chemotherapy Regimen": "Nephrectomy only; no chemotherapy",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Stage": "I",
+     "Age": "<2 years",
+     "Tumor Weight": ">550 g",
+     "Lung Nodule Response": "N/A",
+     "EPM": "N/A",
+     "Risk Group": "Low Risk",
+     "Chemotherapy Regimen": "COG EE-4A",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Stage": "I",
+     "Age": ">2 years",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "N/A",
+     "EPM": "N/A",
+     "Risk Group": "Low Risk",
+     "Chemotherapy Regimen": "COG EE-4A",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Stage": "II",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "N/A",
+     "EPM": "N/A",
+     "Risk Group": "Low Risk",
+     "Chemotherapy Regimen": "COG EE-4A",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Stage": "III#",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "N/A",
+     "EPM": "N/A",
+     "Risk Group": "Standard Risk",
+     "Chemotherapy Regimen": "COG DD-4A",
+     "RT": "RT indicated"
+    },
+    {
+     "TCS": "F",
+     "Stage": "IV",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "RCR",
+     "EPM": "No",
+     "Risk Group": "Standard Risk",
+     "Chemotherapy Regimen": "COG DD-4A",
+     "RT": "RT indicated"
+    },
+    {
+     "TCS": "M",
+     "Stage": "IV",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "SIR",
+     "EPM": "No",
+     "Risk Group": "Higher Risk",
+     "Chemotherapy Regimen": "COG Regimen M",
+     "RT": "RT indicated"
+    },
+    {
+     "TCS": "M",
+     "Stage": "IV",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "Any",
+     "EPM": "Yes",
+     "Risk Group": "Higher Risk",
+     "Chemotherapy Regimen": "COG Regimen M",
+     "RT": "RT indicated"
+    },
+    {
+     "TCS": "G",
+     "Stage": "V",
+     "Age": "Any",
+     "Tumor Weight": "Any",
+     "Lung Nodule Response": "Any",
+     "EPM": "Any",
+     "Risk Group": "Bilateral",
+     "Chemotherapy Regimen": "Start with COG VAD induction (6-12 weeks). Post-induction therapy depends on stage and histological response post-chemotherapy.",
+     "RT": ""
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Based on COG histological risk classification. Refer to Appendix VII. For the COG approach to anaplasia, see Table 28.",
+    "‡Based on COG National Wilms Tumor Study Group (NWTSG)-5.",
+    "§Refer to Appendix VIII for expanded RT guidelines.",
+    "¶Lymph nodes must have been sampled and proven free of tumor to be classified as very low risk. Patients with known predisposition genetic syndromes (germline WT1 variant, Beckwith-Wiedemann syndrome [BWS], hemihypertrophy, etc.) should not be classified as very low risk, and, if otherwise qualifying, should be classified as low risk.",
+    "#Stage III results from preoperative rupture, intraoperative spill, positive margins, positive lymph nodes, peritoneal metastases, or pre-nephrectomy biopsy."
+   ],
+   "page": 62,
+   "rowPages": [
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62
+   ]
+  },
+  {
+   "table": 24,
+   "title": "Resource Stratum D – SIOP Pre-Nephrectomy Treatment Recommendations",
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "pre",
+   "rows": [
+    {
+     "Imaging": "US, CXR, CT, and MRI",
+     "Initial Evaluation": "Localized",
+     "Age": "<6 months",
+     "Chemotherapy Regimen": "No pre-nephrectomy chemotherapy; nephrectomy only"
+    },
+    {
+     "Imaging": "US, CXR, CT, and MRI",
+     "Initial Evaluation": "Localized",
+     "Age": "≥6 months",
+     "Chemotherapy Regimen": "SIOP AV"
+    },
+    {
+     "Imaging": "US, CXR, CT, and MRI",
+     "Initial Evaluation": "Bilateral renal tumors",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP Bilateral Course 1*"
+    },
+    {
+     "Imaging": "US, CXR, CT, and MRI",
+     "Initial Evaluation": "Metastatic† disease and IVC thrombus",
+     "Age": "All",
+     "Chemotherapy Regimen": "SIOP AVD"
+    }
+   ],
+   "notes": [
+    "*If MRI performed at pre-nephrectomy week 7 and shows stable disease or progressive disease, or if nephron-sparing surgery is not possible: switch to SIOP Bilateral Course 2. If MRI performed at pre-nephrectomy week 7 and shows PR, continue SIOP Bilateral Course 1 for an additional 6 weeks.",
+    "†Pulmonary and/or liver metastases."
+   ],
+   "page": 63,
+   "rowPages": [
+    63,
+    63,
+    63,
+    63
+   ]
+  },
+  {
+   "table": 25,
+   "title": "Resource Stratum D – SIOP Post-Nephrectomy Treatment Recommendations for Local and Bilateral Disease",
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "None",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Low",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AV1",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Tumor Volume Response": "≤500 mL",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, all subtypes",
+     "Tumor Volume Response": "≤500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, stromal/ epithelial type",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, stromal/ epithelial type",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, non-stromal/ non-epithelial type",
+     "Tumor Volume Response": "<500 mL",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, non-stromal/non-epithelial type",
+     "Tumor Volume Response": ">500 mL",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP AVD",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, non-stromal/non-epithelial type",
+     "Tumor Volume Response": "<500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AV2",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Intermediate, non-stromal/ non-epithelial type",
+     "Tumor Volume Response": ">500 mL",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP AVD",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AVD",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, blastemal type",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "I",
+     "Chemotherapy Regimen": "SIOP AVD",
+     "RT": "No RT"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "II",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank"
+    },
+    {
+     "TCS": "F",
+     "Risk Classification": "High, diffuse anaplasia",
+     "Tumor Volume Response": "Any volume",
+     "Local Stage": "III",
+     "Chemotherapy Regimen": "SIOP HR-1",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Risk Classification": "Bilateral",
+     "Tumor Volume Response": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
+     "Local Stage": "",
+     "Chemotherapy Regimen": "",
+     "RT": ""
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Assessed after administration of pre-nephrectomy chemotherapy and before nephrectomy.",
+    "‡Refer to Appendix VIII for expanded RT guidelines."
+   ],
+   "page": 64,
+   "rowPages": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+   ]
+  },
+  {
+   "table": 26,
+   "title": "Resource Stratum D – SIOP Post-Nephrectomy Treatment Recommendations for Metastatic Disease",
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "CR/VGPR",
+     "Initial Surgery for Metastases": "Complete resection§",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Nodules 3-5 mm",
+     "Chemotherapy Regimen": "SIOP AVD150",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "If CR by chemotherapy, not indicated.",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "CR/VGPR",
+     "Initial Surgery for Metastases": "Complete resection§",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Nodules 3-5 mm",
+     "Chemotherapy Regimen": "SIOP AVD150",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "If CR by surgery with viable tumor, RT indicated.",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "CR/VGPR",
+     "Initial Surgery for Metastases": "Complete resection§",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Nodules >5 mm",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "If CR by chemotherapy, not indicated.",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "CR/VGPR",
+     "Initial Surgery for Metastases": "Complete resection§",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Nodules >5 mm",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "If CR by surgery with viable tumor, RT indicated.",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "CR/VGPR",
+     "Initial Surgery for Metastases": "Complete resection",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Non-malignant",
+     "Chemotherapy Regimen": "Treat according to local stage",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "Treat according to local stage.",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "LR",
+     "Surgical Pulmonary Results": "Completely necrotic",
+     "Chemotherapy Regimen": "SIOP AVD150",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶",
+     "RT for Metastases": "Not indicated",
+     "": ""
+    },
+    {
+     "TCS": "F",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "LR",
+     "Surgical Pulmonary Results": "Viable metastasis",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶",
+     "RT for Metastases": "Indicated",
+     "": ""
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "LR/IR",
+     "Surgical Pulmonary Results": "Not metastases or necrotic",
+     "Chemotherapy Regimen": "Treat according to local stage",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶ if CR feasible",
+     "RT for Metastases": "Not indicated",
+     "": ""
+    },
+    {
+     "TCS": "F",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "IR",
+     "Surgical Pulmonary Results": "Viable metastasis",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶ if CR feasible",
+     "RT for Metastases": "Indicated",
+     "": ""
+    },
+    {
+     "TCS": "F",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Nodule(s) not resectable",
+     "SIOP Risk Classification": "LR",
+     "Surgical Pulmonary Results": "N/A",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "Repeat Pulmonary Resection": "MDT board discussion for repeat resection of remaining nodules¶ and RT consideration",
+     "RT for Metastases": "",
+     "": ""
+    },
+    {
+     "TCS": "F",
+     "Overall Metastatic Response": "PR/SD",
+     "Initial Surgery for Metastases": "Nodule(s) not resectable",
+     "SIOP Risk Classification": "IR",
+     "Surgical Pulmonary Results": "N/A",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "Repeat Pulmonary Resection": "N/A",
+     "RT for Metastases": "",
+     "": "Indicated to remaining nodules¶"
+    },
+    {
+     "TCS": "F",
+     "Overall Metastatic Response": "PD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "IR",
+     "Surgical Pulmonary Results": "Metastases confirmed",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶ if CR feasible",
+     "RT for Metastases": "",
+     "": "Indicated"
+    },
+    {
+     "TCS": "G",
+     "Overall Metastatic Response": "PD",
+     "Initial Surgery for Metastases": "Representative nodule resection",
+     "SIOP Risk Classification": "IR",
+     "Surgical Pulmonary Results": "Not metastases or necrotic",
+     "Chemotherapy Regimen": "SIOP AVD250",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶",
+     "RT for Metastases": "",
+     "": "Indicated#"
+    },
+    {
+     "TCS": "M",
+     "Overall Metastatic Response": "All",
+     "Initial Surgery for Metastases": "All",
+     "SIOP Risk Classification": "HR",
+     "Surgical Pulmonary Results": "N/A",
+     "Chemotherapy Regimen": "SIOP HR-2",
+     "Repeat Pulmonary Resection": "Resect remaining nodules¶ if feasible",
+     "RT for Metastases": "",
+     "": "Indicated"
+    },
+    {
+     "TCS": "M",
+     "Overall Metastatic Response": "Mixed",
+     "Initial Surgery for Metastases": "Indicated",
+     "SIOP Risk Classification": "Any",
+     "Surgical Pulmonary Results": "Metastases confirmed by histology",
+     "Chemotherapy Regimen": "If metastatic disease is confirmed, treat according to the worst histology and worst response.",
+     "Repeat Pulmonary Resection": "",
+     "RT for Metastases": "",
+     "": ""
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Assessed after administration of pre-nephrectomy chemotherapy and before nephrectomy",
+    "‡Give radiotherapy to Local site and lung concurrently to avoid overlapping fields. Local-site RT may be postponed to week 10 to accommodate this. Refer to Appendix VIII for expanded RT guidelines.",
+    "§If needed",
+    "¶As assessed at chemotherapy week 10 disease response assessment"
+   ],
+   "page": 65,
+   "rowPages": [
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    66
+   ]
+  },
+  {
+   "table": 27,
+   "title": "Resource Stratum D – COG Post-Nephrectomy Treatment Recommendations for Patients with Unilateral Disease and Favorable Histology who Undergo Upfront Nephrectomy",
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Stage": "I",
+     "Histology": "FH",
+     "Initial Risk Group": "VLR§",
+     "Initial Chemotherapy Regimen": "None",
+     "Molecular Results": "No LOH¶",
+     "Final Chemotherapy Regimen": "None",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Stage": "II",
+     "Histology": "FH",
+     "Initial Risk Group": "LR",
+     "Initial Chemotherapy Regimen": "COG EE-4A",
+     "Molecular Results": "No LOH¶",
+     "Final Chemotherapy Regimen": "Continue COG EE-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Stage": "III",
+     "Histology": "FH",
+     "Initial Risk Group": "SR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "No LOH¶",
+     "Final Chemotherapy Regimen": "Continue COG DD-4A",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Stage": "I",
+     "Histology": "FH",
+     "Initial Risk Group": "VLR§",
+     "Initial Chemotherapy Regimen": "None",
+     "Molecular Results": "LOH#",
+     "Final Chemotherapy Regimen": "Start COG EE-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Stage": "II",
+     "Histology": "FH",
+     "Initial Risk Group": "LR",
+     "Initial Chemotherapy Regimen": "COG EE-4A",
+     "Molecular Results": "LOH#",
+     "Final Chemotherapy Regimen": "Switch to COG DD-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Stage": "III",
+     "Histology": "FH",
+     "Initial Risk Group": "SR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "LOH#",
+     "Final Chemotherapy Regimen": "Switch to COG Regimen M",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "G",
+     "Stage": "IV||",
+     "Histology": "FH",
+     "Initial Risk Group": "HR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "No LOH¶, no 1q gain",
+     "Final Chemotherapy Regimen": "If RCR of lung metastases: continue COG DD-4A",
+     "RT": "Flank or whole abdomen**"
+    },
+    {
+     "TCS": "G",
+     "Stage": "IV||",
+     "Histology": "FH",
+     "Initial Risk Group": "HR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "No LOH¶, 1q gain positive",
+     "Final Chemotherapy Regimen": "If RCR of lung metastases: continue COG DD-4A",
+     "RT": "Flank or whole abdomen** and whole lung"
+    },
+    {
+     "TCS": "F",
+     "Stage": "IV||",
+     "Histology": "FH",
+     "Initial Risk Group": "HR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "LOH#",
+     "Final Chemotherapy Regimen": "If SIR of lung metastases: switch to COG Regimen M",
+     "RT": "Flank or whole abdomen** and whole lung"
+    },
+    {
+     "TCS": "F",
+     "Stage": "IV††",
+     "Histology": "FH",
+     "Initial Risk Group": "HR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "No LOH¶",
+     "Final Chemotherapy Regimen": "Continue COG DD-4A",
+     "RT": "Flank or whole abdomen*, whole lung, and other metastatic sites"
+    },
+    {
+     "TCS": "F",
+     "Stage": "IV††",
+     "Histology": "FH",
+     "Initial Risk Group": "HR",
+     "Initial Chemotherapy Regimen": "COG DD-4A",
+     "Molecular Results": "LOH#",
+     "Final Chemotherapy Regimen": "Switch to COG Regimen M",
+     "RT": "Flank or whole abdomen**, whole lung, and other metastatic sites"
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Final chemotherapy regimen determination is based on initial risk factors and the presence or absence of unfavorable molecular biomarkers and, if applicable, disease response assessment of lung metastases at week 6.",
+    "‡RT to the primary site often given 10-14 days postoperatively. Recommend planning for possible abdominal and lung fields with initial abdominal RT planning to avoid the potential of overlapping fields. Refer to Appendix VIII for expanded RT guidelines.",
+    "§Very low risk: age <2 years and tumor weight <550 g.",
+    "¶No combined LOH at 1p and 16q",
+    "#Combined LOH at 1p and 16q",
+    "||Lung only metastases",
+    "**According to local stage III disease",
+    "††Extrapulmonary metastases with or without lung metastases"
+   ],
+   "page": 67,
+   "rowPages": [
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67
+   ]
+  },
+  {
+   "table": 28,
+   "title": "Resource Stratum D – COG Post-Nephrectomy Treatment Recommendations for Patients with Unilateral Disease and Anaplasia who Undergo Upfront Nephrectomy",
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Histology": "Focal Anaplasia",
+     "Stage": "I",
+     "Principal Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "G",
+     "Histology": "Focal Anaplasia",
+     "Stage": "II, III",
+     "Principal Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "G",
+     "Histology": "Focal Anaplasia",
+     "Stage": "IV",
+     "Principal Chemotherapy Regimen": "COG UH-3‡",
+     "RT": "Flank or whole abdomen§, whole lung, and other metastatic sites",
+     "Alternative Chemotherapy Regimen": "COG Revised UH-1"
+    },
+    {
+     "TCS": "G",
+     "Histology": "Diffuse Anaplasia",
+     "Stage": "I",
+     "Principal Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen",
+     "Alternative Chemotherapy Regimen": ""
+    },
+    {
+     "TCS": "G",
+     "Histology": "Diffuse Anaplasia",
+     "Stage": "II, III",
+     "Principal Chemotherapy Regimen": "COG UH-3‡",
+     "RT": "Flank or whole abdomen",
+     "Alternative Chemotherapy Regimen": "COG Revised UH-1"
+    },
+    {
+     "TCS": "F",
+     "Histology": "Diffuse Anaplasia",
+     "Stage": "IV",
+     "Principal Chemotherapy Regimen": "COG UH-3‡",
+     "RT": "Flank or whole abdomen§, whole lung, and other metastatic sites",
+     "Alternative Chemotherapy Regimen": ""
+    }
+   ],
+   "notes": [
+    "* TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†RT to the primary site often given 10-14 days postoperatively. Recommend planning for possible abdominal and lung fields with initial abdominal RT planning to avoid the potential of overlapping fields. Refer to Appendix VIII for expanded RT guidelines.",
+    "‡This regimen is currently open in the COG AREN1921 clinical trial for patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology. It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of chemotherapy agents and RT is adjusted to reduce side effects. Based on preliminary data from ongoing research, COG Regimen UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+    "§According to local stage III disease"
+   ],
+   "page": 68,
+   "rowPages": [
+    68,
+    68,
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "table": 29,
+   "title": "Resource Stratum D – COG Pre- and Post-Nephrectomy Treatment Recommendations for Patients with Initially Unresectable Unilateral Disease or with Unilateral Disease and a Predisposing Condition",
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "pre and post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "No LOH#",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "F",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "LOH**",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen M",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "M",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Diffuse anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Revised UH-1",
+     "RT": "Flank or whole abdomen"
+    },
+    {
+     "TCS": "F",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "Lung only",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "CR of lung metastases††, nephrectomy¶",
+     "Stage, Histology, Molecular Results": "No LOH#, no 1q gain",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "F",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "Lung only",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "CR of lung metastases††, nephrectomy¶",
+     "Stage, Histology, Molecular Results": "No LOH#, 1q gain positive",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen|| and whole lung"
+    },
+    {
+     "TCS": "M",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "Lung only",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "SIR of lung metastases††, nephrectomy¶",
+     "Stage, Histology, Molecular Results": "LOH**",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen M",
+     "RT": "Flank or whole abdomen|| and whole lung"
+    },
+    {
+     "TCS": "F",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "EPM +/- lung",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "No LOH#",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen||, whole lung, and other metastatic sites"
+    },
+    {
+     "TCS": "M",
+     "Status": "Not initially resectable, no predisposing condition§",
+     "Metastases": "EPM +/- lung",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "LOH**",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen M",
+     "RT": "Flank or whole abdomen||, whole lung, and other metastatic sites"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "Status at\n6-12 weeks": "CR††",
+     "Stage, Histology, Molecular Results": "N/A",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Stage II (not blastemal)",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Stage III (not blastemal)",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Stage II (blastemal)",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Stage III (blastemal)",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen I",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "N/A",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Status": "Predisposing condition§",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Not blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "F",
+     "Status": "Predisposing condition§",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen I",
+     "RT": "Flank or whole abdomen||"
+    },
+    {
+     "TCS": "M",
+     "Status": "Predisposing condition§",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at\n6-12 weeks": "Nephrectomy¶",
+     "Stage, Histology, Molecular Results": "Diffuse anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Revised UH-1",
+     "RT": "Flank or whole abdomen"
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Assessed at initial disease assessment.",
+    "‡RT to the primary site often given 10-14 days postoperatively. Recommend planning for possible abdominal and lung fields with initial abdominal RT planning to avoid the potential of overlapping fields. Refer to Appendix VIII for expanded RT guidelines.",
+    "§Limit upfront biopsy with delayed nephrectomy to specific circumstances where upfront nephrectomy is contraindicated. Refer to the Principles of Surgery section for more details.",
+    "¶Resect tumors by 12 weeks at the latest; continued significant tumor shrinkage has not been observed after this point in treatment.",
+    "#No combined LOH at 1p and 16q",
+    "||According to local stage III disease",
+    "**Combined LOH at 1p and 16q",
+    "††As assessed by disease response assessment imaging"
+   ],
+   "page": 69,
+   "rowPages": [
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    71,
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "table": 30,
+   "title": "Resource Stratum D – COG Pre- and Post-Nephrectomy Treatment Summary for Patients with Bilateral Disease",
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "pre and post",
+   "rows": [
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "CR§",
+     "Stage": "N/A",
+     "Histology": "N/A",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "I",
+     "Histology": "Not blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "I, II, III",
+     "Histology": "Complete necrosis",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG EE-4A",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "I",
+     "Histology": "Blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "II, III",
+     "Histology": "Blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen I",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "I, II, III",
+     "Histology": "Focal anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "I",
+     "Histology": "Diffuse anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "M",
+     "Metastases": "None",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Nephrectomy¶",
+     "Stage": "II, III",
+     "Histology": "Diffuse anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG UH-3|| or COG Revised UH-1",
+     "RT": "Flank or whole abdomen#"
+    },
+    {
+     "TCS": "G",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "CR§",
+     "Stage": "IV",
+     "Histology": "N/A",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "RT": "Not indicated"
+    },
+    {
+     "TCS": "F",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "PR§, Partial nephrectomy¶",
+     "Stage": "IV",
+     "Histology": "Blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen I",
+     "RT": "Whole lung and other metastatic sites"
+    },
+    {
+     "TCS": "F",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Less than PR on either side§, Bilateral open biopsies**",
+     "Stage": "IV",
+     "Histology": "Not blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG DD-4A",
+     "RT": "Flank or whole abdomen#, whole lung, and other metastatic sites"
+    },
+    {
+     "TCS": "M",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Less than PR on either side§, Bilateral open biopsies**",
+     "Stage": "IV",
+     "Histology": "Blastemal",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG Regimen I",
+     "RT": "Flank or whole abdomen#, whole lung, and other metastatic sites"
+    },
+    {
+     "TCS": "M",
+     "Metastases": "Yes",
+     "Pre-Nephrectomy Chemotherapy Regimen": "COG VAD",
+     "Status at 6-12 weeks": "Less than PR on either side§, Bilateral open biopsies**",
+     "Stage": "IV",
+     "Histology": "Diffuse or focal anaplasia",
+     "Post-Nephrectomy Chemotherapy Regimen": "COG UH-3|| or COG UH-2",
+     "RT": "Flank or whole abdomen#, whole lung, and other metastatic sites"
+    }
+   ],
+   "notes": [
+    "*TCS definitions: G, Good; F, Favorable; M, Moderate; P, Poor; U, Unknown",
+    "†Assessed at initial disease assessment.",
+    "‡RT to the primary site often given 10-14 days postoperatively. Recommend planning for possible abdominal and lung fields with initial abdominal RT planning to avoid the potential of overlapping fields. Refer to Appendix VIII for expanded RT guidelines.",
+    "§As assessed by disease response assessment imaging",
+    "¶Resect tumors by 12 weeks at the latest; continued significant tumor shrinkage has not been observed after this point in treatment.",
+    "#According to local stage III disease. May withhold RT for stage I focal anaplasia.",
+    "||This regimen is currently open in the COG AREN1921 clinical trial for patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology. It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of chemotherapy agents and RT is adjusted to reduce side effects. Based on preliminary data from ongoing research, COG Regimen UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+    "**Total nephrectomy is indicated if partial nephrectomy is not feasible after 12 weeks of chemotherapy."
+   ],
+   "page": 70,
+   "rowPages": [
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71,
+    71
+   ]
+  }
+ ],
+ "others": [
+  {
+   "table": 31,
+   "title": "Mesna Bolus Administration",
+   "rows": [
+    [
+     "Medication",
+     "Route",
+     "Dose",
+     "Day",
+     "Notes"
+    ],
+    [
+     "Mesna bolus*",
+     "IV",
+     "Match the dose of cyclophosphamide 1:1.",
+     "Same day(s) as cyclophosphamide administration, according to the treatment regimen.",
+     "Administer in 4 divided bolus doses given at hours 0, 3, 6, and 9 after the start of the cyclophosphamide infusion.†"
+    ]
+   ],
+   "page": 74
+  },
+  {
+   "table": 32,
+   "title": "Mesna Continuous Infusion Administration",
+   "rows": [
+    [
+     "Medication",
+     "Route",
+     "Dose",
+     "Day",
+     "Notes"
+    ],
+    [
+     "Mesna infusion*",
+     "IV",
+     "Match the dose of cyclophosphamide 1:1.",
+     "Same day(s) as cyclophosphamide administration, according to the treatment regimen.",
+     "Administer as a continuous infusion, with the total daily dose starting 15-30 minutes before the administration of cyclophosphamide and concluding no sooner than 8 hours after the end of the cyclophosphamide infusion or after the completion of hydration, whichever occurs later.†"
+    ]
+   ],
+   "page": 75
+  }
+ ],
+ "differences": [
+  {
+   "where": "Table 26",
+   "page": 65,
+   "word": "Resect remaining nodules¶ if feasible"
+  }
+ ]
+}

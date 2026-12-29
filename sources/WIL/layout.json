@@ -1,0 +1,131 @@
+{
+ "headings": {
+  "AMG Heading 16 pt underline": 1,
+  "WT AMG Heading 16 pt Underline": 1,
+  "AMG Subheading2 12 pt bold": 2,
+  "WT AMG Heading 3 12 pt": 2
+ },
+ "regimens": "Appendix I.",
+ "bands": "Appendix II.",
+ "firstPage": 54,
+ "assign": {
+  "15": {
+   "stratum": "A",
+   "approach": "Wilms Africa",
+   "phase": "pre"
+  },
+  "16": {
+   "stratum": "A",
+   "approach": "Wilms Africa",
+   "phase": "post"
+  },
+  "17": {
+   "stratum": "B",
+   "approach": "Wilms Africa",
+   "phase": "pre"
+  },
+  "18": {
+   "stratum": "B",
+   "approach": "Wilms Africa",
+   "phase": "post"
+  },
+  "19": {
+   "stratum": "C",
+   "approach": "AHOPCA",
+   "phase": "pre"
+  },
+  "20": {
+   "stratum": "C",
+   "approach": "AHOPCA",
+   "phase": "post"
+  },
+  "21": {
+   "stratum": "C",
+   "approach": "SIOP",
+   "phase": "pre"
+  },
+  "22": {
+   "stratum": "C",
+   "approach": "SIOP",
+   "phase": "post"
+  },
+  "23": {
+   "stratum": "C",
+   "approach": "COG",
+   "phase": "post"
+  },
+  "24": {
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "pre"
+  },
+  "25": {
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "post"
+  },
+  "26": {
+   "stratum": "D",
+   "approach": "SIOP",
+   "phase": "post"
+  },
+  "27": {
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "post"
+  },
+  "28": {
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "post"
+  },
+  "29": {
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "pre and post"
+  },
+  "30": {
+   "stratum": "D",
+   "approach": "COG",
+   "phase": "pre and post"
+  }
+ },
+ "patientHead": "^(imaging|tcs)",
+ "others": {
+  "31": 74,
+  "32": 75
+ },
+ "tableTitle": "(Regimen|Course|Cycles)",
+ "titleFromHeading": true,
+ "weekColumn": true,
+ "bandLine": "(?P<drug>[A-Za-z]+) (?P<amount>[\\d.]+) mg/m[2²]/dose",
+ "regimenStrata": [
+  [
+   "Wilms Africa",
+   "AB"
+  ],
+  [
+   "AHOPCA",
+   "C"
+  ],
+  [
+   "SIOP",
+   "CD"
+  ],
+  [
+   "COG",
+   "CD"
+  ],
+  [
+   "ARIA Guide-modified",
+   "CD"
+  ],
+  [
+   "Revised",
+   "CD"
+  ]
+ ],
+ "spanned": true,
+ "lineNumbers": true,
+ "textFallback": true
+}
