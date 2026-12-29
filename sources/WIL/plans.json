@@ -1,0 +1,41 @@
+{
+ "comment": "The plan ID of every row of patients. Provisional until the ARIA team confirms them; after that never renamed or reused. ARIA's pattern: disease, stratum, number, in the order of the guideline's tables.",
+ "plans": [
+  {
+   "plan": "WIL-A-WAF-P1",
+   "patients": "Table 15 | <6 months | US and CXR only | Localized"
+  },
+  {
+   "plan": "WIL-A-WAF-P2",
+   "patients": "Table 15 | ≥6 months | US and CXR only | Localized"
+  },
+  {
+   "plan": "WIL-A-WAF-P3",
+   "patients": "Table 15 | All | US and CXR only | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-A-WAF-P4",
+   "patients": "Table 15 | All | US and CXR only | Metastatic† disease or large‡ tumors"
+  },
+  {
+   "plan": "WIL-A-WAF-N1",
+   "patients": "Table 16 |  |  |  | G | Not available | Unilateral | Standard | CSR, <15 cm"
+  },
+  {
+   "plan": "WIL-A-WAF-N2",
+   "patients": "Table 16 |  |  |  | M | Not available | Unilateral | High | CSR, ≥15 cm"
+  },
+  {
+   "plan": "WIL-A-WAF-N3",
+   "patients": "Table 16 |  |  |  | U | Not available | Unilateral | High | ISR‡ or difficult resection"
+  },
+  {
+   "plan": "WIL-A-WAF-N4",
+   "patients": "Table 16 |  |  |  | U | Not available | Unilateral | High | Metastatic"
+  },
+  {
+   "plan": "WIL-A-WAF-N5",
+   "patients": "Table 16 |  |  |  | U | Not available | Bilateral Vascular extension | Not applicable | Refer to higher-resourced stratum for nephron-sparing surgery"
+  }
+ ]
+}

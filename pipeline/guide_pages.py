@@ -35,7 +35,7 @@ class Guideline:
         lines = [{squash(x) for x in p.get_text().translate(PLAIN).split("\n")} for p in fitz.open(str(pdf))]
         path = ROOT / "sources" / code / "layout.json"
         layout = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        self.blocks, self.lost, self.used = list(blocks(word, True, layout.get("headings"), layout.get("lists", ()))), [], set()
+        self.blocks, self.lost, self.used = list(blocks(word, True, layout.get("guideHeadings", layout.get("headings")), layout.get("lists", ()))), [], set()
         grids = [self.grid(t) for t in docx.Document(str(word)).tables]
         for b in self.blocks:
             if b["kind"] == "table":

@@ -1,0 +1,1045 @@
+{
+ "comment": "Written by pipeline/guide_pages.py from the guideline; not by hand.",
+ "cards": {
+  "eligibility": [
+   {
+    "type": "header",
+    "text": "Criteria for Using the ARIA Guide WT Adapted Management Guideline"
+   },
+   {
+    "type": "Paragraph",
+    "text": "This guideline is intended to support the treatment by qualified medical and healthcare teams of children and young people who meet the clinical, radiological, or histopathological criteria for a diagnosis of WT.",
+    "level": 1,
+    "page": 18
+   },
+   {
+    "type": "Paragraph",
+    "text": "Age: ≤18 years at the time of diagnosis.",
+    "level": 1,
+    "page": 18
+   },
+   {
+    "type": "Paragraph",
+    "text": "Clinical diagnosis: palpable abdominal mass, possibly accompanied by abdominal pain or swelling, hypertension, or hematuria.",
+    "level": 1,
+    "page": 18
+   },
+   {
+    "type": "Paragraph",
+    "text": "Histological diagnosis: histologically confirmed WT.",
+    "level": 1,
+    "page": 18
+   },
+   {
+    "type": "Paragraph",
+    "text": "Pregnancy planning: females of child-bearing age with diagnosed WT must be counseled by healthcare teams and supported by their family to avoid pregnancy during chemotherapy. Pregnant females needing chemotherapy, require special expert advice and measures must be taken to prevent potential harm to the fetus from chemotherapy.",
+    "level": 1,
+    "page": 18
+   },
+   {
+    "type": "Paragraph",
+    "text": "Treatment Strata",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "The adapted management guidelines use disease-specific strata to guide care. A stratum reflects the resources currently available for diagnosis and treatment. These resources may change as local capacity and access to care improve. Treatment recommendations for each stratum account for both the patient’s clinical presentation and available supportive care capabilities.",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "The optimal WT treatment is identified from existing evidence and adapted for each stratum. The ARIA Guide uses the strata as a framework to adapt internationally and regionally accepted protocols. For example:",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "For stratum D, SIOP-RTSG and COG-RTC protocols inform the recommendations.",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "For stratum C, cooperative studies in AHOPCA, the SIOP-RTSG UMBRELLA protocol, and the COG NWTSG-5 protocol inform the recommendations.",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "For strata A and B, the CANCaRe Africa’s Wilms Africa project informs the recommendations.",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Paragraph",
+    "text": "Adapted treatments provide safe, effective care for any child with cancer based on the disease diagnosis, stage, and risk stratification. Tables 1-4 detail each stratum’s resource availability; Table 13 provides an abbreviated overview of resource availability across the different resource strata.",
+    "level": 1,
+    "page": 19
+   },
+   {
+    "type": "Table",
+    "title": "Table 1. ARIA Guide WT Treatment Stratum A",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Stratum A",
+       "Basic Cancer Service with Curative Intent (CANCaRe Africa’s Wilms Africa project)"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiology",
+       "US and CXR only; CT/Magnetic resonance imaging (MRI) not available or accessible."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Pathology",
+       "Access to basic histopathology to confirm diagnosis only."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Surgery",
+       "General surgery available or accessible."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiotherapy",
+       "Not available"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Chemotherapy",
+       "Basic, first-line chemotherapy available (vincristine, dactinomycin, doxorubicin)."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Supportive care",
+       "WT-appropriate supportive care, including basic nutritional support with early nutritional rehabilitation strategies, antibiotics, and strategies to enable families to complete treatment."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Capacity",
+       "Curative intent for stage I/II/III with chemotherapy and surgery only, with adapted chemotherapy dosing for malnutrition; pre-nephrectomy chemotherapy for all patients (except patients who are <6 months of age and/or who experience uncontrolled bleeding due to tumor rupture); post-nephrectomy chemotherapy based on presence or absence of metastatic disease at diagnosis and surgical (anatomical) staging; no RT available or accessible; treatment of relapse not available or limited to palliation; prevalent comorbidities such as malnutrition and infections (ie, Tuberculosis/TB, Human immunodeficiency virus/HIV)."
+      ]
+     ]
+    ],
+    "page": 19
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: CT, computed tomography; CXR, chest X-ray; HIV, human immunodeficiency virus; MRI, magnetic resonance imaging; RT, radiotherapy; TB, tuberculosis; US, ultrasonography; WT, Wilms tumor."
+   },
+   {
+    "type": "Table",
+    "title": "Table 2. ARIA Guide WT Treatment Stratum B",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Stratum B",
+       "Emerging Cancer Service with Curative Intent (CANCaRe Africa’s Wilms Africa project)"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiology",
+       "US and CXR required; CT available or accessible."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Pathology",
+       "Basic histopathology required to confirm diagnosis and determine local staging (stage I, II, or III); SIOP histology risk group assessment of diffuse anaplasia and 100% complete necrosis. If available, evaluation for blastemal type."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Surgery",
+       "General surgery available or accessible."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiotherapy",
+       "Not available"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Chemotherapy",
+       "First-line chemotherapy available (vincristine, dactinomycin, doxorubicin)."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Supportive care",
+       "WT-appropriate supportive care, including nutritional support with early nutritional rehabilitation strategies, antibiotics, blood products (especially platelets), and strategies to enable families to complete treatment."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Capacity",
+       "Curative intent for stage I/II/III with chemotherapy and surgery only, with adapted chemotherapy dosing for malnutrition; pre-nephrectomy chemotherapy for all patients (except <6 months of age, uncontrolled bleeding due to tumor rupture); post-nephrectomy chemotherapy based on pathology (stage and risk group if available) and presence or absence of metastatic disease at diagnosis; no RT available or accessible; treatment of relapse not available or limited to palliation; likely high prevalence of comorbidities (ie, TB, HIV)."
+      ]
+     ]
+    ],
+    "page": 20
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: CT, computed tomography; CXR, chest X-ray; HIV, human immunodeficiency virus; RT, radiotherapy; SIOP, International Society of Paediatric Oncology; TB, tuberculosis; US, ultrasonography; WT, Wilms tumor."
+   },
+   {
+    "type": "Table",
+    "title": "Table 3. ARIA Guide WT Treatment Stratum C",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Stratum C",
+       "Established Cancer Service (AHOPCA, SIOP, COG)"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiology",
+       "US, CXR and CT required, MRI optional."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Pathology",
+       "Diagnostic histopathology to confirm WT diagnosis and determine local staging (stage I, II, or III) with SIOP and/or COG risk-based staging and stratification for WT and all other pediatric renal tumors."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Molecular and Genetic Analysis",
+       "Molecular stratification not available or accessible; may have limited access to germline predisposition studies."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Surgery",
+       "Pediatric or general surgery available or accessible with appropriate anesthetic and PICU support. Some stratum C centers may have access to advanced surgery including nephron-sparing surgery."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiotherapy",
+       "Available or accessible."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Chemotherapy",
+       "Required chemotherapy consistently available or accessible to treat patients according to the AHOPCA approach, SIOP-RTSG UMBRELLA protocol, or COG-RTC NWTSG-5 protocol (vincristine, dactinomycin, doxorubicin, etoposide, carboplatin, and cyclophosphamide)."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Supportive care",
+       "Comprehensive supportive care, nutritional support with early nutritional rehabilitation strategies, blood products, strategies to enable families to complete treatment, and management of associated comorbidities."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Multidisciplinary Care",
+       "Multidisciplinary tumor (MDT) board established (or in process of establishing) for timely confirmation of diagnosis, staging, risk stratification, and treatment assignment and planning."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Clinical Trials",
+       "International collaborative clinical trials usually not available or accessible; may have access to local or regional clinical studies."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Capacity",
+       "Treatment of stage I/II/III + IV with chemotherapy, surgery, and RT with protocol-specific treatment adaptations for malnutrition; relapse treatment options with curative intent in patients initially treated with only VA and no RT."
+      ]
+     ]
+    ],
+    "page": 21
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: AHOPCA, Asociación de Hemato-Oncologia Pediátrica de Centro América; COG, Children’s Oncology Group; CT, computed tomography; CXR, chest X-ray; MDT, multidisciplinary tumor; NWTSG, national Wilms tumor study group; PICU, pediatric intensive care unit; RT, radiotherapy; RTC, renal tumor committee; RTSG, renal tumor study group; SIOP, International Society of Paediatric Oncology; US, ultrasonography; VA, vincristine dactinomycin; WT, Wilms tumor."
+   },
+   {
+    "type": "Table",
+    "title": "Table 4. ARIA Guide WT Treatment Stratum D",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Stratum D",
+       "Fully Resourced Cancer Service (D-SIOP; D-COG)"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiology",
+       "US, CXR, CT and MRI."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Pathology",
+       "Comprehensive diagnostic histopathology according to SIOP-RTSG and COG-RTC, with risk-based staging and stratification; diagnosis of all other pediatric renal tumors."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Molecular and Genetic Analysis",
+       "Molecular analysis* and stratification available, including access to germline genomics (ie, Wilms tumor 1 [WT1] and other WT predisposition genes)."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Surgery",
+       "Pediatric surgery (and subspecialties) with capacity for management of vascular extension and pulmonary metastases; nephron-sparing surgery where available; comprehensive anesthesia and PICU."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Radiotherapy",
+       "Available"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Chemotherapy",
+       "Chemotherapy agents for treatment of WT available (vincristine, dactinomycin, doxorubicin, cyclophosphamide, etoposide, carboplatin, irinotecan, melphalan)."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Supportive care",
+       "Comprehensive supportive care, blood products, nutritional support with early nutritional rehabilitation strategies, and palliative care."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Multidisciplinary Care",
+       "Multidisciplinary tumor (MDT) board established for timely confirmation of diagnosis, staging, risk stratification, and treatment assignment and planning; molecular tumor board optimal for discussion of molecular findings relevant to COG approach."
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Clinical Trials",
+       "Established clinical trial program (optimal), access to international collaborative and early phase clinical trials when available and open to enrollment. (Not routinely needed when not relapsed.)"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Capacity",
+       "Treat stages I-V with chemotherapy, surgery, and RT with protocol-specific treatment adaptations for malnutrition; relapse treatment including ASCT and early-phase clinical trials."
+      ]
+     ]
+    ],
+    "page": 22
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: ASCT, autologous stem cell transplant; COG, Children’s Oncology Group; CT, computed tomography; CXR, chest X-ray; MDT, multidisciplinary tumor; PICU, postoperative intensive care unit; RT, radiotherapy; RTC, renal tumor committee; RTSG, renal tumor study group; SIOP, International Society of Paediatric Oncology; US, ultrasonography; WT, Wilms tumor; WT1, Wilms tumor 1 gene."
+   },
+   {
+    "type": "Footnote",
+    "text": "*Only applicable for patients treated according to the COG approach",
+    "level": 1,
+    "page": 22
+   },
+   {
+    "type": "Footnote",
+    "text": "Guideline pages 18 to 22."
+   }
+  ],
+  "surgery": [
+   {
+    "type": "header",
+    "text": "Postoperative Care (Nephrectomy) Recommendations"
+   },
+   {
+    "type": "Paragraph",
+    "text": "The postoperative period for unilateral tumors is typically uneventful, and if so, discharging the patient is usually appropriate on the second or third postoperative day.",
+    "level": 1,
+    "page": 45
+   },
+   {
+    "type": "Paragraph",
+    "text": "Manage urine leak after nephron-sparing resection with an internal JJ ureteric stent. Use peritoneal drainage when needed. Although the incidence of intussusception and adhesions is low, investigate these complications if the patient develops signs of obstruction.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Postoperative care of complex WT, including bilateral WT and tumor with supradiaphragmatic vascular extension, requires critical care expertise and resources.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Coordinate surgical and oncology team evaluations to identify and address postoperative complications (eg, ileus, wound infection, etc.) before resuming postoperative chemotherapy within 7-14 days when clinically appropriate.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Whenever locoregional radiotherapy is indicated, do not delay beyond postoperative day 10 for improved OS.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "For more detailed information regarding vascular access, surgical technical approaches, postoperative care, postoperative complications, and additional helpful surgical tips, refer to the IPSO Surgical Guidelines at: https://ipso-online.org/guidelines-spg/.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Pathology",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Wilms tumor specimens exhibit substantial histologic diversity, requiring expert pathologists’ evaluation for risk stratification and treatment planning. There are two distinct approaches to the histologic evaluation of WT: one as defined by SIOP and another as defined by COG. Importantly, tumors assessed before and after chemotherapy demonstrate different anatomic and histologic prognostic features.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "The SIOP approach is based on the assessment of WT histological components after preoperative chemotherapy followed by nephrectomy and results in determination of WT risk histology (group) and stage, which guide postoperative treatment. The COG approach is based on the pathologic assessment of primarily operated WT and its stage. These approaches differ because preoperative chemotherapy can substantially alter tumor morphology, induce regression and necrosis, and change relative proportions of viable histologic components. Consequently, the SIOP classification incorporates treatment response in addition to histology and stage, whereas the COG approach relies on the pathologic features of untreated tumors for risk stratification and treatment planning.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Risk groups include non-anaplastic WT, focal anaplasia WT, and diffuse anaplasia WT. Evidence from patients with stage I anaplastic WT treated according to SIOP-based protocols demonstrates excellent outcomes for focal anaplasia and favorable outcomes for diffuse anaplasia with risk-adapted therapy, supporting the continued distinction between these entities for treatment planning. Consistent with these findings, evidence from preoperatively treated patients demonstrates important prognostic differences between focal and diffuse anaplasia; patients with focal anaplastic WT have outcomes comparable to those of non-anaplastic WT, whereas diffuse anaplastic WT remains associated with inferior event-free and overall survival, particularly in stage II-IV disease. In addition to histology and stage, molecular markers such as loss of heterozygosity (LOH) for 1p and 16q are recognized adverse prognostic factors. Although current WT risk stratification relies primarily on stage and histology, emerging evidence suggests that biomarkers such as 1q gain and 1p and/or 16q LOH may provide additional prognostic information and could further refine future risk-adapted treatment strategies. Refer to Table 28 for COG’s chemotherapy regimen recommendations for treatment of WT with focal and diffuse anaplasia.",
+    "level": 1,
+    "page": 46
+   },
+   {
+    "type": "Paragraph",
+    "text": "Refer to Appendix VI for details on staging and risk stratification criteria according to the SIOP approach and Appendix VII for details on staging and risk stratification criteria according to the COG approach. Table 7 provides a reference comparing the two strategies.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Stratum C includes access to diagnostic histopathology and when blastemal-type WT is diagnosed in pre-treated tumors, the patient is treated according to a high-risk protocol. The criteria to diagnose a patient with blastemal-type WT include:",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Chemotherapy-induced changes occupying less than two-third of the tumor mass (for patients treated with pre-nephrectomy chemotherapy).",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Viable tumor containing greater than two-thirds of the blastemal component (for patients treated with either pre-nephrectomy chemotherapy). The remaining viable tumor may include either stromal or epithelial components.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Pathologists in stratum C centers assess for anaplasia. Anaplasia may be classified as either focal or diffuse. Focal anaplasia is defined as the presence of up to two small foci with anaplasia and usually does not exceed 15 mm; classify all other samples containing anaplasia as diffuse anaplasia. For patients who receive pre-nephrectomy chemotherapy, the presence of focal anaplasia qualifies as intermediate-risk and the presence of diffuse anaplasia qualifies as high-risk. For patients who undergo upfront nephrectomy, the presence of anaplasia (either focal or diffuse) is an adverse prognostic factor. The criteria for anaplasia include:",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "The presence of enlarged multipolar, atypical mitoses.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Nuclear enlargement at least three times the diameter of the adjacent cell.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Hyperchromasia (of the enlarged nuclei).",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "In limited-resource settings, more information from surgery and pathology is required to make optimal treatment decisions. Inadequate intraoperative lymph node sampling limits pathological staging and treatment planning. In addition, delays in pathology evaluation and reports result in treatment delays, which may impact prognosis.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Important pathology recommendations include:",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Documentation of tumor weight and size (preferably in three dimensions) for postoperative nephrectomy sample. The tumor weight and size alone are not regarded as prognostic factors in SIOP and COG, although there is evidence a larger tumor size is associated with a poorer prognosis. Tumor weight and size relating to tumor volume is used for risk stratification in the SIOP approach.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Nephrectomy specimen inking is recommended because it allows pathologists to accurately identify surgical resection margins, assess the completeness of tumor excision, and assign stage more reliably. Although inking is not always performed, even in high-resource settings, its absence can make evaluation of margin status and resection completeness more challenging and less reliable.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Wilms tumors may exhibit different patterns even within one tumor. To get reliable histology information, representative samples are needed. For tumors removed at upfront nephrectomy, submit at least 10 tissue samples (blocks) for histologic evaluation and subtyping, unless the tumor is small. For tumors treated with pre-nephrectomy chemotherapy, submit a sample containing at least one longitudinal slice of the tumor.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Block key identification is helpful. The tumor can be staged even if this information is not available. Refer to Figure 3 for an example of block key identification.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Submit at least seven (7) regional lymph nodes, regardless of enlargement, to assess for metastases.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Surgical evaluation of metastatic lymph nodes by visualization or palpation is not predictive of metastases. Examine all submitted lymph nodes histologically. Positive lymph node involvement upstages the tumor to stage III, whereas negative lymph nodes do not affect stage assignment. In the absence of nodal metastases, assess staging using on other clinical and pathologic findings, including the presence or absence of stage III features (such as tumor rupture). Pathologists should report lymph node findings as soon as possible, especially if evaluation of the nephrectomy specimen is delayed.",
+    "level": 1,
+    "page": 47
+   },
+   {
+    "type": "Paragraph",
+    "text": "Use the SIOP risk classification (containing 8 subtypes) for patient who receive pre-nephrectomy chemotherapy. If 10 or more tumor samples (blocks) are available, the pathologist subtypes the tumor as completely necrotic (no viable tumor is seen), low-risk; diffuse anaplasia (if diffuse anaplasia is seen in any of the blocks), high-risk; and ‘other type,’ intermediate-risk. Centers in stratum D are encouraged to subtype intermediate-risk tumors for potential to adopt the SIOP-RTSG protocol.",
+    "level": 1,
+    "page": 48
+   },
+   {
+    "type": "Paragraph",
+    "text": "According to the COG approach, stromal-type and epithelial-type Wilms tumors are classified within the same intermediate-risk group; however, distinguishing these subtypes whenever possible remains important because the distinction can influence treatment decisions.",
+    "level": 1,
+    "page": 48
+   },
+   {
+    "type": "Paragraph",
+    "text": "When histologic classification results are ambiguous, the recommendation is for clinicians to discuss at a multidisciplinary care meeting to determine the best unified treatment plan. Additionally, institutions should seek review by an experienced pediatric pathologist when anaplasia is suspected because misclassification may substantially affect risk stratification and treatment selection. In a contemporary multicenter cohort, central pathology review identified clinically significant discrepancies in nearly one-third of cases involving diagnosis, subclassification, or staging. The treating team aims for histologic clarity while moving forward with treatment considerations. Histologic ambiguity considerations, depending on resource availability, are outlined in Table 10. Refer to Appendix XI for a pathology documentation template for use in strata A and B centers; refer to Appendix XII for a pathology documentation template for use in stratum C centers.",
+    "level": 1,
+    "page": 48
+   },
+   {
+    "type": "Paragraph",
+    "text": "**Recommendation statement of the ARIA Guide Global Representative Panel**",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "For stratum C, multidisciplinary teams should base postoperative treatment decisions regarding lymph node involvement solely on pathological confirmation of nodal disease. Clinicians should not use radiologic or intraoperative clinical assessment alone to confirm lymph node involvement for treatment assignment.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Table",
+    "title": "Table 10. ARIA Guide Strata A, B, and C Considerations for Histologic Ambiguity",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Histologic Ambiguity",
+       "Summary Considerations for MDC Discussion*"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Missing risk information or unclear staging",
+       "Treat as stage II or higher"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Uncertain anaplasia/blastemal type",
+       "Escalate therapy by treating as high-risk"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Inability to confirm stage I",
+       "Treat as stage II"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Limited pathology capacity",
+       "Seek expert pathology review"
+      ]
+     ]
+    ],
+    "page": 49
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: MDC, multidisciplinary care; RT, radiotherapy."
+   },
+   {
+    "type": "Footnote",
+    "text": "*Based on available resources.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Footnote",
+    "text": "Guideline pages 45 to 49. The figures of this part are in the guideline."
+   }
+  ],
+  "followUp": [
+   {
+    "type": "header",
+    "text": "End-of-Therapy Follow-Up"
+   },
+   {
+    "type": "Paragraph",
+    "text": "Post-treatment surveillance detects more than two-thirds of largely asymptomatic relapses. However, clinicians should balance the risk of recurrence against the burden of frequent, long-term follow-up. Follow-up requirements take into consideration disease stage, intensity of treatment, and likelihood of relapse.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Paragraph",
+    "text": "Patients with low-stage disease completing treatment (which is typically less intensive) are in continued complete response and have a low chance of relapse beyond two years. Long-term surveillance for disease recurrence and late effects is optional (or even unnecessary) in these specific patients and may safely stop post-treatment surveillance. However, patients with bilateral WT or a genetic predisposition to WT may remain at risk for late renal recurrence or metachronous tumors beyond two years after diagnosis and may benefit from extended surveillance.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Paragraph",
+    "text": "All patients will continue long-term follow-up of kidney function.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Paragraph",
+    "text": "Evaluation visits include physical examination (particularly blood pressure), laboratory investigations, chest X-ray, and US of the abdomen. The main goal of post-treatment imaging is to detect relapse early. Most patients only need chest X-ray and ultrasonography of the abdomen for surveillance. Use cross-sectional imaging (eg, CT) only for diffuse nephroblastomatosis, ideally alternating with ultrasonography.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Paragraph",
+    "text": "For patients with high-stage disease (stages III and IV) or those who received anthracyclines, pulmonary RT, or flank RT, continued disease surveillance and evaluation of treatment late effects.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Paragraph",
+    "text": "If the patient was treated with a platinum compound, perform an audiogram assessment at end of treatment, if feasible. See Table 33 for additional recommendations on follow-up surveillance.",
+    "level": 1,
+    "page": 82
+   },
+   {
+    "type": "Table",
+    "title": "Table 33. End-of-Therapy Follow-Up Recommendations",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Stage",
+       "Clinical Exam",
+       "Year 1",
+       "Year 2",
+       "Year 3",
+       "Year 4",
+       "Year 5",
+       "Years 6 to 9§"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "I, II",
+       "History and physical exam*",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "I, II",
+       "FBC and CMP",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "I, II",
+       "Growth†",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "I, II",
+       "Abdominal US‡",
+       "Every 3 months",
+       "Every 3 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Every 6 months",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "I, II",
+       "Chest X-ray",
+       "Every 3-4 months",
+       "Every 3-4 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Annually",
+       "According to local standards"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "III, IV",
+       "History and physical exam*",
+       "Every 3 months",
+       "Every 3 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Annually",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "III, IV",
+       "FBC and CMP",
+       "Every 3 months",
+       "Every 3 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Every 6 months",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "III, IV",
+       "Growth†",
+       "Every 3 months",
+       "Every 3 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Every 6 months",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "III, IV",
+       "Abdominal US‡",
+       "Every 3 months",
+       "Every 3 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Every 6 months",
+       "Annually"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "III, IV",
+       "Chest X-ray",
+       "Every 2 months",
+       "Every 2 months",
+       "Every 4 months",
+       "Every 6 months",
+       "Every 6 months",
+       "Annually"
+      ]
+     ]
+    ],
+    "page": 83
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: BSA, body surface area; CMP, comprehensive metabolic panel; CT, computed tomography; CXR, chest x-ray; FBC, full blood count; MUAC, mid-upper arm circumference; US, ultrasonography."
+   },
+   {
+    "type": "Footnote",
+    "text": "*Including weight, height, and vital signs",
+    "level": 1,
+    "page": 83
+   },
+   {
+    "type": "Footnote",
+    "text": "†Including BSA and MUAC measurements",
+    "level": 1,
+    "page": 83
+   },
+   {
+    "type": "Footnote",
+    "text": "‡For diffuse nephroblastomatosis, alternate abdominal ultrasonography with cross-sectional imaging.",
+    "level": 1,
+    "page": 83
+   },
+   {
+    "type": "Footnote",
+    "text": "§After 10 years: Maintain annual visits or phone contact if possible. Record any offspring. Report any second malignancy.",
+    "level": 1,
+    "page": 83
+   },
+   {
+    "type": "Paragraph",
+    "text": "Reference: van den Heuvel-Eibrink MM, Hol JA, Pritchard-Jones K, et al. Position paper: Rationale for the treatment of Wilms tumour in the UMBRELLA SIOP-RTSG 2016 protocol. Nat Rev Urol. 2017;14(12):743-752. doi:10.1038/nrurol.2017.163",
+    "level": 1,
+    "page": 83
+   },
+   {
+    "type": "Footnote",
+    "text": "Guideline pages 82 to 83."
+   }
+  ],
+  "radiotherapy": [
+   {
+    "type": "header",
+    "text": "Indications for RT"
+   },
+   {
+    "type": "Paragraph",
+    "text": "Refer the patient to radiation oncology and begin MDT board discussions as soon as the patient presents with a renal mass.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "Radiotherapy is an available resource for stratum C or stratum D centers. Stratum D centers have timely access to comprehensive RT services with collaborative MDT board discussions. In the more heterogeneous stratum C setting, centers may not have access to optimal diagnostic and/or surgical information to inform RT treatment decisions. Table 11 and Table 12 include recommended indications for RT when lymph node histology is unavailable.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "Radiotherapy is indicated in cases of tumor rupture, tumor spill, intra-abdominal seeding, postoperative residual disease, and histologically positive lymph nodes. Flank RT is indicated when renal hilum lymph nodes are positive, or when there is residual tumor confined to the flank. Whole abdomen RT is indicated if there are diffuse abdominal seeds, major spill intraoperatively, or initial tumor bleed (preoperatively).",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "**Recommendation statement of the ARIA Guide Global Representative Panel**",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "For stratum C, clinicians should not administer bilateral lung irradiation to patients with intermediate-risk WT if pulmonary metastases achieve a complete response after 6 weeks of pre-nephrectomy AVD chemotherapy.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Paragraph",
+    "text": "When a patient is starting treatment with chemotherapy, make the referral for RT consult promptly, especially when the radiation oncologist is not at the presenting institution. Institutions should select RT techniques according to available resources, expertise, and treatment goals. The timing of radiotherapy is crucial and follows the specific chosen treatment approach. If a patient in stratum C begins treatment with the AHOPCA approach, the patient should receive RT according to the AHOPCA approach. If a patient in strata C or D begins treatment with the SIOP approach, the patient should receive RT according to the SIOP approach. If a patient in strata C or D begins treatment with the COG approach, the patient should receive RT according to the COG approach. See Appendix VIII for RT dosing for patients treated according to SIOP, COG, and AHOPCA approaches.",
+    "level": 1,
+    "page": 49
+   },
+   {
+    "type": "Table",
+    "title": "Table 11. Primary Tumor RT Recommendations in the Absence of Lymph Node Histology (SIOP Approach)",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Lymph Node Status",
+       "Preoperative Imaging Findings",
+       "Histologic Evaluation of Primary Renal Tumor",
+       "RT Recommendations"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Negative for nodal enlargement",
+       "Complete necrosis",
+       "No RT indicated"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Positive for nodal enlargement",
+       "Complete necrosis",
+       "No RT indicated"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Nodal sampling done; lymph node histology unavailable",
+       "Positive for nodal enlargement",
+       "Incomplete necrosis and no diffuse anaplasia",
+       "14.4 Gy ± 10.8 Gy boost*"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "Nodal sampling done; lymph node histology unavailable",
+       "Positive for nodal enlargement",
+       "Blastemal or diffuse anaplasia",
+       "25.2 Gy ± 10.8 Gy boost*"
+      ]
+     ]
+    ],
+    "page": 49
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: Gy, gray; RT, radiotherapy."
+   },
+   {
+    "type": "Footnote",
+    "text": "*10.8 Gy boost is indicated for patients with postoperative residual disease.",
+    "level": 1,
+    "page": 50
+   },
+   {
+    "type": "Table",
+    "title": "Table 12. Primary Tumor RT Recommendations in the Absence of Lymph Node Histology (COG Approach)",
+    "rows": [
+     [
+      "Table Header",
+      [
+       "Lymph Node Status",
+       "Preoperative Imaging Findings",
+       "Histologic Evaluation of Primary Renal Tumor",
+       "RT Recommendations"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Negative for nodal enlargement",
+       "No diffuse anaplasia",
+       "No RT indicated"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Negative for nodal enlargement",
+       "Diffuse anaplasia",
+       "10.8 Gy in 6 fx"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Positive for nodal enlargement",
+       "No diffuse anaplasia",
+       "10.8 Gy in 6 fx + 10.8 Gy boost"
+      ]
+     ],
+     [
+      "Record",
+      [
+       "No nodal sampling; lymph node histology unavailable",
+       "Positive for nodal enlargement",
+       "Diffuse anaplasia",
+       "19.8 Gy + 10.8 Gy boost"
+      ]
+     ]
+    ],
+    "page": 50
+   },
+   {
+    "type": "Footnote",
+    "text": "Abbreviations: fx, fractions; Gy, gray; RT, radiotherapy."
+   },
+   {
+    "type": "Footnote",
+    "text": "Guideline pages 49 to 50."
+   }
+  ]
+ }
+}

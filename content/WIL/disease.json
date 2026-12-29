@@ -1,0 +1,86 @@
+{
+ "code": "WIL",
+ "slug": "wilms-tumor",
+ "name": "Wilms Tumor",
+ "head": {
+  "diseaseCode": "WIL",
+  "cancerTypeCode": "WIL",
+  "cancerTypeName": "Wilms Tumor",
+  "cancerClassCode": "SOL",
+  "cancerclassName": "Solid Tumor"
+ },
+ "guideline": {
+  "name": "ARIA Guide WT AMG (Wilms Tumor)",
+  "version": "1.1 Full Draft (not final)",
+  "date": "November 2026",
+  "pages": 213,
+  "plansIn": "Tables 15 to 30",
+  "survivalIn": "Table 14"
+ },
+ "reviewed": false,
+ "strata": [
+  "A",
+  "B"
+ ],
+ "subtypes": [
+  {
+   "code": "WAF",
+   "name": "Wilms Africa",
+   "strata": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "code": "AHOPCA",
+   "name": "AHOPCA",
+   "strata": [
+    "C"
+   ]
+  },
+  {
+   "code": "SIOP",
+   "name": "SIOP",
+   "strata": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "code": "COG",
+   "name": "COG",
+   "strata": [
+    "C",
+    "D"
+   ]
+  }
+ ],
+ "filters": [
+  {
+   "field": "phase",
+   "label": "Category",
+   "options": [
+    {
+     "value": "pre",
+     "label": "Pre-nephrectomy"
+    },
+    {
+     "value": "post",
+     "label": "Post-nephrectomy"
+    }
+   ]
+  }
+ ],
+ "tree": {
+  "root": "Diagnosis of Wilms tumor",
+  "columns": []
+ },
+ "counts": {
+  "text": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+  "guidelinePage": 94
+ },
+ "cards": {
+  "surgery": "Nephrectomy: see the surgery recommendations.",
+  "endOfTherapy": "End-of-therapy evaluation and follow-up."
+ }
+}

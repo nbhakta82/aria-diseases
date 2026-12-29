@@ -1,0 +1,153 @@
+{
+ "guideline": {
+  "name": "ARIA Guide WT AMG",
+  "version": "1.1 Full Draft (not final)",
+  "date": "November 2026"
+ },
+ "titles": [],
+ "preEvaluations": [
+  {
+   "type": "Differential Diagnosis",
+   "use": [
+    {
+     "heading": "Differential Diagnosis Considerations",
+     "deep": true
+    }
+   ]
+  },
+  {
+   "type": "Radiology",
+   "use": [
+    {
+     "heading": "Radiographic Evaluation",
+     "deep": true
+    }
+   ]
+  },
+  {
+   "type": "Diagnosis",
+   "use": [
+    {
+     "heading": "Kidney or Abdominal Mass Biopsy",
+     "deep": true
+    }
+   ]
+  }
+ ],
+ "surgery": [
+  {
+   "section": "Operative recommendations",
+   "use": [
+    {
+     "heading": "Operative Recommendations",
+     "deep": true
+    }
+   ]
+  },
+  {
+   "section": "Postoperative care (nephrectomy)",
+   "use": [
+    {
+     "heading": "Postoperative Care (Nephrectomy) Recommendations",
+     "deep": true,
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "radiotherapy": [
+  {
+   "section": "Indications for radiotherapy",
+   "use": [
+    {
+     "heading": "Indications for RT",
+     "deep": true
+    }
+   ]
+  },
+  {
+   "section": "Timing of radiotherapy",
+   "use": [
+    {
+     "heading": "Timing of RT",
+     "deep": true
+    }
+   ]
+  }
+ ],
+ "risk": [
+  {
+   "id": "staging",
+   "title": "Staging systems",
+   "use": [
+    {
+     "heading": "Staging Systems: An Overview of SIOP and COG Approaches",
+     "deep": true,
+     "tables": [
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "histology",
+   "title": "Histologic ambiguity",
+   "use": [
+    {
+     "heading": "Postoperative Care (Nephrectomy) Recommendations",
+     "deep": true,
+     "tables": [
+      10
+     ],
+     "only": [
+      "^Table 10\\.",
+      "Histologic Ambiguity"
+     ]
+    }
+   ]
+  }
+ ],
+ "survival": {
+  "heading": "Total Care Survival Group Categories",
+  "deep": false,
+  "tables": [
+   14
+  ]
+ },
+ "cards": {
+  "eligibility": {
+   "use": [
+    {
+     "heading": "Criteria for Using the ARIA Guide WT Adapted Management Guideline",
+     "deep": true
+    }
+   ]
+  },
+  "surgery": {
+   "use": [
+    {
+     "heading": "Postoperative Care (Nephrectomy) Recommendations",
+     "deep": true
+    }
+   ]
+  },
+  "followUp": {
+   "use": [
+    {
+     "heading": "End-of-Therapy Follow-Up",
+     "deep": true
+    }
+   ]
+  },
+  "radiotherapy": {
+   "use": [
+    {
+     "heading": "Indications for RT",
+     "deep": true
+    }
+   ]
+  }
+ },
+ "firstPage": 17
+}

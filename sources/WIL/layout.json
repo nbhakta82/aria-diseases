@@ -129,5 +129,14 @@
  "lineNumbers": true,
  "textFallback": true,
  "approachLine": "^(SIOP|COG|AHOPCA) Approach",
- "reductionsFrom": 130
+ "reductionsFrom": 130,
+ "guideHeadings": {
+  "WT AMG Heading 16 pt Underline": 1,
+  "AMG Heading 16 pt underline": 1,
+  "WT AMG Heading 2 14 pt": 2,
+  "AMG Subheading1 14 pt bold": 2,
+  "WT AMG Heading 3 12 pt": 3,
+  "AMG Subheading2 12 pt bold": 3,
+  "AMG Subheading 3 11 pt Italic": 4
+ }
 }
