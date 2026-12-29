@@ -51,7 +51,7 @@ Read [LESSONS.md](LESSONS.md) before you start: every fault made so far, and wha
 
 ### A guideline with one table for each kind of cycle
 
-Tables with Drug (or Medication), Route, Dose, Day and Notes, and with a Week column before Notes if `weekColumn` is set. `sources/<CODE>/layout.json` switches this way on: `build.py`, `plan_list.py`, `second_reading.py` and `answer_key.py` then use the scripts whose names begin with `cycle_`. A made-up example of the settings is in `tests/made-up/`.
+Tables with Drug (or Medication), Route, Dose, Day and Notes, and with a Week column before Notes if `weekColumn` is set. `sources/<CODE>/layout.json` switches this way on: `build.py`, `plan_list.py`, `second_reading.py` and `answer_key.py` then use the scripts whose names begin with `cycle_`. A dose cell may say that children below a weight, an age or a body surface area get a dose from a table of the guideline (`reductions` and `bands` in `amg-tables.json`); the builder looks that table up by the drug and stops when the table has no row for it or its numbers differ from the regimen's. Days may come with weeks ("Day 2 of weeks 2, 5, 8"). A made-up example of the settings is in `tests/made-up/`.
 
 | Write for the disease | What it holds |
 |---|---|

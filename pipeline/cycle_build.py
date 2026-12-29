@@ -104,10 +104,63 @@ def days_of(text, row):
     stop("Days that are not understood:", row)
 
 
-def dose_of(row, bands):
+def drug_row(table, name):
+    """The row of a table of reduced doses for a drug, named as the regimen names it."""
+    plain = lambda x: re.sub(r"[*†‡§¶ ]", "", x).lower()
+    return next((r for r in table["rows"] if plain(r[0]) == plain(name)), None)
+
+
+def reduced_dose(text, row):
+    """\"0.033 mg/kg\", \"3.3 mg/kg/dose\" -> a dose; \"Omit\" -> None."""
+    plain = re.sub(r"[*†‡§¶]", "", text).strip()
+    if plain.lower() == "omit":
+        return None
+    found = re.fullmatch(r"([\d.]+) (mg|mcg)/(kg|m²)(/dose)?", plain)
+    if not found:
+        stop("A reduced dose that is not understood:", plain, row)
+    return {"amount": number(found.group(1)), "unit": found.group(2), "per": found.group(3).replace("²", "2"), "each": bool(found.group(4))}
+
+
+def small_children(row, cut, dose, reductions):
+    """What a child below the limit gets: the weight (SIOP) or age (COG, AHOPCA) table of the guideline, looked up by the drug.
+    Nothing is worked out here: every number is the guideline's own."""
+    name = row["drug"]
+    tables = [t for t in reductions if t["approach"].startswith(cut["approach"] + " Approach")]
+    if not tables:
+        stop("No table of reduced doses for", cut["approach"], row)
+    if cut["approach"] == "SIOP":
+        t, line = tables[0], drug_row(tables[0], name)
+        if not line:
+            stop("The drug is not in the table of reduced doses:", row)
+        steps = [{"below": 5, "dose": reduced_dose(line[1], row)}, {"below": 12, "dose": reduced_dose(line[2], row)}]
+        if cut["unit"] != "kg" or cut["limit"] != 12 or not re.fullmatch(r"<5 kg", t["head"][1]) or t["head"][2] != "5-12 kg":
+            stop("The limits do not fit the table of reduced doses:", row)
+        return {"by": "weight", "unit": "kg", "table": "SIOP", "steps": steps}
+    if cut["approach"] == "COG":
+        t = next(x for x in tables if x["head"][1].startswith("Dose for infants"))
+        line = drug_row(t, name)
+        if not line:
+            stop("The drug is not in the table of reduced doses:", row)
+        if cut["unit"] != "year" or cut["limit"] != 1 or reduced_dose(line[1], row) is None:
+            stop("The limits do not fit the table of reduced doses:", row)
+        if reduced_dose(line[1], row)["amount"] != dose["amount"] or reduced_dose(line[1], row)["per"] != dose["per"]:
+            stop("The dose of the infants over 1 year is not the dose of the regimen:", line, row)
+        return {"by": "age", "unit": "months", "table": "COG", "steps": [{"below": 12, "dose": reduced_dose(line[2], row)}]}
+    steps = []
+    for limit, table in ((12, next(t for t in tables if t["title"].strip() == "<1 year")), (36, next(t for t in tables if t["title"].startswith("Children >1 year")))):
+        if limit > cut["limit"] * 12:
+            continue
+        line = drug_row(table, name)
+        if not line:
+            stop("The drug is not in the AHOPCA table of reduced doses:", name, limit, row)
+        steps.append({"below": limit, "dose": reduced_dose(line[1], row)})
+    return {"by": "age", "unit": "months", "table": "AHOPCA", "steps": steps}
+
+
+def dose_of(row, bands, reductions=()):
     """The dose of a cell, as numbers. Stops at anything else."""
     text = " ".join(row["dose"].split("\n"))
-    plain = re.sub(r"[‡§†]", "", text)
+    plain = re.sub(r"[‡§†*¶]", "", text)
     out, shown = {}, None
     ages = re.match(r"Age-based dosing: (.+)$", plain)
     if ages:
@@ -125,7 +178,7 @@ def dose_of(row, bands):
         if len(out["ages"]) != ages.group(1).count(":"):
             stop("Ages that are not understood:", row)
         return out, "; ".join(f"{a['words']}: {a['dose']}" for a in out["ages"])
-    top = re.search(r"\s*\(Maximum dose: ([\d.]+) (mg|grams)\)", plain)
+    top = re.search(r"\s*\(?Maximum dose: ([\d.]+) (mg|grams)\)?", plain)
     if top:
         out["max"] = {"amount": number(top.group(1)) * (1000 if top.group(2) == "grams" else 1), "unit": "mg", "perDay": False}
         plain = plain.replace(top.group(0), "")
@@ -138,11 +191,22 @@ def dose_of(row, bands):
                            {"upTo": None, "dose": {"amount": number(two.group(2)), "unit": "mg", "per": "m2", "each": False}}]
         out["wholeDay"] = True
         return out, plain.replace(" Weight ≤", "; weight ≤")
-    banded = re.match(r"<([\d.]+) BSA: (?:Refer to|See) .*?dose banding\.? ≥([\d.]+) BSA: ", plain)
+    banded = re.match(r"<([\d.]+)(?: m²)? BSA: (?:Refer to|See) .*?dose banding\.? ≥([\d.]+)(?: m²)? BSA: ", plain)
+    band_limit = None
     if banded:
         if banded.group(1) != banded.group(2):
             stop("Two limits:", row)
-        plain = plain[banded.end():]
+        plain, band_limit = plain[banded.end():], banded.group(1)
+    # one row of the guideline gives its dose first and names no table; it is a dose by surface area, so its bands (the user's answer, 29 December 2026)
+    late = re.fullmatch(r"(.+?) Refer to Appendix II for COG dosing of children with BSA <([\d.]+) m²\.?", plain)
+    if late:
+        plain, band_limit = late.group(1), late.group(2)
+    # below a weight or an age, the table of the guideline that the row names
+    cut = re.match(r"<([\d.]+) (kg|years? of age): Refer to Appendix II for (SIOP|COG|AHOPCA) weight-based dose reductions\.? ≥([\d.]+) (kg|years? of age): ", plain)
+    if cut:
+        if cut.group(1) != cut.group(4):
+            stop("Two limits:", row)
+        plain = plain[cut.end():]
     every = re.search(r" every (\d+) hours$", plain)
     if every:
         out["frequency"] = every.group(0).strip()
@@ -162,7 +226,11 @@ def dose_of(row, bands):
         shown = plain
     else:
         stop("A dose that is not understood:", row)
-    if banded:
+    if cut:
+        unit = "kg" if cut.group(2) == "kg" else "year"
+        out["small"] = small_children(row, {"approach": cut.group(3), "limit": number(cut.group(1)), "unit": unit}, out["dose"], reductions)
+        shown = f"{shown}; below {cut.group(1)} {cut.group(2)}: the {cut.group(3)} table of reduced doses"
+    if band_limit is not None:
         table = next((b for b in bands if b["drug"].lower() == re.sub(r"[*†‡]", "", row["drug"]).lower() and b["amount"] == out["dose"]["amount"]), None)
         if not table:
             stop("No table of dose bands for:", row)
@@ -173,15 +241,15 @@ def dose_of(row, bands):
                     stop("Another maximum in the dose bands:", row)
             elif size.startswith("≥"):
                 limit = float(re.findall(r"[\d.]+", size)[0])
-                if bare(dose) != bare(shown.replace("/dose", "")) and dose != table.get("contradicts"):
+                if bare(dose) != bare(shown.replace("/dose", "")) and dose != table.get("contradicts") and float(re.findall(r"[\d.]+", dose)[0]) != out["dose"]["amount"]:
                     stop("Another dose above the bands:", dose, row)
             else:
-                low, high = map(float, re.fullmatch(r"([\d.]+)-([\d.]+) m²", size).groups())
+                low, high = map(float, re.fullmatch(r"([\d.]+)-([\d.]+)(?: m²)?", size).groups())
                 out["bands"].append({"from": low, "to": high, "dose": float(re.fullmatch(r"([\d.]+) mg(?: twice daily)?", dose).group(1))})
                 if ("twice daily" in dose) and out.get("frequency") != "twice daily":
                     stop("The bands say twice daily, the regimen does not:", row)
         gaps = [b for a, b in zip(out["bands"], out["bands"][1:]) if round(b["from"] - a["to"], 2) != 0.01]
-        if limit != float(banded.group(1)) or gaps or round(limit - out["bands"][-1]["to"], 2) != 0.01:
+        if limit != float(band_limit) or gaps or round(limit - out["bands"][-1]["to"], 2) != 0.01:
             stop("The dose bands do not fit the table of the regimen:", row, limit, gaps)
         out["bandPage"] = table["page"]
         shown = f"BSA ≥{limit:g} m²: {shown}. BSA <{limit:g} m²: dose band"
@@ -190,7 +258,7 @@ def dose_of(row, bands):
 
 def drug_of(row, drugs):
     """The settings of a drug, as the guideline writes its name; "byRoute" says what another route changes."""
-    name = row["drug"].rstrip(MARKS + " ")
+    name = " ".join(row["drug"].split()).rstrip(MARKS + " ")
     if name not in drugs:
         stop("A drug that is not known (regimens.json, drugs):", row)
     drug = drugs[name]
@@ -201,15 +269,43 @@ def drug_of(row, drugs):
     return drug
 
 
-def row_of(row, bands, drugs, table_notes=()):
+def weeks_of(text, row):
+    """\"1, 3, 5\", \"1-6\", \"1-8, 11, 12\" (a list may run over two lines) -> the weeks as numbers."""
+    plain = re.sub(r"[*†‡§¶#\s]+", "", text)
+    if not re.fullmatch(r"\d+(-\d+)?(,\d+(-\d+)?)*", plain):
+        stop("Weeks that are not understood:", row)
+    out = []
+    for part in plain.split(","):
+        a, _, b = part.partition("-")
+        out += range(int(a), int(b or a) + 1)
+    return out
+
+
+def row_of(row, bands, drugs, table_notes=(), reductions=()):
     drug = drug_of(row, drugs)
     key = drug["key"]
-    fields, dosage = dose_of(row, bands)
-    days, day_list = days_of(row["day"], row)
+    fields, dosage = dose_of(row, bands, reductions)
+    weeks = None
+    if drug.get("dayInText"):  # a drug whose day column holds an instruction (G-CSF)
+        begin = re.search(r"Begin (\d+) hours after", row["day"])
+        if not begin:
+            stop("A day column that is not understood:", row)
+        days, day_list = f"Daily, from {begin.group(1)} hours after chemotherapy", None
+    else:
+        days, day_list = days_of(row["day"], row)
+        if row.get("week", "").strip():  # Day 2 of weeks 2, 5, 8: the days of the course are counted from its first day
+            weeks = weeks_of(row["week"], row)
+            if not day_list:
+                stop("A week without days:", row)
+            shown = re.sub(r"\s*,\s*", ", ", " ".join(row["week"].replace("*", "").split()))
+            days = f"{'Day' if len(day_list) == 1 else 'Days'} {days} of {'week' if len(weeks) == 1 else 'weeks'} {shown}"
+            day_list = [(w - 1) * 7 + d for w in weeks for d in day_list]
     notes = " ".join(row["notes"].split("\n"))
     out = {"drug": key, "drugName": drug["name"], "drugdose": dosage, "route": row["route"], "days": days, **fields}
     if day_list:
         out["dayList"] = day_list
+    if weeks:
+        out["weeks"] = weeks
     if drug.get("goesOn") and re.search(r"(?i)every 6 hours", row["dose"] + notes):
         out["frequency"] = "every 6 hours"
     elif re.search(r"Given once daily|with RT daily", notes) or days.startswith("Daily"):
@@ -383,7 +479,7 @@ class Builder:
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
             for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
-                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"]) for x in t["rows"]]
+                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ())) for x in t["rows"]]
                 for item, x in zip(items, t["rows"]):
                     self.rounding(item, x, t["notes"])
                 days = re.search(r"\((\d+)-Day Cycle\)", t["title"])
