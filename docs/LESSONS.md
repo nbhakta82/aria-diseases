@@ -12,8 +12,8 @@ Read this before building a disease, and add to it whenever something goes wrong
 | A Word file can be an earlier draft than the PDF | Step 0: `pipeline/intake.py` compares the long paragraphs; step 2 compares every number in the tables |
 | Nobody has to make a combined spreadsheet for us. If plan IDs already exist, ask for that list: an ID never changes | Step 0 |
 | Mock-ups, drafts and notes are ideas, not sources | Rule R1 |
-| Anything saved to this repository is public at once, also on a branch | Step 0: the lead says yes before the first save; step 2: the lead sees the list of files. Check: PDF and Word files are ignored, spreadsheets refused |
-| The newest file is not always the final one: drafts, failed downloads and later revisions all turned up | Step 2: record version and date, the lead confirms; a new file is compared with `amg-tables.json` |
+| Anything saved to this repository is public at once, also on a branch | Step 0: the lead says yes before the first save; step 2: the lead sees the list of files (a trusted publisher takes the lead's place in both). Check: PDF and Word files are ignored, spreadsheets refused |
+| The newest file is not always the final one: drafts, failed downloads and later revisions all turned up | Step 2: record version and date, the lead (or the trusted publisher) confirms; a new file is compared with `amg-tables.json` |
 
 ## Reading the guideline
 

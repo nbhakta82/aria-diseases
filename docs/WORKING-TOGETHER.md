@@ -14,7 +14,7 @@ Open the file, press the pencil, change the words, press **Commit changes**, cho
 |---|---|---|
 | **A reviewer** (most people) | Answer the question form, or comment | Nothing to send the form; a free GitHub account to comment |
 | **An editor** | Tell your AI agent what to change | An account, an invitation, and an AI agent that can open files and run commands |
-| **A trusted publisher** (named by Nickhill) | As an editor, but your changes publish without waiting, and you may approve others' | As an editor |
+| **A trusted publisher** (named by Nickhill) | As an editor, but your changes publish without waiting, you may approve others', and you may start a new disease and put it live without asking the lead | As an editor |
 | **The lead** (Nickhill) | Approve colleagues' clinical changes, settle disagreements between experts, invite and trust people | |
 
 **What waits for the lead:** [changes to approve](https://github.com/pulls/review-requested) and [answers assigned to him](https://github.com/issues/assigned).

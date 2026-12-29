@@ -17,7 +17,7 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 
 ## Asked to add a disease?
 
-"Build the AML AMG into the ARIA Guide website", or anything like it: follow [.agents/skills/add-disease/SKILL.md](.agents/skills/add-disease/SKILL.md). Your first reply asks for the files and the yes listed in [docs/ADD-A-DISEASE.md](docs/ADD-A-DISEASE.md#start-here-what-to-ask-for). Build nothing before you have them.
+"Build the AML AMG into the ARIA Guide website", or anything like it: follow [.agents/skills/add-disease/SKILL.md](.agents/skills/add-disease/SKILL.md). Your first reply asks for the files and, unless your person is the lead or a trusted publisher, the yes listed in [docs/ADD-A-DISEASE.md](docs/ADD-A-DISEASE.md#start-here-what-to-ask-for). Build nothing before you have them.
 
 ## Before anything
 
@@ -31,7 +31,7 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 ## Publishing: a request to change is a request to publish
 
 - **When the change is done: `python3 tools/work.py publish "what changed, for a reader"`.** Do not ask whether to send or merge. It sends the change, waits for GitHub's checks and puts it live. A colleague's change to clinical content, the questions or the safeguards waits for the lead's Approve and then publishes itself.
-- **Hold it if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new disease, or a new source that becomes public, is always shown first and needs the lead's yes.
+- **Hold it if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new disease, or a new source that becomes public, is always shown to your person first and needs the lead's yes. **One exception:** a trusted publisher (`trusted` in `.github/team.json`, as approved on `main`) starts a new disease, with the sources of its guideline, and puts it live without the lead's yes. Tell them that whatever is saved here is public at once. A fixed rule still needs the lead.
 - **A fixed rule in the way is settled before you start, not after.** Say so then, in one question. If your person is the lead and says yes, post the override line yourself after `finish` or a failed `publish`, quoting their words (unless the lead's assistant has a GitHub account of its own: then the lead writes it, see above). Anybody else: tell them it needs the lead.
 - Then report in a few lines: what changed, what a reader is now told differently, where to see it, and how to take it back ("revert pull request N").
 

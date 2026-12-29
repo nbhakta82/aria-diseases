@@ -10,6 +10,8 @@ For the assistant: when somebody says "build the ... AMG into the ARIA Guide", t
 | 2 | **Every Word file that PDF was made from** (.docx), above all the treatment tables. They are often a file of their own | A PDF loses table cells and changes letters | Do not start |
 | 3 | **The lead's yes to show this guideline's content on a public website** (this repository and its test site are public) | Anything saved here can be read by anybody at once | Build nothing into the repository |
 
+**A trusted publisher** (`trusted` in `.github/team.json`) does not need row 3 or any other yes from the lead to start a new disease and put it live. Tell them that whatever is saved is public at once, and go on. In steps 2 and 13 they take the lead's place. A fixed rule of [RULES.md](../RULES.md) still needs the lead.
+
 Also ask, without waiting for the answer to start:
 
 | What | Needed by |
@@ -160,9 +162,9 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 
 ## Steps
 
-0. The intake above: the files, the lead's yes, `intake.py`.
+0. The intake above: the files, the lead's yes (where row 3 asks for it), `intake.py`.
 1. Check out the new disease: `python3 tools/work.py start disease/<CODE> "Build the first draft" --new --agent "<your name>"` (a short code in capitals, as ARIA uses). Also check out what else you change: `pipeline` (scripts), `project` (tests), `questions` (the form), `site` (the home page). Each check-out makes a folder of its own: **make all edits in the disease's folder**, so that they stay together; the other check-outs only reserve their areas, and are released after the merge.
-2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF. Write the guideline's version and date in `disease.json`, and ask the lead if it is the final one. **Before the first save, show the lead the list of files that will become public.**
+2. `amg_tables.py`: Word tables to `sources/<CODE>/amg-tables.json`, each cell compared with the PDF. Write the guideline's version and date in `disease.json`, and ask the lead (or the trusted publisher you work for) if it is the final one. **Before the first save, show them the list of files that will become public.**
 3. `plan_list.py`: the plans, from the tables. Then `sources/<CODE>/plans.json` (see above). If the team has a list with IDs, `export_plans.py` reads it and `plan_list.py <CODE> --check` compares both.
 4. `disease.json`, then `build.py`. The build stops at a drug without a code, a condition it does not know, or a course without any start. A start day that does not fit the course before it is left out and listed at the end: read that list.
 5. `node scripts/trees.mjs` draws the decision trees (SVG, as ARIA's own). A test fails when they are out of date. Then `risk_tables.py` and `template.py` for the other pages. Every correction is in `corrections/` with its page and reason.
@@ -173,9 +175,9 @@ Code is needed for a new kind of regimen table (`pipeline/interpret.py` stops at
 10. Questions: see [QUESTIONS.md](QUESTIONS.md). A second reader checks every question against its page before anybody sees it. Then search the whole guideline for every "the guideline gives no ..." ([above](#backed-by-the-whole-guideline-and-the-other-checks)).
 11. `npm run check`, then the browser tests of [TESTING.md](TESTING.md), and print every kind of page. One check still fails here: it asks for the record of step 12.
 12. **The draft is now complete: compare it with ARIA, page by page**, as in [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md). At least three diseases of the running ARIA Guide; what the disease needs stays, with its reason in [DIFFERENCES.md](DIFFERENCES.md); everything else is made as ARIA's. Write the record `docs/aria-comparison/<CODE>.md`.
-13. The four final checks of rule R8: two AI models on everything, also on plans that nobody has sampled yet; two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Every edit made after them is checked again by somebody who did not make it. Then approval by the lead.
+13. The four final checks of rule R8: two AI models on everything, also on plans that nobody has sampled yet; two on the look and on [the differences from ARIA](DIFFERENCES.md) (their comparison is step 5 of [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md)). Every edit made after them is checked again by somebody who did not make it. Then approval by the lead, or by the trusted publisher you work for.
 
-**The checks only see that records exist, not that the reviews were done.** The pull request lists steps 7 to 13: who did each (which model or person), what came of it, and what was not done. The lead approves with that list in front of them.
+**The checks only see that records exist, not that the reviews were done.** The pull request lists steps 7 to 13: who did each (which model or person), what came of it, and what was not done. Whoever approves does so with that list in front of them.
 
 ## Saving the test doses
 
