@@ -374,8 +374,9 @@ def branches_of(tables, settings):
         for row, on_page in zip(table["rows"], table["rowPages"]):
             cell = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in row.items()}
             age = pick(cell, names["age"])
-            limits = age_of(age) if age else {}
-            b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": pick(cell, names["survival"]), "cells": cell,
+            text_only = table["table"] in settings.get("ageNotParsed", [])  # the content expert: no age limits from this table
+            limits = age_of(age) if age and not text_only else {}
+            b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": pick(cell, names["survival"]), "cells": cell, "ageText": age if text_only else "",
                  **{k: table[k] for k in ("approach", "phase") if k in table}}
             for title, field in columns.items():
                 b[field] = cell.get(title, "").replace("/ ", "/")
@@ -612,7 +613,9 @@ class Builder:
         cell = b["cells"]
         when = " on the day of first surgery" if self.at(b) == "first surgery" else " at diagnosis"
         age = pick(cell, self.names["age"])
-        parts = [f"{self.disease['name']}, {age_words(b['age'], age)}{when if b['age'] else ''}" if age else self.disease["name"]]
+        parts = [f"{self.disease['name']}, {age_words(b['age'], age)}{when if b['age'] else ''}" if age and not b.get("ageText") else self.disease["name"]]
+        if b.get("ageText"):  # an age that gives no limits: its words, as the guideline writes them
+            parts.append(f"age {b['ageText']}")
         for title, field in self.settings.get("columns", {}).items():
             value = cell.get(title, "").replace("/ ", "/")
             if field in self.settings.get("lower", []):
