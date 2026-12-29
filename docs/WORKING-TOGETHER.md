@@ -4,6 +4,10 @@ For everybody who takes part. You do not need to program. Project page: https://
 
 **Never include patient information**, also not in screenshots.
 
+## Editing text yourself on GitHub (Nickhill only)
+
+Open the file, press the pencil, change the words, press **Commit changes**, choose **Commit directly to the `main` branch**. It is live at once (a website built from it in a few minutes). No check stops it, so keep to text. To undo, open the file's history and put the old words back.
+
 ## Your part
 
 | You are | You do | You need |

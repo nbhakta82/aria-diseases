@@ -39,7 +39,7 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 
 - If another person holds a part you need, stop. Say who has it and give the link. Do not edit it "just a little".
 - `takeover` only if the check-out is stale (48 hours without activity). Add `--agreed` only when the person tells you the holder said yes.
-- Never edit or commit on `main`. Never force-push. Never rewrite history. Never touch another person's work folder or branch.
+- Never edit or commit on `main`, also not through GitHub's web pages or API: the settings let Nickhill's account do it, and that is for him alone. Never force-push. Never rewrite history. Never touch another person's work folder or branch.
 - Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your check-out.
 - To get the latest version: `python3 tools/work.py sync` (`publish` does this itself). If it reports a clash, keep both people's intent; if unsure, ask. Never discard the other person's lines.
 - For a long piece of work, keep `python3 tools/snapshot.py --every 10` running in the background, started in the work folder. It keeps safety copies on this computer; `--list` and `--restore ID` bring one back.
