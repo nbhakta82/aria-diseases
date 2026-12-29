@@ -71,6 +71,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | A broad final check by new readers still found real faults after all earlier checks | Rule R8: four final checks |
 | "Identical" was reported by a program that had stopped early | Step: read the end of the output, not only the result file |
 | A green check does not mean that anybody reviewed anything | Step 13: the pull request says who did each review. Check: a reading that compares nothing fails |
+| A check that asked "does every review have its fields" passed for an empty list of reviews | Check: `tests/rules.test.js` requires at least one review |
 | The signed-in ARIA is for looking only. Use another browser for tests, one reader on ARIA at a time, and write findings down page by page | [COMPARE-WITH-ARIA.md](COMPARE-WITH-ARIA.md) |
 | Spreadsheet and data files are refused (they may hold patient data), also the file of made-up test doses | Rule R7. [ADD-A-DISEASE.md](ADD-A-DISEASE.md#saving-the-test-doses) |
 | An expert's own AI agent can open a change that waits for the automatic checks to be allowed | The lead, or the lead's assistant when asked, allows the run on GitHub |
