@@ -48,5 +48,17 @@
     "note": "The SIOP table of reduced doses has no row for carboplatin. Correct as printed: the page says that the guideline gives no reduced dose."
    }
   ]
- }
+ },
+ "start": [
+  {
+   "question": 5,
+   "answer": "After surgery, chemotherapy starts if there is no pneumatosis intestinalis; after each course, the next one starts if counts have recovered.",
+   "guidelineSays": [
+    "AHOPCA, SIOP AV/AVD/AV1/AV2 and metastatic regimens: the first dose is given once peristalsis is established following surgery.",
+    "SIOP HR-1 and HR-2: the first course starts as soon as the patient has recovered from surgery and clinical condition allows.",
+    "All regimens: initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+   ],
+   "note": "The guideline does not mention pneumatosis intestinalis. The expert's condition is added to the guideline's own start sentence on the pages and listed as 'to be added to the guideline'; the guideline's sentences are shown as printed."
+  }
+ ]
 }
