@@ -121,7 +121,12 @@ def reduced_dose(text, row):
     return {"amount": number(found.group(1)), "unit": found.group(2), "per": found.group(3).replace("²", "2"), "each": bool(found.group(4))}
 
 
-def small_children(row, cut, dose, reductions):
+def confirmed_in(confirmed, kind, *key):
+    """Has the content expert confirmed this departure from what the build expects? (regimens.json, "confirmed")"""
+    return list(key) in [x["for"] for x in (confirmed or {}).get(kind, [])]
+
+
+def small_children(row, cut, dose, reductions, confirmed=None):
     """What a child below the limit gets: the weight (SIOP) or age (COG, AHOPCA) table of the guideline, looked up by the drug.
     Nothing is worked out here: every number is the guideline's own."""
     name = row["drug"]
@@ -131,6 +136,8 @@ def small_children(row, cut, dose, reductions):
     if cut["approach"] == "SIOP":
         t, line = tables[0], drug_row(tables[0], name)
         if not line:
+            if confirmed_in(confirmed, "noReducedDose", "SIOP", re.sub(r"[*†‡§¶ ]", "", name)):
+                return {"by": "weight", "unit": "kg", "table": "SIOP", "steps": [], "gap": "The guideline's table of reduced doses has no row for this drug"}
             stop("The drug is not in the table of reduced doses:", row)
         steps = [{"below": 5, "dose": reduced_dose(line[1], row)}, {"below": 12, "dose": reduced_dose(line[2], row)}]
         if cut["unit"] != "kg" or cut["limit"] != 12 or not re.fullmatch(r"<5 kg", t["head"][1]) or t["head"][2] != "5-12 kg":
@@ -143,9 +150,10 @@ def small_children(row, cut, dose, reductions):
             stop("The drug is not in the table of reduced doses:", row)
         if cut["unit"] != "year" or cut["limit"] != 1 or reduced_dose(line[1], row) is None:
             stop("The limits do not fit the table of reduced doses:", row)
-        if reduced_dose(line[1], row)["amount"] != dose["amount"] or reduced_dose(line[1], row)["per"] != dose["per"]:
+        above = reduced_dose(line[1], row)
+        if (above["amount"] != dose["amount"] or above["per"] != dose["per"]) and not confirmed_in(confirmed, "tableAbove", "COG", re.sub(r"[*†‡§¶ ]", "", name)):
             stop("The dose of the infants over 1 year is not the dose of the regimen:", line, row)
-        return {"by": "age", "unit": "months", "table": "COG", "steps": [{"below": 12, "dose": reduced_dose(line[2], row)}]}
+        return {"by": "age", "unit": "months", "table": "COG", "steps": [{"below": 12, "dose": reduced_dose(line[2], row)}], **({"tableAbove": above} if above != dose else {})}
     steps = []
     for limit, table in ((12, next(t for t in tables if t["title"].strip() == "<1 year")), (36, next(t for t in tables if t["title"].startswith("Children >1 year")))):
         if limit > cut["limit"] * 12:
@@ -157,7 +165,7 @@ def small_children(row, cut, dose, reductions):
     return {"by": "age", "unit": "months", "table": "AHOPCA", "steps": steps}
 
 
-def dose_of(row, bands, reductions=()):
+def dose_of(row, bands, reductions=(), confirmed=None):
     """The dose of a cell, as numbers. Stops at anything else."""
     text = " ".join(row["dose"].split("\n"))
     plain = re.sub(r"[‡§†*¶]", "", text)
@@ -228,7 +236,7 @@ def dose_of(row, bands, reductions=()):
         stop("A dose that is not understood:", row)
     if cut:
         unit = "kg" if cut.group(2) == "kg" else "year"
-        out["small"] = small_children(row, {"approach": cut.group(3), "limit": number(cut.group(1)), "unit": unit}, out["dose"], reductions)
+        out["small"] = small_children(row, {"approach": cut.group(3), "limit": number(cut.group(1)), "unit": unit}, out["dose"], reductions, confirmed)
         shown = f"{shown}; below {cut.group(1)} {cut.group(2)}: the {cut.group(3)} table of reduced doses"
     if band_limit is not None:
         table = next((b for b in bands if b["drug"].lower() == re.sub(r"[*†‡]", "", row["drug"]).lower() and b["amount"] == out["dose"]["amount"]), None)
@@ -241,7 +249,7 @@ def dose_of(row, bands, reductions=()):
                     stop("Another maximum in the dose bands:", row)
             elif size.startswith("≥"):
                 limit = float(re.findall(r"[\d.]+", size)[0])
-                if bare(dose) != bare(shown.replace("/dose", "")) and dose != table.get("contradicts") and float(re.findall(r"[\d.]+", dose)[0]) != out["dose"]["amount"]:
+                if bare(dose) != bare(shown.replace("/dose", "")) and dose != table.get("contradicts") and float(re.findall(r"[\d.]+", dose)[0]) != out["dose"]["amount"] and not confirmed_in(confirmed, "aboveBands", table["drug"], f"{table['amount']:g}", dose):
                     stop("Another dose above the bands:", dose, row)
             else:
                 low, high = map(float, re.fullmatch(r"([\d.]+)-([\d.]+)(?: m²)?", size).groups())
@@ -281,10 +289,10 @@ def weeks_of(text, row):
     return out
 
 
-def row_of(row, bands, drugs, table_notes=(), reductions=()):
+def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None):
     drug = drug_of(row, drugs)
     key = drug["key"]
-    fields, dosage = dose_of(row, bands, reductions)
+    fields, dosage = dose_of(row, bands, reductions, confirmed)
     weeks = None
     if drug.get("dayInText"):  # a drug whose day column holds an instruction (G-CSF)
         begin = re.search(r"Begin (\d+) hours after", row["day"])
@@ -479,7 +487,7 @@ class Builder:
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
             for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
-                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ())) for x in t["rows"]]
+                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ()), self.settings.get("confirmed")) for x in t["rows"]]
                 for item, x in zip(items, t["rows"]):
                     self.rounding(item, x, t["notes"])
                 days = re.search(r"\((\d+)-Day Cycle\)", t["title"])

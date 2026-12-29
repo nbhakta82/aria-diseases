@@ -1,0 +1,43 @@
+{
+ "comment": "Content expert's answers of 29 December 2026 (questions 1 to 3): the guideline is correct as printed. The build accepts exactly these three cases and stops at any other.",
+ "answered": {
+  "by": "Content expert (user, as lead)",
+  "date": "2026-12-29"
+ },
+ "confirmed": {
+  "tableAbove": [
+   {
+    "question": 1,
+    "for": [
+     "COG",
+     "CycloPHOSphamide"
+    ],
+    "page": 130,
+    "note": "COG Regimen M and DD-4A give 400 mg/m² from 1 year; the table of reduced doses lists 440 mg/m² for infants over 1 year. Both are correct as printed."
+   }
+  ],
+  "aboveBands": [
+   {
+    "question": 2,
+    "for": [
+     "VinCRIStine",
+     "2",
+     "1.5 mg"
+    ],
+    "page": 135,
+    "note": "The dose band table of vincristine 2 mg/m² gives 1.5 mg from BSA 0.6 m². Correct as printed."
+   }
+  ],
+  "noReducedDose": [
+   {
+    "question": 3,
+    "for": [
+     "SIOP",
+     "CARBOplatin"
+    ],
+    "page": 130,
+    "note": "The SIOP table of reduced doses has no row for carboplatin. Correct as printed: the page says that the guideline gives no reduced dose."
+   }
+  ]
+ }
+}
