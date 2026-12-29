@@ -532,7 +532,10 @@ class Work:
         if failed:
             return f"stopped by a failed check ({', '.join(failed)})"
         if pull.get("auto_merge") or pull.get("requested_reviewers"):
-            return f"waiting for {LEAD}'s Approve" + (", then publishes itself" if pull.get("auto_merge") else "")
+            lead = settings().get("lead", "")
+            asked = [LEAD if same(r["login"], lead) else r["login"] for r in pull.get("requested_reviewers") or []]
+            return (f"waiting for {', '.join(asked) or LEAD}'s Approve"
+                    + (", then publishes itself" if pull.get("auto_merge") else ""))
         return "held, still being checked, or stopped"
 
     # ---- commands
@@ -879,14 +882,18 @@ class Work:
         else:
             raise Stop(f"The checks are still running: {pull['html_url']}\nRun publish again in a while.")
 
+        # The trusted publishers are the code owners, so GitHub accepts their Approve; the lead only if there is none.
+        approver = next((a for a in trusted if not same(a, login)), lead)
+        name = LEAD if approver == lead else approver
         owners = self.git("show", "origin/main:.github/CODEOWNERS", check=False).stdout
         if (lead and not same(login, lead) and login.lower() not in trusted and lead_owned(owners, files)
                 and not any(self.gh.approved_by(number, a, sha) for a in [lead, *trusted] if not same(a, login))):
-            return self.wait_for_lead(number, pull, lead)
+            return self.wait_for_lead(number, pull, approver, name)
         merged, words = self.gh.merge(number, sha)
         if not merged:
-            if "review" in words.lower():
-                return self.wait_for_lead(number, pull, lead)
+            # A trusted publisher's change never asks the lead: a refusal by GitHub is a fault to report.
+            if "review" in words.lower() and login.lower() not in trusted:
+                return self.wait_for_lead(number, pull, approver, name)
             raise Stop(f"Not published: {words}\n{pull['html_url']}")
         live = settings(folder).get("preview", "").split("pr/")[0]
         self.out(f"\nPublished: {pull['html_url']}" + (f"\nThe website catches up in a few minutes: {live}" if live else ""))
@@ -900,10 +907,10 @@ class Work:
         p = self.git("show", f"origin/main:{path}", check=False)
         return json.loads(p.stdout) if p.returncode == 0 else {}
 
-    def wait_for_lead(self, number, pull, lead):
-        self.gh.request_review(number, lead)
+    def wait_for_lead(self, number, pull, approver, name=LEAD):
+        self.gh.request_review(number, approver)
         itself = self.gh.auto_merge(pull["node_id"])
-        self.out(f"\nWaiting for {LEAD}'s Approve: {pull['html_url']}\n"
+        self.out(f"\nWaiting for {name}'s Approve: {pull['html_url']}\n"
                  + ("It publishes itself after that. There is nothing more for you to do." if itself else
                     "After the approval, run publish again."))
         return False
@@ -941,7 +948,8 @@ class Work:
         (folder / SETTINGS).write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         owners_file = folder / ".github" / "CODEOWNERS"
         if owners_file.exists():  # so that their Approve counts on other people's changes
-            names = [f"@{n}" for n in [lead, *facts["trusted"]]]
+            # The lead is not named beside a trusted publisher: GitHub asks everybody named here to review.
+            names = [f"@{n}" for n in facts["trusted"] or [lead]]
             lines = [f"{line.split()[0]} {' '.join(names)}" if line.strip() and not line.startswith("#") else line
                      for line in owners_file.read_text(encoding="utf-8").splitlines()]
             owners_file.write_text("\n".join(lines) + "\n", encoding="utf-8")

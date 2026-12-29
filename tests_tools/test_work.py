@@ -200,6 +200,19 @@ class SaveSyncFinish(Project):
         self.ready(lead="lead", trusted=["Maria"])
         self.assertTrue(self.publish())
 
+    def test_a_trusted_colleague_never_sends_the_lead_a_request(self):
+        self.ready(lead="lead", trusted=["Maria"])
+        self.gh.merge = lambda number, sha: (False, "At least 1 approving review is required")
+        with self.assertRaisesRegex(work.Stop, "approving review"):
+            self.publish()
+        self.assertEqual(self.gh.asked, [])
+
+    def test_an_untrusted_colleague_asks_the_trusted_publisher_not_the_lead(self):
+        self.ready(lead="lead", trusted=["ben"])
+        self.assertFalse(self.publish())
+        self.assertEqual(self.gh.asked, ["ben"])
+        self.assertIn("ben's Approve", self.said())
+
     def test_nobody_can_add_themselves_to_the_trusted_list(self):
         self.ready(lead="lead")
         self.settings(lead="lead", trusted=["maria"])
@@ -212,7 +225,7 @@ class SaveSyncFinish(Project):
         self.work(self.folder).trust("ben")
         self.assertEqual(self.gh.bypass, set())  # not before the list is approved
         self.assertEqual(json.loads((self.folder / work.SETTINGS).read_text())["trusted"], ["ben"])
-        self.assertIn("/content/ @maria @ben", (self.folder / ".github/CODEOWNERS").read_text())
+        self.assertIn("/content/ @ben\n", (self.folder / ".github/CODEOWNERS").read_text())
         write(self.seed, work.SETTINGS, json.dumps({"lead": "maria", "trusted": ["ben"]}))
         self.upstream("trust ben")
         self.work().fetch()
@@ -220,6 +233,7 @@ class SaveSyncFinish(Project):
         self.assertEqual(self.gh.bypass, {"ben"})
         self.work(self.folder).trust("ben", stop=True)
         self.assertEqual(self.gh.bypass, set())  # ending it is immediate
+        self.assertIn("/content/ @maria\n", (self.folder / ".github/CODEOWNERS").read_text())
         self.settings(lead="lead")
         with self.assertRaisesRegex(work.Stop, "Only"):
             self.work(self.folder).trust("ben")
