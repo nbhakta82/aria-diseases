@@ -364,6 +364,9 @@ class Intake(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode, 0)
 
+    def test_the_private_status_page_cannot_be_saved_by_accident(self):
+        self.assertEqual(subprocess.run(["git", "check-ignore", "-q", "STATUS.md"], cwd=ROOT).returncode, 0)
+
     def test_a_reading_that_compares_nothing_does_not_pass(self):
         with tempfile.TemporaryDirectory() as folder:
             shutil.copytree(ROOT / "pipeline", Path(folder) / "pipeline")

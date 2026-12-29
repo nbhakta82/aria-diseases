@@ -78,6 +78,7 @@ Read this before building a disease, and add to it whenever something goes wrong
 | Opening pictures or very long output can end an AI session | Helpers open pictures; read long files in parts |
 | Large batches of pictures ended helpers with an error of the service (302) | Step 7: helpers that look at pictures work in small batches and write notes after each |
 | The person may not program | Plain words, one clear question at a time, say what is not done |
+| A test that starts or closes the person's own browser opens windows and "download in progress" questions on their screen (a rule of the survivorship tool) | AGENTS.md: tests use Playwright's own browsers |
 
 ## Found building a second disease
 

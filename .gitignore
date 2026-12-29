@@ -8,6 +8,8 @@ coverage/
 __pycache__/
 tests_tools/.scratch/
 .guidelines/
+# A private status page, never published
+STATUS.md
 # Guidelines and office files never go into this public repository (R7). The save tool refuses spreadsheets; these it would take
 *.[pP][dD][fF]
 *.[dD][oO][cC]

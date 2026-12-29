@@ -5,9 +5,9 @@
 | `npm run check:content` | The documents: every plan, course and code fits together, and ARIA can read them | Every change |
 | `npm test` | Doses, clinical statements, look, rules, questions, and that these documents match the code | Every change |
 | `npm run build`, `npm run build:lib` | The test site and the module for ARIA | Every change |
-| `node e2e/journey.mjs` | The way a clinician goes, in a browser. Add `webkit` or `firefox` for another one | Every change |
-| `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | Every change |
-| `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | Every change |
+| `node e2e/journey.mjs` | The way a clinician goes, in a browser. Add `webkit` or `firefox` for another one | When something a page is made of changes |
+| `npm run e2e:plans` | Opens **every** plan and course and compares each drug, dose, day and condition on the page with the documents | When something a page is made of changes |
+| `npm run e2e:security` | Network, storage, security policy, hostile links, accessibility (WCAG 2.2 AA), 7 screen widths | When something a page is made of changes |
 | `node e2e/diseases.mjs` | Every disease after leukemia: each kind of page at 7 widths, each part of an accordion, accessibility, paper | By hand, before approval |
 | `npm run clinical:effect` | What a change means for each plan, compared with the approved version. A difference must be explained in words | Every change |
 | `python3 -m unittest discover -s tests_tools` | The pipeline, the second reading, and the tools for working together | Every change |
