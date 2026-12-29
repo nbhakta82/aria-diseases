@@ -27,5 +27,8 @@
       "build:lib"
     ]
   ],
-  "preview": "https://nbhakta82.github.io/aria-diseases/pr/NUMBER/"
+  "preview": "https://nbhakta82.github.io/aria-diseases/pr/NUMBER/",
+  "trusted": [
+    "mbhakta-cmd"
+  ]
 }
