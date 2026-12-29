@@ -20,6 +20,16 @@ RADIOTHERAPY = re.compile(r"(?i:radio[- ]?therapy|irradiat|radiation)|\b(RT|CSI|
 bare = lambda t: re.sub(r"[^a-z0-9<>≥≤%.]+", "", t.lower().translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")))
 
 
+def names_of(value):
+    """A column of the tables of patients has one name, or a list of names when the tables call it differently."""
+    return list(value) if isinstance(value, (list, tuple)) else [value]
+
+
+def pick(cells, value):
+    """The first cell with text among the names of a column; empty when the table has no such column (an age is then not asked for)."""
+    return next((cells[n] for n in names_of(value) if cells.get(n)), "")
+
+
 def stop(*words):
     sys.exit(" ".join(map(str, words)))
 
@@ -68,6 +78,12 @@ def age_of(text):
     if two:
         unit = size(two.group(4))
         return {"from": int(two.group(1)) * unit, "below": (int(two.group(3)) + (0 if two.group(2) else 1)) * unit}
+    # ">6 months and <10 years": a lower and an upper limit, each as written alone
+    both = re.fullmatch(r"(>|≥)\s*(\d+)\s*(mos?|months?|years?)\s+and\s+(<|≤)\s*(\d+)\s*(mos?|months?|years?)", t)
+    if both:
+        low, high = int(both.group(2)) * size(both.group(3)), int(both.group(5)) * size(both.group(6))
+        out = {"from": low + 1, "over": low} if both.group(1) == ">" else {"from": low}
+        return {**out, "below": high + (both.group(4) == "≤")}
     if t.lower() in ("", "any", "all"):
         return {}
     stop("Another way of writing an age:", text)
@@ -353,10 +369,14 @@ def branches_of(tables, settings):
     mark = settings.get("markNote")
     out = []
     for table in tables["assign"]:
+        if settings.get("onlyStrata") and table["stratum"] not in settings["onlyStrata"]:
+            continue  # a disease built in steps: the strata of the first step
         for row, on_page in zip(table["rows"], table["rowPages"]):
-            cell = {k: v.rstrip(MARKS) if k != names["radiotherapy"] else re.sub(r"[¶§]", "", v) for k, v in row.items()}
-            limits = age_of(cell[names["age"]])
-            b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": cell.get(names["survival"], ""), "cells": cell}
+            cell = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in row.items()}
+            age = pick(cell, names["age"])
+            limits = age_of(age) if age else {}
+            b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": pick(cell, names["survival"]), "cells": cell,
+                 **{k: table[k] for k in ("approach", "phase") if k in table}}
             for title, field in columns.items():
                 b[field] = cell.get(title, "").replace("/ ", "/")
             for split in settings.get("splits", []):
@@ -371,7 +391,7 @@ def branches_of(tables, settings):
                     stop(f"Another value of {field}:", row)
             # A mark in a cell leads to a footnote that changes the treatment: it must not get lost with the mark
             b["markText"] = next((n[1:] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and row.get(mark["column"], "").endswith(mark["mark"]) else ""
-            b["key"] = " | ".join([f"Table {b['table']}", cell[names["age"]].replace("mos", "months"), *(cell.get(t, "") for t in columns)]).strip(" |")
+            b["key"] = " | ".join([f"Table {b['table']}", age.replace("mos", "months"), *(cell.get(t, "") for t in columns)]).strip(" |")
             out.append(b)
     keys = [b["key"] for b in out]
     if len(set(keys)) != len(keys):
@@ -409,7 +429,10 @@ class Builder:
         if assign:
             for b in rows:
                 if b["key"] not in known:
-                    stem = f"{self.code}-{b['stratum']}-"  # ARIA's pattern for a disease without backbones
+                    ids = self.settings.get("planIds")  # {"approach": {...}, "phase": {...}}: the approach and the phase of the row stand in the ID
+                    stem = f"{self.code}-{b['stratum']}-" + (f"{ids['approach'][b['approach']]}-{ids['phase'][b['phase']]}" if ids else "")  # ARIA's pattern
+                    if not ids:
+                        stem = f"{self.code}-{b['stratum']}-"  # ARIA's pattern for a disease without backbones
                     used = [int(p[len(stem):]) for p in known.values() if p.startswith(stem)]
                     known[b["key"]] = f"{stem}{max(used, default=0) + 1}"
             path = self.root / "sources" / self.code / "plans.json"
@@ -572,7 +595,7 @@ class Builder:
         """The regimens of a row of patients, principal first. A row that says "Referral" has none."""
         out = []
         for kind in ("principal", "alternate"):
-            for name in filter(None, (x.strip() for x in re.split(r",\s*", b["cells"].get(self.names[kind], "")))):
+            for name in filter(None, (x.strip() for x in re.split(r",\s*", pick(b["cells"], self.names[kind])))):
                 if not name.startswith("Referral"):
                     r = self.regimen(name, b["stratum"])
                     out += [r] + [x for x in self.regimens.values() if x["with"] == r["name"]]
@@ -588,7 +611,8 @@ class Builder:
         """Who gets this plan, in words."""
         cell = b["cells"]
         when = " on the day of first surgery" if self.at(b) == "first surgery" else " at diagnosis"
-        parts = [f"{self.disease['name']}, {age_words(b['age'], cell[self.names['age']])}{when if b['age'] else ''}"]
+        age = pick(cell, self.names["age"])
+        parts = [f"{self.disease['name']}, {age_words(b['age'], age)}{when if b['age'] else ''}" if age else self.disease["name"]]
         for title, field in self.settings.get("columns", {}).items():
             value = cell.get(title, "").replace("/ ", "/")
             if field in self.settings.get("lower", []):
@@ -643,7 +667,7 @@ class Builder:
 
     def radiotherapy_card(self, b):
         """The card of the radiotherapy column of the tables of patients."""
-        rt = b["cells"].get(self.names["radiotherapy"], "")
+        rt = pick(b["cells"], self.names["radiotherapy"])
         if not rt:
             return None
         rule = next((x for x in self.settings.get("radiotherapy", []) if re.search(x["match"], rt)), None)
@@ -663,14 +687,15 @@ class Builder:
         c, cards = b["cells"], []
         stratum = b["stratum"]
         before = self.disease["cards"].get("beforePlan", {}).get(stratum)
-        first = f"**{c[self.names['plan']]}** {before} " if before else ""
+        named = pick(c, self.names["plan"])
+        first = (f"**{named}** {before} " if named else f"{before} ") if before else ""
         cards.append({"card": "E1", "cardType": "Evaluation", "cardDescription": f"{first}Eligibility: {self.words_of(b)}.", "detail": self.text("eligibility")})
         if self.disease["cards"].get("surgery") and stratum not in self.settings.get("noSurgeryCard", []):
             cards.append({"card": "S1", "cardType": "Surgery", "cardDescription": self.disease["cards"]["surgery"], "detail": self.text("surgery")})
         chosen = self.offered(b)
         b["regimens"] = chosen
         radio = [x for x in [self.radiotherapy_card(b)] if x]
-        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{c.get(self.names['principal'], '')}. The guideline gives no regimen and no dose for this.", "noCourse": f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']})."}]
+        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{pick(c, self.names['principal'])}. The guideline gives no regimen and no dose for this.", "noCourse": f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']})."}]
         later = []
         for n, r in enumerate(chosen[1:], 2):
             later += self.regimen_cards(r, "Alternative Chemotherapy", n)
@@ -765,7 +790,7 @@ class Builder:
         tree = self.settings.get("tree", {})
         table = []
         for n, b in enumerate(plans, 1):
-            limits, cell = b["age"], b["cells"][self.names["age"]].replace("mos", "months")
+            limits, cell = b["age"], pick(b["cells"], self.names["age"]).replace("mos", "months")
             row = {"sNo": n, "stratum": f"Stratum {b['stratum']}", "TCS": b["tcs"], "riskClassification": ", ".join(filter(None, (b.get(f, "") for f in tree.get("riskClassification", [])))) or "Any", "age": cell,
                    "histology": b.get(tree.get("histology"), "") or "Any", "bioMarkerClinical": b.get(tree.get("bioMarkerClinical"), ""), "bundle": b["plan"], "pointer": False,
                    "ageGroup": f"Under{limits['below']}" if "below" in limits and "from" not in limits else f"From{limits['from']}" if "from" in limits else "Any", "subtype": self.disease["name"], "ageBox": cell}

@@ -1,0 +1,169 @@
+{
+ "comment": "Settings for the Wilms Tumor guideline (WIL). Stratum A first; the other strata follow (docs/ADD-A-DISEASE.md).",
+ "onlyStrata": [
+  "A"
+ ],
+ "planIds": {
+  "approach": {
+   "Wilms Africa": "WAF",
+   "AHOPCA": "AHOPCA",
+   "SIOP": "SIOP",
+   "COG": "COG"
+  },
+  "phase": {
+   "pre": "P",
+   "post": "N"
+  }
+ },
+ "names": {
+  "principal": [
+   "Final Chemotherapy Regimen",
+   "Principal Chemotherapy Regimen",
+   "Initial Chemotherapy Regimen",
+   "Chemotherapy Regimen",
+   "Pre-Nephrectomy Chemotherapy Regimen",
+   "Post-Nephrectomy Chemotherapy Regimen"
+  ],
+  "alternate": [
+   "Alternative Chemotherapy Regimen"
+  ],
+  "survival": "TCS",
+  "age": "Age",
+  "radiotherapy": "RT"
+ },
+ "columns": {
+  "Imaging": "imaging",
+  "Initial Evaluation": "initialEvaluation",
+  "TCS": "tcs",
+  "RT": "rt",
+  "Laterality": "laterality",
+  "Risk": "risk",
+  "Surgical Resection": "surgicalResection",
+  "Stage": "stage",
+  "SIOP Histology Classification": "siopHistologyClassification",
+  "Risk Classification": "riskClassification",
+  "Pulmonary Metastases": "pulmonaryMetastases",
+  "Tumor Volume and Pulmonary Metastases Response": "tumorVolumeAndPulmonaryMetastasesResponse",
+  "Local Stage": "localStage",
+  "Tumor Weight": "tumorWeight",
+  "Lung Nodule Response": "lungNoduleResponse",
+  "EPM": "epm",
+  "Risk Group": "riskGroup",
+  "Tumor Volume Response": "tumorVolumeResponse",
+  "Overall Metastatic Response": "overallMetastaticResponse",
+  "Initial Surgery for Metastases": "initialSurgeryForMetastases",
+  "SIOP Risk Classification": "siopRiskClassification",
+  "Surgical Pulmonary Results": "surgicalPulmonaryResults",
+  "Repeat Pulmonary Resection": "repeatPulmonaryResection",
+  "RT for Metastases": "rtForMetastases",
+  "Histology": "histology",
+  "Initial Risk Group": "initialRiskGroup",
+  "Molecular Results": "molecularResults",
+  "Status": "status",
+  "Metastases": "metastases",
+  "Status at\n6-12 weeks": "statusAt612Weeks",
+  "Stage, Histology, Molecular Results": "stageHistologyMolecularResults",
+  "Status at 6-12 weeks": "statusAt612Weeks"
+ },
+ "drugs": {
+  "CARBOplatin": {
+   "key": "carboplatin",
+   "name": "CARBOplatin"
+  },
+  "CycloPHOSphamide": {
+   "key": "cyclophosphamide",
+   "name": "CycloPHOSphamide"
+  },
+  "DACTINomycin": {
+   "key": "dactinomycin",
+   "name": "DACTINomycin"
+  },
+  "DOXOrubicin": {
+   "key": "doxorubicin",
+   "name": "DOXOrubicin"
+  },
+  "DOXOrubicin (D)": {
+   "key": "doxorubicin-d",
+   "name": "DOXOrubicin (D)"
+  },
+  "DOXOrubicin (D-)": {
+   "key": "doxorubicin-dminus",
+   "name": "DOXOrubicin (D-)"
+  },
+  "Etoposide": {
+   "key": "etoposide",
+   "name": "Etoposide"
+  },
+  "Granulocyte colony-stimulating factor (G-CSF)": {
+   "key": "filgrastim",
+   "name": "Filgrastim (G-CSF)",
+   "dayInText": true
+  },
+  "Irinotecan": {
+   "key": "irinotecan",
+   "name": "Irinotecan"
+  },
+  "Mesna": {
+   "key": "mesna",
+   "name": "Mesna"
+  },
+  "VinCRIStine": {
+   "key": "vincristine",
+   "name": "VinCRIStine"
+  },
+  "VinCRIStine (V)": {
+   "key": "vincristine-v",
+   "name": "VinCRIStine (V)"
+  },
+  "VinCRIStine (V+)": {
+   "key": "vincristine-vplus",
+   "name": "VinCRIStine (V+)"
+  }
+ },
+ "confirmed": {
+  "tableAbove": [
+   {
+    "question": 1,
+    "for": [
+     "COG",
+     "CycloPHOSphamide"
+    ],
+    "page": 130,
+    "note": "COG Regimen M and DD-4A give 400 mg/m² from 1 year; the table of reduced doses lists 440 mg/m² for infants over 1 year. Both are correct as printed."
+   },
+   {
+    "question": 4,
+    "for": [
+     "COG",
+     "DACTINomycin"
+    ],
+    "page": 130,
+    "note": "COG Regimen M gives dactinomycin 0.025 mg/kg from 1 year; the table of reduced doses lists 0.045 mg/kg for infants over 1 year and 0.023 mg/kg/dose under 1 year. Correct as printed: the COG and SIOP dactinomycin doses differ slightly."
+   }
+  ],
+  "aboveBands": [
+   {
+    "question": 2,
+    "for": [
+     "VinCRIStine",
+     "2",
+     "1.5 mg"
+    ],
+    "page": 135,
+    "note": "The dose band table of vincristine 2 mg/m² gives 1.5 mg from BSA 0.6 m². Correct as printed."
+   }
+  ],
+  "noReducedDose": [
+   {
+    "question": 3,
+    "for": [
+     "SIOP",
+     "CARBOplatin"
+    ],
+    "page": 130,
+    "note": "The SIOP table of reduced doses has no row for carboplatin. Correct as printed: the page says that the guideline gives no reduced dose."
+   }
+  ]
+ },
+ "regimens": []
+}
