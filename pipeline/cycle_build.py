@@ -153,12 +153,12 @@ def small_children(row, cut, dose, reductions, confirmed=None):
         t, line = tables[0], drug_row(tables[0], name)
         if not line:
             if confirmed_in(confirmed, "noReducedDose", "SIOP", re.sub(r"[*†‡§¶ ]", "", name)):
-                return {"by": "weight", "unit": "kg", "table": "SIOP", "steps": [], "gap": "The guideline's table of reduced doses has no row for this drug"}
+                return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "steps": [], "gap": "The guideline's table of reduced doses has no row for this drug"}
             stop("The drug is not in the table of reduced doses:", row)
         steps = [{"below": 5, "dose": reduced_dose(line[1], row)}, {"below": 12, "dose": reduced_dose(line[2], row)}]
         if cut["unit"] != "kg" or cut["limit"] != 12 or not re.fullmatch(r"<5 kg", t["head"][1]) or t["head"][2] != "5-12 kg":
             stop("The limits do not fit the table of reduced doses:", row)
-        return {"by": "weight", "unit": "kg", "table": "SIOP", "steps": steps}
+        return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "steps": steps}
     if cut["approach"] == "COG":
         t = next(x for x in tables if x["head"][1].startswith("Dose for infants"))
         line = drug_row(t, name)
@@ -169,7 +169,7 @@ def small_children(row, cut, dose, reductions, confirmed=None):
         above = reduced_dose(line[1], row)
         if (above["amount"] != dose["amount"] or above["per"] != dose["per"]) and not confirmed_in(confirmed, "tableAbove", "COG", re.sub(r"[*†‡§¶ ]", "", name)):
             stop("The dose of the infants over 1 year is not the dose of the regimen:", line, row)
-        return {"by": "age", "unit": "months", "table": "COG", "steps": [{"below": 12, "dose": reduced_dose(line[2], row)}], **({"tableAbove": above} if above != dose else {})}
+        return {"by": "age", "unit": "months", "limit": 12, "table": "COG", "steps": [{"below": 12, "dose": reduced_dose(line[2], row)}], **({"tableAbove": above} if above != dose else {})}
     steps = []
     for limit, table in ((12, next(t for t in tables if t["title"].strip() == "<1 year")), (36, next(t for t in tables if t["title"].startswith("Children >1 year")))):
         if limit > cut["limit"] * 12:
@@ -178,7 +178,7 @@ def small_children(row, cut, dose, reductions, confirmed=None):
         if not line:
             stop("The drug is not in the AHOPCA table of reduced doses:", name, limit, row)
         steps.append({"below": limit, "dose": reduced_dose(line[1], row)})
-    return {"by": "age", "unit": "months", "table": "AHOPCA", "steps": steps}
+    return {"by": "age", "unit": "months", "limit": int(cut["limit"] * 12), "table": "AHOPCA", "steps": steps}
 
 
 def dose_of(row, bands, reductions=(), confirmed=None):
@@ -508,7 +508,7 @@ class Builder:
                 if bare(sentence) not in said:
                     stop(f"{r['name']}: this sentence is not in the guideline: {sentence}")
             out = {"name": r["name"], "as": r["as"], "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
-                   "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"], "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
+                   "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"] + r.get("alsoStrata", []), "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
             for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
@@ -545,6 +545,8 @@ class Builder:
                 first.setdefault("criteriatoStart", i["criteria"])
             self.regimens[r["name"]] = out
         for x in self.tables["regimens"]:
+            if self.settings.get("onlyStrata") and not set(x["strata"]) & set(self.settings["onlyStrata"]):
+                continue
             if read.get(x["name"]) != set(range(len(x["tables"]))):
                 stop(f"{x['name']}: not every table of its chapter is used")
         self.notes = {i: t for t, i in notes.items()}
@@ -597,8 +599,8 @@ class Builder:
         """The regimens of a row of patients, principal first. A row that says "Referral" has none."""
         out = []
         for kind in ("principal", "alternate"):
-            for name in filter(None, (x.strip() for x in re.split(r",\s*", pick(b["cells"], self.names[kind])))):
-                if not name.startswith("Referral"):
+            for name in filter(None, (x.strip() for x in re.split(r",\s*| or ", pick(b["cells"], self.names[kind])))):
+                if not name.startswith("Referral") and not re.match(self.settings.get("noRegimen", r"^$a"), name):
                     r = self.regimen(name, b["stratum"])
                     out += [r] + [x for x in self.regimens.values() if x["with"] == r["name"]]
         return out
@@ -699,7 +701,7 @@ class Builder:
         chosen = self.offered(b)
         b["regimens"] = chosen
         radio = [x for x in [self.radiotherapy_card(b)] if x]
-        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{pick(c, self.names['principal'])}. The guideline gives no regimen and no dose for this.", "noCourse": f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']})."}]
+        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{pick(c, self.names['principal'])}. " + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
         later = []
         for n, r in enumerate(chosen[1:], 2):
             later += self.regimen_cards(r, "Alternative Chemotherapy", n)
@@ -783,7 +785,8 @@ class Builder:
         unused = {p["id"] for p in self.review["points"]} - used
         if unused:
             stop("Open points that match no plan and no course:", unused)
-        idle = [c for c, i in self.info.items() if not i["usedBy"]]
+        later = {c["id"] for r in self.settings["regimens"] if r.get("notYetUsed") for c in r["courses"]}  # a regimen of a stratum that is built in a later step
+        idle = [c for c, i in self.info.items() if not i["usedBy"] and c not in later]
         if idle:
             stop("Courses that no plan uses:", idle)
         points = {p["id"]: {k: p[k] for k in ("question", "note", "heading", "kind", "onOrders") if k in p} for p in self.review["points"]}

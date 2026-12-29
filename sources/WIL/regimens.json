@@ -165,7 +165,288 @@
    }
   ]
  },
- "regimens": [],
+ "regimens": [
+  {
+   "name": "Wilms Africa AV",
+   "match": "^Wilms Africa AV Pre-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AV"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PRN-001",
+     "name": "Wilms Africa AV",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 28,
+     "label": "Pre-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AVD6",
+   "match": "^Wilms Africa AVD6 Pre-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AVD6"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PRN-002",
+     "name": "Wilms Africa AVD6",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 42,
+     "label": "Pre-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AVD9",
+   "match": "^Wilms Africa AVD9 Pre-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AVD9"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PRN-003",
+     "name": "Wilms Africa AVD9",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 63,
+     "label": "Pre-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AV4",
+   "match": "^Wilms Africa AV4 Post-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AV4"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-001",
+     "name": "Wilms Africa AV4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 28,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ],
+   "notYetUsed": "Used from Stratum B (Table 18), which is built in a later step."
+  },
+  {
+   "name": "Wilms Africa AV14",
+   "match": "^Wilms Africa AV14 Post-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AV14"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-002",
+     "name": "Wilms Africa AV14",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 98,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AV26",
+   "match": "^Wilms Africa AV26 Post-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AV26"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-003",
+     "name": "Wilms Africa AV26",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 182,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AVD14",
+   "match": "^Wilms Africa AVD14 Post-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AVD14"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-004",
+     "name": "Wilms Africa AVD14",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 98,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilms Africa AVD26",
+   "match": "^Wilms Africa AVD26 Post-Nephrectomy Regimen$",
+   "as": [
+    "Wilms Africa AVD26"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-005",
+     "name": "Wilms Africa AVD26",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 182,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SIOP Bilateral Course 1",
+   "match": "^SIOP Bilateral Pre-Nephrectomy Regimen$",
+   "as": [
+    "SIOP Bilateral Course 1"
+   ],
+   "tables": [
+    0
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PRN-004",
+     "name": "SIOP Bilateral Course 1",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 42,
+     "label": "Pre-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ],
+   "alsoStrata": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "name": "SIOP Bilateral Course 2",
+   "match": "^SIOP Bilateral Pre-Nephrectomy Regimen$",
+   "as": [
+    "SIOP Bilateral Course 2"
+   ],
+   "tables": [
+    1
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PRN-005",
+     "name": "SIOP Bilateral Course 2",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 42,
+     "label": "Pre-nephrectomy chemotherapy",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    }
+   ],
+   "alsoStrata": [
+    "A",
+    "B"
+   ],
+   "notYetUsed": "Course 2 follows Course 1 on stable or progressive disease, or when nephron-sparing surgery is not possible; the Stratum A table names Course 1 only."
+  }
+ ],
  "ageNotParsed": [
   19
  ],
@@ -173,5 +454,13 @@
   "23": {
    ">2 years": "≥2 years"
   }
- }
+ },
+ "noRegimen": "^No pre-nephrectomy chemotherapy",
+ "radiotherapy": [
+  {
+   "match": "^Not available",
+   "card": "R1",
+   "texts": []
+  }
+ ]
 }
