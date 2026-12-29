@@ -1,5 +1,5 @@
 {
- "comment": "Content expert's answers of 29 December 2026 (questions 1 to 3): the guideline is correct as printed. The build accepts exactly these three cases and stops at any other.",
+ "comment": "Content expert's answers of 29 December 2026 (questions 1 to 4): the guideline is correct as printed. The build accepts exactly these cases and stops at any other.",
  "answered": {
   "by": "Content expert (user, as lead)",
   "date": "2026-12-29"
@@ -14,6 +14,15 @@
     ],
     "page": 130,
     "note": "COG Regimen M and DD-4A give 400 mg/m² from 1 year; the table of reduced doses lists 440 mg/m² for infants over 1 year. Both are correct as printed."
+   },
+   {
+    "question": 4,
+    "for": [
+     "COG",
+     "DACTINomycin"
+    ],
+    "page": 130,
+    "note": "COG Regimen M gives dactinomycin 0.025 mg/kg from 1 year; the table of reduced doses lists 0.045 mg/kg for infants over 1 year and 0.023 mg/kg/dose under 1 year. Correct as printed: the COG and SIOP dactinomycin doses differ slightly."
    }
   ],
   "aboveBands": [
