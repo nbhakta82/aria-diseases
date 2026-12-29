@@ -60,5 +60,13 @@
    ],
    "note": "The guideline does not mention pneumatosis intestinalis. The expert's condition is added to the guideline's own start sentence on the pages and listed as 'to be added to the guideline'; the guideline's sentences are shown as printed."
   }
+ ],
+ "counts": [
+  {
+   "question": 6,
+   "answer": "The SIOP metastatic sentence has the same intent as the general rule: dactinomycin and doxorubicin are given only when ANC ≥1000/mm³ and platelets ≥100000/mm³. Vincristine given alone in the weekly schedules continues without regard to counts if there are no other contraindications.",
+   "guidelineSays": "Delay dactinomycin and doxorubicin if ANC ≤1000/mm³ and platelets ≤100000/mm³ (SIOP metastatic regimen); elsewhere: initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "note": "The metastatic sentence is shown as printed. Its wording differs from the general rule at exactly 1000 and 100000, and in 'and' against 'or': to be corrected in the guideline."
+  }
  ]
 }
