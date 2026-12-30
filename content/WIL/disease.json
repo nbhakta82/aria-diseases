@@ -86,10 +86,6 @@
     "label": "Age"
    },
    {
-    "field": "tcs",
-    "label": "TCS"
-   },
-   {
     "field": "status",
     "label": "Status",
     "wide": 20

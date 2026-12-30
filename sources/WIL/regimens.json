@@ -1576,13 +1576,14 @@
  },
  "treeSkip": [
   {
-   "stratum": "C",
-   "approach": "AHOPCA",
+   "stratum": "D",
+   "approach": "COG",
    "phase": "post",
+   "table": 27,
    "fields": [
-    "tcs"
+    "histologyType"
    ],
-   "why": "All six plans of Table 20 have TCS G: the column cannot branch."
+   "why": "All eleven plans of Table 27 have histology FH: the column cannot branch, and the tree needs a spine at the diagnosis box."
   }
  ],
  "skipTables": [],

@@ -451,7 +451,7 @@ def branches_of(tables, settings):
                     b[field] = ""
             # treeSkip: a column with one value for all plans of a group cannot branch, and the tree needs a spine at the diagnosis box
             for skip in settings.get("treeSkip", []):
-                if table["stratum"].split()[-1] == skip["stratum"] and table.get("approach") == skip["approach"] and table.get("phase") == skip["phase"]:
+                if table["stratum"].split()[-1] == skip["stratum"] and table.get("approach") == skip["approach"] and table.get("phase") == skip["phase"] and skip.get("table", table["table"]) == table["table"]:
                     for field in skip["fields"]:
                         b[field] = ""
             for split in settings.get("splits", []):
