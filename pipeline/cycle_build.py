@@ -790,9 +790,21 @@ class Builder:
         if idle:
             stop("Courses that no plan uses:", idle)
         points = {p["id"]: {k: p[k] for k in ("question", "note", "heading", "kind", "onOrders") if k in p} for p in self.review["points"]}
-        self.write("CHEMOTHERAPY_CYCLES", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "chemoCycles": self.rows}], "courses": self.info, "footnotes": self.notes, "reviewPoints": points})
+        # Backbones: the website groups plans by the code of the document group. A disease with approaches (Wilms) writes one group for each; a course that serves several is listed under "A, B"
+        approaches = (self.settings.get("planIds") or {}).get("approach", {})
+        sub_of = (lambda b: approaches[b["approach"]]) if approaches else (lambda b: "NA")
+        sub_plan = {b["plan"]: sub_of(b) for b in plans}
+        later_sub = {c["id"]: next((code for name, code in approaches.items() if r["name"].startswith(name)), "NA") for r in self.settings["regimens"] for c in r["courses"]}
+        course_sub = {c: ", ".join(OrderedDict.fromkeys(sub_plan[x] for x in i["usedBy"])) or later_sub.get(c, "NA") for c, i in self.info.items()}
+        by_sub = OrderedDict()
+        for row in self.rows:
+            by_sub.setdefault(course_sub[row["cycle"]], []).append(row)
+        self.write("CHEMOTHERAPY_CYCLES", {"diseaseSubCodes": [{"diseaseSubCode": sub, "chemoCycles": rows} for sub, rows in by_sub.items()], "courses": self.info, "footnotes": self.notes, "reviewPoints": points})
+        cards_by_sub = OrderedDict()
+        for plan, group in cards.items():
+            cards_by_sub.setdefault(sub_plan[plan], []).extend(group)
         self.write("TREATMENT_BUNDLE_CARDS", {"planReviews": [{"id": i, **points[i], "plans": p} for i, p in reviews.items()], "retiredPlans": {}, "planCourses": plan_courses,
-                                              "diseaseSubCodes": [{"diseaseSubCode": "NA", "treatmentBundleCards": [c for p in cards.values() for c in p]}]})
+                                              "diseaseSubCodes": [{"diseaseSubCode": sub, "treatmentBundleCards": group} for sub, group in cards_by_sub.items()]})
         self.write("TREATMENT_CARDS_DETAIL", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "cardViewDetails": [self.detail(card, users, json.loads(items)) for (card, items), users in details.items()]}]})
         tree = self.settings.get("tree", {})
         table = []
@@ -803,11 +815,15 @@ class Builder:
                    "ageGroup": f"Under{limits['below']}" if "below" in limits and "from" not in limits else f"From{limits['from']}" if "from" in limits else "Any", "subtype": self.disease["name"], "ageBox": cell}
             fields = [*self.settings.get("columns", {}).values(), *(s["to"] for s in self.settings.get("splits", []))]
             row.update({k: b[k] for k in fields if b.get(k)})
+            row.update({k: b[k] for k in self.settings.get("rowFields", []) if b.get(k)})  # for example the phase (pre or post nephrectomy), which the Category filter reads
             if limits:
                 row["ageLimits"] = {**limits, "at": self.at(b)}
             row["regimen"] = ", ".join(r["name"] for r in b.get("regimens", []))
             table.append(row)
-        self.write("TREATMENT_STRATUM", {"diseaseSubCodes": [{"diseaseSubCode": "NA", "stratumTable": table}]})
+        table_by_sub = OrderedDict()
+        for row in table:
+            table_by_sub.setdefault(sub_plan[row["bundle"]], []).append(row)
+        self.write("TREATMENT_STRATUM", {"diseaseSubCodes": [{"diseaseSubCode": sub, "stratumTable": rows} for sub, rows in table_by_sub.items()]})
         report = self.root / "sources" / self.code / "course-ids.json"
         report.write_text(json.dumps({"comment": "Course IDs are given in regimens.json. None had to be split.", "split": []}, indent=1) + "\n", encoding="utf-8")
         print(f"{len(plans)} plans, {len(self.info)} courses, {len(self.rows)} rows, {len(self.review['points'])} open points")

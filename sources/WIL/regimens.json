@@ -462,5 +462,22 @@
    "card": "R1",
    "texts": []
   }
- ]
+ ],
+ "rowFields": [
+  "phase"
+ ],
+ "lower": [
+  "rt",
+  "risk",
+  "laterality"
+ ],
+ "prefix": {
+  "imaging": "imaging: ",
+  "tcs": "TCS group ",
+  "rt": "radiotherapy ",
+  "risk": "risk: ",
+  "surgicalResection": "resection: ",
+  "stage": "stage ",
+  "histology": "histology: "
+ }
 }
