@@ -59,7 +59,7 @@
   "Surgical Pulmonary Results": "surgicalPulmonaryResults",
   "Repeat Pulmonary Resection": "repeatPulmonaryResection",
   "RT for Metastases": "rtForMetastases",
-  "Histology": "histology",
+  "Histology": "histologyType",
   "Initial Risk Group": "initialRiskGroup",
   "Molecular Results": "molecularResults",
   "Status": "status",
@@ -820,6 +820,665 @@
    ],
    "ignoreWeeks": true,
    "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used."
+  },
+  {
+   "name": "COG EE-4A",
+   "match": "^COG\\ EE\\-4A\\ Regimen$",
+   "as": [
+    "COG EE-4A"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 1,
+     "start": 7
+    },
+    {
+     "table": 1,
+     "start": 10
+    },
+    {
+     "table": 2,
+     "start": 13
+    },
+    {
+     "table": 2,
+     "start": 16
+    },
+    {
+     "table": 2,
+     "start": 19
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0,
+    1,
+    2
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-018",
+     "name": "COG EE-4A: cycles 1-2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each, and Course 3 (weeks 13-22) has 3 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-019",
+     "name": "COG EE-4A: cycles 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each, and Course 3 (weeks 13-22) has 3 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-020",
+     "name": "COG EE-4A: cycles 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each, and Course 3 (weeks 13-22) has 3 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-021",
+     "name": "COG EE-4A: cycles 5-7",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each, and Course 3 (weeks 13-22) has 3 cycles of 21 days each."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "COG DD-4A",
+   "match": "^COG\\ DD\\-4A\\ Regimen$",
+   "as": [
+    "COG DD-4A"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 1,
+     "start": 7
+    },
+    {
+     "table": 1,
+     "start": 10
+    },
+    {
+     "table": 2,
+     "start": 13
+    },
+    {
+     "table": 2,
+     "start": 16
+    },
+    {
+     "table": 2,
+     "start": 19
+    },
+    {
+     "table": 2,
+     "start": 22
+    },
+    {
+     "table": 2,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0,
+    1,
+    2
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥750/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-022",
+     "name": "COG DD-4A: cycles 1, 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-023",
+     "name": "COG DD-4A: cycles 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-024",
+     "name": "COG DD-4A: cycles 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-025",
+     "name": "COG DD-4A: cycles 5, 7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-026",
+     "name": "COG DD-4A: cycles 6, 8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "COG Regimen M",
+   "match": "^COG\\ DD\\-4A\\ Regimen$",
+   "as": [
+    "COG Regimen M"
+   ],
+   "cycles": [
+    {
+     "table": 3,
+     "start": 7
+    },
+    {
+     "table": 3,
+     "start": 10
+    },
+    {
+     "table": 3,
+     "start": 13
+    },
+    {
+     "table": 3,
+     "start": 16
+    },
+    {
+     "table": 3,
+     "start": 19
+    },
+    {
+     "table": 3,
+     "start": 22
+    },
+    {
+     "table": 3,
+     "start": 25
+    },
+    {
+     "table": 3,
+     "start": 28
+    },
+    {
+     "table": 3,
+     "start": 31
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    3
+   ],
+   "start": "At week 7, after weeks 1-6 of the DD-4A regimen.",
+   "counts": "ANC ≥750/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-027",
+     "name": "COG Regimen M: cycles 1-2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Regimen M starts at week 7 (after weeks 1-6 of the DD-4A regimen) and consists of 9 cycles of 21 days each, completing after 33 weeks of treatment in total."
+     ]
+    },
+    {
+     "id": "CC-PON-028",
+     "name": "COG Regimen M: cycles 3-4, 6, 8-9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Regimen M starts at week 7 (after weeks 1-6 of the DD-4A regimen) and consists of 9 cycles of 21 days each, completing after 33 weeks of treatment in total."
+     ]
+    },
+    {
+     "id": "CC-PON-029",
+     "name": "COG Regimen M: cycles 5, 7",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Regimen M starts at week 7 (after weeks 1-6 of the DD-4A regimen) and consists of 9 cycles of 21 days each, completing after 33 weeks of treatment in total."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "COG Regimen I",
+   "match": "^COG\\ Regimen\\ I$",
+   "as": [
+    "COG Regimen I"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥750/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-030",
+     "name": "COG Regimen I: cycles 1",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-031",
+     "name": "COG Regimen I: cycles 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-032",
+     "name": "COG Regimen I: cycles 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-033",
+     "name": "COG Regimen I: cycles 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-034",
+     "name": "COG Regimen I: cycles 5",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-035",
+     "name": "COG Regimen I: cycles 6, 8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    },
+    {
+     "id": "CC-PON-036",
+     "name": "COG Regimen I: cycles 7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 9 cycles, each lasting 21 days, for 25 weeks."
+     ]
+    }
+   ],
+   "notYetUsed": "Named in Tables 27, 29 and 30, which are built in the next step.",
+   "usedOnlyIn": [],
+   "usedOnlyInNote": "Temporary, for the step that builds Tables 23 and 28: the regimen is also named in Tables 27, 29 or 30 (strata D), which come in the next step. Remove this when they are built."
+  },
+  {
+   "name": "COG Revised UH-1",
+   "match": "^ARIA\\ Guide\\-modified\\ WT\\ COG\\ Revised\\ UH\\-1\\ Regimen$",
+   "as": [
+    "COG Revised UH-1"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 1,
+     "start": 13
+    },
+    {
+     "table": 1,
+     "start": 16
+    },
+    {
+     "table": 1,
+     "start": 19
+    },
+    {
+     "table": 1,
+     "start": 22
+    },
+    {
+     "table": 1,
+     "start": 25
+    },
+    {
+     "table": 1,
+     "start": 28
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0,
+    1
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥750/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-037",
+     "name": "COG Revised UH-1: cycles 1, 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen consists of 2 courses: Course 1 (weeks 1-12) consists of 4 cycles of 21 days each and Course 2 (weeks 13-31) consists of 6 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-038",
+     "name": "COG Revised UH-1: cycles 2-3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen consists of 2 courses: Course 1 (weeks 1-12) consists of 4 cycles of 21 days each and Course 2 (weeks 13-31) consists of 6 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-039",
+     "name": "COG Revised UH-1: cycles 5, 8, 10",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen consists of 2 courses: Course 1 (weeks 1-12) consists of 4 cycles of 21 days each and Course 2 (weeks 13-31) consists of 6 cycles of 21 days each."
+     ]
+    },
+    {
+     "id": "CC-PON-040",
+     "name": "COG Revised UH-1: cycles 6-7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen consists of 2 courses: Course 1 (weeks 1-12) consists of 4 cycles of 21 days each and Course 2 (weeks 13-31) consists of 6 cycles of 21 days each."
+     ]
+    }
+   ],
+   "usedOnlyIn": [
+    "D"
+   ],
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Table 28, and Tables 29 and 30 for UH-3). Not a claim of the regimen's own chapter.",
+   "radiotherapy": "The adaptation to this chemotherapy regimen occurs in Course 1 and involves the omission of doxorubicin and carboplatin within 6 weeks after RT ends to minimize toxicity."
+  },
+  {
+   "name": "COG UH-3",
+   "match": "^COG\\ UH\\-3\\ Regimen$",
+   "as": [
+    "COG UH-3"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 1,
+     "start": 4
+    },
+    {
+     "table": 2,
+     "start": 7
+    },
+    {
+     "table": 2,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 1,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 2,
+     "start": 22
+    },
+    {
+     "table": 1,
+     "start": 25
+    },
+    {
+     "table": 0,
+     "start": 28
+    },
+    {
+     "table": 2,
+     "start": 31
+    },
+    {
+     "table": 1,
+     "start": 34
+    },
+    {
+     "table": 0,
+     "start": 37
+    },
+    {
+     "table": 1,
+     "start": 40
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0,
+    1,
+    2
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1500/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PON-041",
+     "name": "COG UH-3: cycles 1, 5, 7, 10, 13",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 14 cycles, repeating every 21 days, for 40 weeks in the absence of disease progression or unacceptable toxicity."
+     ]
+    },
+    {
+     "id": "CC-PON-042",
+     "name": "COG UH-3: cycles 2, 6, 9, 12, 14",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 14 cycles, repeating every 21 days, for 40 weeks in the absence of disease progression or unacceptable toxicity."
+     ]
+    },
+    {
+     "id": "CC-PON-043",
+     "name": "COG UH-3: cycles 3-4, 8, 11",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Treatment consists of 14 cycles, repeating every 21 days, for 40 weeks in the absence of disease progression or unacceptable toxicity."
+     ]
+    }
+   ],
+   "usedOnlyIn": [
+    "D"
+   ],
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Table 28, and Tables 29 and 30 for UH-3). Not a claim of the regimen's own chapter."
+  },
+  {
+   "name": "COG VAD",
+   "match": "^COG\\ VAD\\ Regimen$",
+   "as": [
+    "COG VAD"
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    }
+   ],
+   "cycleWeeks": 3,
+   "tables": [
+    0
+   ],
+   "start": "Before the operation.",
+   "counts": "ANC ≥750/mm³ and platelets ≥75000/mm³.",
+   "courses": [
+    {
+     "id": "CC-PRN-008",
+     "name": "COG VAD: cycles 1-4",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This regimen consists of repeating 21-day cycles given 4 times total lasting 12 weeks."
+     ]
+    }
+   ],
+   "notYetUsed": "Named in Tables 29 and 30 (pre-nephrectomy), which are built in the next step.",
+   "usedOnlyIn": [],
+   "usedOnlyInNote": "Temporary, for the step that builds Tables 23 and 28: the regimen is also named in Tables 27, 29 or 30 (strata D), which come in the next step. Remove this when they are built."
   }
  ],
  "ageNotParsed": [
@@ -830,7 +1489,7 @@
    ">2 years": "≥2 years"
   }
  },
- "noRegimen": "(?i)^(no pre-nephrectomy chemotherapy|nephrectomy only; no chemotherapy|none$|not indicated|treat according to|if metastatic disease is confirmed)",
+ "noRegimen": "(?i)^(no pre-nephrectomy chemotherapy|nephrectomy only; no chemotherapy|none$|not indicated|treat according to|if metastatic disease is confirmed|start with cog vad)",
  "radiotherapy": [
   {
    "match": "^(Not available|No RT|Not indicated)",
@@ -860,7 +1519,6 @@
   "rt": "radiotherapy ",
   "risk": "risk: ",
   "surgicalResection": "resection: ",
-  "histology": "histology: ",
   "pulmonaryMetastases": "pulmonary metastases: ",
   "tumorVolumeAndPulmonaryMetastasesResponse": "tumor volume and pulmonary metastases response: ",
   "localStage": "local stage ",
@@ -873,7 +1531,14 @@
   "siopHistologyClassification": "SIOP histology: ",
   "riskClassification": "risk classification: ",
   "status": "status: ",
-  "metastases": "metastases: "
+  "metastases": "metastases: ",
+  "tumorWeight": "tumor weight ",
+  "lungNoduleResponse": "lung nodule response: ",
+  "epm": "EPM: ",
+  "riskGroup": "risk group: ",
+  "histologyType": "histology: ",
+  "initialRiskGroup": "initial risk group ",
+  "molecularResults": "molecular results: "
  },
  "sentenceCells": [
   "Risk",
@@ -892,12 +1557,10 @@
  "onlyApproaches": [
   "Wilms Africa",
   "AHOPCA",
-  "SIOP"
+  "SIOP",
+  "COG"
  ],
- "laterRegimens": [
-  "^COG ",
-  "^ARIA Guide-modified WT COG"
- ],
+ "laterRegimens": [],
  "wordsExcept": {
   "C": [
    "rt"
@@ -916,6 +1579,29 @@
     "tcs"
    ],
    "why": "All six plans of Table 20 have TCS G: the column cannot branch."
+  }
+ ],
+ "skipTables": [
+  29,
+  30
+ ],
+ "chain": "(?i)^(?:if [^:]+:\\s*)?(?:continue|switch to|start)\\s+",
+ "stageField": [
+  "stage"
+ ],
+ "markNote": {
+  "mark": "**",
+  "column": "RT"
+ },
+ "cellFixes": [
+  {
+   "table": 27,
+   "column": "RT",
+   "find": "Flank or whole abdomen*, whole lung",
+   "replace": "Flank or whole abdomen**, whole lung",
+   "page": 67,
+   "question": 19,
+   "why": "The content expert (30 December 2026): every 'Flank or whole abdomen' of Table 27 carries two stars (According to local stage III disease); the single star of row 10 (TCS F, stage IV with extrapulmonary metastases, no LOH) is an error of the source document. To be corrected in the guideline."
   }
  ]
 }

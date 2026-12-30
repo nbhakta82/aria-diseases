@@ -123,6 +123,11 @@
     "wide": 16
    },
    {
+    "field": "histologyType",
+    "label": "Histology",
+    "wide": 14
+   },
+   {
     "field": "stage",
     "label": "Stage",
     "wide": 20
@@ -156,6 +161,36 @@
     "field": "surgicalResection",
     "label": "Surgical resection",
     "wide": 24
+   },
+   {
+    "field": "initialRiskGroup",
+    "label": "Initial risk group",
+    "wide": 12
+   },
+   {
+    "field": "tumorWeight",
+    "label": "Tumor weight",
+    "wide": 10
+   },
+   {
+    "field": "lungNoduleResponse",
+    "label": "Lung nodule response",
+    "wide": 14
+   },
+   {
+    "field": "epm",
+    "label": "EPM",
+    "wide": 8
+   },
+   {
+    "field": "riskGroup",
+    "label": "Risk group",
+    "wide": 12
+   },
+   {
+    "field": "molecularResults",
+    "label": "Molecular results",
+    "wide": 14
    }
   ],
   "byTable": true

@@ -218,6 +218,42 @@
    "patients": "Table 22 |  |  |  | G |  |  |  |  |  |  | Bilateral | Chemotherapy regimen according to the highest local stage and highest risk histology."
   },
   {
+   "plan": "WIL-C-COG-N1",
+   "patients": "Table 23 | <2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | <550 g | N/A | N/A | Very Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N2",
+   "patients": "Table 23 | <2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | >550 g | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N3",
+   "patients": "Table 23 | >2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | Any | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N4",
+   "patients": "Table 23 | Any |  |  | G | No RT |  |  |  | II |  |  |  |  |  | Any | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N5",
+   "patients": "Table 23 | Any |  |  | G | RT indicated |  |  |  | III |  |  |  |  |  | Any | N/A | N/A | Standard Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N6",
+   "patients": "Table 23 | Any |  |  | F | RT indicated |  |  |  | IV |  |  |  |  |  | Any | RCR | No | Standard Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N7",
+   "patients": "Table 23 | Any |  |  | M | RT indicated |  |  |  | IV |  |  |  |  |  | Any | SIR | No | Higher Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N8",
+   "patients": "Table 23 | Any |  |  | M | RT indicated |  |  |  | IV |  |  |  |  |  | Any | Any | Yes | Higher Risk"
+  },
+  {
+   "plan": "WIL-C-COG-N9",
+   "patients": "Table 23 | Any |  |  | G |  |  |  |  | V |  |  |  |  |  | Any | Any | Any | Bilateral"
+  },
+  {
    "plan": "WIL-D-SIOP-P1",
    "patients": "Table 24 | <6 months | US, CXR, CT, and MRI | Localized"
   },
@@ -368,6 +404,74 @@
   {
    "plan": "WIL-D-SIOP-N34",
    "patients": "Table 26 |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Mixed | Indicated | Any | Metastases confirmed by histology"
+  },
+  {
+   "plan": "WIL-D-COG-N7",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | VLR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N8",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | II |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | LR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N9",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen |  |  |  | III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | SR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N10",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | VLR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N11",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | II |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | LR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N12",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen |  |  |  | III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | SR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N13",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen** |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH¶, no 1q gain"
+  },
+  {
+   "plan": "WIL-D-COG-N14",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen** and whole lung |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH¶, 1q gain positive"
+  },
+  {
+   "plan": "WIL-D-COG-N15",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen** and whole lung |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N16",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen*, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N17",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen**, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-N1",
+   "patients": "Table 28 |  |  |  | G | Flank |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-N2",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-N3",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-N4",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-N5",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-N6",
+   "patients": "Table 28 |  |  |  | F | Flank or whole abdomen, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
   }
  ]
 }

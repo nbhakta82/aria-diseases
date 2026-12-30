@@ -293,6 +293,29 @@ def drug_of(row, drugs):
     return drug
 
 
+def slice_cycles(source, r):
+    """A regimen of cycles that differ one from another: r["cycles"] = [{"table": k, "start": week}, ...] in the order they are given, each of
+    r.get("cycleWeeks", 3) weeks. The rows of the guideline's table are cut to the weeks of the cycle and counted from its first week; cycles that
+    come out the same share one course. -> (the table of each different cycle, the sequence of those, the tables of the guideline used)"""
+    length, seen, tables, sequence = r.get("cycleWeeks", 3), OrderedDict(), [], []
+    for cycle in r["cycles"]:
+        t, first = source["tables"][cycle["table"]], cycle["start"]
+        rows = []
+        for row in t["rows"]:
+            if row.get("week", "").strip():
+                inside = [w - first + 1 for w in weeks_of(row["week"], row) if first <= w < first + length]
+                if inside:
+                    rows.append({**row, "week": ", ".join(map(str, inside))})
+            else:
+                rows.append(dict(row))  # a row without weeks (G-CSF after the chemotherapy) belongs to every cycle
+        key = json.dumps([[x["drug"], x["route"], x["dose"], x["day"], x.get("week", "")] for x in rows], ensure_ascii=False)
+        if key not in seen:
+            seen[key] = len(tables) + 1
+            tables.append({**t, "rows": rows})
+        sequence.append(seen[key])
+    return tables, sequence, sorted({c["table"] for c in r["cycles"]})
+
+
 def weeks_of(text, row):
     """\"1, 3, 5\", \"1-6\", \"1-8, 11, 12\" (a list may run over two lines) -> the weeks as numbers."""
     plain = re.sub(r"[*†‡§¶#\s]+", "", text)
@@ -367,18 +390,30 @@ def branches_of(tables, settings):
     """Every row of the tables of patients, with its branches for the tree. The words are the guideline's."""
     columns, names = settings.get("columns", {}), {**COLUMNS, **settings.get("names", {})}
     mark = settings.get("markNote")
-    out = []
+    out, fixed = [], set()
     for table in tables["assign"]:
         if settings.get("onlyStrata") and table["stratum"] not in settings["onlyStrata"]:
             continue  # a disease built in steps: the strata of the first step
         if settings.get("onlyApproaches") and table.get("approach") not in settings["onlyApproaches"]:
             continue  # ... and the approaches (backbones) of the step
+        if table["table"] in settings.get("skipTables", []):
+            continue  # ... and the tables of patients that a later step builds
         for row, on_page in zip(table["rows"], table["rowPages"]):
+            printed = row  # the key of a plan keeps the printed words: an ID never changes (R6)
+            # cellFixes: a printed cell that the content expert has ruled an error of the guideline ({table, column, find, replace, page, why, question})
+            for n, fix in enumerate(settings.get("cellFixes", [])):
+                if fix["table"] == table["table"] and fix["find"] in row.get(fix["column"], ""):
+                    row = {**row, fix["column"]: row[fix["column"]].replace(fix["find"], fix["replace"], 1)}
+                    fixed.add(n)
             cell = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in row.items()}
             age = pick(cell, names["age"])
             text_only = table["table"] in settings.get("ageNotParsed", [])  # the content expert: no age limits from this table
             read_as = settings.get("ageAs", {}).get(str(table["table"]), {}).get(age, age)  # the expert reads an age limit another way than it is printed
             limits = age_of(read_as) if age and not text_only else {}
+            if read_as != age:  # the words of the page say what the expert ruled, not the printed limit; the key of the plan keeps the printed one
+                for name in names_of(names["age"]):
+                    if cell.get(name):
+                        cell[name] = read_as
             b = {"table": table["table"], "page": on_page, "stratum": table["stratum"], "age": limits, "tcs": pick(cell, names["survival"]), "cells": cell, "ageText": age if text_only else "",
                  **{k: table[k] for k in ("approach", "phase") if k in table}}
             for title, field in columns.items():
@@ -402,14 +437,18 @@ def branches_of(tables, settings):
                 if b.get(field, "") not in values:
                     stop(f"Another value of {field}:", row)
             # A mark in a cell leads to a footnote that changes the treatment: it must not get lost with the mark
-            b["markText"] = next((n[1:] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and row.get(mark["column"], "").endswith(mark["mark"]) else ""
+            b["markText"] = next((n[len(mark["mark"]):] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and mark["mark"] in row.get(mark["column"], "") else ""
             # rowNotes: a note that the tables print for a whole column but that holds for some rows only (the guideline's own sentence)
             b["rowNote"] = next((next((n[1:] for n in table["notes"] if n.startswith(rn["mark"])), "") for rn in settings.get("rowNotes", []) if rn["table"] == table["table"] and re.search(rn["match"], row.get(rn["column"], ""))), "")
-            b["key"] = " | ".join([f"Table {b['table']}", age.replace("mos", "months"), *(cell.get(t, "") for t in columns)]).strip(" |")
+            kept = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in printed.items()}
+            b["key"] = " | ".join([f"Table {b['table']}", age.replace("mos", "months"), *(kept.get(t, "") for t in columns)]).strip(" |")
             out.append(b)
     keys = [b["key"] for b in out]
     if len(set(keys)) != len(keys):
         stop("Two rows for the same patients:", {k for k in keys if keys.count(k) > 1})
+    unused = [f["find"] for n, f in enumerate(settings.get("cellFixes", [])) if n not in fixed and f.get("applies", True)]
+    if unused:
+        stop("A fix of a cell of the guideline (regimens.json, cellFixes) matches nothing, the guideline has changed:", unused)
     return out
 
 
@@ -511,9 +550,16 @@ class Builder:
         read = {}
         for r in self.settings["regimens"]:
             source = [x for x in self.tables["regimens"] if re.search(r["match"], x["name"])]
-            if len(source) != 1 or len(r["tables"]) != len(r["courses"]):
-                stop(f"{r['name']}: {len(source)} regimens in the guideline, or another number of tables")
+            if len(source) != 1:
+                stop(f"{r['name']}: {len(source)} regimens in the guideline")
             source = source[0]
+            if r.get("cycles"):  # every cycle that differs is a course of its own
+                cut, order, used = slice_cycles(source, r)
+                r = {**r, "tables": used, "sequence": order}
+            else:
+                cut = [source["tables"][k] for k in r["tables"]]
+            if len(cut) != len(r["courses"]):
+                stop(f"{r['name']}: {len(cut)} different courses in the guideline's tables, {len(r['courses'])} in regimens.json")
             read.setdefault(source["name"], set()).update(r["tables"])
             said = bare(" ".join(line for t in source["tables"] for line in t["before"]))
             for sentence in [r.get("aboutFrom", "")] + [q for c in r["courses"] for q in c["from"]]:
@@ -523,7 +569,7 @@ class Builder:
                    "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"] + r.get("alsoStrata", []), "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
-            for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
+            for c, t in zip(r["courses"], cut):
                 items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ()), self.settings.get("confirmed"), r.get("ignoreWeeks", False)) for x in t["rows"]]
                 for item, x in zip(items, t["rows"]):
                     self.rounding(item, x, t["notes"])
@@ -616,7 +662,11 @@ class Builder:
         for kind in ("principal", "alternate"):
             for name in filter(None, (x.strip() for x in re.split(r",\s*| or ", pick(b["cells"], self.names[kind])))):
                 if not name.startswith("Referral") and not re.match(self.settings.get("noRegimen", r"^$a"), name):
-                    r = self.regimen(name, b["stratum"], b.get("phase"))
+                    # chain: "Continue COG EE-4A", "Switch to COG DD-4A", "If SIR of lung metastases: switch to COG Regimen M" name the regimen of the final column; the words stay on the card
+                    bare_name = re.sub(self.settings.get("chain", r"^$a"), "", name)
+                    r = self.regimen(bare_name, b["stratum"], b.get("phase"))
+                    if bare_name != name:
+                        r = {**r, "cellWords": name}
                     out += [r] + [x for x in self.regimens.values() if x["with"] == r["name"]]
         return out
 
@@ -642,6 +692,9 @@ class Builder:
             # wordsExcept: columns that are a recommendation of the table, not a condition of the patient (the radiotherapy of strata C and D)
             if field in self.settings.get("wordsExcept", {}).get(b["stratum"].split()[-1], []):
                 continue
+            # a stage written as a bare numeral ("II, III") gets its word; "Localized, stage II" already has it
+            if field in self.settings.get("stageField", []) and re.fullmatch(r"[IV]+[ab]?(?:,\s*[IV]+[ab]?)*\W*", value):
+                value = "stage " + value
             if field in self.settings.get("lower", []):
                 value = value.lower()
             for pattern, to in self.settings.get("words", []):
@@ -679,7 +732,7 @@ class Builder:
         """A regimen with what belongs to it alone: changes of dose, monitoring, how to give it. ARIA shows one regimen at a time."""
         letter = chr(65 + list(self.regimens).index(r["name"]))
         own = {"regimen": r["name"], "of": r}
-        text = f"**{r['name']}.**" + (f" {r['about']}" if r["about"] else "") + (f" **{r['open']}**" if r["open"] else "")
+        text = f"**{r['name']}.**" + (f" The guideline says: \u201c{r['cellWords']}\u201d." if r.get("cellWords") else "") + (f" {r['about']}" if r["about"] else "") + (f" **{r['open']}**" if r["open"] else "")
         cards = [{"card": f"C{number_}", "cardType": kind, "cardDescription": text, "chemoCycles": [x["id"] for x in r["courses"]], **own}]
         changes = self.modifications(r["drugs"])
         if changes:
@@ -700,7 +753,7 @@ class Builder:
         rule = next((x for x in self.settings.get("radiotherapy", []) if re.search(x["match"], rt)), None)
         if not rule:
             stop("Another radiotherapy (regimens.json, radiotherapy):", rt)
-        text = rt
+        text = re.sub(r"\s*[*†‡#]+(?=[\s,.]|$)", "", rt)  # the marks of the table are footnotes, not words of the page (markNote gives the note of a mark)
         for short, long in self.settings.get("expand", {}).items():
             text = text.replace(short, long, 1)
         text += "."

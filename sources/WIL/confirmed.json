@@ -1,5 +1,5 @@
 {
- "comment": "Content expert's answers of 29 and 30 December 2026: questions 1 to 18 are all answered (17 and 17b included). Where a ruling says an error of the guideline (questions 7, 14, 16, 17), or an addition to it (questions 5, 6, 12), it is to be corrected in the guideline.",
+ "comment": "Content expert's answers of 29 and 30 December 2026: questions 1 to 19 are all answered (17 and 17b included). Where a ruling says an error of the guideline (questions 7, 14, 16, 17, 19), or an addition to it (questions 5, 6, 12), it is to be corrected in the guideline.",
  "answered": {
   "by": "Content expert (user, as lead)",
   "date": "2026-12-29"
@@ -197,6 +197,17 @@
    "answer": "There is no regimen: the guideline names COG UH-2 but has no regimen for it.",
    "guidelineSays": "Table 30 names COG UH-2; the guideline has regimen tables for COG UH-1 (ARIA Guide-modified Revised) and COG UH-3 only.",
    "shownAs": "The plan names COG UH-2 and says that this guideline has no regimen for it; no regimen card, no doses. The statement is backed by a search record of the guideline (sources/WIL/absences.json) when COG is built."
+  }
+ ],
+ "starMisprint": [
+  {
+   "question": 19,
+   "for": [
+    "Table 27, row 10: 'Flank or whole abdomen*' (page 67)"
+   ],
+   "answer": "All 'Flank or whole abdomen' carry two stars; the one star of row 10 is an error in the source document.",
+   "shownAs": "The radiotherapy card of WIL-D-COG-N16 carries the note of the two stars, 'According to local stage III disease', like rows 7 to 9 and 11 (regimens.json, cellFixes).",
+   "note": "An error of the guideline: to be corrected in the guideline."
   }
  ]
 }
