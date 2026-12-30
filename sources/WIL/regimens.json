@@ -246,7 +246,9 @@
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "about": "This is AVD6 prolonged by 3 additional weeks after re-evaluation.",
+   "aboutFrom": "On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks."
   },
   {
    "name": "Wilms Africa AV4",
@@ -277,7 +279,7 @@
    "usedOnlyIn": [
     "B"
    ],
-   "usedOnlyInNote": "Question 14 to the content expert (default, awaiting answer): the chapter of AV4 stands under 'Strata A and B', but only Table 18 (Stratum B) gives it; Table 16 (Stratum A) gives AV26 or AV14 for stage I."
+   "usedOnlyInNote": "Content expert, question 14 (confirmed): AV4 is used in Stratum B only; 'Strata A and B' in its chapter is an error of the guideline, to be corrected."
   },
   {
    "name": "Wilms Africa AV14",

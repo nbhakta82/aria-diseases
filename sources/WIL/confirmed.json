@@ -1,5 +1,5 @@
 {
- "comment": "Content expert's answers of 29 December 2026 (questions 1 to 4): the guideline is correct as printed. The build accepts exactly these cases and stops at any other.",
+ "comment": "Content expert's answers of 29 and 30 December 2026 (questions 1 to 7 and 14): the guideline is correct as printed, except where a ruling says otherwise (an error of the guideline: questions 7 and 14, to be corrected in the guideline). Questions 8 to 13 are not answered yet; the defaults applied are listed in the hand-off.",
  "answered": {
   "by": "Content expert (user, as lead)",
   "date": "2026-12-29"
@@ -76,6 +76,29 @@
    "answer": "A child of exactly 2 years belongs to the older row: read '>2 years' as '≥2 years'.",
    "guidelineSays": "Table 23 (COG, Stratum C, post-nephrectomy) has the rows '<2 years' and '>2 years': a child of exactly 2 years fits neither.",
    "note": "A gap in the guideline, ruled by the content expert on 29 December 2026: to be corrected in the guideline."
+  }
+ ],
+ "regimenStrata": [
+  {
+   "question": 14,
+   "for": [
+    "Wilms Africa AV4"
+   ],
+   "answer": "AV4 is used in Stratum B only. Stratum A does not use it. The words 'Strata A and B' in its chapter are an error.",
+   "guidelineSays": "The AV4 chapter stands under 'Strata A and B: Wilms Africa Chemotherapy Regimens'; only Table 18 (Stratum B) gives AV4.",
+   "note": "An error of the guideline, ruled by the content expert on 30 December 2026: to be corrected in the guideline."
+  }
+ ],
+ "extension": [
+  {
+   "question": 9,
+   "for": [
+    "Wilms Africa AVD6",
+    "Wilms Africa AVD9"
+   ],
+   "answer": "AVD9 is AVD6 extended after re-evaluation, not a separate alternative.",
+   "guidelineSays": "Note § of Tables 15 and 17: metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks. The AVD9 chapter adds that the 3 weeks may also bridge an anticipated surgical delay.",
+   "shownAs": "The AVD9 card (after AVD6, which stays the principal card) says that it is AVD6 prolonged by 3 additional weeks after re-evaluation. The sentence of the guideline is in the AVD9 chapter and in note § of Tables 15 and 17; the AVD6 chapter does not contain it, so the AVD6 card says nothing more."
   }
  ]
 }
