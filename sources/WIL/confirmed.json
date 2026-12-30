@@ -1,5 +1,5 @@
 {
- "comment": "Content expert's answers of 29 and 30 December 2026: questions 1 to 15 are all answered. Where a ruling says an error of the guideline (questions 7 and 14), or an addition to it (questions 5, 6, 12), it is to be corrected in the guideline.",
+ "comment": "Content expert's answers of 29 and 30 December 2026: questions 1 to 18 are all answered (17 and 17b included). Where a ruling says an error of the guideline (questions 7, 14, 16, 17), or an addition to it (questions 5, 6, 12), it is to be corrected in the guideline.",
  "answered": {
   "by": "Content expert (user, as lead)",
   "date": "2026-12-29"
@@ -130,12 +130,14 @@
    "question": 12,
    "for": [
     "Table 18, bilateral row (Stratum B post-nephrectomy)",
-    "Tables 22 and 25, bilateral rows (SIOP, Strata C and D): the same sentence; the same answer applies (my reading, to be confirmed)"
+    "Table 22, bilateral row (SIOP, Stratum C post-nephrectomy)",
+    "Table 25, bilateral row (SIOP, Stratum D post-nephrectomy)"
    ],
    "answer": "No default therapy. Treatment is based on the highest local risk and stage across the two sites.",
    "guidelineSays": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
-   "shownAs": "The plan WIL-B-WAF-N6 shows the guideline's sentence, then the expert's wording, and no regimen card.",
-   "note": "The expert's wording makes clear that 'highest' ranges over the two sites (kidneys): to be added to the guideline."
+   "shownAs": "The plans WIL-B-WAF-N6, WIL-C-SIOP-N22 and WIL-D-SIOP-N19 show the guideline's sentence, then the expert's wording, and no regimen card.",
+   "note": "The expert's wording makes clear that 'highest' ranges over the two sites (kidneys): to be added to the guideline.",
+   "confirmedFor": "Tables 22 and 25 confirmed by the content expert on 30 December 2026: the same sentence, the same card, the same clarification."
   }
  ],
  "upstaging": [
@@ -158,6 +160,43 @@
    "answer": "Yes: the reduction by one-third also applies to the dose of the table of reduced doses.",
    "guidelineSays": "In strata A-B, reduce all chemotherapy doses by one-third until nutritional recovery (page 76).",
    "shownAs": "The calculator reduces the dose of the SIOP table by one-third too, and says so beside the dose (tests/malnutrition.test.js: 8 kg, dactinomycin 0.03 mg/kg is 0.24 mg, with the tick 0.16 mg)."
+  }
+ ],
+ "hrCycles": [
+  {
+   "question": 16,
+   "for": [
+    "SIOP HR-1",
+    "SIOP HR-2"
+   ],
+   "answer": "HR-1: the text is correct: cycles of 21 days, course 1 and course 2 alternating (cycles 1, 3, 5 and 2, 4). HR-2: the text is confusing: follow the cycles listed in the table, 1 to 5; cycle 5 repeats cycle 4, while cycles 1, 2 and 3 alternate.",
+   "guidelineSays": "Text: HR-1 course 1 has 3 cycles of 21 days, course 2 has 2; HR-2 sequence 1, 2, 1, 2, 2 (course 1: 2 cycles, course 2: 3 cycles). Tables: doses at weeks 1 to 34 (HR-1 6 and 6 doses; HR-2 4 and 8).",
+   "shownAs": "Five cycles of 21 days. HR-1: course 1, 2, 1, 2, 1. HR-2: course 1, 2, 1, 2, 2. Doses on days 1 to 3 of each cycle; the week lists of the tables are not used.",
+   "note": "The week lists of the two tables disagree with the cycles: to be corrected in the guideline."
+  }
+ ],
+ "siopAvdStrata": [
+  {
+   "question": 17,
+   "for": [
+    "SIOP Localized/Bilateral AVD"
+   ],
+   "answer": "Yes: the regimen is meant for Stratum C too, as its chapter says (strata C and D).",
+   "guidelineSays": "The chapter (SIOP stage I, high-risk histology) stands under strata C and D; only Table 25 (Stratum D) gives it; Table 22 (Stratum C) gives SIOP AVD250 for the same patients.",
+   "status": "answered and settled (30 December 2026): the tables stay as printed",
+   "question17b": "Keep Table 22 (Stratum C) as printed: SIOP AVD250 for stage I high-risk histology. Keep Table 25 (Stratum D) as printed: SIOP AVD for stage I high-risk histology. No plan changes.",
+   "note": "The chapter of SIOP Localized/Bilateral AVD stands under 'strata C and D', but the tables of patients give it in Stratum D only: the guideline's chapter and its Table 22 are not the same; to be corrected in the guideline."
+  }
+ ],
+ "cogUH2": [
+  {
+   "question": 18,
+   "for": [
+    "COG UH-2 (Table 30, Stratum D, pre and post)"
+   ],
+   "answer": "There is no regimen: the guideline names COG UH-2 but has no regimen for it.",
+   "guidelineSays": "Table 30 names COG UH-2; the guideline has regimen tables for COG UH-1 (ARIA Guide-modified Revised) and COG UH-3 only.",
+   "shownAs": "The plan names COG UH-2 and says that this guideline has no regimen for it; no regimen card, no doses. The statement is backed by a search record of the guideline (sources/WIL/absences.json) when COG is built."
   }
  ]
 }

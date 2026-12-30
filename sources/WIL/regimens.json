@@ -596,7 +596,7 @@
    "usedOnlyIn": [
     "D"
    ],
-   "usedOnlyInNote": "Question 17 to the content expert (default, awaiting): the chapter stands under strata C and D (SIOP stage I, high-risk histology), but only Table 25 (Stratum D) gives it; Table 22 (Stratum C) does not."
+   "usedOnlyInNote": "Content expert, questions 17 and 17b (confirmed): the tables stay as printed. Table 25 (Stratum D) gives SIOP AVD for stage I, high-risk histology; Table 22 (Stratum C) gives SIOP AVD250 for the same patients. The chapter's 'strata C and D' does not match Table 22: to be corrected in the guideline."
   },
   {
    "name": "SIOP AV2",
@@ -747,15 +747,18 @@
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
    "sequence": [
     1,
-    2
+    2,
+    1,
+    2,
+    1
    ],
    "courses": [
     {
      "id": "CC-PON-014",
      "name": "SIOP HR-1: Course 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 238,
-     "label": "Course 1",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The SIOP post-nephrectomy HR-1 regimen is for SIOP stage II/III, high-risk histology and consists of 2 alternating courses."
      ]
@@ -764,15 +767,15 @@
      "id": "CC-PON-015",
      "name": "SIOP HR-1: Course 2",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 238,
-     "label": "Course 2",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The SIOP post-nephrectomy HR-1 regimen is for SIOP stage II/III, high-risk histology and consists of 2 alternating courses."
-     ],
-     "start": "Given in alternation with Course 1: its weeks are counted from the first day of Course 1."
+     ]
     }
    ],
-   "timelineNote": "Question 16 to the content expert: the chapter says cycles of 21 days (HR-1: course 1 has 3 cycles, course 2 has 2; HR-2: 2 and 3) but the tables give doses at weeks 1 to 34 (HR-1: 6 and 6 doses; HR-2: 4 and 8). The tables are shown as printed; the answer is awaited."
+   "ignoreWeeks": true,
+   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used."
   },
   {
    "name": "SIOP HR-2",
@@ -788,6 +791,9 @@
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
    "sequence": [
     1,
+    2,
+    1,
+    2,
     2
    ],
    "courses": [
@@ -795,8 +801,8 @@
      "id": "CC-PON-016",
      "name": "SIOP HR-2: Course 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 238,
-     "label": "Course 1",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The SIOP post-nephrectomy HR-2 regimen for metastatic disease consists of 2 alternating courses administered in the following sequence: 1, 2, 1, 2, 2."
      ]
@@ -805,15 +811,15 @@
      "id": "CC-PON-017",
      "name": "SIOP HR-2: Course 2",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 238,
-     "label": "Course 2",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The SIOP post-nephrectomy HR-2 regimen for metastatic disease consists of 2 alternating courses administered in the following sequence: 1, 2, 1, 2, 2."
-     ],
-     "start": "Given in alternation with Course 1: its weeks are counted from the first day of Course 1."
+     ]
     }
    ],
-   "timelineNote": "Question 16 to the content expert: the chapter says cycles of 21 days (HR-1: course 1 has 3 cycles, course 2 has 2; HR-2: 2 and 3) but the tables give doses at weeks 1 to 34 (HR-1: 6 and 6 doses; HR-2: 4 and 8). The tables are shown as printed; the answer is awaited."
+   "ignoreWeeks": true,
+   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used."
   }
  ],
  "ageNotParsed": [

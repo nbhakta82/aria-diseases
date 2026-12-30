@@ -305,7 +305,7 @@ def weeks_of(text, row):
     return out
 
 
-def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None):
+def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None, ignore_weeks=False):
     drug = drug_of(row, drugs)
     key = drug["key"]
     fields, dosage = dose_of(row, bands, reductions, confirmed)
@@ -317,7 +317,7 @@ def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None):
         days, day_list = f"Daily, from {begin.group(1)} hours after chemotherapy", None
     else:
         days, day_list = days_of(row["day"], row)
-        if row.get("week", "").strip():  # Day 2 of weeks 2, 5, 8: the days of the course are counted from its first day
+        if row.get("week", "").strip() and not ignore_weeks:  # Day 2 of weeks 2, 5, 8 (ignore_weeks: the cycles of the regimen give the timeline, the week list of the table is not used): the days of the course are counted from its first day
             weeks = weeks_of(row["week"], row)
             if not day_list:
                 stop("A week without days:", row)
@@ -524,7 +524,7 @@ class Builder:
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
             for c, t in zip(r["courses"], (source["tables"][k] for k in r["tables"])):
-                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ()), self.settings.get("confirmed")) for x in t["rows"]]
+                items = [row_of(x, self.tables["bands"], self.settings["drugs"], t["notes"], self.tables.get("reductions", ()), self.settings.get("confirmed"), r.get("ignoreWeeks", False)) for x in t["rows"]]
                 for item, x in zip(items, t["rows"]):
                     self.rounding(item, x, t["notes"])
                 days = re.search(r"\((\d+)-Day Cycle\)", t["title"])
