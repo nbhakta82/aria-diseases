@@ -41,3 +41,19 @@ describe('by age: COG table (under 1 year) and AHOPCA tables (under 1 year, 1 to
   test('AHOPCA: 8 months, 8 kg: 0.025 mg/kg x 8 kg is 0.2 mg (the under 1 year table)', () => { expect(dose(aho, { height: '70', weight: '8', years: '0', months: '8' }).text).toBe('0.2 mg') })
   test('age is needed', () => { expect(dose(cog, { height: '78', weight: '10' }).needs).toEqual(['age']) })
 })
+
+describe('carboplatin below 12 kg in SIOP HR-1 and HR-2 course 2: the dose named by the content expert (SIOP UMBRELLA protocol 2016, page 67)', () => {
+  const carbo = rows.find((r) => r.drug === 'carboplatin' && r.small?.source)
+  const kg4 = { height: '55', weight: '4', years: '0', months: '2' }
+  test('the row is there, with its source', () => { expect(carbo).toBeTruthy(); expect(carbo.small.source).toMatch(/page 67/) })
+  test('under 5 kg: 4.4 mg/kg x 4 kg = 17.6 mg, and the page says where the dose comes from', () => { const d = dose(carbo, kg4); expect(d.text).toBe('17.6 mg'); expect(d.how).toMatch(/SIOP UMBRELLA protocol 2016, page 67/) })
+  test('5 to 12 kg: 6.6 mg/kg x 8 kg = 52.8 mg', () => { expect(dose(carbo, kg8).text).toBe('52.8 mg') })
+  test('from 12 kg the dose by surface area: 200 mg/m2 x 0.78 m2 = 156 mg', () => { expect(dose(carbo, kg20).text).toBe('156 mg') })
+})
+
+describe('doxorubicin below 12 kg: 1.66 mg/kg from 5 to 12 kg, the figure of the SIOP protocol page 67 that the content expert chose over the 1.7 of Appendix II', () => {
+  const dox = rows.find((r) => r.cycle === 'CC-PRN-002' && r.drug === 'doxorubicin')
+  const kg4 = { height: '55', weight: '4', years: '0', months: '2' }
+  test('under 5 kg: 1.1 mg/kg x 4 kg = 4.4 mg', () => { expect(dose(dox, kg4).text).toBe('4.4 mg') })
+  test('5 to 12 kg: 1.66 mg/kg x 8 kg = 13.28 mg, shown as 13.3 mg (not 1.7 x 8 = 13.6), and the page names the source', () => { const d = dose(dox, kg8); expect(d.values[0]).toBeCloseTo(13.28, 6); expect(d.text).toBe('13.3 mg'); expect(d.how).toMatch(/page 67/) })
+})

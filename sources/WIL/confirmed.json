@@ -209,5 +209,60 @@
    "shownAs": "The radiotherapy card of WIL-D-COG-10 carries the note of the two stars, 'According to local stage III disease', like rows 7 to 9 and 11 (regimens.json, cellFixes).",
    "note": "An error of the guideline: to be corrected in the guideline."
   }
+ ],
+ "carboplatinInfants": [
+  {
+   "question": 20,
+   "for": [
+    "SIOP HR-1 and HR-2, Course 2: carboplatin of a child under 12 kg"
+   ],
+   "answer": "See page 67 for the SIOP infant doses (the SIOP UMBRELLA protocol, RTSG 2016).",
+   "guidelineSays": "The Wilms guideline sends a child under 12 kg to its Appendix II table of SIOP weight-based dose reductions, which has no carboplatin row.",
+   "source": "SIOP UMBRELLA protocol 2016, page 67, table 14.5.3: carboplatin 4.4 mg/kg under 5 kg (50%), 6.6 mg/kg from 5 to 12 kg (66%), 200 mg/m² above 12 kg. Read from the page as an image on 30 December 2026.",
+   "shownAs": "The doses of the plans with SIOP HR-1 and HR-2 course 2 are 4.4 mg/kg (under 5 kg) and 6.6 mg/kg (5 to 12 kg), and the dose line says 'SIOP UMBRELLA protocol 2016, page 67, table 14.5.3' (regimens.json, confirmed, reducedDoseFrom).",
+   "note": "Question 3 (no carboplatin row in the guideline's table) is replaced by this decision."
+  }
+ ],
+ "differencesWithSIOP": [
+  {
+   "status": "all decided (questions 21, 22, 23)",
+   "note": "Page 67 of the SIOP protocol against the Wilms guideline's Appendix II table of SIOP reduced doses: doxorubicin 1.66 (question 21: SIOP), etoposide under 5 kg 3.3 mg/kg/dose (question 22: Wilms), no age limit of 3 months (question 23).",
+   "items": []
+  }
+ ],
+ "doxorubicinInfants": [
+  {
+   "question": 21,
+   "for": [
+    "SIOP table of reduced doses, doxorubicin 5-12 kg"
+   ],
+   "answer": "Doxorubicin 1.66 mg/kg.",
+   "guidelineSays": "Appendix II of the Wilms guideline prints 1.7 mg/kg for 5-12 kg (1.1 mg/kg under 5 kg).",
+   "source": "SIOP UMBRELLA protocol 2016, page 67, table 14.5.3: 1.1 mg/kg (50%) under 5 kg, 1.66 mg/kg (66%) from 5 to 12 kg.",
+   "shownAs": "The doxorubicin of the 10 courses that use the SIOP table (AVD6, AVD9, AVD14, AVD26, AVD250, AVD150, Localized/Bilateral AVD, HR-1 and HR-2 Course 1, AVD) is 1.66 mg/kg for a child of 5 to 12 kg; the dose line names the source and a footnote of the course says it (regimens.json, confirmed, reducedDoseInstead)."
+  }
+ ],
+ "etoposideInfants": [
+  {
+   "question": 22,
+   "for": [
+    "SIOP table of reduced doses, etoposide under 5 kg"
+   ],
+   "answer": "Keep 3.3 mg/kg/dose under 5 kg, as in the Wilms Appendix II.",
+   "guidelineSays": "Appendix II of the Wilms guideline prints 3.3 mg/kg/dose under 5 kg and 5 mg/kg from 5 to 12 kg.",
+   "differsFrom": "SIOP UMBRELLA protocol 2016, page 67: etoposide (VP-16) under 5 kg: omit (because of ethanol), Etopophos possible; 5 mg/kg (66%) from 5 to 12 kg.",
+   "shownAs": "The pages give 3.3 mg/kg/dose under 5 kg, as the Wilms guideline prints; no change."
+  }
+ ],
+ "siopInfantsAll": [
+  {
+   "question": 23,
+   "for": [
+    "SIOP table of reduced doses, children under 12 kg and under 5 kg"
+   ],
+   "answer": "For SIOP all doses are given as on page 67 of the SIOP protocol, even under 5 kg, except dactinomycin (actinomycin D, the same drug), which is not given under 5 kg of weight.",
+   "shownAs": "Under 5 kg the pages give vincristine 0.033 mg/kg, doxorubicin 1.1 mg/kg, carboplatin 4.4 mg/kg, cyclophosphamide 10 mg/kg and etoposide 3.3 mg/kg/dose (question 22: the Wilms figure, where page 67 says omit); dactinomycin is not given below 5 kg (the table's 'Omit'). From 5 to 12 kg every drug is given (dactinomycin 30 µg/kg). The SIOP footnote 'no actinomycin D or doxorubicin below 3 months of age' is not applied.",
+   "note": "Confirmed by the content expert: the limit for dactinomycin is the weight (under 5 kg), not the age; the SIOP footnote about 3 months of age is not applied."
+  }
  ]
 }

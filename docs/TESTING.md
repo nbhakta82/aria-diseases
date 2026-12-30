@@ -29,7 +29,7 @@ Node.js 22.22 or later. The pipeline needs Python 3.9 or later and `pip3 install
 | `tests/general.test.js` | Abilities that leukemia does not use (dose bands, alternative regimens, age limits), on the made-up disease in `tests/made-up/`, and planted faults |
 | `tests/age-reduction.test.js` | Vincristine by dose band for children under 1 year (50%, page 135) and the SIOP rule of strata C and D (vincristine and dactinomycin one-third less, doxorubicin not): every expected dose worked by hand; the age is needed |
 | `tests/malnutrition.test.js` | The switch for severe acute malnutrition (Wilms, strata A and B): two-thirds of every chemotherapy dose, not of G-CSF or mesna, only when ticked; a dose that cannot be reduced gives no number |
-| `tests/small-children.test.js` | The table of reduced doses for children below a weight or an age (Wilms, Appendix II): every expected dose worked by hand, the drug the table omits, the drug it does not list |
+| `tests/small-children.test.js` | The table of reduced doses for children below a weight or an age (Wilms, Appendix II): every expected dose worked by hand, the drug the table omits, the drug it does not list, and a dose that the content expert took from a named source (carboplatin, SIOP protocol page 67) |
 | `tests/guards.test.js` | The checks of `scripts/guards.mjs` and of the pages, each against a planted fault: bands, courses, lengths, dose words, ages, earlier courses, rounding, times a day, trees, "the guideline gives no ..." |
 | `tests/module.test.js` | The module inside another application; the questions for experts |
 | `tests/design.test.js`, `tests/rules.test.js` | ARIA's text sizes, weights and colors; no network, no storage, no raw HTML |

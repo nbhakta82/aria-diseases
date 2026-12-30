@@ -101,7 +101,7 @@ function doseOf(row, { infant, patient, disease, reduced, sam, young }) {
       if (!base) return { needs: d.per === 'kg' ? ['weight'] : ['height', 'weight'] }
       const amount = d.amount * base * reduced
       const unit = `${d.per === 'kg' ? 'kg' : 'm²'}`
-      return { text: `${show(amount)} ${d.unit}`, how: `${d.amount} ${d.unit}/${unit} x ${base} ${unit} (${s.table} table of reduced doses, ${s.by === 'weight' ? `weight under ${step.below} kg` : `age under ${step.below} months`})`, capped: false, values: [amount], perDay: 1 }
+      return { text: `${show(amount)} ${d.unit}`, how: `${d.amount} ${d.unit}/${unit} x ${base} ${unit} (${s.source || `${s.table} table of reduced doses`}, ${s.by === 'weight' ? `weight under ${step.below} kg` : `age under ${step.below} months`})`, capped: false, values: [amount], perDay: 1 }
     }
   }
   // Only a disease that has doses of its own for infants divides its plans at the first birthday

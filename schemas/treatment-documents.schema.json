@@ -127,6 +127,7 @@
               "description": "From the lowest limit up: the dose of the child below it. null: the table says to omit the drug"
             },
             "gap": { "type": "string", "description": "The table has no row for this drug; the page says so" },
+            "source": { "type": "string", "description": "Where the steps come from, when not the guideline's table: a dose that the content expert took from a named source" },
             "tableAbove": { "type": "object", "properties": { "amount": { "type": "number" }, "unit": { "type": "string" }, "per": { "type": "string" }, "each": { "type": "boolean" } }, "required": ["amount", "unit", "per"] }
           }
         },

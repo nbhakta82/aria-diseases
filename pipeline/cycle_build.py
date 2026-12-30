@@ -152,12 +152,18 @@ def small_children(row, cut, dose, reductions, confirmed=None):
     if cut["approach"] == "SIOP":
         t, line = tables[0], drug_row(tables[0], name)
         if not line:
+            given = next((x for x in (confirmed or {}).get("reducedDoseFrom", []) if x["for"] == ["SIOP", re.sub(r"[*†‡§¶ ]", "", name)]), None)
+            if given:  # the content expert named a source for the dose of the drug that the guideline's table lacks
+                return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "source": given["source"], "steps": [{"below": s["below"], "dose": {"amount": s["amount"], "unit": s["unit"], "per": s["per"], "each": False}} for s in given["steps"]]}
             if confirmed_in(confirmed, "noReducedDose", "SIOP", re.sub(r"[*†‡§¶ ]", "", name)):
                 return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "steps": [], "gap": "The guideline's table of reduced doses has no row for this drug"}
             stop("The drug is not in the table of reduced doses:", row)
         steps = [{"below": 5, "dose": reduced_dose(line[1], row)}, {"below": 12, "dose": reduced_dose(line[2], row)}]
         if cut["unit"] != "kg" or cut["limit"] != 12 or not re.fullmatch(r"<5 kg", t["head"][1]) or t["head"][2] != "5-12 kg":
             stop("The limits do not fit the table of reduced doses:", row)
+        instead = next((x for x in (confirmed or {}).get("reducedDoseInstead", []) if x["for"] == ["SIOP", re.sub(r"[*†‡§¶ ]", "", name)]), None)
+        if instead:  # the content expert replaced the figure of the guideline's table by that of a named source
+            return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "source": instead["source"], "steps": [{"below": s["below"], "dose": {"amount": s["amount"], "unit": s["unit"], "per": s["per"], "each": False}} for s in instead["steps"]]}
         return {"by": "weight", "unit": "kg", "limit": 12, "table": "SIOP", "steps": steps}
     if cut["approach"] == "COG":
         t = next(x for x in tables if x["head"][1].startswith("Dose for infants"))
@@ -623,7 +629,18 @@ class Builder:
                 out["drugs"] |= {x["drug"] for x in items}
                 out["bands"] |= {(x["drug"], x["dose"]["amount"]) for x in items if x.get("bands")}
                 tests = [n for n in t["notes"] if tested and re.search(tested, n)]
-                own.append([note_id(n) for n in t["notes"] if n not in tests])
+                # a dose that the content expert took from a named source stands as a footnote of the course too: what a child below the weight gets, and where it is from
+                infant = []
+                for x in items:
+                    cut_off = x.get("small") or {}
+                    if cut_off.get("source"):
+                        steps, before = [], None
+                        for step in cut_off["steps"]:
+                            amount = f"{step['dose']['amount']:g} {step['dose']['unit']}/{step['dose']['per']}"
+                            steps.append(f"{amount} under {step['below']} kg" if before is None else f"{amount} from {before} to {step['below']} kg")
+                            before = step["below"]
+                        infant.append(note_id(f"Children under {cut_off['limit']} kg: {x['drugName']} {', '.join(steps)} ({cut_off['source']})."))
+                own.append([note_id(n) for n in t["notes"] if n not in tests] + infant)
                 if c["id"] in self.info:
                     continue
                 lines = list(OrderedDict.fromkeys(general + [x for x in t["before"] if x.endswith(".") and not skip.match(x)]))
@@ -651,7 +668,7 @@ class Builder:
                 continue
             if any(re.match(later, x["name"]) for later in self.settings.get("laterRegimens", [])):
                 continue  # chapters of an approach that a later step builds
-            if read.get(x["name"]) != set(range(len(x["tables"]))):
+            if read.get(x["name"], set()) | {t for n in self.settings.get("tablesNotUsed", []) if n["regimen"] == x["name"] for t in n["tables"]} != set(range(len(x["tables"]))):
                 stop(f"{x['name']}: not every table of its chapter is used")
         self.notes = {i: t for t, i in notes.items()}
         self.spread_rounding()
