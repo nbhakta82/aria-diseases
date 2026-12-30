@@ -69,7 +69,7 @@ flowchart TB
 | Folder or file | What it holds |
 |---|---|
 | `src/disease/engine/documents.js` | Turns ARIA's documents into plans, courses and pages |
-| `src/disease/engine/dose.js` | Body surface area, dose by age, weight or surface, maximum, division; children below a weight or an age: the dose of the guideline's own table of reduced doses (`row.small`), never worked out from the dose per m² |
+| `src/disease/engine/dose.js` | Body surface area, dose by age, weight or surface, maximum, division; children below a weight or an age: the dose of the guideline's own table of reduced doses (`row.small`), never worked out from the dose per m²; a reduction of the doses that the guideline orders for severe acute malnutrition (`disease.malnutrition`, ticked by the reader; a dose that the calculator cannot reduce gives no number) |
 | `src/disease/engine/days.js`, `src/disease/engine/tree.js` | Calendar; decision tree from the plan list |
 | `src/disease/views/` | Treatment, risk and the guide pages |
 | `src/disease/components/` | Tree, plan, course, text blocks |

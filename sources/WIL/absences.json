@@ -1,0 +1,44 @@
+{
+ "comment": "Every statement of the pages on what the guideline does not say, with the search of the whole guideline behind it (pipeline/absences.py). 'why': why a line found does not answer the statement.",
+ "guideline": {
+  "version": "1.1 Full Draft (not final)",
+  "files": {
+   "ARIA_Guide_WT_AMG_full_draft_ver1_1_for_IR_2_17_NOV_2026.pdf": "15d72de170ef8317db0eea90c3f844222811e4c31500a03d429ca873031bf2cd",
+   "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx": "fcb00485b9aab3202979c7f09fd60dde9f79c175801f191f755da0d755754d63"
+  },
+  "pdfPages": 213,
+  "wordBlocks": 4596
+ },
+ "statements": [
+  {
+   "says": "The guideline's table of reduced doses has no row for this drug",
+   "about": [
+    "CARBOplatin",
+    "SIOP Bilateral Course"
+   ],
+   "terms": [
+    "carboplatin <5 kg",
+    "carboplatin 5-12 kg",
+    "carboplatin under 12 kg",
+    "carboplatin below 12 kg",
+    "carboplatin mg/kg"
+   ],
+   "hits": [],
+   "searched": {
+    "about": [
+     "CARBOplatin",
+     "SIOP Bilateral Course"
+    ],
+    "terms": [
+     "carboplatin <5 kg",
+     "carboplatin 5-12 kg",
+     "carboplatin under 12 kg",
+     "carboplatin below 12 kg",
+     "carboplatin mg/kg"
+    ],
+    "topics": [],
+    "version": "1.1 Full Draft (not final)"
+   }
+  }
+ ]
+}

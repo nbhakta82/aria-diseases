@@ -248,7 +248,8 @@
     }
    ],
    "about": "This is AVD6 prolonged by 3 additional weeks after re-evaluation.",
-   "aboutFrom": "On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks."
+   "aboutFrom": "On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks.",
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
   },
   {
    "name": "Wilms Africa AV4",
@@ -306,7 +307,8 @@
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
   },
   {
    "name": "Wilms Africa AV26",
@@ -360,7 +362,8 @@
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
   },
   {
    "name": "Wilms Africa AVD26",
@@ -419,34 +422,6 @@
     "A",
     "B"
    ]
-  },
-  {
-   "name": "SIOP Bilateral Course 2",
-   "match": "^SIOP Bilateral Pre-Nephrectomy Regimen$",
-   "as": [
-    "SIOP Bilateral Course 2"
-   ],
-   "tables": [
-    1
-   ],
-   "start": "Before the operation.",
-   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
-   "courses": [
-    {
-     "id": "CC-PRN-005",
-     "name": "SIOP Bilateral Course 2",
-     "phase": "Pre-nephrectomy chemotherapy",
-     "days": 42,
-     "label": "Pre-nephrectomy chemotherapy",
-     "from": [
-      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
-     ]
-    }
-   ],
-   "notYetUsed": "Course 2 follows Course 1 on stable or progressive disease, or when nephron-sparing surgery is not possible; the Stratum A table names Course 1 only."
   },
   {
    "name": "SIOP AVD250",
@@ -509,10 +484,18 @@
   "rt": "radiotherapy ",
   "risk": "risk: ",
   "surgicalResection": "resection: ",
-  "stage": "stage ",
   "histology": "histology: "
  },
  "sentenceCells": [
-  "Stage"
+  "Risk"
+ ],
+ "sentenceAdd": "Bilateral disease: there is no default regimen; treatment is based on the highest local risk and stage across the two sites (content expert; to be added to the guideline).",
+ "rowNotes": [
+  {
+   "table": 18,
+   "column": "Stage",
+   "match": "stage I$",
+   "mark": "†"
+  }
  ]
 }

@@ -393,6 +393,8 @@ def branches_of(tables, settings):
                     stop(f"Another value of {field}:", row)
             # A mark in a cell leads to a footnote that changes the treatment: it must not get lost with the mark
             b["markText"] = next((n[1:] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and row.get(mark["column"], "").endswith(mark["mark"]) else ""
+            # rowNotes: a note that the tables print for a whole column but that holds for some rows only (the guideline's own sentence)
+            b["rowNote"] = next((next((n[1:] for n in table["notes"] if n.startswith(rn["mark"])), "") for rn in settings.get("rowNotes", []) if rn["table"] == table["table"] and re.search(rn["match"], row.get(rn["column"], ""))), "")
             b["key"] = " | ".join([f"Table {b['table']}", age.replace("mos", "months"), *(cell.get(t, "") for t in columns)]).strip(" |")
             out.append(b)
     keys = [b["key"] for b in out]
@@ -621,6 +623,9 @@ class Builder:
             parts.append(f"age {b['ageText']}")
         for title, field in self.settings.get("columns", {}).items():
             value = cell.get(title, "").replace("/ ", "/")
+            # a cell that holds the guideline's sentence in place of a regimen is shown on the chemotherapy card, not among the conditions
+            if title in self.settings.get("sentenceCells", []) and not pick(cell, self.names["principal"]):
+                continue
             if field in self.settings.get("lower", []):
                 value = value.lower()
             for pattern, to in self.settings.get("words", []):
@@ -695,13 +700,13 @@ class Builder:
         before = self.disease["cards"].get("beforePlan", {}).get(stratum)
         named = pick(c, self.names["plan"])
         first = (f"**{named}** {before} " if named else f"{before} ") if before else ""
-        cards.append({"card": "E1", "cardType": "Evaluation", "cardDescription": f"{first}Eligibility: {self.words_of(b)}.", "detail": self.text("eligibility")})
+        cards.append({"card": "E1", "cardType": "Evaluation", "cardDescription": f"{first}Eligibility: {self.words_of(b).rstrip('.')}." + (f" **{b['rowNote']}**" if b.get("rowNote") else ""), "detail": self.text("eligibility")})
         if self.disease["cards"].get("surgery") and stratum not in self.settings.get("noSurgeryCard", []):
             cards.append({"card": "S1", "cardType": "Surgery", "cardDescription": self.disease["cards"]["surgery"], "detail": self.text("surgery")})
         chosen = self.offered(b)
         b["regimens"] = chosen
         radio = [x for x in [self.radiotherapy_card(b)] if x]
-        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{pick(c, self.names['principal']) or next((c[t] for t in self.settings.get('sentenceCells', []) if c.get(t)), '')}. " + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) or (not pick(c, self.names["principal"]) and any(c.get(t) for t in self.settings.get("sentenceCells", []))) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
+        chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{(pick(c, self.names['principal']) or next((c[t] for t in self.settings.get('sentenceCells', []) if c.get(t)), '')).rstrip('.')}. " + (self.settings.get('sentenceAdd', '') + ' ' if not pick(c, self.names['principal']) and any(c.get(t) for t in self.settings.get('sentenceCells', [])) else '') + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) or (not pick(c, self.names["principal"]) and any(c.get(t) for t in self.settings.get("sentenceCells", []))) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
         later = []
         for n, r in enumerate(chosen[1:], 2):
             later += self.regimen_cards(r, "Alternative Chemotherapy", n)

@@ -82,5 +82,36 @@
  "cards": {
   "surgery": "Nephrectomy: see the surgery recommendations.",
   "endOfTherapy": "End-of-therapy evaluation and follow-up."
- }
+ },
+ "malnutrition": [
+  {
+   "id": "sam-strata-a-b",
+   "strata": [
+    "A",
+    "B"
+   ],
+   "drugs": "all",
+   "except": [
+    "filgrastim",
+    "mesna"
+   ],
+   "factor": [
+    2,
+    3
+   ],
+   "label": "Severe acute malnutrition (WHO z-score below -3)",
+   "short": "severe acute malnutrition",
+   "define": "Use the WHO definition of SAM (z-score <-3) to guide malnutrition-modified chemotherapy dosing decisions. To avoid unnecessary reduction of curative therapy, moderate malnutrition should not automatically initiate chemotherapy dose modifications; initiate nutritional intervention for patients with moderate malnutrition.",
+   "text": "In strata A-B, reduce all chemotherapy doses by one-third until nutritional recovery.",
+   "recheck": "Assess both anthropometric and clinical criteria for nutritional recovery at approximately weeks 3 and 6 of treatment. Nutritional recovery is defined by:",
+   "recovery": [
+    "Weight-based z-score ≥-2",
+    "Resolution of nutrition-related edema",
+    "Normalization of serum albumin",
+    "Expected weight gain over approximately 4 weeks"
+   ],
+   "resume": "Resume full-dose chemotherapy once recovery criteria are met.",
+   "guidelinePage": 76
+  }
+ ]
 }

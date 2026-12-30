@@ -1,5 +1,5 @@
 {
- "comment": "Content expert's answers of 29 and 30 December 2026 (questions 1 to 7 and 14): the guideline is correct as printed, except where a ruling says otherwise (an error of the guideline: questions 7 and 14, to be corrected in the guideline). Questions 8 to 13 are not answered yet; the defaults applied are listed in the hand-off.",
+ "comment": "Content expert's answers of 29 and 30 December 2026 (questions 1 to 7 and 14): the guideline is correct as printed, except where a ruling says otherwise (an error of the guideline: questions 7 and 14, to be corrected in the guideline). Question 8 is answered (a switch, built); question 9 is answered; question 10 is answered (9 weeks, confirmed); question 11 is answered (Course 1 only); question 12 is answered (no default regimen; highest local risk and stage across the two sites); question 13 is answered (the upstaging note is for stage I); question 15 is open; the defaults applied are listed in the hand-off.",
  "answered": {
   "by": "Content expert (user, as lead)",
   "date": "2026-12-29"
@@ -99,6 +99,53 @@
    "answer": "AVD9 is AVD6 extended after re-evaluation, not a separate alternative.",
    "guidelineSays": "Note § of Tables 15 and 17: metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks. The AVD9 chapter adds that the 3 weeks may also bridge an anticipated surgical delay.",
    "shownAs": "The AVD9 card (after AVD6, which stays the principal card) says that it is AVD6 prolonged by 3 additional weeks after re-evaluation. The sentence of the guideline is in the AVD9 chapter and in note § of Tables 15 and 17; the AVD6 chapter does not contain it, so the AVD6 card says nothing more."
+  }
+ ],
+ "preNephrectomyDuration": [
+  {
+   "question": 10,
+   "answer": "Pre-nephrectomy chemotherapy lasts up to about 9 weeks, then an evaluation; a regimen of up to 12 weeks only if needed.",
+   "guidelineSays": [
+    "Notes * of Tables 15 and 17: the treating physician may prolong the pre-nephrectomy regimen to no more than 12 weeks to bridge the patient to surgery.",
+    "Strata A and B approach: up to 4 additional weekly doses of vincristine, a maximum of approximately 9 weeks of pre-nephrectomy chemotherapy."
+   ],
+   "reading": "The two sentences are reconciled: about 9 weeks is the usual longest; after evaluation, up to 12 weeks if needed. Both sentences stay on the pages as printed.",
+   "status": "answered and confirmed (30 December 2026): the 9 in the first answer is 9 weeks; '9 months' was a typo"
+  }
+ ],
+ "bilateralCourse": [
+  {
+   "question": 11,
+   "for": [
+    "SIOP Bilateral Course 1",
+    "SIOP Bilateral Course 2"
+   ],
+   "answer": "One course only: SIOP Bilateral Course 1 is the course of the bilateral plans in strata A and B; Course 2 is not offered there.",
+   "guidelineSays": "Tables 15 and 17 name SIOP Bilateral Course 1; the regimen text sends stable or progressive disease to Course 2 (etoposide, carboplatin), which strata A and B (basic chemotherapy) do not have (Table 13).",
+   "shownAs": "Only Course 1 appears on the bilateral plans of strata A and B. Course 2 is not in regimens.json until the SIOP strata C and D are built."
+  }
+ ],
+ "bilateralRow": [
+  {
+   "question": 12,
+   "for": [
+    "Table 18, bilateral row (Stratum B post-nephrectomy)"
+   ],
+   "answer": "No default therapy. Treatment is based on the highest local risk and stage across the two sites.",
+   "guidelineSays": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
+   "shownAs": "The plan WIL-B-WAF-N6 shows the guideline's sentence, then the expert's wording, and no regimen card.",
+   "note": "The expert's wording makes clear that 'highest' ranges over the two sites (kidneys): to be added to the guideline."
+  }
+ ],
+ "upstaging": [
+  {
+   "question": 13,
+   "for": [
+    "Table 18, note †"
+   ],
+   "answer": "The note applies to stage I: if the data are incomplete, upstage to stage II.",
+   "guidelineSays": "†If the pathology report has inadequate information (eg, no mention of diffuse anaplasia, no assessment of lymph nodes) or if the treating physician is unsure of the pathology report, the ARIA Guide Working Group recommends upstaging the patient and initiating treatment with (at least) stage II chemotherapy regimen.",
+   "shownAs": "The guideline's note is shown on the eligibility card of the stage I plan of Table 18 (WIL-B-WAF-N1) only, in the guideline's own words (rowNotes in regimens.json)."
   }
  ]
 }

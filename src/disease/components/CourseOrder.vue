@@ -18,6 +18,8 @@ const route = useRoute()
 const input = inject('disease-patient')
 const facts = computed(() => props.plan.courseFacts[props.position - 1])
 const read = computed(() => readPatient(input))
+// A rule of the disease for severe acute malnutrition (disease.json, malnutrition) that holds for this plan's stratum and approach
+const rule = computed(() => (data.value.disease.malnutrition || []).find((m) => m.strata.includes(props.plan.stratum) && (!m.approaches || m.approaches.includes(props.plan.branches[0]?.backbone))) || null)
 const NEEDS = { height: 'height', weight: 'weight', age: 'age', days: 'the age in days' }
 // Doses only for a child who fits the plan. After the first birthday the next course follows the plan for older children (guideline page 127)
 const began = ref(false)
@@ -37,7 +39,7 @@ const misfit = computed(() => {
 })
 const words = (r) => (r.when || []).map((w) => w.replace(/(,? administer)?:$/, ''))
 const rows = computed(() => props.course.rows.map((r) => {
-  const dose = misfit.value && !r.omit && r.drug !== 'crt' ? { none: misfit.value } : doseFor(r, { infant: Boolean(props.course.infant), patient: read.value.patient, disease: data.value.disease })
+  const dose = misfit.value && !r.omit && r.drug !== 'crt' ? { none: misfit.value } : doseFor(r, { infant: Boolean(props.course.infant), patient: read.value.patient, disease: data.value.disease, malnutrition: rule.value })
   // A plan with an age limit gives nothing before the age is known
   if (gate.value.needsAge && read.value.patient.ageMonths === null && (!dose.none || dose.none === 'See the dosage')) return { ...r, result: { needs: [...new Set([...(dose.needs || []), 'age'])] }, when: words(r) }
   return { ...r, result: dose, when: words(r) }
@@ -73,10 +75,10 @@ watch(young, (now) => { if (!now) input.days = '' }) // what is no longer on the
 watch(() => [input.years, input.months, input.height, input.weight], () => { confirmed.value = []; began.value = false })
 const tooOld = computed(() => props.course.infant && read.value.patient.ageMonths >= 12)
 // On paper the fields are gone: say for which child these doses are
-const measured = computed(() => { const p = read.value.patient; const age = ['years', 'months', 'days'].filter((k) => p[k] !== null).map((k) => `${p[k]} ${k}`).join(' '); return [p.height && `Height ${p.height} cm`, p.weight && `weight ${p.weight} kg`, age && `age ${age}`, p.bsa && `BSA ${p.bsa} m²`].filter(Boolean).join(', ').replace(/(.)$/, '$1.') || 'No measurements entered: no doses calculated.' })
+const measured = computed(() => { const p = read.value.patient; const age = ['years', 'months', 'days'].filter((k) => p[k] !== null).map((k) => `${p[k]} ${k}`).join(' '); return [p.height && `Height ${p.height} cm`, p.weight && `weight ${p.weight} kg`, age && `age ${age}`, p.bsa && `BSA ${p.bsa} m²`, p.sam && rule.value && `${rule.value.short || 'severe acute malnutrition'}: doses reduced by ${rule.value.factor[1] - rule.value.factor[0]}/${rule.value.factor[1]}`].filter(Boolean).join(', ').replace(/(.)$/, '$1.') || 'No measurements entered: no doses calculated.' })
 // Sheets of paper get separated: each one says what it belongs to
 const sheet = computed(() => `${props.plan.id}, ${regimen.value ? `${regimen.value}, ` : ''}${title.value}. ${measured.value} ${data.value.reviewLine}${underReview.value ? ' Part of this course is under review: see the first sheet.' : ''}`)
-function clear() { for (const k of Object.keys(input)) input[k] = '' }
+function clear() { for (const k of Object.keys(input)) input[k] = '' } // the tick for severe acute malnutrition too
 </script>
 <template>
   <div class="s-section-head"><h2>Treatment Order: {{ title }} <span class="s-small s-muted">(<template v-if="facts.open">block {{ own.indexOf(position - 1) + 1 }} of a sequence that may be repeated</template><template v-else>{{ own.indexOf(position - 1) + 1 }} of {{ own.length }}</template><template v-if="regimen"> of {{ regimen }}</template>, {{ plan.id }})</span></h2></div>
@@ -98,6 +100,9 @@ function clear() { for (const k of Object.keys(input)) input[k] = '' }
     <div class="fields"><div v-for="[k, label] in fields" :key="k"><label class="needed" :for="`p-${k}`">{{ label }}</label><input :id="`p-${k}`" v-model="input[k]" class="form-control" type="text" inputmode="decimal" autocomplete="off"></div>
       <fieldset><legend>Age</legend><div><label for="p-years">Years</label><input id="p-years" v-model="input.years" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div><label for="p-months">Months</label><input id="p-months" v-model="input.months" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div v-if="young"><label for="p-days">Days</label><input id="p-days" v-model="input.days" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div></fieldset></div>
     <p v-for="p in read.problems" :key="p" class="s-note warn" role="alert">{{ p }}</p>
+    <div v-if="rule" class="sam"><label class="form-check"><input id="p-sam" v-model="input.sam" class="form-check-input" type="checkbox"> <strong>{{ rule.label }}</strong></label>
+      <p class="s-small s-muted">{{ rule.define }} (Guideline page {{ rule.guidelinePage }})</p>
+      <template v-if="input.sam"><p class="s-small"><strong>{{ rule.text }}</strong> {{ rule.resume }}</p><p class="s-small">{{ rule.recheck }}</p><ul class="s-small"><li v-for="x in rule.recovery" :key="x">{{ x }}</li></ul></template></div>
     <div class="result" role="status"><p><span>BMI:</span> <strong>{{ read.patient.bmi ? `${read.patient.bmi.toFixed(1)} kg/m²` : 'enter height and weight' }}</strong></p><p><span>Mosteller BSA:</span> <strong>{{ read.patient.bsa ? `${read.patient.bsa.toFixed(2)} m²` : 'enter height and weight' }}</strong></p></div>
     <p v-if="input.height || input.weight || input.years || input.months" class="clear"><button type="button" class="btn btn-sm btn-outline-primary" @click="clear">Clear</button></p>
     <p v-if="course.infant" class="s-small">{{ data.disease.infantRule.text }} (Guideline page {{ data.disease.infantRule.guidelinePage }})</p>
