@@ -385,8 +385,57 @@ class Pages:
                 sys.exit('No background page (definition, age range, criteria for using): name its chapters in guide-plan.json "background", or write in sources/<CODE>/pages.json notBuilt.background why there is none')
         return pages
 
+    def recommended_tests(self, spec, number):
+        """ARIA's Recommended Tests pages (one tab each for Clinical, Lab, Imaging and Other) from the guideline's table of pre-treatment studies:
+        a table whose rows are the name of a group (written in both columns) and then the tests, each with its subtype in the second column.
+        A mark of a test (*, †, ...) is kept and its footnote stands under the bullets, as in ARIA's pages. -> (the pages, the last number)"""
+        top, caption, grid, notes = self.guide.section(spec["heading"], None, True), "", None, []
+        for b in top:
+            if b["kind"] == "table":
+                if caption.startswith(f"Table {spec['table']}.") and grid is None:
+                    grid = b["grid"]
+                    continue
+            elif grid is not None and (b["text"][:1] in "*†‡§¶#|" or b["text"].startswith("||")):
+                notes.append(b["text"].strip())
+            elif grid is not None and not b["text"].startswith("Abbreviations"):
+                break
+            if b["kind"] != "table" and b["text"].startswith("Table "):
+                caption = b["text"].strip()
+        if grid is None:
+            sys.exit(f"Recommended tests: Table {spec['table']} not found in {spec['heading']}")
+        groups = []
+        for first, second in ((r[0].strip(), r[1].strip()) for r in grid[1:]):
+            if first == second:
+                groups.append([first, []])
+            else:
+                groups[-1][1].append((first, second))
+        pages = []
+        for subtype in spec.get("subtypes", ["Clinical", "Lab", "Imaging", "Other"]):
+            rows, marks = [], []
+            for name, tests in groups:
+                mine = [t for t, st in tests if st == subtype]
+                if not mine:
+                    continue
+                number += 1
+                rows.append({"displayType": "Paragraph", "sNo": number, "Description": f"**{name}**", "specialFormatFlag": "Y"})
+                for test in mine:
+                    number += 1
+                    rows.append({"displayType": "Bullet", "sNo": number, "Description": test, "bulletHierarchy": "1"})
+                    marks += [m for m in re.findall(r"\|\||[*†‡§¶#]", test) if m not in marks]
+            for mark in marks:
+                note = next((n for n in notes if n.startswith(mark)), None)
+                if not note:
+                    sys.exit(f"Recommended tests: the mark {mark} of {subtype} has no footnote in the guideline")
+                number += 1
+                rows.append({"displayType": "Footnote", "sNo": number, "Description": note})
+            if rows:
+                pages.append({"evaluationType": "Recommended Tests", "evaluationSubType": subtype, "evalSections": [{"section": "1", "sectionGrpSNo": 1, "evalDescriptions": [{"subSection": "1", "subSectionsNo": 1, "subSectionDetails": rows}]}]})
+        return pages, number
+
     def pre_evaluations(self):
         out, number = [], 0
+        if self.plan.get("recommendedTests"):
+            out, number = self.recommended_tests(self.plan["recommendedTests"], number)
         for page in self.pre_evaluation_pages():
             details = []
             for k, (title, items) in enumerate(self.parts(self.records(page["use"])), 1):

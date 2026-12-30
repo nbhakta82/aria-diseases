@@ -12,7 +12,7 @@
    "diseaseSurgery": [
     {
      "sectionSNo": 1,
-     "section": "Operative recommendations",
+     "section": "Operative Recommendations",
      "sectionDisplayType": "Accordion",
      "diseaseSurgeryDetails": [
       {
@@ -575,7 +575,7 @@
     },
     {
      "sectionSNo": 2,
-     "section": "Postoperative care (nephrectomy)",
+     "section": "Postoperative Care (Nephrectomy)",
      "sectionDisplayType": "Accordion",
      "diseaseSurgeryDetails": [
       {

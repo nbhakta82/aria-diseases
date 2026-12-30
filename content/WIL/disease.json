@@ -82,10 +82,6 @@
     "wide": 18
    },
    {
-    "field": "ageBox",
-    "label": "Age"
-   },
-   {
     "field": "status",
     "label": "Status",
     "wide": 20
@@ -217,7 +213,7 @@
  },
  "cards": {
   "surgery": "Nephrectomy: see the surgery recommendations.",
-  "endOfTherapy": "End-of-therapy evaluation and follow-up."
+  "endOfTherapy": "End of therapy evaluation and follow-up."
  },
  "malnutrition": [
   {

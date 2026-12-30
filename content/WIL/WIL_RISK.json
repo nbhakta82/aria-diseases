@@ -7,7 +7,7 @@
  "sections": [
   {
    "id": "staging",
-   "title": "Staging systems",
+   "title": "Staging Systems",
    "page": 30,
    "text": [
     "This guideline includes both SIOP pathologic staging and risk stratification and traditional COG recommendations to staging, risk stratification, and treatment for facilities in strata C and D:",
@@ -67,7 +67,7 @@
   },
   {
    "id": "histology",
-   "title": "Histologic ambiguity",
+   "title": "Histologic Ambiguity",
    "tables": [
     {
      "number": 10,

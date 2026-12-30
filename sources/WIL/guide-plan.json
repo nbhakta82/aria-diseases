@@ -36,7 +36,7 @@
  ],
  "surgery": [
   {
-   "section": "Operative recommendations",
+   "section": "Operative Recommendations",
    "use": [
     {
      "heading": "Operative Recommendations",
@@ -45,7 +45,7 @@
    ]
   },
   {
-   "section": "Postoperative care (nephrectomy)",
+   "section": "Postoperative Care (Nephrectomy)",
    "use": [
     {
      "heading": "Postoperative Care (Nephrectomy) Recommendations",
@@ -57,7 +57,7 @@
  ],
  "radiotherapy": [
   {
-   "section": "Indications for radiotherapy",
+   "section": "Indications for Radiotherapy",
    "use": [
     {
      "heading": "Indications for RT",
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "section": "Timing of radiotherapy",
+   "section": "Timing of Radiotherapy",
    "use": [
     {
      "heading": "Timing of RT",
@@ -78,7 +78,7 @@
  "risk": [
   {
    "id": "staging",
-   "title": "Staging systems",
+   "title": "Staging Systems",
    "use": [
     {
      "heading": "Staging Systems: An Overview of SIOP and COG Approaches",
@@ -92,7 +92,7 @@
   },
   {
    "id": "histology",
-   "title": "Histologic ambiguity",
+   "title": "Histologic Ambiguity",
    "use": [
     {
      "heading": "Postoperative Care (Nephrectomy) Recommendations",
@@ -149,5 +149,9 @@
    ]
   }
  },
- "firstPage": 17
+ "firstPage": 17,
+ "recommendedTests": {
+  "heading": "Initial Evaluations at Diagnosis",
+  "table": 8
+ }
 }

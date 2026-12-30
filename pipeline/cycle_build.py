@@ -316,6 +316,19 @@ def slice_cycles(source, r):
     return tables, sequence, sorted({c["table"] for c in r["cycles"]})
 
 
+def days_text(days):
+    """The days of a course written as ARIA writes them: separate days as a list ("1, 8, 15"), a run of three or more as a range ("1-5, 29-33")."""
+    parts, i = [], 0
+    days = sorted(set(days))
+    while i < len(days):
+        j = i
+        while j + 1 < len(days) and days[j + 1] == days[j] + 1:
+            j += 1
+        parts += [f"{days[i]}-{days[j]}"] if j - i >= 2 else [str(x) for x in days[i:j + 1]]
+        i = j + 1
+    return ", ".join(parts)
+
+
 def weeks_of(text, row):
     """\"1, 3, 5\", \"1-6\", \"1-8, 11, 12\" (a list may run over two lines) -> the weeks as numbers."""
     plain = re.sub(r"[*†‡§¶#\s]+", "", text)
@@ -344,9 +357,8 @@ def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None, ign
             weeks = weeks_of(row["week"], row)
             if not day_list:
                 stop("A week without days:", row)
-            shown = re.sub(r"\s*,\s*", ", ", " ".join(row["week"].replace("*", "").split()))
-            days = f"{'Day' if len(day_list) == 1 else 'Days'} {days} of {'week' if len(weeks) == 1 else 'weeks'} {shown}"
             day_list = [(w - 1) * 7 + d for w in weeks for d in day_list]
+            days = days_text(day_list)  # plain day numbers from the first day of the course, as in leukemia ("1, 15, 29"); the weeks stay in the row as `weeks`
     notes = " ".join(row["notes"].split("\n"))
     out = {"drug": key, "drugName": drug["name"], "drugdose": dosage, "route": row["route"], "days": days, **fields}
     if day_list:
@@ -448,6 +460,10 @@ def branches_of(tables, settings):
                 b[field] = cell.get(title, "").replace("/ ", "/")
                 # the guideline's sentence in place of a regimen is for the chemotherapy card, not for a box of the tree
                 if title in settings.get("sentenceCells", []) and not pick(cell, names["principal"]):
+                    b[field] = ""
+            # treeBlank: a value that says "does not apply" is no box of the tree: the line goes straight on (as in ARIA's Neuroblastoma tree)
+            for field in columns.values():
+                if str(b.get(field, "")).strip().lower() in settings.get("treeBlank", []):
                     b[field] = ""
             # treeSkip: a column with one value for all plans of a group cannot branch, and the tree needs a spine at the diagnosis box
             for skip in settings.get("treeSkip", []):

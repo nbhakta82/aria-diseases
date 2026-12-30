@@ -12,7 +12,7 @@
    "radioTherapy": [
     {
      "sectionSNo": 1,
-     "section": "Indications for radiotherapy",
+     "section": "Indications for Radiotherapy",
      "sectionDisplayType": "Accordion",
      "radioTherapyDetails": [
       {
@@ -221,7 +221,7 @@
     },
     {
      "sectionSNo": 2,
-     "section": "Timing of radiotherapy",
+     "section": "Timing of Radiotherapy",
      "sectionDisplayType": "Accordion",
      "radioTherapyDetails": [
       {
