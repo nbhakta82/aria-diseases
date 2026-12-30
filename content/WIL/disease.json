@@ -73,7 +73,39 @@
  ],
  "tree": {
   "root": "Diagnosis of Wilms tumor",
-  "columns": []
+  "columns": [
+   {
+    "field": "initialEvaluation",
+    "label": "Initial evaluation",
+    "wide": 18
+   },
+   {
+    "field": "ageBox",
+    "label": "Age"
+   },
+   {
+    "field": "tcs",
+    "label": "TCS"
+   },
+   {
+    "field": "laterality",
+    "label": "Laterality"
+   },
+   {
+    "field": "risk",
+    "label": "Risk"
+   },
+   {
+    "field": "stage",
+    "label": "Stage",
+    "wide": 20
+   },
+   {
+    "field": "surgicalResection",
+    "label": "Surgical resection",
+    "wide": 24
+   }
+  ]
  },
  "counts": {
   "text": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",

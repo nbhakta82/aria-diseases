@@ -381,6 +381,9 @@ def branches_of(tables, settings):
                  **{k: table[k] for k in ("approach", "phase") if k in table}}
             for title, field in columns.items():
                 b[field] = cell.get(title, "").replace("/ ", "/")
+                # the guideline's sentence in place of a regimen is for the chemotherapy card, not for a box of the tree
+                if title in settings.get("sentenceCells", []) and not pick(cell, names["principal"]):
+                    b[field] = ""
             for split in settings.get("splits", []):
                 if b.get(split["field"], "").endswith(split["ending"]):
                     b[split["field"]] = b[split["field"]][: -len(split["ending"])]

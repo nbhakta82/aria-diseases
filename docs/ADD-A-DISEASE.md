@@ -148,7 +148,7 @@ Settings are in `content/<CODE>/disease.json`; the pages contain no name of a di
 
 | Variation | Setting |
 |---|---|
-| Other branches in the decision tree | `tree.columns` |
+| Other branches in the decision tree | `tree.columns` (a column with the same value for every plan of a stratum, such as the imaging of a resource stratum, is no branch: leave it out, or the tree has no spine at the diagnosis box; a long label gets `wide`) |
 | One or more backbones or subtypes, each in its own strata | `subtypes` |
 | A choice before the tree, such as age group | `filters` |
 | Doses by age, infant rules | `ageDoses`, `infantRule` |
