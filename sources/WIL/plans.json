@@ -36,6 +36,46 @@
   {
    "plan": "WIL-A-WAF-N5",
    "patients": "Table 16 |  |  |  | U | Not available | Bilateral Vascular extension | Not applicable | Refer to higher-resourced stratum for nephron-sparing surgery"
+  },
+  {
+   "plan": "WIL-B-WAF-P1",
+   "patients": "Table 17 | <6 months | US and CXR; CT available or accessible | Localized"
+  },
+  {
+   "plan": "WIL-B-WAF-P2",
+   "patients": "Table 17 | ≥6 months | US and CXR; CT available or accessible | Localized"
+  },
+  {
+   "plan": "WIL-B-WAF-P3",
+   "patients": "Table 17 | All | US and CXR; CT available or accessible | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-B-WAF-P4",
+   "patients": "Table 17 | All | US and CXR; CT available or accessible | Metastatic† disease or large‡ tumors and IVC thrombus"
+  },
+  {
+   "plan": "WIL-B-WAF-N1",
+   "patients": "Table 18 |  |  |  | G | Not available | Unilateral | Standard |  | Localized, stage I"
+  },
+  {
+   "plan": "WIL-B-WAF-N2",
+   "patients": "Table 18 |  |  |  | M | Not available | Unilateral | Intermediate |  | Localized, stage II"
+  },
+  {
+   "plan": "WIL-B-WAF-N3",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Localized, stage III"
+  },
+  {
+   "plan": "WIL-B-WAF-N4",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Blastemal or diffuse anaplasia"
+  },
+  {
+   "plan": "WIL-B-WAF-N5",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Metastatic, stage IV"
+  },
+  {
+   "plan": "WIL-B-WAF-N6",
+   "patients": "Table 18 |  |  |  | U | Not available | Bilateral | Chemotherapy regimen according to the highest local stage and highest risk histology."
   }
  ]
 }

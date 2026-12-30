@@ -1,7 +1,8 @@
 {
  "comment": "Settings for the Wilms Tumor guideline (WIL). Stratum A first; the other strata follow (docs/ADD-A-DISEASE.md).",
  "onlyStrata": [
-  "A"
+  "A",
+  "B"
  ],
  "planIds": {
   "approach": {
@@ -272,8 +273,7 @@
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ],
-   "notYetUsed": "Used from Stratum B (Table 18), which is built in a later step."
+   ]
   },
   {
    "name": "Wilms Africa AV14",
@@ -445,6 +445,37 @@
     "B"
    ],
    "notYetUsed": "Course 2 follows Course 1 on stable or progressive disease, or when nephron-sparing surgery is not possible; the Stratum A table names Course 1 only."
+  },
+  {
+   "name": "SIOP AVD250",
+   "match": "^SIOP AVD250 Post-Nephrectomy Regimen$",
+   "as": [
+    "SIOP AVD250"
+   ],
+   "tables": [
+    0
+   ],
+   "alsoStrata": [
+    "A",
+    "B"
+   ],
+   "start": "After the operation, if there is no pneumatosis intestinalis.",
+   "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
+   "sequence": [
+    1
+   ],
+   "courses": [
+    {
+     "id": "CC-PON-006",
+     "name": "SIOP AVD250",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 189,
+     "label": "Post-nephrectomy chemotherapy",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    }
+   ]
   }
  ],
  "ageNotParsed": [
@@ -479,5 +510,8 @@
   "surgicalResection": "resection: ",
   "stage": "stage ",
   "histology": "histology: "
- }
+ },
+ "sentenceCells": [
+  "Stage"
+ ]
 }
