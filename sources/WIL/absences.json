@@ -381,7 +381,10 @@
   {
    "says": "The guideline's table of reduced doses has no row for this drug",
    "about": [
+    "Bilateral Course",
     "CARBOplatin",
+    "HR-1 – Course",
+    "HR-2 – Course",
     "SIOP Bilateral Course",
     "SIOP HR-1",
     "SIOP HR-2"
@@ -396,7 +399,10 @@
    "hits": [],
    "searched": {
     "about": [
+     "Bilateral Course",
      "CARBOplatin",
+     "HR-1 – Course",
+     "HR-2 – Course",
      "SIOP Bilateral Course",
      "SIOP HR-1",
      "SIOP HR-2"
@@ -416,7 +422,8 @@
    "says": "This guideline has no regimen for COG UH-2.",
    "about": [
     "COG UH-2",
-    "COG UH-3"
+    "COG UH-3",
+    "UH-3 – Cycles"
    ],
    "terms": [
     "UH-2"
@@ -521,7 +528,8 @@
    "searched": {
     "about": [
      "COG UH-2",
-     "COG UH-3"
+     "COG UH-3",
+     "UH-3 – Cycles"
     ],
     "terms": [
      "UH-2"

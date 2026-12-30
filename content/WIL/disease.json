@@ -145,6 +145,10 @@
     "wide": 20
    },
    {
+    "field": "ageBox",
+    "label": "Age"
+   },
+   {
     "field": "siopHistologyClassification",
     "label": "SIOP histology",
     "wide": 16

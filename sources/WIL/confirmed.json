@@ -135,7 +135,7 @@
    ],
    "answer": "No default therapy. Treatment is based on the highest local risk and stage across the two sites.",
    "guidelineSays": "Chemotherapy regimen according to the highest local stage and highest risk histology.",
-   "shownAs": "The plans WIL-B-WAF-N6, WIL-C-SIOP-N22 and WIL-D-SIOP-N19 show the guideline's sentence, then the expert's wording, and no regimen card.",
+   "shownAs": "The plans WIL-B-WAF-10, WIL-C-SIOP-26 and WIL-D-SIOP-23 show the guideline's sentence, then the expert's wording, and no regimen card.",
    "note": "The expert's wording makes clear that 'highest' ranges over the two sites (kidneys): to be added to the guideline.",
    "confirmedFor": "Tables 22 and 25 confirmed by the content expert on 30 December 2026: the same sentence, the same card, the same clarification."
   }
@@ -148,7 +148,7 @@
    ],
    "answer": "The note applies to stage I: if the data are incomplete, upstage to stage II.",
    "guidelineSays": "†If the pathology report has inadequate information (eg, no mention of diffuse anaplasia, no assessment of lymph nodes) or if the treating physician is unsure of the pathology report, the ARIA Guide Working Group recommends upstaging the patient and initiating treatment with (at least) stage II chemotherapy regimen.",
-   "shownAs": "The guideline's note is shown on the eligibility card of the stage I plan of Table 18 (WIL-B-WAF-N1) only, in the guideline's own words (rowNotes in regimens.json)."
+   "shownAs": "The guideline's note is shown on the eligibility card of the stage I plan of Table 18 (WIL-B-WAF-5) only, in the guideline's own words (rowNotes in regimens.json)."
   }
  ],
  "malnutritionSmallChildren": [
@@ -206,7 +206,7 @@
     "Table 27, row 10: 'Flank or whole abdomen*' (page 67)"
    ],
    "answer": "All 'Flank or whole abdomen' carry two stars; the one star of row 10 is an error in the source document.",
-   "shownAs": "The radiotherapy card of WIL-D-COG-N16 carries the note of the two stars, 'According to local stage III disease', like rows 7 to 9 and 11 (regimens.json, cellFixes).",
+   "shownAs": "The radiotherapy card of WIL-D-COG-10 carries the note of the two stars, 'According to local stage III disease', like rows 7 to 9 and 11 (regimens.json, cellFixes).",
    "note": "An error of the guideline: to be corrected in the guideline."
   }
  ]

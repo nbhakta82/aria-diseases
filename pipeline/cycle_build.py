@@ -636,7 +636,7 @@ class Builder:
                             row["cycleLength"] = f"{c['days']} days"
                         if tests:  # what is done before the cycle stands above the doses, as in ARIA
                             row["RecommendedEvaluation"] = tests[0].lstrip(MARKS)
-                        if comment:
+                        if comment and not self.settings.get("noAdditionalComments"):  # the content expert: no additional comments on the rows of Wilms
                             row["additionalComment"] = "\n".join(OrderedDict.fromkeys(comment))
                     self.rows.append(row)
             out["courses"] = self.sequence(r, own)
@@ -938,7 +938,7 @@ class Builder:
             limits, cell = b["age"], pick(b["cells"], self.names["age"]).replace("mos", "months")
             row = {"sNo": n, "stratum": f"Stratum {b['stratum']}", "TCS": b["tcs"], "riskClassification": ", ".join(filter(None, (b.get(f, "") for f in tree.get("riskClassification", [])))) or "Any", "age": cell,
                    "histology": b.get(tree.get("histology"), "") or "Any", "bioMarkerClinical": b.get(tree.get("bioMarkerClinical"), ""), "bundle": b["plan"], "pointer": False,
-                   "ageGroup": f"Under{limits['below']}" if "below" in limits and "from" not in limits else f"From{limits['from']}" if "from" in limits else "Any", "subtype": self.disease["name"], "ageBox": cell}
+                   "ageGroup": f"Under{limits['below']}" if "below" in limits and "from" not in limits else f"From{limits['from']}" if "from" in limits else "Any", "subtype": self.disease["name"], "ageBox": "" if cell.strip().lower() in self.settings.get("treeBlank", []) else cell}
             fields = [*self.settings.get("columns", {}).values(), *(s["to"] for s in self.settings.get("splits", []))]
             row.update({k: b[k] for k in fields if b.get(k)})
             row.update({k: b[k] for k in self.settings.get("rowFields", []) if b.get(k)})  # for example the phase (pre or post nephrectomy), which the Category filter reads
