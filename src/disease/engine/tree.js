@@ -50,6 +50,11 @@ export function treeParts(rows, tree) {
   return tables.length > 1 ? tables.map((t) => rows.filter((r) => r.table === t)) : [rows]
 }
 
+/** The tree of one part: the diagnosis box says what the guideline's table is for, where the disease has a word for each table (tree.rootByTable) */
+export function treeFor(part, tree) {
+  return { ...tree, root: tree.rootByTable?.[part[0]?.table] || tree.root }
+}
+
 export function layoutTree(rows, columns, { root = '' } = {}) {
   const used = columns.filter((c) => rows.some((r) => r[c.field]))
   const cut = (c, row) => wrap(labelOf(c, row), c.wide)

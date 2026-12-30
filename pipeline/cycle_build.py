@@ -751,10 +751,14 @@ class Builder:
         parts = [f"{self.disease['name']}, {age_words(b['age'], age)}{when if b['age'] else ''}" if age and not b.get("ageText") else self.disease["name"]]
         if b.get("ageText"):  # an age that gives no limits: its words, as the guideline writes them
             parts.append(f"age {b['ageText']}")
+        if self.settings.get("tableScope", {}).get(str(b["table"])):  # what the guideline's table is for, from its title
+            parts.append(self.settings["tableScope"][str(b["table"])])
         for title, field in self.settings.get("columns", {}).items():
             value = cell.get(title, "").replace("/ ", "/")
             # a cell that holds the guideline's sentence in place of a regimen is shown on the chemotherapy card, not among the conditions
             if title in self.settings.get("sentenceCells", []) and not pick(cell, self.names["principal"]):
+                continue
+            if value.strip().lower() in self.settings.get("treeBlank", []):  # "N/A", "Any": a condition that does not apply is no word of the line
                 continue
             # wordsExcept: columns that are a recommendation of the table, not a condition of the patient (the radiotherapy of strata C and D)
             if field in self.settings.get("wordsExcept", {}).get(b["stratum"].split()[-1], []):

@@ -1678,5 +1678,11 @@
    ],
    "why": "Course 2 of the bilateral regimen (etoposide and carboplatin) is not offered: no table of patients names it and the content expert ruled one course only (question 11). Its table stays in amg-tables.json."
   }
- ]
+ ],
+ "tableScope": {
+  "27": "unilateral disease, favorable histology",
+  "28": "unilateral disease, anaplasia",
+  "29": "unilateral disease, initially unresectable or with a predisposing condition",
+  "30": "bilateral disease (stage V)"
+ }
 }

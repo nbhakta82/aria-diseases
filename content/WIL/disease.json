@@ -214,7 +214,13 @@
     "wide": 14
    }
   ],
-  "byTable": true
+  "byTable": true,
+  "rootByTable": {
+   "27": "Diagnosis of unilateral Wilms tumor, favorable histology",
+   "28": "Diagnosis of unilateral Wilms tumor, anaplasia",
+   "29": "Diagnosis of unilateral Wilms tumor, unresectable or predisposing condition",
+   "30": "Diagnosis of bilateral Wilms tumor (stage V)"
+  }
  },
  "counts": {
   "text": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",

@@ -12,7 +12,7 @@ import DocBlocks from '../components/DocBlocks.vue'
 import PlanSummary from '../components/PlanSummary.vue'
 import WindowBox from '../components/WindowBox.vue'
 import { survivalCutoffs, tableOf } from '../engine/blocks.js'
-import { labelOf, rowsOf, treeParts } from '../engine/tree.js'
+import { labelOf, rowsOf, treeFor, treeParts } from '../engine/tree.js'
 
 const data = inject('disease-data')
 const { options } = inject(PAGES)
@@ -100,7 +100,7 @@ const shown = computed(() => disease.value.tree.columns.filter((c) => rows.value
         <p class="s-small mb-1 d-xl-none d-print-none">Scroll sideways to see all of it, or open the Table View.</p>
         <WindowBox v-if="table" title="Table View" @close="table = false"><p class="s-small s-muted">Stratum {{ stratum }}<template v-if="disease.subtypes.length > 1">, {{ backbone }} backbone</template></p><p class="s-small mb-1 d-md-none d-print-none">Scroll sideways to see all columns.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Treatment plans as a table"><table class="s-table"><thead><tr><th scope="col"><button v-if="survival" type="button" class="btn btn-link" aria-haspopup="dialog" @click="explain = true">TCS</button><template v-else>TCS</template></th><th v-for="c in shown" :key="c.field" scope="col">{{ c.label }}</th><th scope="col">Treatment Plan</th></tr></thead>
           <tbody><tr v-for="r in rows" :key="r.sNo"><td><template v-if="TCS[r.TCS]">{{ r.TCS }}<span class="visually-hidden"> ({{ TCS[r.TCS] }})</span></template><template v-else>Not assigned</template></td><td v-for="c in shown" :key="c.field" :class="{ 'text-nowrap': labelOf({ field: c.field }, r).length < 12 }">{{ labelOf({ field: c.field }, r) || '-' }}</td><td><RouterLink class="text-nowrap" :to="step({ id: r.plan })">{{ r.plan }}</RouterLink><span v-if="r.pointer" class="d-block s-small">without blinatumomab</span></td></tr></tbody></table></div><p v-for="n in treeNotes" :key="n" class="s-small mb-1">{{ n }}</p><p v-if="cutoffs" class="s-small mb-1 cutoffs"><strong>{{ cutoffs.title }}:</strong> {{ cutoffs.text }}</p></WindowBox>
-        <AlgorithmTree v-for="(part, i) in treeParts(rows, disease.tree)" :key="i" :rows="part" :tree="disease.tree" :label="`Decision tree, Stratum ${stratum}${disease.subtypes.length > 1 ? `, ${backbone} backbone` : ''}${treeParts(rows, disease.tree).length > 1 ? `, guideline table ${part[0].table}` : ''}`" :explains="Boolean(survival)" @explain="explain = true" />
+        <AlgorithmTree v-for="(part, i) in treeParts(rows, disease.tree)" :key="i" :rows="part" :tree="treeFor(part, disease.tree)" :label="`Decision tree, Stratum ${stratum}${disease.subtypes.length > 1 ? `, ${backbone} backbone` : ''}${treeParts(rows, disease.tree).length > 1 ? `, guideline table ${part[0].table}` : ''}`" :explains="Boolean(survival)" @explain="explain = true" />
         <p v-if="cutoffs" class="s-small mt-2 mb-0 cutoffs"><strong>{{ cutoffs.title }}:</strong> {{ cutoffs.text }}</p>
         <WindowBox v-if="explain" :title="survival.tableTitle" size="lg" @close="explain = false"><DocBlocks :blocks="[{ ...tableOf(survival.RenderDetails), title: '' }]" /></WindowBox>
         <p v-if="rows.some((r) => r.pointer)" class="s-small mt-2 mb-0">Dashed border: favorable risk. These patients get the plan without blinatumomab.</p>

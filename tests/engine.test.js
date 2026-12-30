@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest'
 import { calendarOf, parseDays } from '../src/disease/engine/days.js'
 import { bsaOf, doseFor, readPatient } from '../src/disease/engine/dose.js'
 import { pieces } from '../src/disease/engine/text.js'
-import { layoutTree, rowsOf, treeParts } from '../src/disease/engine/tree.js'
+import { layoutTree, rowsOf, treeFor, treeParts } from '../src/disease/engine/tree.js'
 import { readDisease } from '../src/disease/engine/documents.js'
 import { treeFiles } from '../scripts/trees.mjs'
 
@@ -124,7 +124,7 @@ describe('days, text and tree', () => {
       const rows = rowsOf(data, stratum, s.code, age ? { [filter.field]: age.value } : {})
       // one tree for the rows, or one for each table of the guideline where the disease draws them so (tree.byTable)
       for (const part of treeParts(rows, disease.tree)) {
-      const t = layoutTree(part, disease.tree.columns, { root: disease.tree.root })
+      const t = layoutTree(part, disease.tree.columns, { root: treeFor(part, disease.tree).root })
       const right = (n) => [n.x + n.w, n.y + n.h / 2]
       // A line leads from left to right, or along a fork up or down. Walking back: left along a level line, then to where the fork is fed
       const back = (x, y) => {
