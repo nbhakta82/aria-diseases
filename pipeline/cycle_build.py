@@ -842,10 +842,14 @@ def check_plans(code, root=ROOT):
     for row in rows:
         for r in b.offered(row):
             offered.setdefault(r["name"], set()).add(row["stratum"])
+    scope = set(b.settings.get("onlyStrata") or "ABCDE")  # a disease built in steps: only the strata of the step
+    entries = {e["name"]: e for e in b.settings["regimens"]}
     for name, r in b.regimens.items():
         if r["with"]:
             continue
-        if set(r["strata"]) != offered.get(name, set()):
+        # usedOnlyIn: the chapter names more strata than the tables of patients use; written down with the question to the content expert
+        expected = set(entries[name]["usedOnlyIn"]) if entries.get(name, {}).get("usedOnlyIn") else set(r["strata"]) & scope
+        if expected != offered.get(name, set()) & scope:
             stop(f"{name}: its chapter says strata {r['strata']}, the tables of patients {sorted(offered.get(name, set()))}")
     print(f"{len(rows)} from the guideline, {len(b.ids['plans'])} in the list, all the same; {len(b.regimens)} regimens stand in the strata of their own chapters")
     return 0

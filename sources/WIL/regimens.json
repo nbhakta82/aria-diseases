@@ -273,7 +273,11 @@
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "usedOnlyIn": [
+    "B"
+   ],
+   "usedOnlyInNote": "Question 14 to the content expert (default, awaiting answer): the chapter of AV4 stands under 'Strata A and B', but only Table 18 (Stratum B) gives it; Table 16 (Stratum A) gives AV26 or AV14 for stage I."
   },
   {
    "name": "Wilms Africa AV14",
@@ -440,10 +444,6 @@
      ]
     }
    ],
-   "alsoStrata": [
-    "A",
-    "B"
-   ],
    "notYetUsed": "Course 2 follows Course 1 on stable or progressive disease, or when nephron-sparing surgery is not possible; the Stratum A table names Course 1 only."
   },
   {
@@ -456,7 +456,6 @@
     0
    ],
    "alsoStrata": [
-    "A",
     "B"
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
