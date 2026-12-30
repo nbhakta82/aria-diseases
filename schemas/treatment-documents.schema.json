@@ -106,6 +106,30 @@
           "type": "string",
           "description": "ARIA's flag for the look of the row"
         },
+        "weeks": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "description": "Weeks of the course in which the dose is given (Day 2 of weeks 2, 5, 8). dayList then counts the days from the first day of the course"
+        },
+        "small": {
+          "type": "object",
+          "description": "Children below a weight or an age get the dose of the guideline's own table of reduced doses (Appendix II), looked up by the drug. The module never works such a dose out from the dose per m2",
+          "required": ["by", "unit", "limit", "table", "steps"],
+          "additionalProperties": false,
+          "properties": {
+            "by": { "enum": ["weight", "age"] },
+            "unit": { "enum": ["kg", "months"] },
+            "limit": { "type": "number", "description": "The weight (kg) or age (months) below which the table applies" },
+            "table": { "enum": ["SIOP", "COG", "AHOPCA"] },
+            "steps": {
+              "type": "array",
+              "items": { "type": "object", "required": ["below", "dose"], "properties": { "below": { "type": "number" }, "dose": { "oneOf": [{ "type": "null" }, { "type": "object", "properties": { "amount": { "type": "number" }, "unit": { "type": "string" }, "per": { "type": "string" }, "each": { "type": "boolean" } }, "required": ["amount", "unit", "per"] }] } } },
+              "description": "From the lowest limit up: the dose of the child below it. null: the table says to omit the drug"
+            },
+            "gap": { "type": "string", "description": "The table has no row for this drug; the page says so" },
+            "tableAbove": { "type": "object", "properties": { "amount": { "type": "number" }, "unit": { "type": "string" }, "per": { "type": "string" }, "each": { "type": "boolean" } }, "required": ["amount", "unit", "per"] }
+          }
+        },
         "criteriatoStart": {
           "type": "string",
           "description": "First row only, for ARIA's own page. The module uses planCourses"

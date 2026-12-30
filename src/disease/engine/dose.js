@@ -56,6 +56,25 @@ export function doseFor(row, { infant, patient, disease }) {
   if (!row.drug) return { none: 'See the dosage' }
   if (patient.wrong) return { none: 'Correct the measurements first' }
   const { ageMonths, bsa, weight } = patient
+  // Children below a weight or an age get the dose from the guideline's own table of reduced doses (a Wilms row names it): never a dose worked out from the dose per m²
+  if (row.small && row.dose) {
+    const s = row.small
+    const measure = s.by === 'weight' ? weight : ageMonths
+    if (measure === null || measure === undefined) return { needs: [s.by === 'weight' ? 'weight' : 'age'] }
+    if (measure < s.limit) {
+      const below = `${s.limit} ${s.by === 'weight' ? 'kg' : 'months'}`
+      if (s.gap || !s.steps.length) return { none: `The table of reduced doses (Appendix II) has no dose for this drug below ${below}` }
+      const step = s.steps.find((x) => measure < x.below)
+      if (!step) return { none: `The table of reduced doses (Appendix II) has no dose for this drug below ${below}` }
+      if (!step.dose) return { none: `Not given below ${step.below} ${s.by === 'weight' ? 'kg' : 'months'}: the table of reduced doses says to omit it` }
+      const d = step.dose
+      const base = d.per === 'kg' ? weight : bsa
+      if (!base) return { needs: d.per === 'kg' ? ['weight'] : ['height', 'weight'] }
+      const amount = d.amount * base
+      const unit = `${d.per === 'kg' ? 'kg' : 'm²'}`
+      return { text: `${show(amount)} ${d.unit}`, how: `${d.amount} ${d.unit}/${unit} x ${base} ${unit} (${s.table} table of reduced doses, ${s.by === 'weight' ? `weight under ${step.below} kg` : `age under ${step.below} months`})`, capped: false, values: [amount], perDay: 1 }
+    }
+  }
   // Only a disease that has doses of its own for infants divides its plans at the first birthday
   if (disease.infantRule && ageMonths !== null && infant !== ageMonths < 12) {
     // An infant who turns one goes on with doses per kilogram until the next course (page 127)
