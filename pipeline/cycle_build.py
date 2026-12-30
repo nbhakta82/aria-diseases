@@ -942,6 +942,8 @@ class Builder:
             fields = [*self.settings.get("columns", {}).values(), *(s["to"] for s in self.settings.get("splits", []))]
             row.update({k: b[k] for k in fields if b.get(k)})
             row.update({k: b[k] for k in self.settings.get("rowFields", []) if b.get(k)})  # for example the phase (pre or post nephrectomy), which the Category filter reads
+            if self.settings.get("treeBlank"):  # a field that this table does not give is empty, not the "Any" that leukemia's template starts with
+                row.update({k: "" for k in fields if not b.get(k) and k in row})
             if limits:
                 row["ageLimits"] = {**limits, "at": self.at(b)}
             row["regimen"] = ", ".join(r["name"] for r in b.get("regimens", []))

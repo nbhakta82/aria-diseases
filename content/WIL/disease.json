@@ -110,9 +110,19 @@
     "label": "Risk"
    },
    {
+    "field": "riskClassification",
+    "label": "Risk classification",
+    "wide": 13
+   },
+   {
+    "field": "localStage",
+    "label": "Stage",
+    "wide": 8
+   },
+   {
     "field": "pulmonaryMetastases",
-    "label": "Pulmonary metastases",
-    "wide": 14
+    "label": "Metastases",
+    "wide": 10
    },
    {
     "field": "overallMetastaticResponse",
@@ -121,17 +131,12 @@
    },
    {
     "field": "tumorVolumeAndPulmonaryMetastasesResponse",
-    "label": "Tumor volume and pulmonary metastases response",
-    "wide": 22
+    "label": "Volume and response",
+    "wide": 16
    },
    {
     "field": "tumorVolumeResponse",
     "label": "Tumor volume response",
-    "wide": 16
-   },
-   {
-    "field": "localStage",
-    "label": "Local stage",
     "wide": 16
    },
    {
