@@ -371,6 +371,8 @@ def branches_of(tables, settings):
     for table in tables["assign"]:
         if settings.get("onlyStrata") and table["stratum"] not in settings["onlyStrata"]:
             continue  # a disease built in steps: the strata of the first step
+        if settings.get("onlyApproaches") and table.get("approach") not in settings["onlyApproaches"]:
+            continue  # ... and the approaches (backbones) of the step
         for row, on_page in zip(table["rows"], table["rowPages"]):
             cell = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in row.items()}
             age = pick(cell, names["age"])
@@ -384,6 +386,11 @@ def branches_of(tables, settings):
                 # the guideline's sentence in place of a regimen is for the chemotherapy card, not for a box of the tree
                 if title in settings.get("sentenceCells", []) and not pick(cell, names["principal"]):
                     b[field] = ""
+            # treeSkip: a column with one value for all plans of a group cannot branch, and the tree needs a spine at the diagnosis box
+            for skip in settings.get("treeSkip", []):
+                if table["stratum"].split()[-1] == skip["stratum"] and table.get("approach") == skip["approach"] and table.get("phase") == skip["phase"]:
+                    for field in skip["fields"]:
+                        b[field] = ""
             for split in settings.get("splits", []):
                 if b.get(split["field"], "").endswith(split["ending"]):
                     b[split["field"]] = b[split["field"]][: -len(split["ending"])]
@@ -512,7 +519,7 @@ class Builder:
             for sentence in [r.get("aboutFrom", "")] + [q for c in r["courses"] for q in c["from"]]:
                 if bare(sentence) not in said:
                     stop(f"{r['name']}: this sentence is not in the guideline: {sentence}")
-            out = {"name": r["name"], "as": r["as"], "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
+            out = {"name": r["name"], "as": r["as"], "onlyPhase": r.get("onlyPhase"), "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
                    "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"] + r.get("alsoStrata", []), "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
@@ -552,6 +559,8 @@ class Builder:
         for x in self.tables["regimens"]:
             if self.settings.get("onlyStrata") and not set(x["strata"]) & set(self.settings["onlyStrata"]):
                 continue
+            if any(re.match(later, x["name"]) for later in self.settings.get("laterRegimens", [])):
+                continue  # chapters of an approach that a later step builds
             if read.get(x["name"]) != set(range(len(x["tables"]))):
                 stop(f"{x['name']}: not every table of its chapter is used")
         self.notes = {i: t for t, i in notes.items()}
@@ -592,8 +601,9 @@ class Builder:
                         **({"mayBeSkipped": True} if c.get("mayBeSkipped") and n > 1 and before["id"] != c["id"] else {})})
         return out
 
-    def regimen(self, words, stratum):
-        found = [r for r in self.regimens.values() if words.lower() in [a.lower() for a in r["as"]]]
+    def regimen(self, words, stratum, phase=None):
+        # onlyPhase: two regimens can carry the same name in the tables of patients ("SIOP AVD" before and after the operation)
+        found = [r for r in self.regimens.values() if words.lower() in [a.lower() for a in r["as"]] and r.get("onlyPhase") in (None, phase)]
         if len(found) != 1:
             stop("A regimen that is not known:", words)
         if stratum not in found[0]["strata"]:
@@ -606,7 +616,7 @@ class Builder:
         for kind in ("principal", "alternate"):
             for name in filter(None, (x.strip() for x in re.split(r",\s*| or ", pick(b["cells"], self.names[kind])))):
                 if not name.startswith("Referral") and not re.match(self.settings.get("noRegimen", r"^$a"), name):
-                    r = self.regimen(name, b["stratum"])
+                    r = self.regimen(name, b["stratum"], b.get("phase"))
                     out += [r] + [x for x in self.regimens.values() if x["with"] == r["name"]]
         return out
 
@@ -628,6 +638,9 @@ class Builder:
             value = cell.get(title, "").replace("/ ", "/")
             # a cell that holds the guideline's sentence in place of a regimen is shown on the chemotherapy card, not among the conditions
             if title in self.settings.get("sentenceCells", []) and not pick(cell, self.names["principal"]):
+                continue
+            # wordsExcept: columns that are a recommendation of the table, not a condition of the patient (the radiotherapy of strata C and D)
+            if field in self.settings.get("wordsExcept", {}).get(b["stratum"].split()[-1], []):
                 continue
             if field in self.settings.get("lower", []):
                 value = value.lower()
@@ -856,7 +869,7 @@ def check_plans(code, root=ROOT):
         if r["with"]:
             continue
         # usedOnlyIn: the chapter names more strata than the tables of patients use; written down with the question to the content expert
-        expected = set(entries[name]["usedOnlyIn"]) if entries.get(name, {}).get("usedOnlyIn") else set(r["strata"]) & scope
+        expected = set(entries[name]["usedOnlyIn"]) if "usedOnlyIn" in entries.get(name, {}) else set(r["strata"]) & scope
         if expected != offered.get(name, set()) & scope:
             stop(f"{name}: its chapter says strata {r['strata']}, the tables of patients {sorted(offered.get(name, set()))}")
     print(f"{len(rows)} from the guideline, {len(b.ids['plans'])} in the list, all the same; {len(b.regimens)} regimens stand in the strata of their own chapters")

@@ -14,7 +14,9 @@
    "says": "The guideline's table of reduced doses has no row for this drug",
    "about": [
     "CARBOplatin",
-    "SIOP Bilateral Course"
+    "SIOP Bilateral Course",
+    "SIOP HR-1",
+    "SIOP HR-2"
    ],
    "terms": [
     "carboplatin <5 kg",
@@ -27,7 +29,9 @@
    "searched": {
     "about": [
      "CARBOplatin",
-     "SIOP Bilateral Course"
+     "SIOP Bilateral Course",
+     "SIOP HR-1",
+     "SIOP HR-2"
     ],
     "terms": [
      "carboplatin <5 kg",

@@ -20,7 +20,9 @@
  "reviewed": false,
  "strata": [
   "A",
-  "B"
+  "B",
+  "C",
+  "D"
  ],
  "subtypes": [
   {
@@ -96,16 +98,67 @@
     "label": "Risk"
    },
    {
+    "field": "pulmonaryMetastases",
+    "label": "Pulmonary metastases",
+    "wide": 14
+   },
+   {
+    "field": "overallMetastaticResponse",
+    "label": "Metastatic response",
+    "wide": 14
+   },
+   {
+    "field": "tumorVolumeAndPulmonaryMetastasesResponse",
+    "label": "Tumor volume and pulmonary metastases response",
+    "wide": 22
+   },
+   {
+    "field": "tumorVolumeResponse",
+    "label": "Tumor volume response",
+    "wide": 16
+   },
+   {
+    "field": "localStage",
+    "label": "Local stage",
+    "wide": 16
+   },
+   {
     "field": "stage",
     "label": "Stage",
     "wide": 20
+   },
+   {
+    "field": "siopHistologyClassification",
+    "label": "SIOP histology",
+    "wide": 16
+   },
+   {
+    "field": "siopRiskClassification",
+    "label": "SIOP risk",
+    "wide": 10
+   },
+   {
+    "field": "initialSurgeryForMetastases",
+    "label": "Initial surgery",
+    "wide": 14
+   },
+   {
+    "field": "surgicalPulmonaryResults",
+    "label": "Pulmonary results",
+    "wide": 14
+   },
+   {
+    "field": "repeatPulmonaryResection",
+    "label": "Repeat resection",
+    "wide": 14
    },
    {
     "field": "surgicalResection",
     "label": "Surgical resection",
     "wide": 24
    }
-  ]
+  ],
+  "byTable": true
  },
  "counts": {
   "text": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",

@@ -588,6 +588,10 @@
           "type": "string",
           "description": "Branch of the decision tree. disease.json says which branches a disease has"
         },
+        "table": {
+          "type": "integer",
+          "description": "The number of the table of the guideline that gives the plan. A disease whose tables of patients have columns of their own draws one tree for each table (disease.json, tree.byTable)"
+        },
         "downSyndrome": {
           "type": "string",
           "description": "Branch of the decision tree. disease.json says which branches a disease has"
