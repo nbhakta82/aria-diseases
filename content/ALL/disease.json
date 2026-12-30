@@ -13,7 +13,7 @@
   ],
   "backboneNote": "COG and BFM define their risk groups differently. Assign the risk again for the backbone you choose.",
   "filters": [
-    { "field": "ageGroup", "label": "Age group", "options": [ { "value": "Child", "label": "12 months or older" }, { "value": "Infant", "label": "Under 12 months" } ] }
+    { "field": "ageGroup", "label": "Category", "options": [ { "value": "Child", "label": "12 months or older" }, { "value": "Infant", "label": "Under 12 months" } ] }
   ],
   "tree": {
     "root": "Diagnosis of ALL",

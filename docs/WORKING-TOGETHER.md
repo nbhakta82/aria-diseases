@@ -61,9 +61,11 @@ Say what you want in your own words:
 | What changed | What happens |
 |---|---|
 | Look, layout, the test site, instructions | Live once the checks pass |
-| Clinical content, questions for experts, the programs that write them, the checks and rules | Live once the checks pass **and Nickhill (or a trusted publisher) approves**. Their own changes need no second step |
+| Clinical content, questions for experts, the programs that write them, the checks and rules | Live once the checks pass **and a trusted publisher approves** (Nickhill, if there is none). A trusted publisher's own changes need no second step, and Nickhill is not asked |
 
 Every earlier version is kept, and any change can be taken back in one sentence.
+
+Your agent tells you when it knows a reason against a change you ask for, for example that ARIA uses another word. It says so once, before it starts. You decide, and it then does what you decided. It refuses only what a fixed rule forbids, first of all a change that contradicts the guideline.
 
 Some things do not change in passing: see [RULES.md](../RULES.md). Your agent tells you **before it starts** if what you ask would break one. Only Nickhill can make an exception.
 
@@ -73,7 +75,7 @@ Your agent says who. **Ask them** in a comment on their check-out, or work on so
 
 ## Approving a change (the lead)
 
-Open the link GitHub sends you (or [changes to approve](https://github.com/pulls/review-requested)). Read the summary and try the preview link. Choose **Review changes**, then **Approve**: it publishes itself. To refuse, choose **Request changes** and say why. Your Approve also covers a change of look.
+Open the link GitHub sends you (or [changes to approve](https://github.com/pulls/review-requested)). Read the summary and try the preview link. Choose **Review changes**, then **Approve**: it publishes itself. To refuse, choose **Request changes** and say why. Your Approve also covers a change of look. While there is a trusted publisher, your Approve alone does not release a colleague's change to clinical content, questions or safeguards: theirs does, or you press **Merge**.
 
 ## If something goes wrong
 

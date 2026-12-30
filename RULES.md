@@ -28,7 +28,7 @@ Every number, dose, interval and recommendation names its source and page. What 
 
 ### R3. Only the named experts approve content
 
-Clinical content, the questions for experts, the programs that write them and the safeguards need the approval of Nickhill, or of a publisher he trusts (`.github/CODEOWNERS`; the trusted list is in `.github/team.json`). `"reviewed": true` stands only beside a record of who reviewed it, in which role and when.
+Clinical content, the questions for experts, the programs that write them and the safeguards need the approval of Nickhill, or of a publisher he trusts (`.github/CODEOWNERS`; the trusted list is in `.github/team.json`). While there is a trusted publisher, `CODEOWNERS` names only them, so that GitHub does not ask Nickhill (his decision, 29 December 2026). `"reviewed": true` stands only beside a record of who reviewed it, in which role and when.
 Everything else publishes once the checks pass.
 
 ### R4. The look is fixed

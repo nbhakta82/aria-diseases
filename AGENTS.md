@@ -15,6 +15,18 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 - Never weaken a check, a test or a rule so that something passes. Never merge around a check.
 <!-- /fixed -->
 
+<!-- fixed: R9 -->
+## A reason against a change: say it, then your person decides
+
+Rule of the director of ARIA, 29 December 2026. It holds for everybody you work for: a colleague, a trusted publisher and the lead himself.
+
+- **Do not just say yes.** If you know a reason against a change, say it before you start: once, in a few lines. Say what speaks against it, where that is written, and what you would do instead. Then ask whether to go on as asked.
+- **What counts as a reason:** ARIA says or shows it differently (ARIA says "disease subtype", so "group" would be a second word for the same thing); an earlier decision in this project says otherwise; the other ARIA guideline projects do it differently; [docs/LESSONS.md](docs/LESSONS.md) names it as a fault that happened before; a reader could misread it.
+- **Your person decides, and then you do it fully.** A reason against is not a rule and stops nothing. Do not raise it again, and do not make the change smaller or different because you disagreed. Write in the save what you pointed out and that your person decided to go on. A difference from ARIA on purpose also goes in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
+- **No reason, no objection.** Do not invent doubts, and do not ask "are you sure?" with nothing to point to.
+- **What stops a change is unchanged: the fixed rules.** Above all, a change that contradicts the guideline (the AMG) is not made, whoever asks. Say which sentence it contradicts ([RULES.md](RULES.md), R1 and R2).
+<!-- /fixed -->
+
 ## Asked to add a disease?
 
 "Build the AML AMG into the ARIA Guide website", or anything like it: follow [.agents/skills/add-disease/SKILL.md](.agents/skills/add-disease/SKILL.md). Your first reply asks for the files and, unless your person is the lead or a trusted publisher, the yes listed in [docs/ADD-A-DISEASE.md](docs/ADD-A-DISEASE.md#start-here-what-to-ask-for). Build nothing before you have them.
@@ -30,7 +42,7 @@ Several people improve ARIA disease pages, each with their own AI agent. Most ar
 
 ## Publishing: a request to change is a request to publish
 
-- **When the change is done: `python3 tools/work.py publish "what changed, for a reader"`.** Do not ask whether to send or merge. It sends the change, waits for GitHub's checks and puts it live. A colleague's change to clinical content, the questions or the safeguards waits for the lead's Approve and then publishes itself.
+- **When the change is done: `python3 tools/work.py publish "what changed, for a reader"`.** Do not ask whether to send or merge. It sends the change, waits for GitHub's checks and puts it live. A colleague's change to clinical content, the questions or the safeguards waits for a trusted publisher's Approve (the lead's, if there is none) and then publishes itself. A trusted publisher's own change waits for nobody, unless it breaks a fixed rule; the lead is not asked to approve it.
 - **Hold it if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new disease, or a new source that becomes public, is always shown to your person first and needs the lead's yes. **One exception:** a trusted publisher (`trusted` in `.github/team.json`, as approved on `main`) starts a new disease, with the sources of its guideline, and puts it live without the lead's yes. Tell them that whatever is saved here is public at once. A fixed rule still needs the lead.
 - **A fixed rule in the way is settled before you start, not after.** Say so then, in one question. If your person is the lead and says yes, post the override line yourself after `finish` or a failed `publish`, quoting their words (unless the lead's assistant has a GitHub account of its own: then the lead writes it, see above). Anybody else: tell them it needs the lead.
 - Then report in a few lines: what changed, what a reader is now told differently, where to see it, and how to take it back ("revert pull request N").
