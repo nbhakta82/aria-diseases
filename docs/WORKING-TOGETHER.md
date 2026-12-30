@@ -65,6 +65,8 @@ Say what you want in your own words:
 
 Every earlier version is kept, and any change can be taken back in one sentence.
 
+Your agent tells you when it knows a reason against a change you ask for, for example that ARIA uses another word. It says so once, before it starts. You decide, and it then does what you decided. It refuses only what a fixed rule forbids, first of all a change that contradicts the guideline.
+
 Some things do not change in passing: see [RULES.md](../RULES.md). Your agent tells you **before it starts** if what you ask would break one. Only Nickhill can make an exception.
 
 ## When somebody else has the part
