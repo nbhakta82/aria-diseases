@@ -386,12 +386,40 @@ def row_of(row, bands, drugs, table_notes=(), reductions=(), confirmed=None, ign
     return out
 
 
+def split_tables(assign, settings):
+    """A table of patients whose row holds a regimen before and a regimen after the operation (COG, Tables 29 and 30) gives two views: the plans
+    before the operation (the conditions up to the first regimen; rows that come out the same make one plan) and the plans after it.
+    settings["splitTables"]: {table number: {"pre": {"keep": [columns], "regimen": column}, "post": {"drop": [columns], "regimen": column}}}"""
+    splits = settings.get("splitTables", {})
+    for table in assign:
+        cfg = splits.get(str(table["table"]))
+        if not cfg:
+            yield table
+            continue
+        for part in ("pre", "post"):
+            c, rows, pages, seen = cfg[part], [], [], set()
+            for row, page in zip(table["rows"], table["rowPages"]):
+                new = {}
+                for k, v in row.items():
+                    name = " ".join(k.split())
+                    if name in c.get("drop", []) or (c.get("keep") and name not in c["keep"] and name != c["regimen"]):
+                        continue
+                    new["Chemotherapy Regimen" if name == c["regimen"] else name] = v
+                sign = json.dumps(new, ensure_ascii=False)
+                if sign not in seen:
+                    seen.add(sign)
+                    rows.append(new)
+                    pages.append(page)
+            yield {**table, "phase": part, "part": part, "rows": rows, "rowPages": pages}
+
+
 def branches_of(tables, settings):
     """Every row of the tables of patients, with its branches for the tree. The words are the guideline's."""
     columns, names = settings.get("columns", {}), {**COLUMNS, **settings.get("names", {})}
-    mark = settings.get("markNote")
+    marks = settings.get("markNote") or []
+    marks = [marks] if isinstance(marks, dict) else marks
     out, fixed = [], set()
-    for table in tables["assign"]:
+    for table in split_tables(tables["assign"], settings):
         if settings.get("onlyStrata") and table["stratum"] not in settings["onlyStrata"]:
             continue  # a disease built in steps: the strata of the first step
         if settings.get("onlyApproaches") and table.get("approach") not in settings["onlyApproaches"]:
@@ -437,11 +465,11 @@ def branches_of(tables, settings):
                 if b.get(field, "") not in values:
                     stop(f"Another value of {field}:", row)
             # A mark in a cell leads to a footnote that changes the treatment: it must not get lost with the mark
-            b["markText"] = next((n[len(mark["mark"]):] for n in table["notes"] if n.startswith(mark["mark"])), "") if mark and mark["mark"] in row.get(mark["column"], "") else ""
+            b["markText"] = next((n[len(m["mark"]):] for m in marks if m["mark"] in row.get(m["column"], "") for n in table["notes"] if n.startswith(m["mark"])), "")
             # rowNotes: a note that the tables print for a whole column but that holds for some rows only (the guideline's own sentence)
             b["rowNote"] = next((next((n[1:] for n in table["notes"] if n.startswith(rn["mark"])), "") for rn in settings.get("rowNotes", []) if rn["table"] == table["table"] and re.search(rn["match"], row.get(rn["column"], ""))), "")
             kept = {k: v.rstrip(MARKS) if k not in names_of(names["radiotherapy"]) else re.sub(r"[¶§]", "", v) for k, v in printed.items()}
-            b["key"] = " | ".join([f"Table {b['table']}", age.replace("mos", "months"), *(kept.get(t, "") for t in columns)]).strip(" |")
+            b["key"] = " | ".join([f"Table {b['table']}{' ' + table['part'] if table.get('part') else ''}", age.replace("mos", "months"), *(kept.get(t, "") for t in columns)]).strip(" |")
             out.append(b)
     keys = [b["key"] for b in out]
     if len(set(keys)) != len(keys):
@@ -661,6 +689,12 @@ class Builder:
         out = []
         for kind in ("principal", "alternate"):
             for name in filter(None, (x.strip() for x in re.split(r",\s*| or ", pick(b["cells"], self.names[kind])))):
+                name = re.sub(r"[*†‡§¶#ǂ|]+$", "", name)  # a mark in the middle of a cell ("COG UH-3|| or COG UH-2")
+                said = self.settings.get("noRegimenNames", {}).get(name)
+                if said:
+                    if said not in b.setdefault("noRegimenNames", []):
+                        b["noRegimenNames"].append(said)
+                    continue
                 if not name.startswith("Referral") and not re.match(self.settings.get("noRegimen", r"^$a"), name):
                     # chain: "Continue COG EE-4A", "Switch to COG DD-4A", "If SIR of lung metastases: switch to COG Regimen M" name the regimen of the final column; the words stay on the card
                     bare_name = re.sub(self.settings.get("chain", r"^$a"), "", name)
@@ -753,7 +787,7 @@ class Builder:
         rule = next((x for x in self.settings.get("radiotherapy", []) if re.search(x["match"], rt)), None)
         if not rule:
             stop("Another radiotherapy (regimens.json, radiotherapy):", rt)
-        text = re.sub(r"\s*[*†‡#]+(?=[\s,.]|$)", "", rt)  # the marks of the table are footnotes, not words of the page (markNote gives the note of a mark)
+        text = re.sub(r"\s*[*†‡#|]+(?=[\s,.]|$)", "", rt)  # the marks of the table are footnotes, not words of the page (markNote gives the note of a mark)
         for short, long in self.settings.get("expand", {}).items():
             text = text.replace(short, long, 1)
         text += "."
@@ -776,6 +810,8 @@ class Builder:
         b["regimens"] = chosen
         radio = [x for x in [self.radiotherapy_card(b)] if x]
         chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{(pick(c, self.names['principal']) or next((c[t] for t in self.settings.get('sentenceCells', []) if c.get(t)), '')).rstrip('.')}. " + (self.settings.get('sentenceAdd', '') + ' ' if not pick(c, self.names['principal']) and any(c.get(t) for t in self.settings.get('sentenceCells', [])) else '') + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) or (not pick(c, self.names["principal"]) and any(c.get(t) for t in self.settings.get("sentenceCells", []))) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
+        if b.get("noRegimenNames") and chemo:  # the guideline names a regimen that it does not give (COG UH-2): said once, on the first chemotherapy card
+            chemo[0]["cardDescription"] += " " + " ".join(b["noRegimenNames"])
         later = []
         for n, r in enumerate(chosen[1:], 2):
             later += self.regimen_cards(r, "Alternative Chemotherapy", n)

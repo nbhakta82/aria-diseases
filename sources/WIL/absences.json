@@ -411,6 +411,126 @@
     "topics": [],
     "version": "1.1 Full Draft (not final)"
    }
+  },
+  {
+   "says": "This guideline has no regimen for COG UH-2.",
+   "about": [
+    "COG UH-2",
+    "COG UH-3"
+   ],
+   "terms": [
+    "UH-2"
+   ],
+   "hits": [
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Resource-Dependent Treatment Strata / Resource Stratum D Treatment Recommendations",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Resource-Dependent Treatment Strata / Resource Stratum D Treatment Recommendations",
+     "text": "Based on preliminary data from ongoing research, COG Regimen UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 35",
+     "text": "M | Yes | COG VAD | Less than PR on either side§, Bilateral open biopsies** | IV | Diffuse or focal anaplasia | COG UH-3|| or COG UH-2 | Flank or whole abdomen#, whole lung, and other metastatic sites",
+     "why": "A table of the guideline whose cell names COG UH-2 beside COG UH-3. It names UH-2 but gives no regimen for it."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "COG UH-3 Regimen",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "As of the ARIA Guide WT AMG initial draft, this regimen is currently open in the COG AREN1921 clinical trial for patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "Safety monitoring of the COG AREN1921 clinical trial indicates that it is a safer alternative to the Revised UH-1 Regimen with no toxic deaths in >100 patients.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "The ARIA Guide WT Working Group opted to include this regimen prior to published results, given its safety profile thus far on the COG AREN1921 clinical trial.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 1, 5, 7, 10, 13",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "‡If not available, consider alternative less intensive regimen.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 2, 6, 9, 12, 14",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 3*, 4, 8, 11",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 68",
+     "text": "Resource Stratum D – COG Post-Nephrectomy Treatment Recommendations for Patients with 1668 Unilateral Disease and Anaplasia who Undergo Upfront Nephrectomy 1669 TCS* Histology Stage Principal Chemotherapy Regimen RT† Alternative Chemotherapy Regimen G Focal Anaplasia I COG DD-4A Flank G Focal Anaplasia II, III COG DD-4A Flank or whole abdomen G Focal Anaplasia IV COG UH-3‡ Flank or whole abdomen§,",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 68",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of 1675 chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 68",
+     "text": "Based on preliminary data from ongoing research, COG Regimen UH-3 1676 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 71",
+     "text": "Page 71 of 213 TCS* Metastases† Pre- Nephrectomy Chemotherapy Regimen Status at 6-12 weeks Stage Histology Post- Nephrectomy Chemotherapy Regimen RT‡ G None COG VAD Nephrectomy¶ I Diffuse anaplasia COG DD-4A Flank or whole abdomen# M None COG VAD Nephrectomy¶ II, III Diffuse anaplasia COG UH-3|| or COG Revised UH-1 Flank or whole abdomen# G Yes COG VAD CR§ IV N/A COG VAD Not indicated F Yes COG VA",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 71",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the 1714 order of chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 71",
+     "text": "Based on preliminary data from ongoing research, COG Regimen 1715 UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 126",
+     "text": "Page 126 of 213 COG UH-3 Regimen 2850 As of the ARIA Guide WT AMG initial draft, this regimen is currently open in the COG AREN1921 clinical trial for 2851 patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 126",
+     "text": "Safety 2852 monitoring of the COG AREN1921 clinical trial indicates that it is a safer alternative to the Revised UH-1 Regimen 2853 with no toxic deaths in >100 patients.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    }
+   ],
+   "searched": {
+    "about": [
+     "COG UH-2",
+     "COG UH-3"
+    ],
+    "terms": [
+     "UH-2"
+    ],
+    "topics": [
+     "regimen"
+    ],
+    "version": "1.1 Full Draft (not final)"
+   }
   }
  ]
 }

@@ -65,8 +65,8 @@
   "Status": "status",
   "Metastases": "metastases",
   "Status at\n6-12 weeks": "statusAt612Weeks",
-  "Stage, Histology, Molecular Results": "stageHistologyMolecularResults",
-  "Status at 6-12 weeks": "statusAt612Weeks"
+  "Stage, Histology, Molecular Results": "stageHistologyMolecular",
+  "Status at 6-12 weeks": "statusAt6To12Weeks"
  },
  "drugs": {
   "CARBOplatin": {
@@ -1218,9 +1218,10 @@
      ]
     }
    ],
-   "notYetUsed": "Named in Tables 27, 29 and 30, which are built in the next step.",
-   "usedOnlyIn": [],
-   "usedOnlyInNote": "Temporary, for the step that builds Tables 23 and 28: the regimen is also named in Tables 27, 29 or 30 (strata D), which come in the next step. Remove this when they are built."
+   "usedOnlyIn": [
+    "D"
+   ],
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Tables 27, 29 and 30). Not a claim of the regimen's own chapter."
   },
   {
    "name": "COG Revised UH-1",
@@ -1476,9 +1477,10 @@
      ]
     }
    ],
-   "notYetUsed": "Named in Tables 29 and 30 (pre-nephrectomy), which are built in the next step.",
-   "usedOnlyIn": [],
-   "usedOnlyInNote": "Temporary, for the step that builds Tables 23 and 28: the regimen is also named in Tables 27, 29 or 30 (strata D), which come in the next step. Remove this when they are built."
+   "usedOnlyIn": [
+    "D"
+   ],
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Tables 27, 29 and 30). Not a claim of the regimen's own chapter."
   }
  ],
  "ageNotParsed": [
@@ -1538,7 +1540,9 @@
   "riskGroup": "risk group: ",
   "histologyType": "histology: ",
   "initialRiskGroup": "initial risk group ",
-  "molecularResults": "molecular results: "
+  "molecularResults": "molecular results: ",
+  "statusAt6To12Weeks": "status at 6-12 weeks: ",
+  "stageHistologyMolecular": ""
  },
  "sentenceCells": [
   "Risk",
@@ -1581,18 +1585,25 @@
    "why": "All six plans of Table 20 have TCS G: the column cannot branch."
   }
  ],
- "skipTables": [
-  29,
-  30
- ],
+ "skipTables": [],
  "chain": "(?i)^(?:if [^:]+:\\s*)?(?:continue|switch to|start)\\s+",
  "stageField": [
   "stage"
  ],
- "markNote": {
-  "mark": "**",
-  "column": "RT"
- },
+ "markNote": [
+  {
+   "mark": "**",
+   "column": "RT"
+  },
+  {
+   "mark": "||",
+   "column": "RT"
+  },
+  {
+   "mark": "#",
+   "column": "RT"
+  }
+ ],
  "cellFixes": [
   {
    "table": 27,
@@ -1603,5 +1614,41 @@
    "question": 19,
    "why": "The content expert (30 December 2026): every 'Flank or whole abdomen' of Table 27 carries two stars (According to local stage III disease); the single star of row 10 (TCS F, stage IV with extrapulmonary metastases, no LOH) is an error of the source document. To be corrected in the guideline."
   }
- ]
+ ],
+ "noRegimenNames": {
+  "COG UH-2": "This guideline has no regimen for COG UH-2."
+ },
+ "splitTables": {
+  "29": {
+   "pre": {
+    "keep": [
+     "TCS",
+     "Status",
+     "Metastases"
+    ],
+    "regimen": "Pre-Nephrectomy Chemotherapy Regimen"
+   },
+   "post": {
+    "drop": [
+     "Pre-Nephrectomy Chemotherapy Regimen"
+    ],
+    "regimen": "Post-Nephrectomy Chemotherapy Regimen"
+   }
+  },
+  "30": {
+   "pre": {
+    "keep": [
+     "TCS",
+     "Metastases"
+    ],
+    "regimen": "Pre-Nephrectomy Chemotherapy Regimen"
+   },
+   "post": {
+    "drop": [
+     "Pre-Nephrectomy Chemotherapy Regimen"
+    ],
+    "regimen": "Post-Nephrectomy Chemotherapy Regimen"
+   }
+  }
+ }
 }

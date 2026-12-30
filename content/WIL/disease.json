@@ -90,6 +90,26 @@
     "label": "TCS"
    },
    {
+    "field": "status",
+    "label": "Status",
+    "wide": 20
+   },
+   {
+    "field": "metastases",
+    "label": "Metastases",
+    "wide": 12
+   },
+   {
+    "field": "statusAt6To12Weeks",
+    "label": "Status at 6-12 weeks",
+    "wide": 18
+   },
+   {
+    "field": "stageHistologyMolecular",
+    "label": "Stage, histology, molecular results",
+    "wide": 18
+   },
+   {
     "field": "laterality",
     "label": "Laterality"
    },

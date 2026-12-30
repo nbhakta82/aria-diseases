@@ -472,6 +472,190 @@
   {
    "plan": "WIL-D-COG-N6",
    "patients": "Table 28 |  |  |  | F | Flank or whole abdomen, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-P1",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-P2",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-P3",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-P4",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only"
+  },
+  {
+   "plan": "WIL-D-COG-P5",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only"
+  },
+  {
+   "plan": "WIL-D-COG-P6",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung"
+  },
+  {
+   "plan": "WIL-D-COG-P7",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung"
+  },
+  {
+   "plan": "WIL-D-COG-P8",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-P9",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-P10",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-P11",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-N18",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | No LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N19",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N20",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | Diffuse anaplasia | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N21",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | No LOH#, no 1q gain | CR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N22",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| and whole lung |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | No LOH#, 1q gain positive | CR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N23",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen|| and whole lung |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | LOH | SIR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N24",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen||, whole lung, and other metastatic sites |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung |  | No LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N25",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen||, whole lung, and other metastatic sites |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung |  | LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N26",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | N/A | CR"
+  },
+  {
+   "plan": "WIL-D-COG-N27",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage II (not blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N28",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage III (not blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N29",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage II (blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N30",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage III (blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N31",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | N/A | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N32",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Not blastemal | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N33",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Blastemal | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N34",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Diffuse anaplasia | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-P12",
+   "patients": "Table 30 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | None"
+  },
+  {
+   "plan": "WIL-D-COG-P13",
+   "patients": "Table 30 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | None"
+  },
+  {
+   "plan": "WIL-D-COG-P14",
+   "patients": "Table 30 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-P15",
+   "patients": "Table 30 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-P16",
+   "patients": "Table 30 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-N35",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | N/A |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | N/A |  |  |  | None |  |  | CR"
+  },
+  {
+   "plan": "WIL-D-COG-N36",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N37",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I, II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Complete necrosis |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N38",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N39",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N40",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I, II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N41",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N42",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen# |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N43",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | N/A |  |  |  | Yes |  |  | CR"
+  },
+  {
+   "plan": "WIL-D-COG-N44",
+   "patients": "Table 30 post |  |  |  | F | Whole lung and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | Yes |  |  | PR§, Partial nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-N45",
+   "patients": "Table 30 post |  |  |  | F | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not blastemal |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
+  },
+  {
+   "plan": "WIL-D-COG-N46",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
+  },
+  {
+   "plan": "WIL-D-COG-N47",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse or focal anaplasia |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
   }
  ]
 }
