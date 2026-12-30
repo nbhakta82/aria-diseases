@@ -7,6 +7,46 @@
  "titles": [],
  "preEvaluations": [
   {
+   "type": "Recommended Tests",
+   "tab": "Clinical",
+   "use": [
+    {
+     "rowsWith": "Table 8",
+     "value": "Clinical"
+    }
+   ]
+  },
+  {
+   "type": "Recommended Tests",
+   "tab": "Lab",
+   "use": [
+    {
+     "rowsWith": "Table 8",
+     "value": "Lab"
+    }
+   ]
+  },
+  {
+   "type": "Recommended Tests",
+   "tab": "Imaging",
+   "use": [
+    {
+     "rowsWith": "Table 8",
+     "value": "Imaging"
+    }
+   ]
+  },
+  {
+   "type": "Recommended Tests",
+   "tab": "Other",
+   "use": [
+    {
+     "rowsWith": "Table 8",
+     "value": "Other"
+    }
+   ]
+  },
+  {
    "type": "Differential Diagnosis",
    "use": [
     {
@@ -149,9 +189,5 @@
    ]
   }
  },
- "firstPage": 17,
- "recommendedTests": {
-  "heading": "Initial Evaluations at Diagnosis",
-  "table": 8
- }
+ "firstPage": 17
 }
