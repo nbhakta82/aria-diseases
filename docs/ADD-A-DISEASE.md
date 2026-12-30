@@ -152,6 +152,7 @@ Settings are in `content/<CODE>/disease.json`; the pages contain no name of a di
 | One or more backbones or subtypes, each in its own strata | `subtypes` |
 | A choice before the tree, such as age group | `filters` |
 | Doses by age, infant rules | `ageDoses`, `infantRule` |
+| The guideline orders a reduction of a dose given by dose band for children below an age (vincristine under 1 year: 50%) | `ageReductions`: a list of `{drugs, onlyWith: "bands", below (months), factor: [1, 2], short, text, guidelinePage}`, the guideline's own sentence |
 | The guideline orders a reduction of doses for a condition the reader ticks (severe acute malnutrition: one-third less in strata A and B) | `malnutrition`: a list of `{strata, approaches?, drugs: "all" or keys, except, factor: [2, 3], label, define, text, recheck, recovery, resume, guidelinePage}`, every sentence the guideline's own; the calculator reduces only those drugs and says so beside the dose |
 | A disease without subtypes | One entry in `subtypes` with the code `NA`: the field is then not shown |
 | Long words in a box of the tree | `wide` in `tree.columns`: letters in a line |

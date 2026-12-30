@@ -57,17 +57,29 @@ export function reductionFor(row, patient, rule) {
   return drugs ? rule.factor[0] / rule.factor[1] : 1
 }
 
+/** A rule of the disease (disease.json, ageReductions) for a drug given by body surface area to a child below an age: -> { rule, factor } when
+    it holds for this child, { rule, unknown: true } when the age is needed to know, null when it does not apply to this drug */
+export function ageReductionFor(row, patient, rules) {
+  const rule = (rules || []).find((r) => r.drugs.includes(row.drug) && (!r.onlyWith || row[r.onlyWith]))
+  if (!rule) return null
+  if (patient.ageMonths === null || patient.ageMonths === undefined) return { rule, unknown: true }
+  return patient.ageMonths < rule.below ? { rule, factor: rule.factor[0] / rule.factor[1] } : null
+}
+
 /** -> { text, how } or { needs: ['height', 'weight', 'age'] } or { none: reason }.
     malnutrition: the rule of the disease for this plan (the plan's stratum and approach), if there is one */
 export function doseFor(row, { infant, patient, disease, malnutrition }) {
-  const reduced = reductionFor(row, patient, malnutrition)
-  const out = doseOf(row, { infant, patient, disease, reduced })
+  const sam = reductionFor(row, patient, malnutrition)
+  const young = ageReductionFor(row, patient, disease.ageReductions)
+  if (young?.unknown) return { needs: ['age'] } // a dose that depends on the age is never given in full without it
+  const out = doseOf(row, { infant, patient, disease, reduced: sam * (young?.factor ?? 1), sam, young: young?.factor ?? 1 })
   // Said with every reduced dose, so that a prescriber sees why it is not the dose of the table
-  if (reduced < 1 && out.text && out.how) out.how += ` x ${malnutrition.factor[0]}/${malnutrition.factor[1]} (${malnutrition.short || 'severe acute malnutrition'})`
+  if (sam < 1 && out.text && out.how) out.how += ` x ${malnutrition.factor[0]}/${malnutrition.factor[1]} (${malnutrition.short || 'severe acute malnutrition'})`
+  if (young && out.text && out.how) out.how += ` x ${young.rule.factor[0]}/${young.rule.factor[1]} (${young.rule.short})`
   return out
 }
 
-function doseOf(row, { infant, patient, disease, reduced }) {
+function doseOf(row, { infant, patient, disease, reduced, sam, young }) {
   if (row.drug === 'crt') return { none: 'See the Radiotherapy page' }
   if (row.omit) return { none: `Not given: ${row.omit.charAt(0).toLowerCase()}${row.omit.slice(1)}` }
   if (!row.drug) return { none: 'See the dosage' }
@@ -137,10 +149,10 @@ function doseOf(row, { infant, patient, disease, reduced }) {
   const base = dose.per === 'kg' ? weight : dose.per === 'm2' ? bsa : 1
   if (!base) return { needs: dose.per === 'kg' ? ['weight'] : ['height', 'weight'] }
   // Small children: the dose of their band, not a dose per square metre
-  if (row.bands && reduced < 1) return unreduced
+  if (row.bands && sam < 1) return unreduced
   if (row.bands && bsa < row.bands[0].from) return { none: `The guideline gives no dose below ${row.bands[0].from} m²` }
   const band = row.bands?.find((b) => bsa >= b.from && bsa <= b.to)
-  if (band) return { text: `${show(band.dose)} ${dose.unit}${{ 'once a week': ' once a week', 'once daily': ' once daily', 'twice daily': ' twice daily' }[row.frequency] || ''}`, how: `Dose band for ${band.from}-${band.to} m²`, capped: false, values: [band.dose], perDay: row.frequency === 'twice daily' ? 2 : 1 }
+  if (band) return { text: `${show(band.dose * young)} ${dose.unit}${{ 'once a week': ' once a week', 'once daily': ' once daily', 'twice daily': ' twice daily' }[row.frequency] || ''}`, how: `Dose band for ${band.from}-${band.to} m²`, capped: false, values: [band.dose * young], perDay: row.frequency === 'twice daily' ? 2 : 1 }
   if (row.start && reduced < 1) return unreduced
   const amounts = [dose.amount].flat().map((a) => a * base * factor * reduced)
   const cap = row.max?.amount

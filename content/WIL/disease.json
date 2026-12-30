@@ -247,7 +247,59 @@
     "Expected weight gain over approximately 4 weeks"
    ],
    "resume": "Resume full-dose chemotherapy once recovery criteria are met.",
+   "guidelinePage": 76,
+   "approaches": [
+    "WAF"
+   ]
+  },
+  {
+   "define": "Use the WHO definition of SAM (z-score <-3) to guide malnutrition-modified chemotherapy dosing decisions. To avoid unnecessary reduction of curative therapy, moderate malnutrition should not automatically initiate chemotherapy dose modifications; initiate nutritional intervention for patients with moderate malnutrition.",
+   "recheck": "Assess both anthropometric and clinical criteria for nutritional recovery at approximately weeks 3 and 6 of treatment. Nutritional recovery is defined by:",
+   "recovery": [
+    "Weight-based z-score ≥-2",
+    "Resolution of nutrition-related edema",
+    "Normalization of serum albumin",
+    "Expected weight gain over approximately 4 weeks"
+   ],
+   "resume": "Resume full-dose chemotherapy once recovery criteria are met.",
+   "short": "severe acute malnutrition",
+   "id": "sam-siop-strata-c-d",
+   "strata": [
+    "C",
+    "D"
+   ],
+   "approaches": [
+    "SIOP"
+   ],
+   "drugs": [
+    "vincristine",
+    "dactinomycin"
+   ],
+   "factor": [
+    2,
+    3
+   ],
+   "label": "Severe acute malnutrition (WHO z-score below -3)",
+   "text": "For SIOP-based treatment in strata C-D, reduce vincristine and dactinomycin by one-third and consider nephrectomy at weeks 6-7.",
    "guidelinePage": 76
+  }
+ ],
+ "ageReductions": [
+  {
+   "id": "vincristine-under-1-year",
+   "drugs": [
+    "vincristine"
+   ],
+   "onlyWith": "bands",
+   "below": 12,
+   "unit": "months",
+   "factor": [
+    1,
+    2
+   ],
+   "short": "children under 1 year: 50% of the vincristine dose by BSA",
+   "text": "For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing.",
+   "guidelinePage": 135
   }
  ]
 }
