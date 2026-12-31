@@ -46,7 +46,9 @@ for (const code of readdirSync('content')) {
       const where = `${c.id}, ${r.drugName}`
       for (const k of ['drugCode', 'drugName', 'route', 'days', 'drugdose']) if (!String(r[k] ?? '').trim()) fault(code, `${where}: ${k} is empty`)
       if ((r.when || []).some((w) => !w.trim())) fault(code, `${where}: empty condition`)
-      if (r.dayList?.length && (Math.min(...r.dayList) < 0 || Math.max(...r.dayList) > 84)) fault(code, `${where}: days ${r.days}`)
+      // A day beyond 12 weeks is a fault, unless the course itself is longer (Wilms Africa runs up to 27 weeks): then no day may lie beyond the course's own length
+      const longest = Math.max(84, parseInt(c.length, 10) || 0)
+      if (r.dayList?.length && (Math.min(...r.dayList) < 0 || Math.max(...r.dayList) > longest)) fault(code, `${where}: days ${r.days}`)
       if (/except|unless/i.test(r.days) && r.dayList?.length) fault(code, `${where}: "${r.days}" has an exception but also fixed days`)
     }
     if ((c.notes || []).some((n) => /only:$|years:$/i.test(n.text))) fault(code, `${c.id}: a condition stands among the comments, so its drugs look unconditional`)

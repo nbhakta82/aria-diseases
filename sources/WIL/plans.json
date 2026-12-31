@@ -1,0 +1,669 @@
+{
+ "comment": "The plan ID of every row of patients. Provisional until the ARIA team confirms them; after that never renamed or reused. ARIA's pattern: disease, stratum, number, in the order of the guideline's tables.",
+ "plans": [
+  {
+   "plan": "WIL-A-WAF-1",
+   "patients": "Table 15 | <6 months | US and CXR only | Localized"
+  },
+  {
+   "plan": "WIL-A-WAF-2",
+   "patients": "Table 15 | ≥6 months | US and CXR only | Localized"
+  },
+  {
+   "plan": "WIL-A-WAF-3",
+   "patients": "Table 15 | All | US and CXR only | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-A-WAF-4",
+   "patients": "Table 15 | All | US and CXR only | Metastatic† disease or large‡ tumors"
+  },
+  {
+   "plan": "WIL-A-WAF-5",
+   "patients": "Table 16 |  |  |  | G | Not available | Unilateral | Standard | CSR, <15 cm"
+  },
+  {
+   "plan": "WIL-A-WAF-6",
+   "patients": "Table 16 |  |  |  | M | Not available | Unilateral | High | CSR, ≥15 cm"
+  },
+  {
+   "plan": "WIL-A-WAF-7",
+   "patients": "Table 16 |  |  |  | U | Not available | Unilateral | High | ISR‡ or difficult resection"
+  },
+  {
+   "plan": "WIL-A-WAF-8",
+   "patients": "Table 16 |  |  |  | U | Not available | Unilateral | High | Metastatic"
+  },
+  {
+   "plan": "WIL-A-WAF-9",
+   "patients": "Table 16 |  |  |  | U | Not available | Bilateral Vascular extension | Not applicable | Refer to higher-resourced stratum for nephron-sparing surgery"
+  },
+  {
+   "plan": "WIL-B-WAF-1",
+   "patients": "Table 17 | <6 months | US and CXR; CT available or accessible | Localized"
+  },
+  {
+   "plan": "WIL-B-WAF-2",
+   "patients": "Table 17 | ≥6 months | US and CXR; CT available or accessible | Localized"
+  },
+  {
+   "plan": "WIL-B-WAF-3",
+   "patients": "Table 17 | All | US and CXR; CT available or accessible | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-B-WAF-4",
+   "patients": "Table 17 | All | US and CXR; CT available or accessible | Metastatic† disease or large‡ tumors and IVC thrombus"
+  },
+  {
+   "plan": "WIL-B-WAF-5",
+   "patients": "Table 18 |  |  |  | G | Not available | Unilateral | Standard |  | Localized, stage I"
+  },
+  {
+   "plan": "WIL-B-WAF-6",
+   "patients": "Table 18 |  |  |  | M | Not available | Unilateral | Intermediate |  | Localized, stage II"
+  },
+  {
+   "plan": "WIL-B-WAF-7",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Localized, stage III"
+  },
+  {
+   "plan": "WIL-B-WAF-8",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Blastemal or diffuse anaplasia"
+  },
+  {
+   "plan": "WIL-B-WAF-9",
+   "patients": "Table 18 |  |  |  | U | Not available | Unilateral | High |  | Metastatic, stage IV"
+  },
+  {
+   "plan": "WIL-B-WAF-10",
+   "patients": "Table 18 |  |  |  | U | Not available | Bilateral | Chemotherapy regimen according to the highest local stage and highest risk histology."
+  },
+  {
+   "plan": "WIL-C-AHOPCA-1",
+   "patients": "Table 19 | <6 months | US, CXR, and CT required Variable MRI availability | Diagnosis of renal mass"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-2",
+   "patients": "Table 19 | >6 months and <10 years | US, CXR, and CT required Variable MRI availability | Clinical and radiologic diagnosis of WT"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-3",
+   "patients": "Table 19 | >10 years | US, CXR, and CT required Variable MRI availability | Histologically confirmed WT"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-10",
+   "patients": "Table 19 | All |  | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-4",
+   "patients": "Table 20 |  |  |  | G | No RT |  |  |  | I, II, III | Low-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-5",
+   "patients": "Table 20 |  |  |  | G | No RT |  |  |  | I | Intermediate-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-6",
+   "patients": "Table 20 |  |  |  | G | No RT |  |  |  | II | Intermediate-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-7",
+   "patients": "Table 20 |  |  |  | G | Flank or whole abdomen RT indicated |  |  |  | III | Intermediate-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-8",
+   "patients": "Table 20 |  |  |  | G | Flank RT |  |  |  | I | High-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-9",
+   "patients": "Table 20 |  |  |  | G | Flank or whole abdomen RT indicated |  |  |  | II, III | High-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-11",
+   "patients": "Table 20 |  |  |  |  |  |  |  |  | V"
+  },
+  {
+   "plan": "WIL-C-SIOP-1",
+   "patients": "Table 21 | <6 months | US, CXR, and CT required Variable MRI availability | Localized"
+  },
+  {
+   "plan": "WIL-C-SIOP-2",
+   "patients": "Table 21 | ≥6 months | US, CXR, and CT required Variable MRI availability | Localized"
+  },
+  {
+   "plan": "WIL-C-SIOP-3",
+   "patients": "Table 21 | All | US, CXR, and CT required Variable MRI availability | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-C-SIOP-4",
+   "patients": "Table 21 | All | US, CXR, and CT required Variable MRI availability | Metastatic† disease and IVC thrombus"
+  },
+  {
+   "plan": "WIL-C-SIOP-5",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | Low | None | Any volume | I"
+  },
+  {
+   "plan": "WIL-C-SIOP-6",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | Low | None | Any volume | II"
+  },
+  {
+   "plan": "WIL-C-SIOP-7",
+   "patients": "Table 22 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Low | None | Any volume | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-8",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, all subtypes | None | Any volume | I"
+  },
+  {
+   "plan": "WIL-C-SIOP-9",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, all subtypes | None | Any volume | II"
+  },
+  {
+   "plan": "WIL-C-SIOP-10",
+   "patients": "Table 22 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, all subtypes | None | ≤500 mL | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-11",
+   "patients": "Table 22 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, stromal/ epithelial type | None | >500 mL | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-12",
+   "patients": "Table 22 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, non-stromal/ non-epithelial type | None | >500 mL | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-13",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | High, blastemal type | None | Any volume | I"
+  },
+  {
+   "plan": "WIL-C-SIOP-14",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | High, blastemal type | None | Any volume | II"
+  },
+  {
+   "plan": "WIL-C-SIOP-15",
+   "patients": "Table 22 |  |  |  | G | Flank |  |  |  |  |  | High, blastemal type | None | Any volume | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-16",
+   "patients": "Table 22 |  |  |  | G | Flank |  |  |  |  |  | High, diffuse anaplasia | None | Any volume | I"
+  },
+  {
+   "plan": "WIL-C-SIOP-17",
+   "patients": "Table 22 |  |  |  | G | Flank |  |  |  |  |  | High, diffuse anaplasia | None | Any volume | II"
+  },
+  {
+   "plan": "WIL-C-SIOP-18",
+   "patients": "Table 22 |  |  |  | F | Flank |  |  |  |  |  | High, diffuse anaplasia | None | Any volume | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-19",
+   "patients": "Table 22 |  |  |  | G | No RT |  |  |  |  |  | Low and intermediate, metastatic | Yes | Any volume, metastatic CR | I, II"
+  },
+  {
+   "plan": "WIL-C-SIOP-20",
+   "patients": "Table 22 |  |  |  | G | Flank |  |  |  |  |  | Low and intermediate, metastatic | Yes | Any volume, metastatic CR | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-21",
+   "patients": "Table 22 |  |  |  | G | Pulmonary |  |  |  |  |  | Low and intermediate, metastatic | Yes | Any volume, metastatic residual | I, II"
+  },
+  {
+   "plan": "WIL-C-SIOP-22",
+   "patients": "Table 22 |  |  |  | G | Pulmonary |  |  |  |  |  | Low, metastatic | Yes | Any volume, metastatic residual | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-23",
+   "patients": "Table 22 |  |  |  | G | Pulmonary and flank or whole abdomen |  |  |  |  |  | Intermediate, metastatic | Yes | Any volume, metastatic residual | III"
+  },
+  {
+   "plan": "WIL-C-SIOP-24",
+   "patients": "Table 22 |  |  |  | M | Pulmonary |  |  |  |  |  | High, diffuse anaplasia, metastatic | Yes | Any volume, metastatic CR¶ or metastatic residual | I"
+  },
+  {
+   "plan": "WIL-C-SIOP-25",
+   "patients": "Table 22 |  |  |  | M | Pulmonary and flank or whole abdomen |  |  |  |  |  | High, diffuse anaplasia, metastatic | Yes | Any volume, metastatic CR¶ or metastatic residual | II, III"
+  },
+  {
+   "plan": "WIL-C-SIOP-26",
+   "patients": "Table 22 |  |  |  | G |  |  |  |  |  |  | Bilateral | Chemotherapy regimen according to the highest local stage and highest risk histology."
+  },
+  {
+   "plan": "WIL-C-COG-1",
+   "patients": "Table 23 | <2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | <550 g | N/A | N/A | Very Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-2",
+   "patients": "Table 23 | <2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | >550 g | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-3",
+   "patients": "Table 23 | >2 years |  |  | G | No RT |  |  |  | I |  |  |  |  |  | Any | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-4",
+   "patients": "Table 23 | Any |  |  | G | No RT |  |  |  | II |  |  |  |  |  | Any | N/A | N/A | Low Risk"
+  },
+  {
+   "plan": "WIL-C-COG-5",
+   "patients": "Table 23 | Any |  |  | G | RT indicated |  |  |  | III |  |  |  |  |  | Any | N/A | N/A | Standard Risk"
+  },
+  {
+   "plan": "WIL-C-COG-6",
+   "patients": "Table 23 | Any |  |  | F | RT indicated |  |  |  | IV |  |  |  |  |  | Any | RCR | No | Standard Risk"
+  },
+  {
+   "plan": "WIL-C-COG-7",
+   "patients": "Table 23 | Any |  |  | M | RT indicated |  |  |  | IV |  |  |  |  |  | Any | SIR | No | Higher Risk"
+  },
+  {
+   "plan": "WIL-C-COG-8",
+   "patients": "Table 23 | Any |  |  | M | RT indicated |  |  |  | IV |  |  |  |  |  | Any | Any | Yes | Higher Risk"
+  },
+  {
+   "plan": "WIL-C-COG-9",
+   "patients": "Table 23 | Any |  |  | G |  |  |  |  | V |  |  |  |  |  | Any | Any | Any | Bilateral"
+  },
+  {
+   "plan": "WIL-D-SIOP-1",
+   "patients": "Table 24 | <6 months | US, CXR, CT, and MRI | Localized"
+  },
+  {
+   "plan": "WIL-D-SIOP-2",
+   "patients": "Table 24 | ≥6 months | US, CXR, CT, and MRI | Localized"
+  },
+  {
+   "plan": "WIL-D-SIOP-3",
+   "patients": "Table 24 | All | US, CXR, CT, and MRI | Bilateral renal tumors"
+  },
+  {
+   "plan": "WIL-D-SIOP-4",
+   "patients": "Table 24 | All | US, CXR, CT, and MRI | Metastatic† disease and IVC thrombus"
+  },
+  {
+   "plan": "WIL-D-SIOP-5",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Low |  |  | I |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-6",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Low |  |  | II |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-7",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Low |  |  | III |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-8",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, all subtypes |  |  | I |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-9",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, all subtypes |  |  | II |  |  |  |  | ≤500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-10",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, all subtypes |  |  | III |  |  |  |  | ≤500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-11",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, stromal/ epithelial type |  |  | II |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-12",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, stromal/ epithelial type |  |  | III |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-13",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, non-stromal/ non-epithelial type |  |  | II |  |  |  |  | <500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-14",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | Intermediate, non-stromal/non-epithelial type |  |  | II |  |  |  |  | >500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-15",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, non-stromal/non-epithelial type |  |  | III |  |  |  |  | <500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-16",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | Intermediate, non-stromal/ non-epithelial type |  |  | III |  |  |  |  | >500 mL"
+  },
+  {
+   "plan": "WIL-D-SIOP-17",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | High, blastemal type |  |  | I |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-18",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | High, blastemal type |  |  | II |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-19",
+   "patients": "Table 25 |  |  |  | G | Flank or whole abdomen |  |  |  |  |  | High, blastemal type |  |  | III |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-20",
+   "patients": "Table 25 |  |  |  | G | No RT |  |  |  |  |  | High, diffuse anaplasia |  |  | I |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-21",
+   "patients": "Table 25 |  |  |  | G | Flank |  |  |  |  |  | High, diffuse anaplasia |  |  | II |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-22",
+   "patients": "Table 25 |  |  |  | F | Flank or whole abdomen |  |  |  |  |  | High, diffuse anaplasia |  |  | III |  |  |  |  | Any volume"
+  },
+  {
+   "plan": "WIL-D-SIOP-23",
+   "patients": "Table 25 |  |  |  | G |  |  |  |  |  |  | Bilateral |  |  |  |  |  |  |  | Chemotherapy regimen according to the highest local stage and highest risk histology."
+  },
+  {
+   "plan": "WIL-D-SIOP-24",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CR/VGPR | Complete resection | LR/IR | Nodules 3-5 mm | N/A | If CR by chemotherapy, not indicated."
+  },
+  {
+   "plan": "WIL-D-SIOP-25",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CR/VGPR | Complete resection | LR/IR | Nodules 3-5 mm | N/A | If CR by surgery with viable tumor, RT indicated."
+  },
+  {
+   "plan": "WIL-D-SIOP-26",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CR/VGPR | Complete resection | LR/IR | Nodules >5 mm | N/A | If CR by chemotherapy, not indicated."
+  },
+  {
+   "plan": "WIL-D-SIOP-27",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CR/VGPR | Complete resection | LR/IR | Nodules >5 mm | N/A | If CR by surgery with viable tumor, RT indicated."
+  },
+  {
+   "plan": "WIL-D-SIOP-28",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | CR/VGPR | Complete resection | LR/IR | Non-malignant | N/A | Treat according to local stage."
+  },
+  {
+   "plan": "WIL-D-SIOP-29",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Representative nodule resection | LR | Completely necrotic | Resect remaining nodules | Not indicated"
+  },
+  {
+   "plan": "WIL-D-SIOP-30",
+   "patients": "Table 26 |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Representative nodule resection | LR | Viable metastasis | Resect remaining nodules | Indicated"
+  },
+  {
+   "plan": "WIL-D-SIOP-31",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Representative nodule resection | LR/IR | Not metastases or necrotic | Resect remaining nodules¶ if CR feasible | Not indicated"
+  },
+  {
+   "plan": "WIL-D-SIOP-32",
+   "patients": "Table 26 |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Representative nodule resection | IR | Viable metastasis | Resect remaining nodules¶ if CR feasible | Indicated"
+  },
+  {
+   "plan": "WIL-D-SIOP-33",
+   "patients": "Table 26 |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Nodule(s) not resectable | LR | N/A | MDT board discussion for repeat resection of remaining nodules¶ and RT consideration"
+  },
+  {
+   "plan": "WIL-D-SIOP-34",
+   "patients": "Table 26 |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PR/SD | Nodule(s) not resectable | IR | N/A | N/A"
+  },
+  {
+   "plan": "WIL-D-SIOP-35",
+   "patients": "Table 26 |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PD | Representative nodule resection | IR | Metastases confirmed | Resect remaining nodules¶ if CR feasible"
+  },
+  {
+   "plan": "WIL-D-SIOP-36",
+   "patients": "Table 26 |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | PD | Representative nodule resection | IR | Not metastases or necrotic | Resect remaining nodules"
+  },
+  {
+   "plan": "WIL-D-SIOP-37",
+   "patients": "Table 26 |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | All | All | HR | N/A | Resect remaining nodules¶ if feasible"
+  },
+  {
+   "plan": "WIL-D-SIOP-38",
+   "patients": "Table 26 |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Mixed | Indicated | Any | Metastases confirmed by histology"
+  },
+  {
+   "plan": "WIL-D-COG-1",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | VLR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-2",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | II |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | LR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-3",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen |  |  |  | III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | SR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-4",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | VLR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-5",
+   "patients": "Table 27 |  |  |  | G | Not indicated |  |  |  | II |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | LR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-6",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen |  |  |  | III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | SR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-7",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen** |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH¶, no 1q gain"
+  },
+  {
+   "plan": "WIL-D-COG-8",
+   "patients": "Table 27 |  |  |  | G | Flank or whole abdomen** and whole lung |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH¶, 1q gain positive"
+  },
+  {
+   "plan": "WIL-D-COG-9",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen** and whole lung |  |  |  | IV|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-10",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen*, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | No LOH"
+  },
+  {
+   "plan": "WIL-D-COG-11",
+   "patients": "Table 27 |  |  |  | F | Flank or whole abdomen**, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | FH | HR | LOH"
+  },
+  {
+   "plan": "WIL-D-COG-12",
+   "patients": "Table 28 |  |  |  | G | Flank |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-13",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-14",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-15",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-16",
+   "patients": "Table 28 |  |  |  | G | Flank or whole abdomen |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-17",
+   "patients": "Table 28 |  |  |  | F | Flank or whole abdomen, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse Anaplasia"
+  },
+  {
+   "plan": "WIL-D-COG-18",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-19",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-20",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-21",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only"
+  },
+  {
+   "plan": "WIL-D-COG-22",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only"
+  },
+  {
+   "plan": "WIL-D-COG-23",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung"
+  },
+  {
+   "plan": "WIL-D-COG-24",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung"
+  },
+  {
+   "plan": "WIL-D-COG-25",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None"
+  },
+  {
+   "plan": "WIL-D-COG-26",
+   "patients": "Table 29 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-27",
+   "patients": "Table 29 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-28",
+   "patients": "Table 29 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-29",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | No LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-30",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-31",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | None |  | Diffuse anaplasia | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-32",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | No LOH#, no 1q gain | CR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-33",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| and whole lung |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | No LOH#, 1q gain positive | CR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-34",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen|| and whole lung |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | Lung only |  | LOH | SIR of lung metastases††, nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-35",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen||, whole lung, and other metastatic sites |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung |  | No LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-36",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen||, whole lung, and other metastatic sites |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not initially resectable, no predisposing condition | EPM +/- lung |  | LOH | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-37",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | N/A | CR"
+  },
+  {
+   "plan": "WIL-D-COG-38",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage II (not blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-39",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage III (not blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-40",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage II (blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-41",
+   "patients": "Table 29 post |  |  |  | G | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | None |  | Stage III (blastemal) | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-42",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | N/A | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-43",
+   "patients": "Table 29 post |  |  |  | G | Not indicated |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Not blastemal | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-44",
+   "patients": "Table 29 post |  |  |  | F | Flank or whole abdomen|| |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Blastemal | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-45",
+   "patients": "Table 29 post |  |  |  | M | Flank or whole abdomen |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Predisposing condition | Yes |  | Diffuse anaplasia | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-46",
+   "patients": "Table 30 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | None"
+  },
+  {
+   "plan": "WIL-D-COG-47",
+   "patients": "Table 30 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | None"
+  },
+  {
+   "plan": "WIL-D-COG-48",
+   "patients": "Table 30 pre |  |  |  | G |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-49",
+   "patients": "Table 30 pre |  |  |  | F |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-50",
+   "patients": "Table 30 pre |  |  |  | M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Yes"
+  },
+  {
+   "plan": "WIL-D-COG-51",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | N/A |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | N/A |  |  |  | None |  |  | CR"
+  },
+  {
+   "plan": "WIL-D-COG-52",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-53",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I, II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Complete necrosis |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-54",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-55",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-56",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I, II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Focal anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-57",
+   "patients": "Table 30 post |  |  |  | G | Flank or whole abdomen# |  |  |  | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-58",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen# |  |  |  | II, III |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse anaplasia |  |  |  | None |  |  | Nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-59",
+   "patients": "Table 30 post |  |  |  | G | Not indicated |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | N/A |  |  |  | Yes |  |  | CR"
+  },
+  {
+   "plan": "WIL-D-COG-60",
+   "patients": "Table 30 post |  |  |  | F | Whole lung and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | Yes |  |  | PR§, Partial nephrectomy"
+  },
+  {
+   "plan": "WIL-D-COG-61",
+   "patients": "Table 30 post |  |  |  | F | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Not blastemal |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
+  },
+  {
+   "plan": "WIL-D-COG-62",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Blastemal |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
+  },
+  {
+   "plan": "WIL-D-COG-63",
+   "patients": "Table 30 post |  |  |  | M | Flank or whole abdomen#, whole lung, and other metastatic sites |  |  |  | IV |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Diffuse or focal anaplasia |  |  |  | Yes |  |  | Less than PR on either side§, Bilateral open biopsies"
+  }
+ ]
+}

@@ -43,6 +43,18 @@ export function labelOf(column, row) {
 }
 
 /** columns: [{ field, label, words, wide }]. wide: letters in a line of a box, 11 if not given. A column nobody uses is left out; an empty value lets the line run through. */
+/** One tree for the rows, or, when the disease asks for it (tree.byTable), one tree for each table of the guideline: two tables of patients have columns of their own and do not fit one drawing. */
+export function treeParts(rows, tree) {
+  if (!tree.byTable) return [rows]
+  const tables = [...new Set(rows.map((r) => r.table))]
+  return tables.length > 1 ? tables.map((t) => rows.filter((r) => r.table === t)) : [rows]
+}
+
+/** The tree of one part: the diagnosis box says what the guideline's table is for, where the disease has a word for each table (tree.rootByTable) */
+export function treeFor(part, tree) {
+  return { ...tree, root: tree.rootByTable?.[part[0]?.table] || tree.root }
+}
+
 export function layoutTree(rows, columns, { root = '' } = {}) {
   const used = columns.filter((c) => rows.some((r) => r[c.field]))
   const cut = (c, row) => wrap(labelOf(c, row), c.wide)

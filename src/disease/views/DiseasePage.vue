@@ -11,7 +11,7 @@ const data = shallowRef(null)
 const failed = ref(false)
 provide('disease-data', data)
 // One patient's measurements: kept between the courses of a plan, cleared with another plan (perhaps another patient). Never stored
-const patient = reactive({ height: '', weight: '', years: '', months: '', days: '' })
+const patient = reactive({ height: '', weight: '', years: '', months: '', days: '', sam: '' })
 provide('disease-patient', patient)
 watch(() => route.params.id, () => { for (const k of Object.keys(patient)) patient[k] = '' })
 async function open(slug) {

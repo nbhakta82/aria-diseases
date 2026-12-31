@@ -1,0 +1,504 @@
+{
+ "comment": "Every statement of the pages on what the guideline does not say, with the search of the whole guideline behind it (pipeline/absences.py). 'why': why a line found does not answer the statement.",
+ "guideline": {
+  "version": "1.1 Full Draft (not final)",
+  "files": {
+   "ARIA_Guide_WT_AMG_full_draft_ver1_1_for_IR_2_17_NOV_2026.pdf": "15d72de170ef8317db0eea90c3f844222811e4c31500a03d429ca873031bf2cd",
+   "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx": "fcb00485b9aab3202979c7f09fd60dde9f79c175801f191f755da0d755754d63"
+  },
+  "pdfPages": 213,
+  "wordBlocks": 4596
+ },
+ "statements": [
+  {
+   "says": "The guideline gives no dose below 0.25 m²",
+   "about": [
+    "CARBOplatin",
+    "CycloPHOSphamide",
+    "DOXOrubicin",
+    "Etoposide",
+    "Irinotecan",
+    "VinCRIStine"
+   ],
+   "terms": [
+    "<0.25 m²",
+    "below 0.25 m²",
+    "less than 0.25 m²",
+    "BSA <0.25",
+    "BSA below 0.25",
+    "under 0.25 m²"
+   ],
+   "hits": [
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 63",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 1, 2, 3, 4, 5, 6 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 64",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 7, 8, 9, 10 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 65",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m² BSA: 2 mg/m² Maximum dose: 2 mg | 1 | 13, 16, 19 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 66",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 4 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 67",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 10 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 68",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 2 mg/m² Maximum dose: 2 mg | 1 | 13, 16, 19, 22, 25 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 68",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 30 mg/m² | 1 | 16, 22 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 69",
+     "text": "Etoposide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 100 mg/m² | 1-5 | 7, 10, 19, 25 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 69",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 8, 9, 11, 12 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 69",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 2 mg/m² Maximum dose: 2 mg | 1 | 13, 16, 22, 28, 31 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 69",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 30 mg/m² | 1 | 13, 16, 22, 28, 31 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 70",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 1, 7, 13, 19, 25 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 70",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 2, 3, 5, 6, 7, 8, 9, 11, 12 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 70",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 2 mg/m² Maximum dose: 2 mg | 1 | 13, 14, 19, 25 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 70",
+     "text": "Etoposide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 100 mg/m² | 1-5 | 4, 9, 16, 22 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 71",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 1, 2, 3, 10, 11, 12 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 71",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 1, 10 | ARIA Guide modification: Omit doxorubicin if scheduled within 6 weeks after RT ends.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 71",
+     "text": "CycloPHOSphamide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 1200 mg/m² | 1 | 1, 10 | Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 71",
+     "text": "CARBOplatin | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 560 mg/m² | 1 | 4, 7 | ARIA Guide modification: Omit carboplatin if scheduled within 6 weeks after RT ends.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 71",
+     "text": "Etoposide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 100 mg/m² | 1-4 | 4, 7 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 72",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 13, 14, 15, 22, 23, 24, 28, 29, 30 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 72",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 13, 22, 28 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 72",
+     "text": "CycloPHOSphamide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 1200 mg/m² | 1 | 13, 22, 28 | Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 72",
+     "text": "CARBOplatin | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 560 mg/m² | 1 | 16, 19, 25 | Refer to Appendix III for dose modifications due to renal impairment.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 72",
+     "text": "Etoposide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 100 mg/m² | 1-4 | 16, 19, 25 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 73",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 1, 2, 3, 13, 14, 15, 19, 20, 21, 28, 29, 30, 37, 38, 39 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 73",
+     "text": "DOXOrubicin | IV over 1-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 45 mg/m² | 1 | 1, 13, 19, 28, 37 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 73",
+     "text": "CycloPHOSphamide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 1200 mg/m² | 1 | 1, 13, 19, 28, 37 | Any dose of cyclophosphamide >1000 mg/m² (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 74",
+     "text": "CycloPHOSphamide | IV over 15-30 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 400 mg/m² | 1-4 | 4, 16, 25, 34, 40 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 74",
+     "text": "CARBOplatin | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 500 mg/m² | 1 | 4, 16, 25, 34, 40 | Refer to Appendix III for dose modifications for renal impairment.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 74",
+     "text": "Etoposide | IV over 1 hour | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m² BSA: 100 mg/m² | 1-4 | 4, 16, 25, 34, 40 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 75",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 7, 8, 10, 11, 22, 23, 31, 32 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 75",
+     "text": "Irinotecan | IV over 90 minutes | 50 mg/m² Refer to Appendix II for COG dosing of children with BSA <0.6 m². | 1-5 | 7, 10, 22, 31 |",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 76",
+     "text": "VinCRIStine | IV via minibag over 5-15 minutes | <0.6 m² BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m² BSA: 1.5 mg/m² Maximum dose: 2 mg | 1 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 115",
+     "text": "2731 COG EE-4A Regimen: Course 1 2732 Medication Route Dose Day Week Notes DACTINomycin Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.5 mg 1 1, 4 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 ",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 115",
+     "text": "2734 COG EE-4A Regimen: Course 2 2735 Medication Route Dose Day Week Notes DACTINomycin Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 7, 10 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 116",
+     "text": "Page 116 of 213 COG EE-4A Regimen: Course 3 2738 Medication Route Dose Day Week Notes DACTINomycin Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 13, 16, 19 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m2 BSA: 2 mg/m2 M",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 117",
+     "text": "2752 DD-4A Regimen: Course 1 2753 Medication Route Dose Day Week Notes DACTINomycin* Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 1 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 1",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 117",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 4 Abbreviations: COG, Children’s Oncology Group; IV, intravenous; kg, kilograms; m2, meters squared; mg, milligrams.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 118",
+     "text": "Page 118 of 213 DD-4A Regimen: Course 2 2761 Medication Route Dose Day Week Notes DACTINomycin* Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 7 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dos",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 118",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 10 Abbreviations: COG, Children’s Oncology Group; IV, intravenous; kg, kilograms; m2, meters squared; mg, milligrams.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 118",
+     "text": "2767 DD-4A Regimen: Course 3 2768 Medication Route Dose Day Week Notes DACTINomycin* Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 13, 19, 25 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 2 mg/m2 Maximum dose: 2",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 118",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 30 mg/m2 1 16, 22 Abbreviations: COG, Children’s Oncology Group; IV, intravenous; kg, kilograms; m2, meters squared; mg, milligrams.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 119",
+     "text": "2788 Medication Route Dose Day Week* Notes CycloPHOSphamide IV over 15-30 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 400 mg/m2 1-5 7, 10, 19, 25 Etoposide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 100 mg/m2 1-5 7, 10, 19, 25 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to ",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 119",
+     "text": "VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 2 mg/m2 Maximum dose: 2 mg 1 13, 16, 22, 28, 31 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 119",
+     "text": "DACTINomycin Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.025 mg/kg Maximum dose: 2.3 mg 1 13, 16, 22, 28, 31 DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 30 mg/m2 1 13, 16, 22, 28, 31 Abbreviations: COG, Children’s Oncology Group; IV, intravenous; kg, ki",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 120",
+     "text": "2802 Medication Route Dose Day Week* Notes DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 1, 7, 13, 19, 25 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 2, 3, 5, 6, 7, 8, 9, 11, 12 Can also be given IV push over 1 ",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 120",
+     "text": "VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 2 mg/m2 Maximum dose: 2 mg 1 13, 14, 19, 25 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 120",
+     "text": "CycloPHOSphamide IV over 15-30 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 440 mg/m2 1-3 4, 10, 16, 22 Etoposide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 100 mg/m2 1-5 4, 9, 16, 22 CycloPHOSphamide IV over 15-30 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reduction",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 122",
+     "text": "2824 ARIA Guide-modified WT Revised UH-1 Regimen: Course 1 2825 Medication Route Dose Day Week* Notes VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 1, 2, 3, 10, 11, 12 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 122",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 1, 10 ARIA Guide modification: Omit doxorubicin if scheduled within 6 weeks after RT ends.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 122",
+     "text": "CycloPHOSphamide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 1200 mg/m2 1 1, 10 Any dose of cyclophosphamide >1000 mg/m2 (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 122",
+     "text": "CARBOplatin IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 560 mg/m2 1 4, 7 ARIA Guide modification: Omit carboplatin if scheduled within 6 weeks after RT ends.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 123",
+     "text": "Page 123 of 213 Medication Route Dose Day Week* Notes CycloPHOSphamide IV over 15-30 minutes <1 year of age: Refer to Appendix II for COG weight- based dose reductions. ≥1 year of age: 440 mg/m2 1-4 4, 7 Etoposide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 100 mg/m2 1-4 4, 7 Granulocyte colony- stimulating factor (G-CSF)§ Subcutaneous 5 mcg/kg¶ Be",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 124",
+     "text": "Page 124 of 213 Revised UH-1 Regimen: Course 2 2836 Medication Route Dose Day Week* Notes VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 13, 14, 15, 22, 23, 24, 28, 29, 30 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 124",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 13, 22, 28 CycloPHOSphamide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 1200 mg/m2 1 13, 22, 28 Any dose of cyclophosphamide >1000 mg/m2 (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 124",
+     "text": "CARBOplatin IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 560 mg/m2 1 16, 19, 25 Refer to Appendix III for dose modifications due to renal impairment.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 124",
+     "text": "CycloPHOSphamide IV over 15-30 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 440 mg/m2 1-4 16, 19, 25 Etoposide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 100 mg/m2 1-4 16, 19, 25 Granulocyte colony- stimulating factor (G-CSF)§ Subcutaneous 5 mcg/kg¶ Begin 24 hours after completion of the last d",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 126",
+     "text": "2862 UH-3 Regimen: Cycles 1, 5, 7, 10, 13 2863 Medication Route Dose Day Week Notes VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.* ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 1, 2, 3, 13, 14, 15, 19, 20, 21, 28, 29, 30, 37, 38, 39 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 126",
+     "text": "DOXOrubicin IV over 1-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 45 mg/m2 1 1, 13, 19, 28, 37 CycloPHOSphamide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 1200 mg/m2 1 1, 13, 19, 28, 37 Any dose of cyclophosphamide >1000 mg/m2 (>33 mg/kg/dose) requires hyperhydration to prevent hemorrhagic cystitis.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 128",
+     "text": "Page 128 of 213 UH-3 Regimen: Cycles 2, 6, 9, 12, 14 2872 Medication Route Dose Day Week Notes CycloPHOSphamide IV over 15-30 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 400 mg/m2 1-4 4, 16, 25, 34, 40 CARBOplatin IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 500 mg/m2 1 4, 16, 25, 34, 40 Refer to Appendix I",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 128",
+     "text": "Etoposide IV over 1 hour <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding. ≥0.6 m2 BSA: 100 mg/m2 1-4 4, 16, 25, 34, 40 Granulocyte colony- stimulating factor (G-CSF)* Subcutaneous 5 mcg/kg† Begin 24 hours after completion of the last dose of chemotherapy; continue daily for a minimum of 5 days until post-nadir ANC ≥1500/mm3 or per institutional policy.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 128",
+     "text": "2877 UH-3 Regimen: Cycles 3*, 4, 8, 11 2878 Medication Route Dose Day Week* Notes VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA-based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 7, 8, 10, 11, 22, 23, 31, 32 Can also be given IV push over 1 minute.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 128",
+     "text": "Irinotecan IV over 90 minutes 50 mg/m2 Refer to Appendix II for COG dosing of children with BSA <0.6 m2.",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    },
+    {
+     "where": "page 129",
+     "text": "2895 Medication Route Dose Day Week Notes DACTINomycin* Slow IV push over 1-5 minutes <1 year of age: Refer to Appendix II for COG weight-based dose reductions. ≥1 year of age: 0.045 mg/kg Maximum dose: 2.3 mg 1 1, 4, 7, 10 VinCRIStine IV via minibag over 5-15 minutes <0.6 m2 BSA: Refer to Appendix II for COG BSA- based dose banding.† ≥0.6 m2 BSA: 1.5 mg/m2 Maximum dose: 2 mg 1 1, 2, 3, 4, 5, 6, 7",
+     "why": "The line sends a body surface area below 0.6 m² to the dose-band tables of Appendix II; it gives no dose and no limit below 0.25 m². The smallest band of those tables is 0.25-0.29 m² (read and compared with the PDF in sources/WIL/amg-tables.json)."
+    }
+   ],
+   "searched": {
+    "about": [
+     "CARBOplatin",
+     "CycloPHOSphamide",
+     "DOXOrubicin",
+     "Etoposide",
+     "Irinotecan",
+     "VinCRIStine"
+    ],
+    "terms": [
+     "<0.25 m²",
+     "below 0.25 m²",
+     "less than 0.25 m²",
+     "BSA <0.25",
+     "BSA below 0.25",
+     "under 0.25 m²"
+    ],
+    "topics": [
+     "small child"
+    ],
+    "version": "1.1 Full Draft (not final)"
+   }
+  },
+  {
+   "says": "This guideline has no regimen for COG UH-2.",
+   "about": [
+    "COG UH-2",
+    "COG UH-3",
+    "UH-3 – Cycles"
+   ],
+   "terms": [
+    "UH-2"
+   ],
+   "hits": [
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Resource-Dependent Treatment Strata / Resource Stratum D Treatment Recommendations",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Resource-Dependent Treatment Strata / Resource Stratum D Treatment Recommendations",
+     "text": "Based on preliminary data from ongoing research, COG Regimen UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, table 35",
+     "text": "M | Yes | COG VAD | Less than PR on either side§, Bilateral open biopsies** | IV | Diffuse or focal anaplasia | COG UH-3|| or COG UH-2 | Flank or whole abdomen#, whole lung, and other metastatic sites",
+     "why": "A table of the guideline whose cell names COG UH-2 beside COG UH-3. It names UH-2 but gives no regimen for it."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "COG UH-3 Regimen",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "As of the ARIA Guide WT AMG initial draft, this regimen is currently open in the COG AREN1921 clinical trial for patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "Safety monitoring of the COG AREN1921 clinical trial indicates that it is a safer alternative to the Revised UH-1 Regimen with no toxic deaths in >100 patients.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "The ARIA Guide WT Working Group opted to include this regimen prior to published results, given its safety profile thus far on the COG AREN1921 clinical trial.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 1, 5, 7, 10, 13",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "‡If not available, consider alternative less intensive regimen.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 2, 6, 9, 12, 14",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "ARIA_Guide_WT_AMG_full_draft_ver1_1_EN_UNform_17_NOV_2026_MS.docx, Appendix I. Chemotherapy Regimens / COG UH-3 Regimen",
+     "text": "UH-3 Regimen: Cycles 3*, 4, 8, 11",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 68",
+     "text": "Resource Stratum D – COG Post-Nephrectomy Treatment Recommendations for Patients with 1668 Unilateral Disease and Anaplasia who Undergo Upfront Nephrectomy 1669 TCS* Histology Stage Principal Chemotherapy Regimen RT† Alternative Chemotherapy Regimen G Focal Anaplasia I COG DD-4A Flank G Focal Anaplasia II, III COG DD-4A Flank or whole abdomen G Focal Anaplasia IV COG UH-3‡ Flank or whole abdomen§,",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 68",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the order of 1675 chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 68",
+     "text": "Based on preliminary data from ongoing research, COG Regimen UH-3 1676 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 71",
+     "text": "Page 71 of 213 TCS* Metastases† Pre- Nephrectomy Chemotherapy Regimen Status at 6-12 weeks Stage Histology Post- Nephrectomy Chemotherapy Regimen RT‡ G None COG VAD Nephrectomy¶ I Diffuse anaplasia COG DD-4A Flank or whole abdomen# M None COG VAD Nephrectomy¶ II, III Diffuse anaplasia COG UH-3|| or COG Revised UH-1 Flank or whole abdomen# G Yes COG VAD CR§ IV N/A COG VAD Not indicated F Yes COG VA",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 71",
+     "text": "It includes the same medications and doses as COG Regimen UH-2 (including irinotecan), but the 1714 order of chemotherapy agents and RT is adjusted to reduce side effects.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 71",
+     "text": "Based on preliminary data from ongoing research, COG Regimen 1715 UH-3 appears to be a safer alternative to COG Regimen UH-1 and COG Regimen UH-2 for stage IV patients with diffuse anaplasia.",
+     "why": "A sentence about COG UH-3: it says that UH-3 has the same medications and doses as UH-2 (including irinotecan) in another order, or that UH-3 is a safer alternative to UH-1 and UH-2. It gives no table, schedule or doses of UH-2 itself."
+    },
+    {
+     "where": "page 126",
+     "text": "Page 126 of 213 COG UH-3 Regimen 2850 As of the ARIA Guide WT AMG initial draft, this regimen is currently open in the COG AREN1921 clinical trial for 2851 patients with newly diagnosed WT with diffuse anaplasia and relapsed WT with favorable histology.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    },
+    {
+     "where": "page 126",
+     "text": "Safety 2852 monitoring of the COG AREN1921 clinical trial indicates that it is a safer alternative to the Revised UH-1 Regimen 2853 with no toxic deaths in >100 patients.",
+     "why": "A line of the COG UH-3 chapter (the regimen that the guideline does give: its cycles, its trial status, its safety). It does not describe UH-2."
+    }
+   ],
+   "searched": {
+    "about": [
+     "COG UH-2",
+     "COG UH-3",
+     "UH-3 – Cycles"
+    ],
+    "terms": [
+     "UH-2"
+    ],
+    "topics": [
+     "regimen"
+    ],
+    "version": "1.1 Full Draft (not final)"
+   }
+  }
+ ]
+}

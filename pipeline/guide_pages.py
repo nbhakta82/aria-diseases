@@ -35,7 +35,7 @@ class Guideline:
         lines = [{squash(x) for x in p.get_text().translate(PLAIN).split("\n")} for p in fitz.open(str(pdf))]
         path = ROOT / "sources" / code / "layout.json"
         layout = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        self.blocks, self.lost, self.used = list(blocks(word, True, layout.get("headings"), layout.get("lists", ()))), [], set()
+        self.blocks, self.lost, self.used = list(blocks(word, True, layout.get("guideHeadings", layout.get("headings")), layout.get("lists", ()))), [], set()
         grids = [self.grid(t) for t in docx.Document(str(word)).tables]
         for b in self.blocks:
             if b["kind"] == "table":
@@ -330,14 +330,14 @@ class Pages:
                     out.append({"type": "header", "text": title})
                     title = ""
                 out.append({"type": "Bullet", "text": cells[0], "level": 1, "page": page})
-                marks += "".join(re.findall(r"[*†‡§]", cells[0]))
+                marks += " ".join(re.findall(r"\|\||[*†‡§¶#]", cells[0])) + " "
         if use["value"] not in kinds:
             sys.exit(f"{use['rowsWith']} has no lines of the kind {use['value']}, only {kinds}")
         notes = []
         for b in self.guide.blocks[self.guide.blocks.index(table) + 1:]:
-            if b["kind"] != "text" or not re.match(r"^(Abbreviations|[*†‡§])", b["text"]):
+            if b["kind"] != "text" or not re.match(r"^(Abbreviations|\|\||[*†‡§¶#])", b["text"]):
                 break
-            if b["text"][0] in marks or b["text"].startswith("Abbreviations"):
+            if any(b["text"].startswith(m) for m in marks.split()) or b["text"].startswith("Abbreviations"):
                 notes.append(self.words(b["text"]))
         return out + [{"type": "Footnote", "text": n} for n in notes] + [{"type": "Footnote", "text": f"Guideline page {page}."}]
 

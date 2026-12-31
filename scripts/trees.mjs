@@ -3,7 +3,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { readDisease } from '../src/disease/engine/documents.js'
-import { drawTree, layoutTree, rowsOf } from '../src/disease/engine/tree.js'
+import { drawTree, layoutTree, rowsOf, treeFor, treeParts } from '../src/disease/engine/tree.js'
 
 const read = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -21,12 +21,15 @@ export function treeFiles(code) {
       for (const { values, names } of choices) {
         const rows = rowsOf(data, stratum, backbone.code, values)
         if (!rows.length) continue
-        const drawing = drawTree(layoutTree(rows, disease.tree.columns, { root: disease.tree.root }), {
-          label: `${disease.name}: decision tree, Stratum ${stratum}${disease.subtypes.length > 1 ? `, ${backbone.name} backbone` : ''}`,
-          plan: (row) => ({ tag: 'g', attrs: { id: row.plan, 'data-name': row.plan, style: 'cursor:pointer' } }),
-          define: { 'data-modal': `${code}-tcs-modal`, style: 'cursor:pointer' }
-        })
-        files[`${[code, stratum, backbone.code, ...names].join('-')}.svg`] = `${write(drawing)}\n`
+        const parts = treeParts(rows, disease.tree)
+        for (const part of parts) {
+          const drawing = drawTree(layoutTree(part, disease.tree.columns, { root: treeFor(part, disease.tree).root }), {
+            label: `${disease.name}: decision tree, Stratum ${stratum}${disease.subtypes.length > 1 ? `, ${backbone.name} backbone` : ''}${parts.length > 1 ? `, guideline table ${part[0].table}` : ''}`,
+            plan: (row) => ({ tag: 'g', attrs: { id: row.plan, 'data-name': row.plan, style: 'cursor:pointer' } }),
+            define: { 'data-modal': `${code}-tcs-modal`, style: 'cursor:pointer' }
+          })
+          files[`${[code, stratum, backbone.code, ...names, ...(parts.length > 1 ? [`table${part[0].table}`] : [])].join('-')}.svg`] = `${write(drawing)}\n`
+        }
       }
     }
   }

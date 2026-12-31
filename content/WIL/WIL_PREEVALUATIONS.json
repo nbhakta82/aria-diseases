@@ -1,0 +1,1660 @@
+{
+ "_id": "WIL_PREEVALUATIONS",
+ "_rev": "1",
+ "type": "ref-data",
+ "wil_preevaluations_val": [
+  {
+   "diseaseCode": "WIL",
+   "cancerTypeCode": "WIL",
+   "cancerTypeName": "Wilms Tumor",
+   "cancerClassCode": "SOL",
+   "cancerclassName": "Solid Tumor",
+   "preEvaluation": [
+    {
+     "evaluationType": "Background Information",
+     "evaluationSubType": "1",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Introduction",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 1,
+           "Description": "To achieve the best outcomes for children with WT, assess the disease, determine the stage and risk group, and match treatment to available resources. Advances in surgical techniques, chemotherapy, and radiotherapy have led to dramatic improvements in outcomes for children with renal tumors; however, a disparity in outcomes for children outside of high-resource settings persists.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 2,
+           "Description": "Children in low-resource settings typically present later, have larger tumors, more advanced disease, with some level of malnourishment, than children in high-resource settings. When investigators compared children from Malawi and the United Kingdom (UK), even the most malnourished child in the UK had a higher weight-for-age Z-score than the least malnourished child in the Malawian cohort. Despite these differences in baseline nutritional status, children in Malawi had larger tumor weights. Together, these findings suggest that delayed presentation leads to increased tumor size and malnutrition at diagnosis in low-resource settings. A retrospective study from India showed higher tumor volume (>500 mL) at diagnosis significantly reduced event-free survival (EFS) and overall survival (OS), with lower 3-year EFS (62.8%) and OS (71.5%) compared with lower tumor volume (<500 mL) at diagnosis, which had higher 3-year EFS (79.7%) and OS (87.5%), in a population treated predominantly with pre-nephrectomy chemotherapy. These findings are supported by a systematic review of 17 Indian WT studies comprising 1170 patients, which found that 46% of children presented with stage III-IV disease and consistently identified large tumor volume, metastatic disease, undernutrition, lymph node positivity, and unfavorable histology as predictors of inferior outcomes. The review also demonstrated substantial tumor downsizing following pre-nephrectomy chemotherapy, with tumor volumes commonly decreasing from approximately 480-520 mL at diagnosis to 109-300 mL before surgery.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 3,
+           "Description": "These factors support the use of pre-nephrectomy chemotherapy in low-resource settings, where larger tumors at presentation, limited availability of RT, and constrained supportive care resources may limit the safe delivery of intensified postoperative treatment. Malnutrition further increases treatment toxicities and complicates considerations of prolonged or intensified treatment. Malnourished children experience increased toxicity due to reduced tolerance related to nutritional status and/or slower medication clearance. Treatment modifications for severe acute malnutrition (SAM) should follow the resource- and protocol-specific recommendations outlined in the Treatment of Malnourished Children section. These recommendations are designed to balance treatment efficacy and toxicity while accounting for variations in supportive care capacity across settings.. Difficulty accessing timely surgery may result in the need for “bridge” therapy, while others will present after primary nephrectomy. The challenge of resource limitations in low- and middle-income countries calls for multiple management strategies and uniformity to reduce complexity for limited staff. Multidisciplinary tumor boards and psychosocial support services play a critical role in the management of WT, particularly in LMICs, where coordinated decision-making, caregiver counseling, nutritional support, and treatment adherence interventions may significantly improve treatment completion and overall outcomes. This guideline presents comprehensive childhood cancer clinical practice recommendations designed specifically for resource-constrained settings.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 4,
+           "Description": "This guideline addresses major considerations for the safe treatment of patients with diagnosed WT. Unlike a clinical trial or research protocol, no research questions or objectives are incorporated. A globally diverse panel of healthcare providers with varying levels of experience collaborated to develop this guideline for the management of WT worldwide.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 5,
+           "Description": "Cooperative group studies in Africa (CANCaRe Africa’s Wilms Africa project) inform recommendations for limited-resource settings (classified as stratum A and stratum B).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 6,
+           "Description": "In higher-resource settings (classified as stratum C), the selected treatment approach determines the recommendations.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 7,
+           "Description": "Cooperative group studies from Central America (eg, AHOPCA) and the SIOP-RTSG UMBRELLA protocol inform stratum C recommendations for pre-nephrectomy chemotherapy.",
+           "bulletHierarchy": "2"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 8,
+           "Description": "The COG NWTSG-5 protocol informs stratum C recommendations for patients who undergo primary nephrectomy.",
+           "bulletHierarchy": "2"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 9,
+           "Description": "Current protocols developed by SIOP-RTSG and COG-RTC inform recommendations for fully resourced settings (stratum D).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 10,
+           "Description": "In strata C and D, follow the selected AHOPCA, SIOP, or COG approach throughout diagnosis, treatment, and follow-up.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 11,
+           "Description": "For details regarding strata classification according to resource availability, refer to Tables 1-4.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 12,
+           "Description": "General management of WT may involve surgery, followed by postoperative chemotherapy and, in specific indications, radiotherapy. When the tumor is extensive or the availability of surgery is limited, chemotherapy is followed by a safe resection and, if indicated, RT. When the recommendation is based on the AHOPCA, SIOP, or COG approach (such as in strata C and D), then the use of primary nephrectomy or the use of pre-nephrectomy chemotherapy is advised.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Patient, Parent, and Caregiver Perspectives",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 13,
+           "Description": "The ARIA Guide recognizes the essential role of patients and families in childhood cancer care and have integrated their perspectives throughout guideline creation and design. Through focus group discussions, patients, parents, and caregivers contribute diverse insights that inform the summaries and illustrative examples included in the ARIA Guide AMGs, highlighting the emotional and informational challenges during diagnosis, treatment planning, treatment, and survivorship. These patient experience analyses reveal the pivotal role of clear communication, expert consultation, and ongoing support while navigating the complexities of the cancer journey. Participants’ accounts of the practical realities of childhood cancer care further emphasize the need for supportive, adaptable, and family-centered healthcare discussions and decision-making.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 14,
+           "Description": "Full content pending focus group discussion.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Criteria for Using the ARIA Guide WT Adapted Management Guideline",
+         "subSectionsNo": 3,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 15,
+           "Description": "This guideline is intended to support the treatment by qualified medical and healthcare teams of children and young people who meet the clinical, radiological, or histopathological criteria for a diagnosis of WT.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 16,
+           "Description": "Age: ≤18 years at the time of diagnosis.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 17,
+           "Description": "Clinical diagnosis: palpable abdominal mass, possibly accompanied by abdominal pain or swelling, hypertension, or hematuria.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 18,
+           "Description": "Histological diagnosis: histologically confirmed WT.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 19,
+           "Description": "Pregnancy planning: females of child-bearing age with diagnosed WT must be counseled by healthcare teams and supported by their family to avoid pregnancy during chemotherapy. Pregnant females needing chemotherapy, require special expert advice and measures must be taken to prevent potential harm to the fetus from chemotherapy.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 20,
+           "Description": "Treatment Strata",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 21,
+           "Description": "The adapted management guidelines use disease-specific strata to guide care. A stratum reflects the resources currently available for diagnosis and treatment. These resources may change as local capacity and access to care improve. Treatment recommendations for each stratum account for both the patient’s clinical presentation and available supportive care capabilities.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 22,
+           "Description": "The optimal WT treatment is identified from existing evidence and adapted for each stratum. The ARIA Guide uses the strata as a framework to adapt internationally and regionally accepted protocols. For example:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 23,
+           "Description": "For stratum D, SIOP-RTSG and COG-RTC protocols inform the recommendations.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 24,
+           "Description": "For stratum C, cooperative studies in AHOPCA, the SIOP-RTSG UMBRELLA protocol, and the COG NWTSG-5 protocol inform the recommendations.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 25,
+           "Description": "For strata A and B, the CANCaRe Africa’s Wilms Africa project informs the recommendations.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 26,
+           "Description": "Adapted treatments provide safe, effective care for any child with cancer based on the disease diagnosis, stage, and risk stratification. Tables 1-4 detail each stratum’s resource availability; Table 13 provides an abbreviated overview of resource availability across the different resource strata.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Table",
+           "sNo": 27,
+           "tableDetail": [
+            {
+             "sNo": 1,
+             "displayType": "Table",
+             "displayCode": "Table Header",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Stratum A",
+             "tableCol2": "Basic Cancer Service with Curative Intent (CANCaRe Africa’s Wilms Africa project)"
+            },
+            {
+             "sNo": 2,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Radiology",
+             "tableCol2": "US and CXR only; CT/Magnetic resonance imaging (MRI) not available or accessible."
+            },
+            {
+             "sNo": 3,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Pathology",
+             "tableCol2": "Access to basic histopathology to confirm diagnosis only."
+            },
+            {
+             "sNo": 4,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Surgery",
+             "tableCol2": "General surgery available or accessible."
+            },
+            {
+             "sNo": 5,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Radiotherapy",
+             "tableCol2": "Not available"
+            },
+            {
+             "sNo": 6,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Chemotherapy",
+             "tableCol2": "Basic, first-line chemotherapy available (vincristine, dactinomycin, doxorubicin)."
+            },
+            {
+             "sNo": 7,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Supportive care",
+             "tableCol2": "WT-appropriate supportive care, including basic nutritional support with early nutritional rehabilitation strategies, antibiotics, and strategies to enable families to complete treatment."
+            },
+            {
+             "sNo": 8,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 1. ARIA Guide WT Treatment Stratum A",
+             "tableCol1": "Capacity",
+             "tableCol2": "Curative intent for stage I/II/III with chemotherapy and surgery only, with adapted chemotherapy dosing for malnutrition; pre-nephrectomy chemotherapy for all patients (except patients who are <6 months of age and/or who experience uncontrolled bleeding due to tumor rupture); post-nephrectomy chemotherapy based on presence or absence of metastatic disease at diagnosis and surgical (anatomical) staging; no RT available or accessible; treatment of relapse not available or limited to palliation; prevalent comorbidities such as malnutrition and infections (ie, Tuberculosis/TB, Human immunodeficiency virus/HIV)."
+            }
+           ]
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 28,
+           "Description": "Abbreviations: CT, computed tomography; CXR, chest X-ray; HIV, human immunodeficiency virus; MRI, magnetic resonance imaging; RT, radiotherapy; TB, tuberculosis; US, ultrasonography; WT, Wilms tumor.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Table",
+           "sNo": 29,
+           "tableDetail": [
+            {
+             "sNo": 1,
+             "displayType": "Table",
+             "displayCode": "Table Header",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Stratum B",
+             "tableCol2": "Emerging Cancer Service with Curative Intent (CANCaRe Africa’s Wilms Africa project)"
+            },
+            {
+             "sNo": 2,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Radiology",
+             "tableCol2": "US and CXR required; CT available or accessible."
+            },
+            {
+             "sNo": 3,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Pathology",
+             "tableCol2": "Basic histopathology required to confirm diagnosis and determine local staging (stage I, II, or III); SIOP histology risk group assessment of diffuse anaplasia and 100% complete necrosis. If available, evaluation for blastemal type."
+            },
+            {
+             "sNo": 4,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Surgery",
+             "tableCol2": "General surgery available or accessible."
+            },
+            {
+             "sNo": 5,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Radiotherapy",
+             "tableCol2": "Not available"
+            },
+            {
+             "sNo": 6,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Chemotherapy",
+             "tableCol2": "First-line chemotherapy available (vincristine, dactinomycin, doxorubicin)."
+            },
+            {
+             "sNo": 7,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Supportive care",
+             "tableCol2": "WT-appropriate supportive care, including nutritional support with early nutritional rehabilitation strategies, antibiotics, blood products (especially platelets), and strategies to enable families to complete treatment."
+            },
+            {
+             "sNo": 8,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 2. ARIA Guide WT Treatment Stratum B",
+             "tableCol1": "Capacity",
+             "tableCol2": "Curative intent for stage I/II/III with chemotherapy and surgery only, with adapted chemotherapy dosing for malnutrition; pre-nephrectomy chemotherapy for all patients (except <6 months of age, uncontrolled bleeding due to tumor rupture); post-nephrectomy chemotherapy based on pathology (stage and risk group if available) and presence or absence of metastatic disease at diagnosis; no RT available or accessible; treatment of relapse not available or limited to palliation; likely high prevalence of comorbidities (ie, TB, HIV)."
+            }
+           ]
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 30,
+           "Description": "Abbreviations: CT, computed tomography; CXR, chest X-ray; HIV, human immunodeficiency virus; RT, radiotherapy; SIOP, International Society of Paediatric Oncology; TB, tuberculosis; US, ultrasonography; WT, Wilms tumor.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Table",
+           "sNo": 31,
+           "tableDetail": [
+            {
+             "sNo": 1,
+             "displayType": "Table",
+             "displayCode": "Table Header",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Stratum C",
+             "tableCol2": "Established Cancer Service (AHOPCA, SIOP, COG)"
+            },
+            {
+             "sNo": 2,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Radiology",
+             "tableCol2": "US, CXR and CT required, MRI optional."
+            },
+            {
+             "sNo": 3,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Pathology",
+             "tableCol2": "Diagnostic histopathology to confirm WT diagnosis and determine local staging (stage I, II, or III) with SIOP and/or COG risk-based staging and stratification for WT and all other pediatric renal tumors."
+            },
+            {
+             "sNo": 4,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Molecular and Genetic Analysis",
+             "tableCol2": "Molecular stratification not available or accessible; may have limited access to germline predisposition studies."
+            },
+            {
+             "sNo": 5,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Surgery",
+             "tableCol2": "Pediatric or general surgery available or accessible with appropriate anesthetic and PICU support. Some stratum C centers may have access to advanced surgery including nephron-sparing surgery."
+            },
+            {
+             "sNo": 6,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Radiotherapy",
+             "tableCol2": "Available or accessible."
+            },
+            {
+             "sNo": 7,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Chemotherapy",
+             "tableCol2": "Required chemotherapy consistently available or accessible to treat patients according to the AHOPCA approach, SIOP-RTSG UMBRELLA protocol, or COG-RTC NWTSG-5 protocol (vincristine, dactinomycin, doxorubicin, etoposide, carboplatin, and cyclophosphamide)."
+            },
+            {
+             "sNo": 8,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Supportive care",
+             "tableCol2": "Comprehensive supportive care, nutritional support with early nutritional rehabilitation strategies, blood products, strategies to enable families to complete treatment, and management of associated comorbidities."
+            },
+            {
+             "sNo": 9,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Multidisciplinary Care",
+             "tableCol2": "Multidisciplinary tumor (MDT) board established (or in process of establishing) for timely confirmation of diagnosis, staging, risk stratification, and treatment assignment and planning."
+            },
+            {
+             "sNo": 10,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Clinical Trials",
+             "tableCol2": "International collaborative clinical trials usually not available or accessible; may have access to local or regional clinical studies."
+            },
+            {
+             "sNo": 11,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 3. ARIA Guide WT Treatment Stratum C",
+             "tableCol1": "Capacity",
+             "tableCol2": "Treatment of stage I/II/III + IV with chemotherapy, surgery, and RT with protocol-specific treatment adaptations for malnutrition; relapse treatment options with curative intent in patients initially treated with only VA and no RT."
+            }
+           ]
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 32,
+           "Description": "Abbreviations: AHOPCA, Asociación de Hemato-Oncologia Pediátrica de Centro América; COG, Children’s Oncology Group; CT, computed tomography; CXR, chest X-ray; MDT, multidisciplinary tumor; NWTSG, national Wilms tumor study group; PICU, pediatric intensive care unit; RT, radiotherapy; RTC, renal tumor committee; RTSG, renal tumor study group; SIOP, International Society of Paediatric Oncology; US, ultrasonography; VA, vincristine dactinomycin; WT, Wilms tumor.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Table",
+           "sNo": 33,
+           "tableDetail": [
+            {
+             "sNo": 1,
+             "displayType": "Table",
+             "displayCode": "Table Header",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Stratum D",
+             "tableCol2": "Fully Resourced Cancer Service (D-SIOP; D-COG)"
+            },
+            {
+             "sNo": 2,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Radiology",
+             "tableCol2": "US, CXR, CT and MRI."
+            },
+            {
+             "sNo": 3,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Pathology",
+             "tableCol2": "Comprehensive diagnostic histopathology according to SIOP-RTSG and COG-RTC, with risk-based staging and stratification; diagnosis of all other pediatric renal tumors."
+            },
+            {
+             "sNo": 4,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Molecular and Genetic Analysis",
+             "tableCol2": "Molecular analysis* and stratification available, including access to germline genomics (ie, Wilms tumor 1 [WT1] and other WT predisposition genes)."
+            },
+            {
+             "sNo": 5,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Surgery",
+             "tableCol2": "Pediatric surgery (and subspecialties) with capacity for management of vascular extension and pulmonary metastases; nephron-sparing surgery where available; comprehensive anesthesia and PICU."
+            },
+            {
+             "sNo": 6,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Radiotherapy",
+             "tableCol2": "Available"
+            },
+            {
+             "sNo": 7,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Chemotherapy",
+             "tableCol2": "Chemotherapy agents for treatment of WT available (vincristine, dactinomycin, doxorubicin, cyclophosphamide, etoposide, carboplatin, irinotecan, melphalan)."
+            },
+            {
+             "sNo": 8,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Supportive care",
+             "tableCol2": "Comprehensive supportive care, blood products, nutritional support with early nutritional rehabilitation strategies, and palliative care."
+            },
+            {
+             "sNo": 9,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Multidisciplinary Care",
+             "tableCol2": "Multidisciplinary tumor (MDT) board established for timely confirmation of diagnosis, staging, risk stratification, and treatment assignment and planning; molecular tumor board optimal for discussion of molecular findings relevant to COG approach."
+            },
+            {
+             "sNo": 10,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Clinical Trials",
+             "tableCol2": "Established clinical trial program (optimal), access to international collaborative and early phase clinical trials when available and open to enrollment. (Not routinely needed when not relapsed.)"
+            },
+            {
+             "sNo": 11,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 4. ARIA Guide WT Treatment Stratum D",
+             "tableCol1": "Capacity",
+             "tableCol2": "Treat stages I-V with chemotherapy, surgery, and RT with protocol-specific treatment adaptations for malnutrition; relapse treatment including ASCT and early-phase clinical trials."
+            }
+           ]
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 34,
+           "Description": "Abbreviations: ASCT, autologous stem cell transplant; COG, Children’s Oncology Group; CT, computed tomography; CXR, chest X-ray; MDT, multidisciplinary tumor; PICU, postoperative intensive care unit; RT, radiotherapy; RTC, renal tumor committee; RTSG, renal tumor study group; SIOP, International Society of Paediatric Oncology; US, ultrasonography; WT, Wilms tumor; WT1, Wilms tumor 1 gene.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 35,
+           "Description": "*Only applicable for patients treated according to the COG approach",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 36,
+           "Description": "Guideline pages 17 to 22.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Recommended Tests",
+     "evaluationSubType": "Clinical",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Essential Clinical Studies",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 37,
+           "Description": "History and physical exam with vital signs, including blood pressure*",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 38,
+           "Description": "Height, weight, and nutritional status (using MUAC)*",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Recommended Studies if Available",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 39,
+           "Description": "Performance status",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 40,
+           "Description": "Abbreviations: ALT, alanine transaminase; AST, aspartate aminotransferase; BUN, blood urea nitrogen; CT, computed tomography; FBC, full blood count; HIV, human immunodeficiency virus; HVA, homovanillic acid; LDH, lactate dehydrogenase; MUAC, mid-upper arm circumference; MUGA, multigated acquisition; MRI, magnetic resonance imaging; PPD, purified protein derivative; PT, prothrombin time; PTT, partial thromboplastin time; TB, tuberculosis; VMA, vanillylmandelic acid.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 41,
+           "Description": "*Minimal evaluation requirements for diagnosis and curative treatment.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 42,
+           "Description": "Guideline page 34.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Recommended Tests",
+     "evaluationSubType": "Lab",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Essential Laboratory Studies",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 43,
+           "Description": "Full Blood Count (FBC)*",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 44,
+           "Description": "Chemistry panel components* — Sodium, potassium, chloride, total protein, albumin, blood urea nitrogen (BUN), creatinine, ALT, AST, bilirubin, calcium, phosphorus, glucose, LDH",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 45,
+           "Description": "Urinalysis*",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Recommended Studies if Available",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 46,
+           "Description": "PT, PTT, fibrinogen",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 47,
+           "Description": "Urinary catecholamines (VMA/HVA)",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Recommended Laboratory Studies",
+         "subSectionsNo": 3,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 48,
+           "Description": "Hepatitis B and Hepatitis C screening||",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 49,
+           "Description": "HIV serology||",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 50,
+           "Description": "Tuberculosis PPD or rapid molecular diagnostic investigations (if unavailable, document TB symptoms screening)||",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 51,
+           "Description": "Pregnancy test if clinically indicated",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 52,
+           "Description": "Stool examination for parasites||",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 53,
+           "Description": "Abbreviations: ALT, alanine transaminase; AST, aspartate aminotransferase; BUN, blood urea nitrogen; CT, computed tomography; FBC, full blood count; HIV, human immunodeficiency virus; HVA, homovanillic acid; LDH, lactate dehydrogenase; MUAC, mid-upper arm circumference; MUGA, multigated acquisition; MRI, magnetic resonance imaging; PPD, purified protein derivative; PT, prothrombin time; PTT, partial thromboplastin time; TB, tuberculosis; VMA, vanillylmandelic acid.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 54,
+           "Description": "*Minimal evaluation requirements for diagnosis and curative treatment.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 55,
+           "Description": "||Based on local epidemiology.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 56,
+           "Description": "Guideline page 34.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Recommended Tests",
+     "evaluationSubType": "Imaging",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Essential Evaluations",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 57,
+           "Description": "Chest X-ray, posteroanterior and lateral (if CT is not available)",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 58,
+           "Description": "Ultrasound† abdomen (plus chest X-ray if available)",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 59,
+           "Description": "Left ventricular function (Echocardiogram or MUGA) if anthracycline is included in treatment",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Recommended Imaging if Available",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 60,
+           "Description": "CT of the chest and contrast-enhanced CT of abdomen, and pelvis#",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 61,
+           "Description": "Abdomen MRI",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 62,
+           "Description": "Abbreviations: ALT, alanine transaminase; AST, aspartate aminotransferase; BUN, blood urea nitrogen; CT, computed tomography; FBC, full blood count; HIV, human immunodeficiency virus; HVA, homovanillic acid; LDH, lactate dehydrogenase; MUAC, mid-upper arm circumference; MUGA, multigated acquisition; MRI, magnetic resonance imaging; PPD, purified protein derivative; PT, prothrombin time; PTT, partial thromboplastin time; TB, tuberculosis; VMA, vanillylmandelic acid.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 63,
+           "Description": "†Ultrasound assessment for tumor thrombus and CT (if available) are complementary imaging modalities. Use Doppler ultrasonography for renal vein/IVC thrombus assessment.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 64,
+           "Description": "#Perform chest CT without contrast for assessment of pulmonary metastases. Perform contrast-enhanced CT of the abdomen and pelvis at diagnosis to evaluate tumor thrombus, assess the contralateral kidney, and detect potential tumor rupture. IV contrast may be included in combined chest-abdomen-pelvis CT studies.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 65,
+           "Description": "Guideline page 34.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Recommended Tests",
+     "evaluationSubType": "Other",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Essential Evaluations",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 66,
+           "Description": "Core needle biopsy, only when indicated‡",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Recommended Studies if Available",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Bullet",
+           "sNo": 67,
+           "Description": "Assessment of genetic syndromic features§",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 68,
+           "Description": "Molecular studies for loss of heterozygosity (LOH), only when indicated¶",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 69,
+           "Description": "Audiogram if platinum-based therapy is included in treatment",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 70,
+           "Description": "Abbreviations: ALT, alanine transaminase; AST, aspartate aminotransferase; BUN, blood urea nitrogen; CT, computed tomography; FBC, full blood count; HIV, human immunodeficiency virus; HVA, homovanillic acid; LDH, lactate dehydrogenase; MUAC, mid-upper arm circumference; MUGA, multigated acquisition; MRI, magnetic resonance imaging; PPD, purified protein derivative; PT, prothrombin time; PTT, partial thromboplastin time; TB, tuberculosis; VMA, vanillylmandelic acid.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 71,
+           "Description": "‡Refer to the Kidney or Abdominal Mass Biopsy section for more core needle biopsy indications.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 72,
+           "Description": "§Presence of genetic syndromic features including cryptorchidism, ambiguous genitalia, hemihypertrophy, macroglossia, and aniridia could indicate presence of an underlying genetic syndrome. Refer to Appendix IV for more information.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 73,
+           "Description": "¶Indicated for patients in stratum D who are treated according to the COG approach.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 74,
+           "Description": "Guideline page 34.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Differential Diagnosis",
+     "evaluationSubType": "1",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Differential Diagnosis Considerations",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 75,
+           "Description": "Common differential diagnoses include neuroblastoma, Burkitt lymphoma, rhabdoid tumor, epidermoid sarcoma, and renal cell carcinoma. Clear cell carcinoma of the kidney is another differential diagnosis to consider, although it is exceptionally rare in children and young adults <20 years of age.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 76,
+           "Description": "Patients with neuroblastoma may present with severe pain and can exhibit subcutaneous nodules and/or bilateral hematomas around the eyes, sometimes referred to as “racoon eyes.” Neuroblastoma commonly infiltrates the bone marrow and may result in cytopenias. In contrast, WT is associated with thrombocytosis, potentially driven by tumor-associated inflammation and interleukin-6 production. These hematologic findings from the initial FBC evaluation may provide additional clues to support the differential diagnosis between neuroblastoma and WT.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 77,
+           "Description": "Patients with Burkitt lymphoma may exhibit increased malnourishment with diffuse, rapidly growing, nearly uniformly homogenous masses without hematuria. Patients with Burkitt lymphoma may also exhibit obstructive nephropathy, and elevated LDH levels are common. Kidney infiltration by Burkitt lymphoma usually appears as homogeneous enlargement of one or both kidneys, whereas Wilms tumor more often causes heterogeneous distortion and destruction of renal architecture.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 78,
+           "Description": "Guideline page 35.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Radiology",
+     "evaluationSubType": "1",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Radiographic Evaluation",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 79,
+           "Description": "Radiology serves two purposes for the evaluation of WT: first, to identify the key aspects of the primary renal tumor and secondarily, to identify areas of metastases. The most common sites for WT metastases include the lungs and liver.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 80,
+           "Description": "Wilms tumor may be metastatic at presentation in up to 20% cases and most commonly metastasizes to the lungs (approximately 80%), liver, and locoregional nodes. Pulmonary metastases in a child younger than 2 years should raise the suspicion of rhabdoid tumor of kidney.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 81,
+           "Description": "Perform baseline imaging with abdominal ultrasonography, chest radiography, and contrast-enhanced CT of the abdomen and pelvis (if available). These studies support diagnosis and response assessment. Imaging defines disease extent, monitors response, and supports surgical planning. It also identifies tumor features that may affect risk stratification and treatment. Contrast-enhanced abdominal CT can evaluate tumor thrombus and assess the contralateral kidney. Pelvic CT may help identify findings suggestive of preoperative tumor rupture, an important adverse prognostic factor associated with an increased risk of recurrence or metastasis. However, imaging findings alone cannot establish tumor rupture or tumor spillage. Radiographic findings may raise suspicion for rupture, but definitive determination is based on operative and pathologic findings at nephrectomy. Save imaging studies in a digital format whenever possible to compare serial examinations and evaluate response to preoperative chemotherapy.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 82,
+           "Description": "Centers with limited resources should use chest X-ray as an initial screening modality for pulmonary metastases, particularly in settings where CT is not immediately available. Chest X-ray offers widespread availability and can help identify infectious processes. Clinicians should consider its limited sensitivity for detecting small lung nodules or occult metastatic disease compared with chest CT.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 83,
+           "Description": "For centers with limited resources, abdominal ultrasonography is the recommended first-line imaging modality for the evaluation of suspected renal masses and liver metastases. Regardless of resource availability, it is also recommended for surveillance of children with cancer predisposition syndromes and for post-therapy follow-up. Use doppler ultrasonography when assessment of vascular flow is needed, particularly when vascular extension or compression is suspected. Ultrasonography can assess bilateral disease and usually does not require sedation or anesthesia. However, due to its limited field of view, ultrasonography alone should not be used for disease staging or for assessment of treatment response, especially in patients with large abdominal tumors.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 84,
+           "Description": "If available, centers can use contrast-enhanced CT for initial diagnosis and staging when MRI is not readily available. CT is not recommended as the preferred follow-up imaging modality for radioprotectivity of the patient. CT requires less sedation than MRI and allows simultaneous evaluation of the abdomen, pelvis, and lungs when clinically indicated to detect metastatic disease. Clinicians should consider the risks associated with ionizing radiation, particularly in young children and those requiring repeat imaging.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 85,
+           "Description": "The preferred imaging modality for differentiating Wilms tumor from nephrogenic rests and for characterizing bilateral renal lesions is MRI. If available, centers should use abdominal MRI for initial diagnosis, staging, and response assessment, particularly when enhanced soft-tissue characterization is needed. MRI provides multiphasic imaging without ionizing radiation. Clinicians should anticipate the need for sedation or anesthesia in children older than 6 months and younger than 6 years and should account for limited availability in some resource settings.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Ultrasonography of the Abdomen",
+         "subSectionsNo": 2,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 86,
+           "Description": "Ultrasonography (US) is recommended as the first-line, non-invasive imaging procedure in children with a suspected abdominal mass. Obtain, annotate, and store representative images. Perform with the probes adjusted based on the child’s size and examine the complete abdomen. Use a transducer of at least 5 megahertz (MHz). A high-frequency probe (≥10 MHz) and prone and lateral positioning provide a more detailed examination of the contralateral kidney and are recommended to evaluate for bilateral tumors, nephrogenic rests, or abnormalities impacting renal function. Screen the liver parenchyma for metastases. Ultrasonography is the preferred modality for examining the renal vein and inferior vena cava in search of intravenous tumor thrombus, both with 2D-ultrasonography and color-Doppler, and for evaluating the relationship of the tumor to adjacent organs in real time.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 87,
+           "Description": "For imaging technical requirements, see Appendix V.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Components of Radiology Interpretation and Documentation",
+         "subSectionsNo": 3,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 88,
+           "Description": "Use the ultrasonography to identify the organ of origin (renal vs. suprarenal vs. hepatic) and distinguish a true lesion from other etiologies of renal enlargement like hydronephrosis.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 89,
+           "Description": "Wilms tumor appears as solid heterogeneous masses on ultrasonography, with foci of hemorrhage or cystic or necrotic change within. Fat and calcifications may also be present. Ultrasound is extremely useful to evaluate the renal vein and inferior vena cava (IVC) for tumor involvement and thrombus. Mark the presence of obstruction with doppler US, if available. Ultrasonography is a great tool to evaluate for thrombus in cases where CT/MRI is equivocal. The contralateral kidney also needs to be evaluated carefully for lesions.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 90,
+           "Description": "Document the radiologic findings according to the following SIOPE recommendations:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 91,
+           "Description": "Each renal lesion size in three dimensions and location within the kidney.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 92,
+           "Description": "Lesion volume = a x b x c x 0.523",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 93,
+           "Description": "In case of multiple lesions, each lesion (with a maximum of 3) is measured and the total volume is assessed. Response is assessed separately for each lesion. If the tumor cannot be delineated from the kidney, then the tumor and kidney are described together.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 94,
+           "Description": "Additional recommendations in relation to remaining kidney, liver, spleen, pancreas, aorta and IVC:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 95,
+           "Description": "Renal veins, vena cava – Duplex, and B-mode to exclude thrombus",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 96,
+           "Description": "Suspicious lymph nodes, hepatic lesions, or intraperitoneal implants:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 97,
+           "Description": "Position",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 98,
+           "Description": "Size",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 99,
+           "Description": "Number",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 100,
+           "Description": "Abdominal fluids:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 101,
+           "Description": "Location (intra/retroperitoneal)",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 102,
+           "Description": "Evidence of hemorrhage",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 103,
+           "Description": "Contralateral kidney: screen for involvement or other abnormalities",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 104,
+           "Description": "Chest X-ray",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 105,
+           "Description": "A chest X-ray (posteroanterior and lateral, if available) is important to evaluate for pulmonary metastases; these appear as white round lesions, typically in the periphery of the lung parenchyma.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "CT of the Abdomen with Contrast",
+         "subSectionsNo": 4,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 106,
+           "Description": "After the renal tumor is diagnosed using ultrasonography, cross-sectional imaging with CT or MRI is advised. No sedation is required with the use of CT, and this is a readily available modality with speedy image acquisition. Radiation dose from CT is a disadvantage.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 107,
+           "Description": "Administration of intravenous (IV) iodinated contrast is required; exercise caution if creatinine is high. Perform a volumetric acquisition of one (portal venous) phase. Assess the entire abdominal cavity (including the complete liver and pelvis). Oral contrast is not required. Reserve unenhanced or delayed images for specific situations such as renal or tumoral hemorrhage. Use appropriate positioning support based on age to avoid motion artifacts.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Typical Radiological Findings of WT in CT of the Abdomen with IV Contrast",
+         "subSectionsNo": 5,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 108,
+           "Description": "A heterogeneous primary renal mass (may be cystic, solid, or mixed).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 109,
+           "Description": "Tumor that may arise in the upper or lower poles and displace adjacent vessels.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 110,
+           "Description": "Visualization of the normal kidney; however, large tumors may disrupt and splay the normal kidney parenchyma.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 111,
+           "Description": "Large masses that may compress the IVC and displace the aorta.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 112,
+           "Description": "Classic “claw sign” is visualized.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 113,
+           "Description": "Described as a radiological finding where normal renal parenchyma is stretched and compressed around a growing renal mass, forming sharp, claw-like angles and shape.",
+           "bulletHierarchy": "2"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 114,
+           "Description": "Intravascular invasion of the renal vein that may extend into the IVC and up to the cardiac atrium. Referred to as a “tumor thrombus,” but it is true intra-vascular tumor growth.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 115,
+           "Description": "Evidence of nephrogenic rests, or small bilateral tumors, in the ipsilateral and contralateral normal kidney upon careful inspection.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 116,
+           "Description": "Potential metastases in the liver and pelvis upon assessment of whole abdomen.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 117,
+           "Description": "Nodal involvement (difficult to see on CT without contrast).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 118,
+           "Description": "Signs of tumor rupture and bleeding.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 119,
+           "Description": "Radiological findings that are highly suggestive of tumor rupture include large volume ascites, extracapsular tumor extension, and intraperitoneal tumor spread.",
+           "bulletHierarchy": "2"
+          }
+         ]
+        },
+        {
+         "subSection": "MRI of the Abdomen",
+         "subSectionsNo": 6,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 120,
+           "Description": "Abdominal MRI is an increasingly used, effective imaging modality. Advantages of MRI are the lack of ionizing radiation and excellent soft-tissue contrast. The complete abdominal cavity, from liver dome to pelvis, is examined. Use sedation or general anesthesia in young children, according to local practice. Use of gadolinium is recommended but not required. The use of diffusion-weighted imaging (DWI) sequences are increasingly used to differentiate Wilms tumor from neuroblastoma. Complete MRI before tumor biopsy. In cases of renal impairment, use only US and non-contrast MRI for abdominal imaging.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 121,
+           "Description": "For imaging technical requirements, see Appendix V.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 122,
+           "Description": "Interpretation of cross-sectional CT/MRI of the Abdomen",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 123,
+           "Description": "Wilms tumor usually presents as a large heterogeneous renal mass. The ‘claw’ sign is extremely useful to differentiate between renal versus non-renal tumor origin. Foci of cystic or necrotic changes, hemorrhage, fat and calcifications may be seen.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 124,
+           "Description": "Tumor thrombus is present in up to 11% of cases. Note the extent of the thrombus, as it often extends into the IVC (in up to 8% cases) and may reach the right atrium as well (in <1% of cases). Tumors may present with rupture, in the form of hemorrhagic perirenal fluid (limited to the retroperitoneum) or frank hemoperitoneum (indicative of intra-peritoneal spread of disease).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 125,
+           "Description": "Imaging may not reliably distinguish WT from non-Wilms tumors like rhabdoid tumors or clear cell sarcomas of the kidney (CCSK) in younger children and renal cell carcinoma in older children. However, rhabdoid tumors and renal cell carcinoma tend to present with smaller tumor volumes compared to WT and CCSKs. Bilateral WT may be present in up to 7% cases. Examine the contralateral kidney for presence of another WT or nephrogenic rests. Imaging is not fully accurate in distinguishing nephrogenic rests from WT. A more homogeneous appearance and a smaller size (<1.75 cm) favor a nephrogenic rest, while large, spherical and exophytic lesions are more likely representing WT.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 126,
+           "Description": "The key imaging findings for a radiologist to focus on while reporting WT include presence and extent of tumor thrombus, involvement of adjacent structures (apart from the adrenal) that would alter surgery, synchronous contralateral renal lesions, and presence of metastasis or urinary malformations.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "CT of the Chest",
+         "subSectionsNo": 7,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 127,
+           "Description": "Assess for lung metastases using an unenhanced chest CT. If pulmonary metastasis is detected at initial diagnosis, repeat the chest CT before abdominal surgery. Response of lung metastases in the preoperative setting is a relevant prognostic indicator to distinguish between rapid early responders and incomplete responders. This clinical information is important to guide the decision for whole lung irradiation.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 128,
+           "Description": "Intravenous contrast is optional and may be used with abdominal CT as an alternative to abdominal MRI.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 129,
+           "Description": "Due to risk of atelectasis, do not perform chest CT immediately after a procedure under sedation or general anesthesia. Controlled ventilation techniques are needed when chest CT is (rarely) performed under general anesthesia to reduce the risk of atelectasis. If atelectasis is present, consider imaging the patient in the prone position.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 130,
+           "Description": "Use positioning support as appropriate based on patient’s age to avoid motion artifacts.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 131,
+           "Description": "Perform a chest CT without contrast using 1 mm slices to identify potential areas of metastases. In studies that compare the findings on chest X-ray versus chest CT, 22% of patients demonstrated positive disease identified on chest CT despite having a negative chest x-ray. Twenty percent of WT patients present with distant metastases with the most common location in the lung parenchyma. No imaging criteria may reliably differentiate between benign and malignant pulmonary nodules. Some findings are more suggestive of metastases; refer to the Management of Pulmonary Metastases section for additional information.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 132,
+           "Description": "For imaging technical requirements, see Appendix V.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 133,
+           "Description": "Radiologic findings of pulmonary metastases using chest CT",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 134,
+           "Description": "Pulmonary metastases, usually in the periphery of lung tissue, appear as round, solid white, noncalcified nodules with sharp margins.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 135,
+           "Description": "These findings differ from other lung findings such as linear shaped opacities representing atelectasis; calcified nodules consistent with granulomas; trapezoidal or triangular densities along fissures, or subpleura consistent with lymph nodes.",
+           "bulletHierarchy": "2"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 136,
+           "Description": "Pleural effusions may also be observed, often secondary to tumor rupture.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 137,
+           "Description": "Mediastinal and hilar metastases are less often observed in WT and are more suggestive of aggressive renal malignancies, such as medullary carcinoma.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        },
+        {
+         "subSection": "Interpretation and definition of pulmonary nodules",
+         "subSectionsNo": 8,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 138,
+           "Description": "Imaging findings favoring pulmonary metastasis vs. a benign nodule differ slightly between the SIOP and COG approaches:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 139,
+           "Description": "SIOP classifies lung nodules as metastases when, on chest CT, they are round, with sharp margins, and with a transverse diameter ≥3 mm.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 140,
+           "Description": "COG classifies lung nodules as metastases when, on chest CT, they are round, noncalcified, and not fissural in location.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 141,
+           "Description": "In this COG definition, size is not a great differentiator between benign and malignant nodules. If the lung nodule is >5 mm, metastasis is highly suspected.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 142,
+           "Description": "If the presence of pulmonary metastases remains uncertain, seek prompt central review of questionable nodules with a high-resource center. When biopsied, use the pathology findings to determine whether pulmonary metastatic disease is present.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 143,
+           "Description": "Apart from lung metastases, the other common lung nodules are as follows:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 144,
+           "Description": "Linear-shaped pulmonary opacities, consistent with atelectasis.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 145,
+           "Description": "Ground glass, ill-defined or diffuse alveolar pulmonary opacities, consistent with inflammatory or infectious disease.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 146,
+           "Description": "Calcified pulmonary nodules, consistent with granulomas.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 147,
+           "Description": "Triangular or trapezoidal perifissural or subpleural densities, consistent with lymph nodes.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 148,
+           "Description": "If the prevalence of granulomatous disease in the treating country is high, interpreting the CT for pulmonary metastases can be problematic. If there is uncertainty regarding the nature and etiology of pulmonary infiltrates, it may be optimal to perform a lung biopsy to confirm pulmonary metastases; however, if a biopsy cannot be safely performed, the provider should closely monitor suspicious pulmonary lesions for progression.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 149,
+           "Description": "See Management of Pulmonary Metastases for a detailed commentary on pulmonary nodules.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 150,
+           "Description": "Guideline pages 35 to 39.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "evaluationType": "Diagnosis",
+     "evaluationSubType": "1",
+     "evalSections": [
+      {
+       "section": "1",
+       "sectionGrpSNo": 1,
+       "evalDescriptions": [
+        {
+         "subSection": "Kidney or Abdominal Mass Biopsy",
+         "subSectionsNo": 1,
+         "subSectionDetails": [
+          {
+           "displayType": "Paragraph",
+           "sNo": 151,
+           "Description": "Clinicians following the SIOP-based approach generally start pre-nephrectomy chemotherapy without a biopsy. In the COG-based approach, clinicians perform a biopsy before pre-nephrectomy chemotherapy to confirm the diagnosis and obtain tissue for biologic studies. However, they avoid biopsy before immediate nephrectomy because it upstages the tumor. An exception is bilateral WT, for which clinicians typically give preoperative chemotherapy without a biopsy.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 152,
+           "Description": "Perform a core needle biopsy when the tumor is considered unresectable. Do not use needle aspiration or surgical biopsies to diagnose primary renal tumors.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 153,
+           "Description": "Biopsy is generally unnecessary for children with WT because it rarely changes management in young children and may increase the risk of misdiagnosis. Therefore, when treating according to the SIOP approach, clinicians do not routinely require a diagnostic biopsy before pre-nephrectomy chemotherapy in children aged 6 months through 6 years, except when an unresectable tumor requires a core needle biopsy for diagnosis (see Table 9).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Table",
+           "sNo": 154,
+           "tableDetail": [
+            {
+             "sNo": 1,
+             "displayType": "Table",
+             "displayCode": "Table Header",
+             "tableTitle": "Table 9. Indications for Kidney or Abdominal Mass Core Needle Biopsies According to SIOP",
+             "tableCol1": "",
+             "tableCol2": "Biopsy not required for features typical of WT* (all criteria required)",
+             "tableCol3": "Biopsy not recommended if any of these criteria met",
+             "tableCol4": "Biopsy recommended if any of these criteria met",
+             "tableCol5": "Discuss indication in tumor board meetings if any of these criteria met"
+            },
+            {
+             "sNo": 2,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 9. Indications for Kidney or Abdominal Mass Core Needle Biopsies According to SIOP",
+             "tableCol1": "Clinical criteria",
+             "tableCol2": "Age ≥6 months but <7 years; No infectious syndrome",
+             "tableCol3": "Age <3 months (upfront surgery indicated)",
+             "tableCol4": "Age ≥7 years; Tumor volume <200 mL†",
+             "tableCol5": "Age ≥3 months but <6 months; Infectious syndrome; Urinary tract infection"
+            },
+            {
+             "sNo": 3,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 9. Indications for Kidney or Abdominal Mass Core Needle Biopsies According to SIOP",
+             "tableCol1": "Radiological criteria",
+             "tableCol2": "Obvious renal origin; Unilateral tumor with volume >80 mL; Solid or mixed (solid and cystic) without calcification; Metastases absent or limited to lungs and liver",
+             "tableCol3": "Totally cystic tumor (primary surgery, if indicated); Bilateral kidney tumors in children ≥6 months but <7 years and/or typical nephroblastomatosis at imaging (presumptive chemotherapy)",
+             "tableCol4": "Uncertain renal origin; Atypical metastases: bones (any age), central nervous system (any age), lymph nodes outside of the abdominal cavity",
+             "tableCol5": "Intratumor calcifications‡; Tumor volume <80 mL; Large necrotic adenopathy; Bilateral kidney tumors and ≥7 years"
+            },
+            {
+             "sNo": 4,
+             "displayType": "Table",
+             "displayCode": "Record",
+             "tableTitle": "Table 9. Indications for Kidney or Abdominal Mass Core Needle Biopsies According to SIOP",
+             "tableCol1": "Biochemical criteria",
+             "tableCol2": "Normal urinary catecholamines§; Normal serum calcium",
+             "tableCol3": "",
+             "tableCol4": "Elevated urinary catecholamines§; Hypercalcemia and age <4 years",
+             "tableCol5": "LDH >4 x upper limit of normal"
+            }
+           ]
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 155,
+           "Description": "Abbreviations: cm, centimeters; LDH, lactate dehydrogenase; mL, milliliter; WT, Wilms tumor.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 156,
+           "Description": "*A biopsy is not required for patients who present with all of these features.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 157,
+           "Description": "†Equation to estimate tumor volume = length (cm) × width (cm) × thickness (cm) × 0.523",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 158,
+           "Description": "‡May suggest differential diagnosis of neuroblastoma.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 159,
+           "Description": "§Vanillylmandelic acid (VMA) and homovanillic acid (HVA).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 160,
+           "Description": "Adapted from: Jackson TJ, Brisse HJ, Pritchard-Jones K, et al. How we approach paediatric renal tumour core needle biopsy in the setting of preoperative chemotherapy: A Review from the SIOP Renal Tumour Study Group. Pediatr Blood Cancer. 2022;69(9):e29702. doi:10.1002/pbc.29702.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 161,
+           "Description": "Core needle biopsies are of limited use to differentiate:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 162,
+           "Description": "Nephroblastoma vs. nephrogenic rests",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 163,
+           "Description": "Diffuse anaplasia vs. focal anaplasia",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 164,
+           "Description": "Stromal type vs. primary sarcoma of the kidney or other renal sarcomas",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 165,
+           "Description": "Cystic nephroma, cystic partially differentiated nephroblastoma (CPDN) vs. cystic nephroblastoma",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 166,
+           "Description": "Do not use core needle biopsies in the following patients:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 167,
+           "Description": "Age 6 months and younger (consider MDC discussion)",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 168,
+           "Description": "Patients with completely cystic tumors (consider upfront nephrectomy)",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 169,
+           "Description": "Procedural recommendations for core needle biopsy:",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 170,
+           "Description": "Perform under general anesthesia.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 171,
+           "Description": "Use ultrasonography or CT guidance to ensure sampling of solid and viable tumor; avoid sampling of necrotic or cystic areas.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 172,
+           "Description": "Use co-axial technique (required).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 173,
+           "Description": "Approach via retroperitoneal tract only (do not use transperitoneal access).",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 174,
+           "Description": "Use 18- or 16-gauge core needles (or perform a Tru-Cut® biopsy, if available) to ensure sufficient tissue for pathologic differentiation.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 175,
+           "Description": "Do not use needle aspirate biopsies in the diagnosis of a pediatric solid tumor.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Paragraph",
+           "sNo": 176,
+           "Description": "Do not use direct fixation for all specimens (if available, use culture medium like RPMI [Rosewell Park Memorial Institute] or immediate freezing for some specimens). Refer to the Pathology section for more details.",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Bullet",
+           "sNo": 177,
+           "Description": "Surgery",
+           "bulletHierarchy": "1"
+          },
+          {
+           "displayType": "Footnote",
+           "sNo": 178,
+           "Description": "Guideline pages 39 to 41.",
+           "bulletHierarchy": "1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

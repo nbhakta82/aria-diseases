@@ -1,0 +1,104 @@
+{
+ "guideline": {
+  "name": "ARIA Guide WT AMG",
+  "version": "1.1 Full Draft (not final)",
+  "date": "November 2026"
+ },
+ "sections": [
+  {
+   "id": "staging",
+   "title": "Staging Systems",
+   "page": 30,
+   "text": [
+    "This guideline includes both SIOP pathologic staging and risk stratification and traditional COG recommendations to staging, risk stratification, and treatment for facilities in strata C and D:",
+    "Stratum C centers treating with pre-nephrectomy chemotherapy, follow SIOP staging.",
+    "Stratum C centers treating with upfront nephrectomy, follow COG staging.",
+    "Although the SIOP and COG staging systems use similar terminology, they reflect fundamentally different treatment philosophies. Staging according to the COG approach is based on the extent of chemotherapy-naïve disease at the time of surgery, whereas SIOP staging reflects the extent of residual disease following pre-nephrectomy chemotherapy. Consequently, pre-nephrectomy therapy may downstage disease and reduce postoperative treatment intensity, while simultaneously providing information regarding tumor responsiveness to therapy. Consider these differences when comparing outcomes and treatment recommendations across the two approaches. Both staging systems are shown in Table 7.",
+    "Determine stage using radiographic imaging, surgical findings at nephrectomy, and histologic examination of local and distant disease.",
+    "Stratum D centers should select either the SIOP or COG treatment approach to provide consistency and continuity across their service and to build expertise within the selected approach. Stratum C centers should aim to achieve consistency by following one treatment approach for each patient with WT.",
+    "For stratum A and B centers, preoperative chemotherapy is the recommended treatment approach. This approach is also encouraged for stratum C centers whenever feasible. Complete staging using either the SIOP or COG staging systems may not always be possible because of resource limitations or incomplete staging information. In these situations, the treating center should use the available clinical and diagnostic information to guide management. Use the SIOP staging system for patients who receive preoperative chemotherapy; use the COG staging system for patients who undergo upfront nephrectomy without preoperative chemotherapy.",
+    "In the COG recommendation, the patient undergoes upfront nephrectomy followed by chemotherapy and RT (as needed). Therefore, the COG staging occurs soon after diagnosis and is unaltered by therapy. It is essential for lymph nodes to be adequately sampled at the time of nephrectomy. Stage III disease assignment results from pre-nephrectomy rupture, intraoperative spill, positive margins, positive lymph nodes, peritoneal metastases, or pre-nephrectomy biopsy. Additionally, when assigning stage according to the COG approach, all patients who undergo pre-nephrectomy chemotherapy are considered local stage III. This may occur in about 20% of tumors determined too challenging for upfront resection.",
+    "Reference: Theilen TM, Braun Y, Bochennek K, Rolle U, Fiegel HC, Friedmacher F. Multidisciplinary treatment strategies for Wilms tumor: recent advances, technical innovations and future directions. Front Pediatr. 2022;10:852185. Published 2022 Jul 14. doi:10.3389/fped.2022.852185. Open Access. CC-BY"
+   ],
+   "tables": [
+    {
+     "number": 7,
+     "title": "Staging Systems of Pediatric Renal Tumors",
+     "page": 32,
+     "bands": true,
+     "columns": [
+      "Stage",
+      "COG Criteria",
+      "SIOP Criteria"
+     ],
+     "rows": [
+      [
+       "I",
+       "Tumor limited to kidney, completely resected. The renal capsule is intact. The tumor was not ruptured or biopsied prior to removal. The vessels of the renal sinus are not involved. There is no evidence of tumor at or beyond the margins of resection.*",
+       "Tumor is limited to the kidney. Tumor is present in the perirenal fat but is surrounded by a fibrous (pseudo)capsule. The (pseudo)capsule might be infiltrated by viable tumor, which does not reach the outer surface. Tumor might show protruding (botryoid) growth into the renal pelvis or the ureter but does not infiltrate their walls. The vessels or the soft tissues of the renal sinus are not involved by tumor. Intrarenal vessel involvement might be present."
+      ],
+      [
+       "II",
+       "The tumor is completely resected and there is no evidence of tumor at or beyond the margins of resection. The tumor extends beyond kidney, as is evidenced by any one of the following criteria: There is regional extension of the tumor (e.g. penetration of the renal capsule, or extensive invasion of the soft tissue of the renal sinus). Blood vessels within the nephrectomy specimen outside the renal parenchyma, including those of the renal sinus, contain tumor.",
+       "Viable tumor is present in the perirenal fat and is not covered by a (pseudo) capsule but is completely resected (resection margins are clear). Viable tumor infiltrates the soft tissues of the renal sinus. Viable tumor infiltrates blood and/or lymphatic vessels of the renal sinus or of the perirenal tissue, but it is completely resected. Viable tumor infiltrates the wall of the renal pelvis or of the ureter. Viable tumor infiltrates the vena cava or adjacent organs (except the adrenal gland) but is completely resected."
+      ],
+      [
+       "III",
+       "Residual nonhematogenous tumor present following surgery and confined to abdomen. Any one of the following may occur: Lymph nodes within the abdomen or pelvis are involved by tumor (note: lymph node involvement in the thorax or other extra-abdominal sites is a criterion for stage IV). The tumor has penetrated through the peritoneal surface. Tumor implants are found on the peritoneal surface. Gross or microscopic tumor remains postoperatively (e.g. tumor cells are found at the margin of surgical resection on microscopic examination). The tumor is not completely resectable because of local infiltration into vital structures. Tumor spillage occurring either before or during surgery. The tumor is treated with preoperative chemotherapy. Tumor biopsies (regardless of type – Tru-Cut®, open or fine needle aspiration) before removal. Tumor is removed in greater than one piece (e.g. tumor cells are found in a separately excised adrenal gland; a tumor thrombus within the renal vein is removed separately from the nephrectomy specimen). Extension of the primary tumor within vena cava into thoracic vena cava and heard is considered stage III, rather than stage IV even though outside of the abdomen.",
+       "Viable tumor is present at resection margin. Nonviable tumor or chemotherapy induced changes present at a resection margin are not regarded as stage III. Abdominal lymph node involvement is present by either viable or nonviable tumor. Preoperative or intraoperative tumor rupture, if confirmed by microscopic examination (viable tumor at the surface of the specimen at the area of the rupture). Viable or nonviable tumor thrombus is present at resection margins of ureter, renal vein, or vena cava inferior (always discuss resection margins with the surgeon). Viable or nonviable tumor thrombus, which is attached to the inferior vena cava wall, is removed piecemeal by a surgeon. Wedge or open tumor biopsy before preoperative chemotherapy or surgery. Tumor implants (viable or nonviable) are found anywhere in the abdomen. Tumor (viable or nonviable) has penetrated through the peritoneal surface."
+      ],
+      [
+       "IV",
+       "Hematogenous metastases (lung, liver, bone, brain, etc.), or lymph node metastases outside the abdominopelvic region are present. (The presence of tumor within the adrenal gland is not interpreted as metastasis and staging depends on all other staging parameters present.)",
+       "Hematogenous metastases (for example, lung, liver, bone and brain) or lymph node metastases outside the abdominopelvic region."
+      ],
+      [
+       "V",
+       "Bilateral tumors at diagnosis; substage each side according to these criteria.",
+       "Bilateral renal tumors at diagnosis. Substage each side according to these criteria."
+      ]
+     ],
+     "notes": [
+      "Abbreviations: COG, Children’s Oncology Group; SIOP, International Society of Paediatric Oncology.",
+      "*By definition, extrarenal tumors cannot be stage I – defined as stage II if completely resected with negative margins or stage III if microscopic or gross residual disease."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "histology",
+   "title": "Histologic Ambiguity",
+   "tables": [
+    {
+     "number": 10,
+     "title": "ARIA Guide Strata A, B, and C Considerations for Histologic Ambiguity",
+     "page": 49,
+     "bands": true,
+     "columns": [
+      "Histologic Ambiguity",
+      "Summary Considerations for MDC Discussion*"
+     ],
+     "rows": [
+      [
+       "Missing risk information or unclear staging",
+       "Treat as stage II or higher"
+      ],
+      [
+       "Uncertain anaplasia/blastemal type",
+       "Escalate therapy by treating as high-risk"
+      ],
+      [
+       "Inability to confirm stage I",
+       "Treat as stage II"
+      ],
+      [
+       "Limited pathology capacity",
+       "Seek expert pathology review"
+      ]
+     ],
+     "notes": []
+    }
+   ]
+  }
+ ]
+}

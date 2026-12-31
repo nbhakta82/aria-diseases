@@ -1,0 +1,92 @@
+{
+ "_id": "WIL_TREATMENT_POPUPS",
+ "_rev": "1",
+ "type": "ref-data",
+ "wil_treatment_popups_val": [
+  {
+   "diseaseCode": "WIL",
+   "cancerTypeCode": "WIL",
+   "cancerTypeName": "Wilms Tumor",
+   "cancerClassCode": "SOL",
+   "cancerclassName": "Solid Tumor",
+   "popupsData": [
+    {
+     "hyperLinkCategory": "TCS",
+     "renderStyle": "Table",
+     "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+     "RenderDetails": [
+      {
+       "sNo": 1,
+       "displayType": "Table",
+       "displayCode": "Table Header",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "TCS Group*",
+       "tableCol2": "Expected EFS (%)"
+      },
+      {
+       "sNo": 2,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Good (G)",
+       "tableCol2": "≥75"
+      },
+      {
+       "sNo": 3,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Favorable (F)",
+       "tableCol2": "50-74"
+      },
+      {
+       "sNo": 4,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Moderate (M)",
+       "tableCol2": "≥25-49"
+      },
+      {
+       "sNo": 5,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Poor (P)",
+       "tableCol2": "<25"
+      },
+      {
+       "sNo": 6,
+       "displayType": "Table",
+       "displayCode": "Record",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Unknown (U)",
+       "tableCol2": "Potential EFS for this group is unknown"
+      },
+      {
+       "sNo": 7,
+       "displayType": "Table",
+       "displayCode": "Footnote",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Abbreviations: EFS, event-free survival; F, favorable; G, good; M, moderate; P, poor; U, unknown; TCS, total care survival."
+      },
+      {
+       "sNo": 8,
+       "displayType": "Table",
+       "displayCode": "Footnote",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "*Probability of event-free survival assuming optimal therapy is provided, based on quartile distribution. Resource Stratum Treatment Recommendations"
+      },
+      {
+       "sNo": 9,
+       "displayType": "Table",
+       "displayCode": "Footnote",
+       "tableTitle": "ARIA Guide Total Care Survival Groups and Percentage of Event-Free Survival",
+       "tableCol1": "Guideline page 54."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

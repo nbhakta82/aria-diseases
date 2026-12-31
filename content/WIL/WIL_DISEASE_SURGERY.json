@@ -1,0 +1,1040 @@
+{
+ "_id": "WIL_DISEASE_SURGERY",
+ "_rev": "1",
+ "type": "ref-data",
+ "wil_disease_surgery_val": [
+  {
+   "diseaseCode": "WIL",
+   "cancerTypeCode": "WIL",
+   "cancerTypeName": "Wilms Tumor",
+   "cancerClassCode": "SOL",
+   "cancerclassName": "Solid Tumor",
+   "diseaseSurgery": [
+    {
+     "sectionSNo": 1,
+     "section": "Operative Recommendations",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "subSection": "Operative Recommendations",
+       "subSectionsNo": 1,
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "1",
+            "description": "The surgical goal is complete tumor resection accompanied by a thorough assessment and inspection of loco-regional spread to the peritoneum and regional lymph nodes with regional lymph node sampling. Accurate lymph node evaluation is essential for staging and subsequent treatment planning. Evidence from a systematic review of WT management in India identified suboptimal lymph node sampling as an ongoing barrier to high-quality care, supporting continued emphasis on comprehensive nodal evaluation during nephrectomy.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "2",
+            "description": "**Recommendation statement of the ARIA Guide Global Representative Panel**",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "3",
+            "description": "For stratum C, surgeons should prioritize sampling all accessible lymph nodes within the renal lymphatic drainage pathways during nephrectomy. Comprehensive lymph node sampling is critical for accurate staging and risk stratification, and inadequate nodal assessment has been identified as an important contributor to variations in WT management in resource-constrained settings.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "4",
+            "description": "Choose a surgical approach to minimize the risk of tumor spillage and mitigate potential vascular complications, and risk to other organs such as the spleen. An adequate incision and abdominal exposure are essential (unless laparoscopic resection is possible). Gentle handling of the tumor and late ligation of the hilar vessels (after mobilization of the tumor) are necessary measures to mitigate tumor spillage and vascular injuries. For large tumors, take care to avoid ligating or injuring the superior mesenteric artery or contralateral renal vein. For large tumors at the superior renal pole, thoracolaparotomy could be considered. Tumors sampling basin includes perihilar and aorto-caval zones. For left and right sided tumors, the sampling basin also includes para-aortic and pre-caval zones, respectively. Sampling may not extend below the inferior mesenteric artery. Figure 1 shows a map for regional lymph node sampling zones.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "5",
+            "description": "The nodal drainage patterns of the kidneys. Renal hilar lymph nodes zones (yellow rectangle), pericaval nodes zone (blue rectangle), periaortic nodes zone (red rectangle), and nodes in the aortocaval window (black rectangle).",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "6",
+            "description": "Reprinted with permission: Abdelhafeez AH, Davidoff AM, Murphy AJ, Arul GS, Pachl MJ. Fluorescence-guided lymph node sampling is feasible during up-front or delayed nephrectomy for Wilms tumor. J Pediatr Surg. 2022;57(12):920-925. doi:10.1016/j.jpedsurg.2022.06.002. ©2022 Elsevier Inc.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "7",
+            "description": "Transfer patients with supra-diaphragmatic vena cava thrombus persisting after chemotherapy to centers with cardiopulmonary bypass capability and multidisciplinary surgical team including cardiac surgeon and pediatric surgeon (Figure 2). Extending preoperative therapy beyond 6 weeks is not associated with further thrombus regression, therefore not indicated.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "8",
+            "description": "Figure 2: Management of WT with Vascular Thrombus",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "9",
+            "description": "*For diaphragmatic level thrombus, consider half bypass without cardiac arrest.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "10",
+            "description": "Reprinted with permission: Ribeiro RC, Schettini ST, Abib Sde C, da Fonseca JH, Cypriano M, da Silva NS. Cavectomy for the treatment of Wilms tumor with vascular extension. J Urol. 2006;176(1):279-284. doi:10.1016/S0022-5347(06)00561-1 https://www.auajournals.org/journal/juro. The Journal of Urology® is the Official Journal of the American Urological Association Education and Research, Inc.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "subSection": "Nephron-Sparing Surgery",
+       "subSectionsNo": 2,
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "11",
+            "description": "This section provided courtesy of IPSO Surgical Practice Guidelines for Wilms Tumour.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "12",
+            "description": "Perform nephron-sparing surgery only in centers with appropriate expertise and sufficient case volume. Perform nephron-sparing resection for patients with a genetic predisposition to WT, bilateral WT, a solitary kidney, or a horseshoe kidney. Where indicated, for bilateral WT, treat with preoperative chemotherapy for 6 or 12 weeks, depending on tumor response; do not extend more than 12 weeks, as the poor response may indicate diffuse anaplasia, and there is a risk of tumor progression.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "13",
+            "description": "The vascular and ureteric anatomy of horseshoe kidney is remarkably variable. Special precautions to delineate the collecting system anatomy need to be taken to prevent injuring the ureter of the contralateral kidney. Tactile feedback is instrumental in identifying tumor margins for nephron-sparing resection; therefore, an open approach is more widely accepted.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "14",
+            "description": "Nephron-sparing resection is associated with risks such as urine leak, significant blood loss, positive resection margin, and recurrence. A double J-stent (or JJ stent) or perinephric drains are not routinely used but is considered when resection involves complex collecting system reconstruction. Nephron-sparing resection is successfully completed using intermittent manual compression. Rarely, selected patients may require more complex hilar control maneuvers. Avoid prolonged ischemia for more than 20 minutes.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "15",
+            "description": "Refer patients with bilateral tumors or tumors with vascular extension to centers with appropriate expertise whenever feasible. Consider referral to regional or global centers with special expertise in management of bilateral WT or complex tumors with vascular extension whenever local capacity is limited.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "subSection": "Surgical Management of Pulmonary Metastases",
+       "subSectionsNo": 3,
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "16",
+            "description": "Patients with favorable histology WT who have failed to clear pulmonary metastases with preoperative chemotherapy then proceeds to surgical metastasectomy if all metastatic lesions can be safely resected; this is especially important in circumstances when the treating physician(s) may consider avoiding whole lung RT based on histology of resected lung metastases. Patients with pulmonary metastases and unfavorable anaplastic histology will require whole lung RT.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "subSection": "Operative Reporting",
+       "subSectionsNo": 4,
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "17",
+            "description": "For a template of an operative report proforma, refer to: https://doi.org/10.1002/pbc.30650.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "18",
+            "description": "**Recommendation statement of the ARIA Guide Global Representative Panel**",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "19",
+            "description": "For stratum C, surgeons should clearly document the extent and anatomical locations of all lymph node sampling to support multidisciplinary staging, risk stratification, and treatment planning.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "20",
+            "description": "Standardized operative documentation is particularly important in resource-constrained settings. The Wilms Africa Phase II program expanded its data collection tools to improve capture of surgical details and treatment outcomes, reinforcing the importance of comprehensive operative reporting for staging, treatment planning, quality improvement, and evaluation of treatment outcomes. Documentation of intraoperative findings should include the names of the supervising surgeon(s), operating surgeon(s), and surgery assistant(s) as well as intraoperative findings:",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "21",
+            "description": "Date of previous tumor biopsy or surgery (if performed)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "22",
+            "description": "Occurrence of tumor rupture",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "23",
+            "description": "Type and duration of preoperative therapy (if administered)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "24",
+            "description": "Surgical access (open or minimally invasive)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "25",
+            "description": "Type of resection (radical, organ sparing, debulking, or biopsy only)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "26",
+            "description": "Completeness of resection from surgeon’s perspective (R0, R1, R2)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "27",
+            "description": "Surgeon’s findings:",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "28",
+            "description": "Reason to classify resection as “difficult” (if applicable)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "29",
+            "description": "Location of seeding or suspected invasion of surrounding organs",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "30",
+            "description": "Other organs resected",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "31",
+            "description": "Severity of intraoperative tumor spillage (minor/confined to resection bed or major/generalized cavity contamination)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "32",
+            "description": "Presence and resection (complete or incomplete) of intravascular extension",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "33",
+            "description": "Vessels with vascular encasement",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "34",
+            "description": "Lymph nodes sampled (including number of lymph nodes and specific sites)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "35",
+            "description": "Estimated blood loss (mL)",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Bullet",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "36",
+            "description": "Intraoperative complications and associated interventions",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "37",
+            "description": "Specimens sent for histopathologic analysis with description of appropriate orientation and marking",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Footnote",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "38",
+            "description": "Guideline pages 42 to 45. The figures of this part are in the guideline.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sectionSNo": 2,
+     "section": "Postoperative Care (Nephrectomy)",
+     "sectionDisplayType": "Accordion",
+     "diseaseSurgeryDetails": [
+      {
+       "subSection": "Postoperative Care (Nephrectomy) Recommendations",
+       "subSectionsNo": 1,
+       "subSectionDetails": [
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "39",
+            "description": "The postoperative period for unilateral tumors is typically uneventful, and if so, discharging the patient is usually appropriate on the second or third postoperative day.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "40",
+            "description": "Manage urine leak after nephron-sparing resection with an internal JJ ureteric stent. Use peritoneal drainage when needed. Although the incidence of intussusception and adhesions is low, investigate these complications if the patient develops signs of obstruction.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "41",
+            "description": "Postoperative care of complex WT, including bilateral WT and tumor with supradiaphragmatic vascular extension, requires critical care expertise and resources.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "42",
+            "description": "Coordinate surgical and oncology team evaluations to identify and address postoperative complications (eg, ileus, wound infection, etc.) before resuming postoperative chemotherapy within 7-14 days when clinically appropriate.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "43",
+            "description": "Whenever locoregional radiotherapy is indicated, do not delay beyond postoperative day 10 for improved OS.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "44",
+            "description": "For more detailed information regarding vascular access, surgical technical approaches, postoperative care, postoperative complications, and additional helpful surgical tips, refer to the IPSO Surgical Guidelines at: https://ipso-online.org/guidelines-spg/.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "45",
+            "description": "Pathology",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "46",
+            "description": "Wilms tumor specimens exhibit substantial histologic diversity, requiring expert pathologists’ evaluation for risk stratification and treatment planning. There are two distinct approaches to the histologic evaluation of WT: one as defined by SIOP and another as defined by COG. Importantly, tumors assessed before and after chemotherapy demonstrate different anatomic and histologic prognostic features.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "47",
+            "description": "The SIOP approach is based on the assessment of WT histological components after preoperative chemotherapy followed by nephrectomy and results in determination of WT risk histology (group) and stage, which guide postoperative treatment. The COG approach is based on the pathologic assessment of primarily operated WT and its stage. These approaches differ because preoperative chemotherapy can substantially alter tumor morphology, induce regression and necrosis, and change relative proportions of viable histologic components. Consequently, the SIOP classification incorporates treatment response in addition to histology and stage, whereas the COG approach relies on the pathologic features of untreated tumors for risk stratification and treatment planning.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "48",
+            "description": "Risk groups include non-anaplastic WT, focal anaplasia WT, and diffuse anaplasia WT. Evidence from patients with stage I anaplastic WT treated according to SIOP-based protocols demonstrates excellent outcomes for focal anaplasia and favorable outcomes for diffuse anaplasia with risk-adapted therapy, supporting the continued distinction between these entities for treatment planning. Consistent with these findings, evidence from preoperatively treated patients demonstrates important prognostic differences between focal and diffuse anaplasia; patients with focal anaplastic WT have outcomes comparable to those of non-anaplastic WT, whereas diffuse anaplastic WT remains associated with inferior event-free and overall survival, particularly in stage II-IV disease. In addition to histology and stage, molecular markers such as loss of heterozygosity (LOH) for 1p and 16q are recognized adverse prognostic factors. Although current WT risk stratification relies primarily on stage and histology, emerging evidence suggests that biomarkers such as 1q gain and 1p and/or 16q LOH may provide additional prognostic information and could further refine future risk-adapted treatment strategies. Refer to Table 28 for COG’s chemotherapy regimen recommendations for treatment of WT with focal and diffuse anaplasia.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "49",
+            "description": "Refer to Appendix VI for details on staging and risk stratification criteria according to the SIOP approach and Appendix VII for details on staging and risk stratification criteria according to the COG approach. Table 7 provides a reference comparing the two strategies.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "50",
+            "description": "Stratum C includes access to diagnostic histopathology and when blastemal-type WT is diagnosed in pre-treated tumors, the patient is treated according to a high-risk protocol. The criteria to diagnose a patient with blastemal-type WT include:",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "51",
+            "description": "Chemotherapy-induced changes occupying less than two-third of the tumor mass (for patients treated with pre-nephrectomy chemotherapy).",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "52",
+            "description": "Viable tumor containing greater than two-thirds of the blastemal component (for patients treated with either pre-nephrectomy chemotherapy). The remaining viable tumor may include either stromal or epithelial components.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "53",
+            "description": "Pathologists in stratum C centers assess for anaplasia. Anaplasia may be classified as either focal or diffuse. Focal anaplasia is defined as the presence of up to two small foci with anaplasia and usually does not exceed 15 mm; classify all other samples containing anaplasia as diffuse anaplasia. For patients who receive pre-nephrectomy chemotherapy, the presence of focal anaplasia qualifies as intermediate-risk and the presence of diffuse anaplasia qualifies as high-risk. For patients who undergo upfront nephrectomy, the presence of anaplasia (either focal or diffuse) is an adverse prognostic factor. The criteria for anaplasia include:",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "54",
+            "description": "The presence of enlarged multipolar, atypical mitoses.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "55",
+            "description": "Nuclear enlargement at least three times the diameter of the adjacent cell.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "56",
+            "description": "Hyperchromasia (of the enlarged nuclei).",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "57",
+            "description": "In limited-resource settings, more information from surgery and pathology is required to make optimal treatment decisions. Inadequate intraoperative lymph node sampling limits pathological staging and treatment planning. In addition, delays in pathology evaluation and reports result in treatment delays, which may impact prognosis.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "58",
+            "description": "Important pathology recommendations include:",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "59",
+            "description": "Documentation of tumor weight and size (preferably in three dimensions) for postoperative nephrectomy sample. The tumor weight and size alone are not regarded as prognostic factors in SIOP and COG, although there is evidence a larger tumor size is associated with a poorer prognosis. Tumor weight and size relating to tumor volume is used for risk stratification in the SIOP approach.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "60",
+            "description": "Nephrectomy specimen inking is recommended because it allows pathologists to accurately identify surgical resection margins, assess the completeness of tumor excision, and assign stage more reliably. Although inking is not always performed, even in high-resource settings, its absence can make evaluation of margin status and resection completeness more challenging and less reliable.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "61",
+            "description": "Wilms tumors may exhibit different patterns even within one tumor. To get reliable histology information, representative samples are needed. For tumors removed at upfront nephrectomy, submit at least 10 tissue samples (blocks) for histologic evaluation and subtyping, unless the tumor is small. For tumors treated with pre-nephrectomy chemotherapy, submit a sample containing at least one longitudinal slice of the tumor.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "62",
+            "description": "Block key identification is helpful. The tumor can be staged even if this information is not available. Refer to Figure 3 for an example of block key identification.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "63",
+            "description": "Submit at least seven (7) regional lymph nodes, regardless of enlargement, to assess for metastases.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "64",
+            "description": "Surgical evaluation of metastatic lymph nodes by visualization or palpation is not predictive of metastases. Examine all submitted lymph nodes histologically. Positive lymph node involvement upstages the tumor to stage III, whereas negative lymph nodes do not affect stage assignment. In the absence of nodal metastases, assess staging using on other clinical and pathologic findings, including the presence or absence of stage III features (such as tumor rupture). Pathologists should report lymph node findings as soon as possible, especially if evaluation of the nephrectomy specimen is delayed.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "65",
+            "description": "Use the SIOP risk classification (containing 8 subtypes) for patient who receive pre-nephrectomy chemotherapy. If 10 or more tumor samples (blocks) are available, the pathologist subtypes the tumor as completely necrotic (no viable tumor is seen), low-risk; diffuse anaplasia (if diffuse anaplasia is seen in any of the blocks), high-risk; and ‘other type,’ intermediate-risk. Centers in stratum D are encouraged to subtype intermediate-risk tumors for potential to adopt the SIOP-RTSG protocol.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "66",
+            "description": "According to the COG approach, stromal-type and epithelial-type Wilms tumors are classified within the same intermediate-risk group; however, distinguishing these subtypes whenever possible remains important because the distinction can influence treatment decisions.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "67",
+            "description": "When histologic classification results are ambiguous, the recommendation is for clinicians to discuss at a multidisciplinary care meeting to determine the best unified treatment plan. Additionally, institutions should seek review by an experienced pediatric pathologist when anaplasia is suspected because misclassification may substantially affect risk stratification and treatment selection. In a contemporary multicenter cohort, central pathology review identified clinically significant discrepancies in nearly one-third of cases involving diagnosis, subclassification, or staging. The treating team aims for histologic clarity while moving forward with treatment considerations. Histologic ambiguity considerations, depending on resource availability, are outlined in Table 10. Refer to Appendix XI for a pathology documentation template for use in strata A and B centers; refer to Appendix XII for a pathology documentation template for use in stratum C centers.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "68",
+            "description": "**Recommendation statement of the ARIA Guide Global Representative Panel**",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Paragraph",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "69",
+            "description": "For stratum C, multidisciplinary teams should base postoperative treatment decisions regarding lymph node involvement solely on pathological confirmation of nodal disease. Clinicians should not use radiologic or intraoperative clinical assessment alone to confirm lymph node involvement for treatment assignment.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        },
+        {
+         "displayType": "Footnote",
+         "subSectionDisplaysNo": 1,
+         "subSectionsNo": "1",
+         "subSectionDisplayDetails": [
+          {
+           "details": {
+            "sNo": "70",
+            "description": "Guideline pages 45 to 49. The figures of this part are in the guideline.",
+            "bulletHierarchy": "1"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

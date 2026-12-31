@@ -144,6 +144,12 @@ const ageWords = (months) => (months < 24 ? `${Math.floor(months)} months` : `${
 
 /** What must be known and confirmed before a dose is shown for course n of a plan.
  * -> { needsAge, young: why the plan can never be right, questions: [{ key, title, text, confirm }], review: a point under review at this age } */
+/** Does the plan state an age limit (in its eligibility, its courses or the guideline's words)? Then the age is worth asking for, whatever the doses. */
+export function statesAge({ plan, course, n }) {
+  const texts = ageTexts(plan, course, n)
+  return Boolean(plan.ageLimits) || [...texts.rows.flat(), ...texts.all].some((t) => readAges(t).limits.length > 0)
+}
+
 export function ageGate({ plan, course, n, ageMonths, disease, courses, branches }) {
   const texts = ageTexts(plan, course, n)
   // Leukemia keeps the behaviour approved for it: doses before an age is typed, and its first birthday left to its infant rule
