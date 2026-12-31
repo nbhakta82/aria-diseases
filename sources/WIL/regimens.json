@@ -107,7 +107,8 @@
   "Granulocyte colony-stimulating factor (G-CSF)": {
    "key": "filgrastim",
    "name": "Filgrastim (G-CSF)",
-   "dayInText": true
+   "dayInText": true,
+   "abbr": "G-CSF"
   },
   "Irinotecan": {
    "key": "irinotecan",
@@ -116,7 +117,8 @@
   },
   "Mesna": {
    "key": "mesna",
-   "name": "Mesna"
+   "name": "Mesna",
+   "abbr": "MESNA"
   },
   "VinCRIStine": {
    "key": "vincristine",
@@ -230,21 +232,25 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-001",
      "name": "AV",
      "phase": "Pre-nephrectomy chemotherapy",
      "days": 28,
-     "label": "Pre-nephrectomy chemotherapy",
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    }
+   ],
+   "cycleWeeks": 4
   },
   {
    "name": "Wilms Africa AVD6",
@@ -257,21 +263,39 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-002",
-     "name": "AVD6",
+     "name": "AVD6 – Cycle 1",
      "phase": "Pre-nephrectomy chemotherapy",
-     "days": 42,
-     "label": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PRN-009",
+     "name": "AVD6 – Cycle 2",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "Wilms Africa AVD9",
@@ -284,16 +308,23 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-003",
-     "name": "AVD9",
+     "name": "AVD9 – Cycles 1, 3",
      "phase": "Pre-nephrectomy chemotherapy",
-     "days": 63,
-     "label": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PRN-010",
+     "name": "AVD9 – Cycle 2",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
@@ -301,7 +332,22 @@
    ],
    "about": "This is AVD6 prolonged by 3 additional weeks after re-evaluation.",
    "aboutFrom": "On the Wilms Africa Phase II treatment protocol, metastatic disease was re-evaluated with the option of prolonging treatment for 3 additional weeks.",
-   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "Wilms Africa AV4",
@@ -314,16 +360,13 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-001",
      "name": "AV4",
      "phase": "Post-nephrectomy chemotherapy",
      "days": 28,
-     "label": "Post-nephrectomy chemotherapy",
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
@@ -332,7 +375,14 @@
    "usedOnlyIn": [
     "B"
    ],
-   "usedOnlyInNote": "Content expert, question 14 (confirmed): AV4 is used in Stratum B only; 'Strata A and B' in its chapter is an error of the guideline, to be corrected."
+   "usedOnlyInNote": "Content expert, question 14 (confirmed): AV4 is used in Stratum B only; 'Strata A and B' in its chapter is an error of the guideline, to be corrected.",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    }
+   ],
+   "cycleWeeks": 4
   },
   {
    "name": "Wilms Africa AV14",
@@ -345,22 +395,52 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-002",
-     "name": "AV14",
+     "name": "AV14 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 98,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PON-044",
+     "name": "AV14 – Cycles 2-5",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
    ],
-   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "Wilms Africa AV26",
@@ -373,21 +453,67 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-003",
-     "name": "AV26",
+     "name": "AV26 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 182,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PON-045",
+     "name": "AV26 – Cycles 2-9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "Wilms Africa AVD14",
@@ -400,22 +526,52 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-004",
-     "name": "AVD14",
+     "name": "AVD14 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 98,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PON-046",
+     "name": "AVD14 – Cycles 2-5",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
    ],
-   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT."
+   "radiotherapy": "For patients receiving pre-nephrectomy chemotherapy, adhere to SIOP guidelines (according to resource availability) for pathology, staging/risk assessment, post-nephrectomy chemotherapy, and RT.",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "Wilms Africa AVD26",
@@ -428,21 +584,77 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-005",
-     "name": "AVD26",
+     "name": "AVD26 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 182,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PON-047",
+     "name": "AVD26 – Cycles 2, 4, 6, 8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PON-048",
+     "name": "AVD26 – Cycles 3, 5, 7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "SIOP Bilateral Course 1",
@@ -455,16 +667,23 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-004",
-     "name": "Bilateral Course 1",
+     "name": "Bilateral Course 1 – Cycle 1",
      "phase": "Pre-nephrectomy chemotherapy",
-     "days": 42,
-     "label": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
+     ]
+    },
+    {
+     "id": "CC-PRN-011",
+     "name": "Bilateral Course 1 – Cycle 2",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "Initiate myelosuppressive therapy only when ANC ≥1000/mm³ and platelets ≥100000/mm³."
      ]
@@ -473,7 +692,18 @@
    "alsoStrata": [
     "A",
     "B"
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "SIOP AVD250",
@@ -489,21 +719,102 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-006",
-     "name": "AVD250",
+     "name": "AVD250 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 189,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-049",
+     "name": "AVD250 – Cycle 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-050",
+     "name": "AVD250 – Cycle 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-051",
+     "name": "AVD250 – Cycles 4, 6-9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-052",
+     "name": "AVD250 – Cycle 5",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "rt": {
+    "says": "Patients with SIOP local stage III receive abdominal/flank RT to be given during weeks 2-5.",
+    "from": 2,
+    "to": 5
+   }
   },
   {
    "name": "SIOP AV",
@@ -516,21 +827,25 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-006",
      "name": "AV",
      "phase": "Pre-nephrectomy chemotherapy",
      "days": 28,
-     "label": "Pre-nephrectomy chemotherapy",
+     "label": "Cycle {n}",
      "from": [
       "For localized unilateral disease, pre-nephrectomy chemotherapy treatment lasts 4 weeks, followed by disease response imaging."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    }
+   ],
+   "cycleWeeks": 4
   },
   {
    "name": "SIOP AVD",
@@ -543,22 +858,40 @@
    ],
    "start": "Before the operation.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PRN-007",
-     "name": "AVD",
+     "name": "AVD – Cycle 1",
      "phase": "Pre-nephrectomy chemotherapy",
-     "days": 42,
-     "label": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For metastatic unilateral disease, pre-nephrectomy chemotherapy treatment lasts 6 weeks, followed by disease response imaging."
+     ]
+    },
+    {
+     "id": "CC-PRN-012",
+     "name": "AVD – Cycle 2",
+     "phase": "Pre-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "For metastatic unilateral disease, pre-nephrectomy chemotherapy treatment lasts 6 weeks, followed by disease response imaging."
      ]
     }
    ],
-   "onlyPhase": "pre"
+   "onlyPhase": "pre",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "SIOP AV1",
@@ -571,21 +904,25 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-007",
      "name": "AV1",
      "phase": "Post-nephrectomy chemotherapy",
      "days": 28,
-     "label": "Post-nephrectomy chemotherapy",
+     "label": "Cycle {n}",
      "from": [
       "For SIOP stage I, intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 4 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    }
+   ],
+   "cycleWeeks": 4
   },
   {
    "name": "SIOP Localized/Bilateral AVD",
@@ -598,16 +935,53 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-008",
-     "name": "Localized/Bilateral AVD",
+     "name": "Localized/Bilateral AVD – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 189,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-053",
+     "name": "Localized/Bilateral AVD – Cycle 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-054",
+     "name": "Localized/Bilateral AVD – Cycle 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-055",
+     "name": "Localized/Bilateral AVD – Cycles 4, 6-8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-056",
+     "name": "Localized/Bilateral AVD – Cycles 5, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "For SIOP stage I, high-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
@@ -617,7 +991,46 @@
    "usedOnlyIn": [
     "D"
    ],
-   "usedOnlyInNote": "Content expert, questions 17 and 17b (confirmed): the tables stay as printed. Table 25 (Stratum D) gives SIOP AVD for stage I, high-risk histology; Table 22 (Stratum C) gives SIOP AVD250 for the same patients. The chapter's 'strata C and D' does not match Table 22: to be corrected in the guideline."
+   "usedOnlyInNote": "Content expert, questions 17 and 17b (confirmed): the tables stay as printed. Table 25 (Stratum D) gives SIOP AVD for stage I, high-risk histology; Table 22 (Stratum C) gives SIOP AVD250 for the same patients. The chapter's 'strata C and D' does not match Table 22: to be corrected in the guideline.",
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "SIOP AV2",
@@ -630,21 +1043,77 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-009",
-     "name": "AV2",
+     "name": "AV2 – Cycles 1-2",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 189,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage II/III, low and intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-057",
+     "name": "AV2 – Cycle 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "For SIOP stage II/III, low and intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-058",
+     "name": "AV2 – Cycles 4-9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "For SIOP stage II/III, low and intermediate-risk histology, post-nephrectomy chemotherapy treatment lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "SIOP AVD150",
@@ -657,21 +1126,92 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-010",
-     "name": "AVD150",
+     "name": "AVD150 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 189,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-059",
+     "name": "AVD150 – Cycle 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-060",
+     "name": "AVD150 – Cycle 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-061",
+     "name": "AVD150 – Cycles 4-9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "This SIOP post-nephrectomy chemotherapy regimen for metastatic disease lasts 27 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "rt": {
+    "says": "Patients with SIOP local stage III receive abdominal/flank RT to be given during weeks 2-5.",
+    "from": 2,
+    "to": 5
+   }
   },
   {
    "name": "AHOPCA WT-A-01",
@@ -684,21 +1224,69 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-011",
-     "name": "WIL-A-01",
+     "name": "WIL-A-01 – Cycles 1-3",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 133,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 19 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-062",
+     "name": "WIL-A-01 – Cycle 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 19 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-063",
+     "name": "WIL-A-01 – Cycles 5-7",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The regimen lasts 19 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    }
+   ],
+   "cycleWeeks": 3
   },
   {
    "name": "AHOPCA WT-A-02",
@@ -711,21 +1299,101 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-012",
-     "name": "WIL-A-02",
+     "name": "WIL-A-02 – Cycles 1, 3",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 175,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-064",
+     "name": "WIL-A-02 – Cycle 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-065",
+     "name": "WIL-A-02 – Cycle 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-066",
+     "name": "WIL-A-02 – Cycles 5, 7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-067",
+     "name": "WIL-A-02 – Cycles 6, 8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "rt": {
+    "says": "RT to be given starting at week 3.",
+    "from": 3
+   }
   },
   {
    "name": "AHOPCA WT-A-03",
@@ -738,21 +1406,111 @@
    ],
    "start": "After the operation, if there is no pneumatosis intestinalis.",
    "counts": "ANC ≥1000/mm³ and platelets ≥100000/mm³.",
-   "sequence": [
-    1
-   ],
    "courses": [
     {
      "id": "CC-PON-013",
-     "name": "WIL-A-03",
+     "name": "WIL-A-03 – Cycle 1",
      "phase": "Post-nephrectomy chemotherapy",
-     "days": 175,
-     "label": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-068",
+     "name": "WIL-A-03 – Cycle 2",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-069",
+     "name": "WIL-A-03 – Cycle 3",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-070",
+     "name": "WIL-A-03 – Cycle 4",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-071",
+     "name": "WIL-A-03 – Cycles 5, 7, 9",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
+     "from": [
+      "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
+     ]
+    },
+    {
+     "id": "CC-PON-072",
+     "name": "WIL-A-03 – Cycles 6, 8",
+     "phase": "Post-nephrectomy chemotherapy",
+     "days": 21,
+     "label": "Cycle {n}",
      "from": [
       "The regimen lasts 25 weeks with the first dose to be given once peristalsis is established following surgery."
      ]
     }
-   ]
+   ],
+   "cycles": [
+    {
+     "table": 0,
+     "start": 1
+    },
+    {
+     "table": 0,
+     "start": 4
+    },
+    {
+     "table": 0,
+     "start": 7
+    },
+    {
+     "table": 0,
+     "start": 10
+    },
+    {
+     "table": 0,
+     "start": 13
+    },
+    {
+     "table": 0,
+     "start": 16
+    },
+    {
+     "table": 0,
+     "start": 19
+    },
+    {
+     "table": 0,
+     "start": 22
+    },
+    {
+     "table": 0,
+     "start": 25
+    }
+   ],
+   "cycleWeeks": 3,
+   "rt": {
+    "says": "RT to be given starting at week 3.",
+    "from": 3
+   }
   },
   {
    "name": "SIOP HR-1",
@@ -796,7 +1554,12 @@
     }
    ],
    "ignoreWeeks": true,
-   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used."
+   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used.",
+   "rt": {
+    "says": "RT to be given during weeks 1-4.",
+    "from": 1,
+    "to": 4
+   }
   },
   {
    "name": "SIOP HR-2",
@@ -840,7 +1603,11 @@
     }
    ],
    "ignoreWeeks": true,
-   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used."
+   "cyclesNote": "Question 16 (content expert, 30 December 2026): cycles of 21 days; HR-1 as the text says (course 1 in cycles 1, 3 and 5, course 2 in cycles 2 and 4); HR-2 as the cycles listed in the table (1 to 5: course 1 in cycles 1 and 3, course 2 in cycles 2, 4 and 5, cycle 5 repeating cycle 4). The week lists of the tables are not used.",
+   "rt": {
+    "says": "RT for SIOP local stage III disease is postponed to week 10 to allow for pulmonary RT if required.",
+    "from": 10
+   }
   },
   {
    "name": "COG EE-4A",
@@ -1032,7 +1799,11 @@
       "Course 1 (weeks 1-6) is composed of 2 cycles of 21 days each; Course 2 (weeks 7-12) has 2 cycles of 21 days each; and Course 3 (weeks 13-28) has 5 cycles of 21 days each."
      ]
     }
-   ]
+   ],
+   "rt": {
+    "says": "Treatment with RT starts at week 7.",
+    "from": 7
+   }
   },
   {
    "name": "COG Regimen M",
@@ -1242,7 +2013,11 @@
    "usedOnlyIn": [
     "D"
    ],
-   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Tables 27, 29 and 30). Not a claim of the regimen's own chapter."
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Tables 27, 29 and 30). Not a claim of the regimen's own chapter.",
+   "rt": {
+    "says": "Treatment with RT starts at week 1.",
+    "from": 1
+   }
   },
   {
    "name": "COG Revised UH-1",
@@ -1345,7 +2120,11 @@
     "D"
    ],
    "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Table 28, and Tables 29 and 30 for UH-3). Not a claim of the regimen's own chapter.",
-   "radiotherapy": "The adaptation to this chemotherapy regimen occurs in Course 1 and involves the omission of doxorubicin and carboplatin within 6 weeks after RT ends to minimize toxicity."
+   "radiotherapy": "The adaptation to this chemotherapy regimen occurs in Course 1 and involves the omission of doxorubicin and carboplatin within 6 weeks after RT ends to minimize toxicity.",
+   "rt": {
+    "says": "Treatment with RT starts at week 1.",
+    "from": 1
+   }
   },
   {
    "name": "COG UH-3",
@@ -1454,7 +2233,11 @@
    "usedOnlyIn": [
     "D"
    ],
-   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Table 28, and Tables 29 and 30 for UH-3). Not a claim of the regimen's own chapter."
+   "usedOnlyInNote": "The chapter stands under the group heading 'Strata C and D: COG Chemotherapy Regimens'; the tables of patients give this regimen in Stratum D only (Table 28, and Tables 29 and 30 for UH-3). Not a claim of the regimen's own chapter.",
+   "rt": {
+    "says": "Patients undergo RT at Week 7 of Cycle 3 as clinically indicated.",
+    "from": 7
+   }
   },
   {
    "name": "COG VAD",
@@ -1745,9 +2528,6 @@
   }
  ],
  "noSurgeryCardWhen": "(?i)^transfer patients with bilateral",
- "cycleList": true,
- "cycleListSkip": [
-  "mesna",
-  "filgrastim"
- ]
+ "cycleList": false,
+ "cycleLabels": true
 }

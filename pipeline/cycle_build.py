@@ -622,7 +622,7 @@ class Builder:
             for sentence in [r.get("aboutFrom", "")] + [q for c in r["courses"] for q in c["from"]]:
                 if bare(sentence) not in said:
                     stop(f"{r['name']}: this sentence is not in the guideline: {sentence}")
-            out = {"name": r["name"], "as": r["as"], "onlyPhase": r.get("onlyPhase"), "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
+            out = {"name": r["name"], "as": r["as"], "onlyPhase": r.get("onlyPhase"), "rt": r.get("rt"), "cycleWeeks": r.get("cycleWeeks", 3), "about": r.get("about", ""), "open": r.get("open", ""), "with": r.get("offeredWith"), "startWithoutRadiotherapy": r.get("startWithoutRadiotherapy"),
                    "radiotherapy": r.get("radiotherapy"), "monitor": r.get("monitor"), "strata": source["strata"] + r.get("alsoStrata", []), "page": source["page"], "drugs": set(), "bands": set(), "courses": []}
             general = [x for x in source["tables"][0]["before"] if not skip.match(x) and x.endswith(".") and not (once and re.match(once, x))]
             own = []
@@ -636,6 +636,8 @@ class Builder:
                 out["drugs"] |= {x["drug"] for x in items}
                 out["bands"] |= {(x["drug"], x["dose"]["amount"]) for x in items if x.get("bands")}
                 tests = [n for n in t["notes"] if tested and re.search(tested, n)]
+                if self.settings.get("cycleLabels") and (r.get("cycles") or r.get("ignoreWeeks")):  # the pill of a cycle says what it holds: "DACT VCR VCR VCR"
+                    c["label"] = " ".join(self.tokens_of(items)) or c["label"]
                 # a dose that the content expert took from a named source stands as a footnote of the course too: what a child below the weight gets, and where it is from
                 infant = []
                 for x in items:
@@ -806,20 +808,25 @@ class Builder:
                         {"type": "Footnote", "text": f"Guideline page {t['page']}."}]
         return out
 
+    def tokens_of(self, rows, first=0, last=10**6):
+        """The drugs of a cycle: a drug once for each week of the cycle in which it is given, vincristine last; mesna and G-CSF once, where the tables have them."""
+        abbr = {v["key"]: v.get("abbr", v["key"][:4].upper()) for v in self.settings["drugs"].values()}
+        extras, counts, more = {"mesna", "filgrastim"}, OrderedDict(), []
+        for x in rows:
+            if x["drug"] in extras:
+                if x["drug"] not in more:
+                    more.append(x["drug"])
+                continue
+            weeks = {(d - 1) // 7 + 1 for d in x["dayList"] if first < (d - 1) // 7 + 1 <= last}
+            if weeks:
+                counts[x["drug"]] = counts.get(x["drug"], 0) + len(weeks)
+        return [t for k, n in sorted(counts.items(), key=lambda kn: kn[0].startswith("vincristine")) for t in [abbr[k]] * n] + [abbr[k] for k in sorted(more, key=lambda k: k != "mesna")]
+
     def cycle_list(self, r):
         """A regimen broken into cycles of three or four weeks, one line each: the number of the cycle, then its drugs, a drug once for each week of
         the cycle in which it is given ("1 DACT VCR VCR VCR"). A regimen of several courses has one cycle for each course (a course is one cycle there);
         a regimen of one long course is cut every three weeks, every four weeks when its course lasts four weeks. -> the lines of the card, or []"""
-        skip, abbr = set(self.settings.get("cycleListSkip", [])), {v["key"]: v.get("abbr", v["key"][:4].upper()) for v in self.settings["drugs"].values()}
-        def tokens(rows, first=0, last=10**6):
-            counts = OrderedDict()
-            for x in rows:
-                if x["drug"] in skip:
-                    continue
-                weeks = {(d - 1) // 7 + 1 for d in x["dayList"] if first < (d - 1) // 7 + 1 <= last}
-                if weeks:
-                    counts[x["drug"]] = counts.get(x["drug"], 0) + len(weeks)
-            return [t for k, n in sorted(counts.items(), key=lambda kn: kn[0].startswith("vincristine")) for t in [abbr[k]] * n]  # vincristine last, as in the guideline's figures (the sort is stable)
+        tokens = self.tokens_of
         by_course = lambda cid: [x for x in self.rows if x["cycle"] == cid]
         ids = [c["id"] for c in r["courses"]]
         if len(ids) > 1:
@@ -883,6 +890,11 @@ class Builder:
         b["regimens"] = chosen
         radio = [x for x in [self.radiotherapy_card(b)] if x]
         chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{(pick(c, self.names['principal']) or next((c[t] for t in self.settings.get('sentenceCells', []) if c.get(t)), '')).rstrip('.')}. " + (self.settings.get('sentenceAdd', '') + ' ' if not pick(c, self.names['principal']) and any(c.get(t) for t in self.settings.get('sentenceCells', [])) else '') + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) or (not pick(c, self.names["principal"]) and any(c.get(t) for t in self.settings.get("sentenceCells", []))) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
+        rt_cell = pick(c, self.names["radiotherapy"])
+        if radio and chemo and chosen and chosen[0].get("rt") and rt_cell and not re.match(r"(?i)^(not available|no rt|not indicated)", rt_cell):  # RT is indicated: when, by the regimen's own note
+            rt, size = chosen[0]["rt"], chosen[0]["cycleWeeks"]
+            first, last = -(-rt["from"] // size), -(-rt.get("to", rt["from"]) // size)
+            chemo[0]["cardDescription"] += f"\nRadiotherapy, when the plan indicates it: {rt['says'].rstrip('.')} " + (f"(cycle {first})." if first == last else f"(cycles {first}-{last}).")
         if b.get("noRegimenNames") and chemo:  # the guideline names a regimen that it does not give (COG UH-2): said once, on the first chemotherapy card
             head, _, rest = chemo[0]["cardDescription"].partition("\n")  # after the name of the regimen, before its cycles
             chemo[0]["cardDescription"] = head + " " + " ".join(b["noRegimenNames"]) + ("\n" + rest if rest else "")
