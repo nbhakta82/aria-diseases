@@ -4,8 +4,8 @@ import { computed, inject, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { PAGES } from '../index.js'
 import { calendarOf, statedDoses, timesADay } from '../engine/days.js'
-import { ageGate } from '../engine/ages.js'
-import { doseFor, readPatient } from '../engine/dose.js'
+import { ageGate, statesAge } from '../engine/ages.js'
+import { dependsOnAge, doseFor, readPatient } from '../engine/dose.js'
 import { relatedTo } from '../engine/related.js'
 import PlanNotes from './PlanNotes.vue'
 import RelatedLinks from './RelatedLinks.vue'
@@ -26,6 +26,8 @@ const began = ref(false)
 const diagnosed = computed(() => (props.position === 1 ? props.plan.branches[0]?.ageAtDiagnosis : ''))
 // Every age limit the plan states is asked about when the age typed in does not meet it (engine/ages.js)
 const gate = computed(() => ageGate({ plan: props.plan, course: props.course, n: props.position - 1, ageMonths: read.value.patient.ageMonths, disease: data.value.disease, courses: data.value.courses, branches: data.value.branches }))
+// The Age box is asked for only where something on this course depends on the age: a dose, or an age limit of the plan
+const usesAge = computed(() => gate.value.needsAge || statesAge({ plan: props.plan, course: props.course, n: props.position - 1 }) || Boolean(props.course.infant) || props.course.rows.some((r) => dependsOnAge(r, { disease: data.value.disease, infant: Boolean(props.course.infant) })))
 const confirmed = ref([])
 const open = computed(() => gate.value.questions.filter((q) => !confirmed.value.includes(q.key)))
 const who = computed(() => (props.plan.ageLimits || gate.value.questions.length ? (props.plan.cards.find((c) => c.code === 'E1' || c.title === 'Evaluation')?.cardDescription || '').split('Eligibility: ')[1] : ''))
@@ -98,7 +100,7 @@ function clear() { for (const k of Object.keys(input)) input[k] = '' } // the ti
   <p v-if="!data.reviewLine" class="d-none d-print-block sign">Prescribed by <span></span> Signature <span></span> Date <span></span></p>
   <section aria-labelledby="calc" class="d-print-none"><h3 id="calc" class="caps">Dosage calculations</h3>
     <div class="fields"><div v-for="[k, label] in fields" :key="k"><label class="needed" :for="`p-${k}`">{{ label }}</label><input :id="`p-${k}`" v-model="input[k]" class="form-control" type="text" inputmode="decimal" autocomplete="off"></div>
-      <fieldset><legend>Age</legend><div><label for="p-years">Years</label><input id="p-years" v-model="input.years" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div><label for="p-months">Months</label><input id="p-months" v-model="input.months" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div v-if="young"><label for="p-days">Days</label><input id="p-days" v-model="input.days" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div></fieldset></div>
+      <fieldset v-if="usesAge"><legend>Age</legend><div><label for="p-years">Years</label><input id="p-years" v-model="input.years" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div><label for="p-months">Months</label><input id="p-months" v-model="input.months" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div><div v-if="young"><label for="p-days">Days</label><input id="p-days" v-model="input.days" class="form-control" type="text" inputmode="numeric" autocomplete="off"></div></fieldset></div>
     <p v-for="p in read.problems" :key="p" class="s-note warn" role="alert">{{ p }}</p>
     <div v-if="rule" class="sam"><label class="form-check"><input id="p-sam" v-model="input.sam" class="form-check-input" type="checkbox"> <strong>{{ rule.label }}</strong></label>
       <p class="s-small s-muted">{{ rule.define }} (Guideline page {{ rule.guidelinePage }})</p>

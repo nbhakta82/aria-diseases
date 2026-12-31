@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { doseFor, readPatient } from '../src/disease/engine/dose.js'
+import { dependsOnAge, doseFor, readPatient } from '../src/disease/engine/dose.js'
 
 /* Two rules of the Wilms guideline, every expected number worked by hand from its tables:
    1. Vincristine by BSA: "For children <1 year, administer 50% of vinCRIStine dose per BSA-dosing" (page 135, the COG dose-band tables).
@@ -41,5 +41,21 @@ describe('severe acute malnutrition, SIOP in strata C and D', () => {
   test('doxorubicin is not reduced by the rule (the guideline gives no number for it)', () => {
     const dox = { drug: 'doxorubicin', dose: { amount: 30, unit: 'mg', per: 'm2' } }
     expect(dose(dox, kg20, { sam: true, malnutrition: rule }).text).toBe(dose(dox, kg20, { malnutrition: rule }).text)
+  })
+})
+
+describe('the Age box of the course page: shown only where a dose depends on the age', () => {
+  const find = (cycle, drug) => rows.find((r) => r.cycle === cycle && r.drug === drug)
+  const vcrBand = rows.find((r) => r.drug === 'vincristine' && r.bands)
+  const ageTable = rows.find((r) => r.small?.by === 'age' && r.dose)
+  const weightTable = rows.find((r) => r.small?.by === 'weight' && r.dose)
+  test('vincristine by dose band (halved under 1 year) depends on age', () => { expect(dependsOnAge(vcrBand, { disease, infant: false })).toBe(true) })
+  test('a dose with a table of reduced doses by age (AHOPCA, COG weight-based under 1 year) depends on age', () => { expect(dependsOnAge(ageTable, { disease, infant: false })).toBe(true) })
+  test('a dose with a table of reduced doses by weight (SIOP) does not', () => { expect(dependsOnAge(weightTable, { disease, infant: false })).toBe(false) })
+  test('a plain dose by surface area does not', () => { expect(dependsOnAge(find('CC-PRN-002', 'doxorubicin'), { disease, infant: false })).toBe(false) })
+  test('the table of doses by age of a disease (leukemia) and the infant asparaginase make it depend', () => {
+    expect(dependsOnAge({ drug: 'methotrexate' }, { disease: { ageDoses: { methotrexate: {} } }, infant: false })).toBe(true)
+    expect(dependsOnAge({ drug: 'asparaginase', infantDose: { table: 'asparaginase' } }, { disease: {}, infant: true })).toBe(true)
+    expect(dependsOnAge({ drug: 'asparaginase', infantDose: { table: 'asparaginase' } }, { disease: {}, infant: false })).toBe(false)
   })
 })

@@ -66,6 +66,15 @@ export function ageReductionFor(row, patient, rules) {
   return patient.ageMonths < rule.below ? { rule, factor: rule.factor[0] / rule.factor[1] } : null
 }
 
+/** Does a dose of this row depend on the age of the child? The places where doseFor reads the age, and no other: a table of reduced doses by age, the rule of a drug
+    for children below an age, a list of doses by age, the table of doses by age of a disease, the asparaginase of an infant. The course page shows the Age box only then. */
+export function dependsOnAge(row, { disease, infant }) {
+  if (row.small?.by === 'age' && row.dose) return true
+  if (ageReductionFor(row, { ageMonths: null }, disease.ageReductions)) return true
+  if (row.ages || disease.ageDoses?.[row.drug]) return true
+  return Boolean(infant && row.infantDose?.table === 'asparaginase')
+}
+
 /** -> { text, how } or { needs: ['height', 'weight', 'age'] } or { none: reason }.
     malnutrition: the rule of the disease for this plan (the plan's stratum and approach), if there is one */
 export function doseFor(row, { infant, patient, disease, malnutrition }) {
