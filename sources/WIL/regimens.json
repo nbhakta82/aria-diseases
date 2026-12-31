@@ -71,31 +71,38 @@
  "drugs": {
   "CARBOplatin": {
    "key": "carboplatin",
-   "name": "CARBOplatin"
+   "name": "CARBOplatin",
+   "abbr": "CARBO"
   },
   "CycloPHOSphamide": {
    "key": "cyclophosphamide",
-   "name": "CycloPHOSphamide"
+   "name": "CycloPHOSphamide",
+   "abbr": "CPM"
   },
   "DACTINomycin": {
    "key": "dactinomycin",
-   "name": "DACTINomycin"
+   "name": "DACTINomycin",
+   "abbr": "DACT"
   },
   "DOXOrubicin": {
    "key": "doxorubicin",
-   "name": "DOXOrubicin"
+   "name": "DOXOrubicin",
+   "abbr": "DOXO"
   },
   "DOXOrubicin (D)": {
    "key": "doxorubicin-d",
-   "name": "DOXOrubicin (D)"
+   "name": "DOXOrubicin (D)",
+   "abbr": "DOXO"
   },
   "DOXOrubicin (D-)": {
    "key": "doxorubicin-dminus",
-   "name": "DOXOrubicin (D-)"
+   "name": "DOXOrubicin (D-)",
+   "abbr": "DOXO"
   },
   "Etoposide": {
    "key": "etoposide",
-   "name": "Etoposide"
+   "name": "Etoposide",
+   "abbr": "ETOP"
   },
   "Granulocyte colony-stimulating factor (G-CSF)": {
    "key": "filgrastim",
@@ -104,7 +111,8 @@
   },
   "Irinotecan": {
    "key": "irinotecan",
-   "name": "Irinotecan"
+   "name": "Irinotecan",
+   "abbr": "IRINO"
   },
   "Mesna": {
    "key": "mesna",
@@ -112,15 +120,18 @@
   },
   "VinCRIStine": {
    "key": "vincristine",
-   "name": "VinCRIStine"
+   "name": "VinCRIStine",
+   "abbr": "VCR"
   },
   "VinCRIStine (V)": {
    "key": "vincristine-v",
-   "name": "VinCRIStine (V)"
+   "name": "VinCRIStine (V)",
+   "abbr": "VCR"
   },
   "VinCRIStine (V+)": {
    "key": "vincristine-vplus",
-   "name": "VinCRIStine (V+)"
+   "name": "VinCRIStine (V+)",
+   "abbr": "VCR"
   }
  },
  "confirmed": {
@@ -1733,5 +1744,10 @@
    "why": "The same sentence, for the plans after the operation: stage V is bilateral tumors at diagnosis (guideline page 33)."
   }
  ],
- "noSurgeryCardWhen": "(?i)^transfer patients with bilateral"
+ "noSurgeryCardWhen": "(?i)^transfer patients with bilateral",
+ "cycleList": true,
+ "cycleListSkip": [
+  "mesna",
+  "filgrastim"
+ ]
 }

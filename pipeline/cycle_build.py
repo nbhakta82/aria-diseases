@@ -806,12 +806,41 @@ class Builder:
                         {"type": "Footnote", "text": f"Guideline page {t['page']}."}]
         return out
 
+    def cycle_list(self, r):
+        """A regimen broken into cycles of three or four weeks, one line each: the number of the cycle, then its drugs, a drug once for each week of
+        the cycle in which it is given ("1 DACT VCR VCR VCR"). A regimen of several courses has one cycle for each course (a course is one cycle there);
+        a regimen of one long course is cut every three weeks, every four weeks when its course lasts four weeks. -> the lines of the card, or []"""
+        skip, abbr = set(self.settings.get("cycleListSkip", [])), {v["key"]: v.get("abbr", v["key"][:4].upper()) for v in self.settings["drugs"].values()}
+        def tokens(rows, first=0, last=10**6):
+            counts = OrderedDict()
+            for x in rows:
+                if x["drug"] in skip:
+                    continue
+                weeks = {(d - 1) // 7 + 1 for d in x["dayList"] if first < (d - 1) // 7 + 1 <= last}
+                if weeks:
+                    counts[x["drug"]] = counts.get(x["drug"], 0) + len(weeks)
+            return [t for k, n in sorted(counts.items(), key=lambda kn: kn[0].startswith("vincristine")) for t in [abbr[k]] * n]  # vincristine last, as in the guideline's figures (the sort is stable)
+        by_course = lambda cid: [x for x in self.rows if x["cycle"] == cid]
+        ids = [c["id"] for c in r["courses"]]
+        if len(ids) > 1:
+            cycles, size = [tokens(by_course(cid)) for cid in ids], 3
+        else:
+            rows = by_course(ids[0])
+            length = next((int(re.match(r"\d+", x["cycleLength"]).group()) for x in rows if x.get("cycleLength")), max((d for x in rows for d in x["dayList"]), default=0))
+            size = 4 if length == 28 else 3
+            weeks = -(-max((d for x in rows for d in x["dayList"]), default=0) // 7)
+            cycles = [tokens(rows, w, w + size) for w in range(0, weeks, size)]
+        lines = [f"{n} {' '.join(t)}" for n, t in enumerate((c for c in cycles if c), 1)]
+        return [f"Cycles of {'three' if size == 3 else 'four'} weeks (a drug is written once for each week of the cycle in which it is given):", *lines] if lines else []  # in words: a number of weeks on a card reads as the length of the course
+
     def regimen_cards(self, r, kind, number_):
         """A regimen with what belongs to it alone: changes of dose, monitoring, how to give it. ARIA shows one regimen at a time."""
         letter = chr(65 + list(self.regimens).index(r["name"]))
         own = {"regimen": r["name"], "of": r}
         text = f"**{r['name']}.**" + (f" The guideline says: \u201c{r['cellWords']}\u201d." if r.get("cellWords") else "") + (f" {r['about']}" if r["about"] else "") + (f" **{r['open']}**" if r["open"] else "")
-        cards = [{"card": f"C{number_}", "cardType": kind, "cardDescription": text, "chemoCycles": [x["id"] for x in r["courses"]], **own}]
+        if self.settings.get("cycleList"):  # the regimen in cycles of three or four weeks, as the content expert asked
+            text += "\n" + "\n".join(self.cycle_list(r))
+        cards = [{"card": f"C{number_}", "cardType": kind, "cardDescription": text.rstrip("\n"), "chemoCycles": [x["id"] for x in r["courses"]], **own}]
         changes = self.modifications(r["drugs"])
         if changes:
             cards.append({"card": f"D{letter}", "cardType": "Dose Modifications", "cardDescription": f"{r['name']}: when to reduce, delay or leave out a dose. The doses calculated on these pages are not changed for these reasons.", "detail": changes, **own})
@@ -855,7 +884,8 @@ class Builder:
         radio = [x for x in [self.radiotherapy_card(b)] if x]
         chemo = self.regimen_cards(chosen[0], "Principal Chemotherapy", 1) if chosen else [{"card": "C1", "cardType": "Principal Chemotherapy", "cardDescription": f"{(pick(c, self.names['principal']) or next((c[t] for t in self.settings.get('sentenceCells', []) if c.get(t)), '')).rstrip('.')}. " + (self.settings.get('sentenceAdd', '') + ' ' if not pick(c, self.names['principal']) and any(c.get(t) for t in self.settings.get('sentenceCells', [])) else '') + ("" if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) or (not pick(c, self.names["principal"]) and any(c.get(t) for t in self.settings.get("sentenceCells", []))) else "The guideline gives no regimen and no dose for this."), "noCourse": (f"The guideline gives no chemotherapy for these patients (Table {b['table']}, page {b['page']})." if re.match(self.settings.get("noRegimen", r"^$a"), pick(c, self.names["principal"])) else f"The guideline names no regimen for these patients (Table {b['table']}, page {b['page']}).")}]
         if b.get("noRegimenNames") and chemo:  # the guideline names a regimen that it does not give (COG UH-2): said once, on the first chemotherapy card
-            chemo[0]["cardDescription"] += " " + " ".join(b["noRegimenNames"])
+            head, _, rest = chemo[0]["cardDescription"].partition("\n")  # after the name of the regimen, before its cycles
+            chemo[0]["cardDescription"] = head + " " + " ".join(b["noRegimenNames"]) + ("\n" + rest if rest else "")
         later = []
         for n, r in enumerate(chosen[1:], 2):
             later += self.regimen_cards(r, "Alternative Chemotherapy", n)

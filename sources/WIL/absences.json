@@ -379,46 +379,6 @@
    }
   },
   {
-   "says": "The guideline's table of reduced doses has no row for this drug",
-   "about": [
-    "Bilateral Course",
-    "CARBOplatin",
-    "HR-1 – Course",
-    "HR-2 – Course",
-    "SIOP Bilateral Course",
-    "SIOP HR-1",
-    "SIOP HR-2"
-   ],
-   "terms": [
-    "carboplatin <5 kg",
-    "carboplatin 5-12 kg",
-    "carboplatin under 12 kg",
-    "carboplatin below 12 kg",
-    "carboplatin mg/kg"
-   ],
-   "hits": [],
-   "searched": {
-    "about": [
-     "Bilateral Course",
-     "CARBOplatin",
-     "HR-1 – Course",
-     "HR-2 – Course",
-     "SIOP Bilateral Course",
-     "SIOP HR-1",
-     "SIOP HR-2"
-    ],
-    "terms": [
-     "carboplatin <5 kg",
-     "carboplatin 5-12 kg",
-     "carboplatin under 12 kg",
-     "carboplatin below 12 kg",
-     "carboplatin mg/kg"
-    ],
-    "topics": [],
-    "version": "1.1 Full Draft (not final)"
-   }
-  },
-  {
    "says": "This guideline has no regimen for COG UH-2.",
    "about": [
     "COG UH-2",

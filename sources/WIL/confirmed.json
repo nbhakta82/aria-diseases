@@ -264,5 +264,14 @@
    "shownAs": "Under 5 kg the pages give vincristine 0.033 mg/kg, doxorubicin 1.1 mg/kg, carboplatin 4.4 mg/kg, cyclophosphamide 10 mg/kg and etoposide 3.3 mg/kg/dose (question 22: the Wilms figure, where page 67 says omit); dactinomycin is not given below 5 kg (the table's 'Omit'). From 5 to 12 kg every drug is given (dactinomycin 30 µg/kg). The SIOP footnote 'no actinomycin D or doxorubicin below 3 months of age' is not applied.",
    "note": "Confirmed by the content expert: the limit for dactinomycin is the weight (under 5 kg), not the age; the SIOP footnote about 3 months of age is not applied."
   }
+ ],
+ "drugAbbreviations": [
+  {
+   "for": [
+    "Short names of the drugs in the cycle lists of the chemotherapy cards"
+   ],
+   "answer": "Confirmed by the content expert (30 December 2026): DACT, DOXO and VCR (the content expert's figure) and CPM, ETOP, CARBO and IRINO (chosen by the assistant).",
+   "shownAs": "abbr in the drugs of regimens.json; the lines '1 DACT VCR VCR VCR' of the chemotherapy cards."
+  }
  ]
 }
