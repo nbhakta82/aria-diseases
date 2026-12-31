@@ -410,6 +410,9 @@ def split_tables(assign, settings):
     settings["splitTables"]: {table number: {"pre": {"keep": [columns], "regimen": column}, "post": {"drop": [columns], "regimen": column}}}"""
     splits = settings.get("splitTables", {})
     for table in assign:
+        added = [a for a in settings.get("addedRows", []) if a["table"] == table["table"]]
+        if added:  # a row that the guideline gives in words, with its page: it stands among the rows of its table
+            table = {**table, "rows": [*table["rows"], *(a["row"] for a in added)], "rowPages": [*table["rowPages"], *(a["page"] for a in added)]}
         cfg = splits.get(str(table["table"]))
         if not cfg:
             yield table
@@ -446,6 +449,10 @@ def branches_of(tables, settings):
             continue  # ... and the tables of patients that a later step builds
         for row, on_page in zip(table["rows"], table["rowPages"]):
             printed = row  # the key of a plan keeps the printed words: an ID never changes (R6)
+            # cellFills: an empty cell that the guideline's own words fill ({table, column, set, when: {column: value}, page, why})
+            for fill in settings.get("cellFills", []):
+                if fill["table"] == table["table"] and not row.get(fill["column"], "").strip() and all(row.get(k, "").strip() == v for k, v in fill["when"].items()):
+                    row = {**row, fill["column"]: fill["set"]}
             # cellFixes: a printed cell that the content expert has ruled an error of the guideline ({table, column, find, replace, page, why, question})
             for n, fix in enumerate(settings.get("cellFixes", [])):
                 if fix["table"] == table["table"] and fix["find"] in row.get(fix["column"], ""):
@@ -749,7 +756,7 @@ class Builder:
         when = " on the day of first surgery" if self.at(b) == "first surgery" else " at diagnosis"
         age = pick(cell, self.names["age"])
         parts = [f"{self.disease['name']}, {age_words(b['age'], age)}{when if b['age'] else ''}" if age and not b.get("ageText") else self.disease["name"]]
-        if b.get("ageText"):  # an age that gives no limits: its words, as the guideline writes them
+        if b.get("ageText") and b["ageText"].strip().lower() not in self.settings.get("treeBlank", []):  # an age that gives no limits: its words, as the guideline writes them
             parts.append(f"age {b['ageText']}")
         if self.settings.get("tableScope", {}).get(str(b["table"])):  # what the guideline's table is for, from its title
             parts.append(self.settings["tableScope"][str(b["table"])])
@@ -841,7 +848,7 @@ class Builder:
         named = pick(c, self.names["plan"])
         first = (f"**{named}** {before} " if named else f"{before} ") if before else ""
         cards.append({"card": "E1", "cardType": "Evaluation", "cardDescription": f"{first}Eligibility: {self.words_of(b).rstrip('.')}." + (f" **{b['rowNote']}**" if b.get("rowNote") else ""), "detail": self.text("eligibility")})
-        if self.disease["cards"].get("surgery") and stratum not in self.settings.get("noSurgeryCard", []):
+        if self.disease["cards"].get("surgery") and stratum not in self.settings.get("noSurgeryCard", []) and not re.match(self.settings.get("noSurgeryCardWhen", r"^$a"), pick(c, self.names["principal"])):  # a plan that sends the patient away has no surgery card
             cards.append({"card": "S1", "cardType": "Surgery", "cardDescription": self.disease["cards"]["surgery"], "detail": self.text("surgery")})
         chosen = self.offered(b)
         b["regimens"] = chosen

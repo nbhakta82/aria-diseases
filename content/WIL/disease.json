@@ -220,6 +220,14 @@
    "28": "Diagnosis of unilateral Wilms tumor, anaplasia",
    "29": "Diagnosis of unilateral Wilms tumor, unresectable or predisposing condition",
    "30": "Diagnosis of bilateral Wilms tumor (stage V)"
+  },
+  "scopeByTable": {
+   "25": "Local and bilateral disease",
+   "26": "Metastatic disease",
+   "27": "Unilateral disease, favorable histology",
+   "28": "Unilateral disease, anaplasia",
+   "29": "Unilateral disease, initially unresectable or with a predisposing condition",
+   "30": "Bilateral disease (stage V)"
   }
  },
  "counts": {

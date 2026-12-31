@@ -1501,7 +1501,7 @@
    ">2 years": "≥2 years"
   }
  },
- "noRegimen": "(?i)^(no pre-nephrectomy chemotherapy|nephrectomy only; no chemotherapy|none$|not indicated|treat according to|if metastatic disease is confirmed|start with cog vad)",
+ "noRegimen": "(?i)^(no pre-nephrectomy chemotherapy|nephrectomy only; no chemotherapy|none$|not indicated|treat according to|if metastatic disease is confirmed|start with cog vad|transfer patients with bilateral)",
  "radiotherapy": [
   {
    "match": "^(Not available|No RT|Not indicated)",
@@ -1684,5 +1684,54 @@
   "28": "unilateral disease, anaplasia",
   "29": "unilateral disease, initially unresectable or with a predisposing condition",
   "30": "bilateral disease (stage V)"
- }
+ },
+ "cellFills": [
+  {
+   "table": 22,
+   "column": "Local Stage",
+   "set": "V",
+   "when": {
+    "Risk Classification": "Bilateral"
+   },
+   "page": 33,
+   "why": "The guideline's staging (page 33): stage V is bilateral tumors at diagnosis, substaged on each side. The row of bilateral disease has no stage in the table; the page shows V (content expert, 30 December 2026: bilateral or stage V missing in stratum D)."
+  },
+  {
+   "table": 25,
+   "column": "Local Stage",
+   "set": "V",
+   "when": {
+    "Risk Classification": "Bilateral"
+   },
+   "page": 33,
+   "why": "The guideline's staging (page 33): stage V is bilateral tumors at diagnosis, substaged on each side. The row of bilateral disease has no stage in the table; the page shows V (content expert, 30 December 2026: bilateral or stage V missing in stratum D)."
+  }
+ ],
+ "addedRows": [
+  {
+   "table": 19,
+   "page": 28,
+   "row": {
+    "Imaging": "",
+    "Initial Evaluation": "Bilateral renal tumors",
+    "Age": "All",
+    "Chemotherapy Regimen": "Transfer patients with bilateral WT and Wilms tumors with vascular extension to stratum D centers whenever feasible.",
+    "RT": ""
+   },
+   "why": "AHOPCA's Table 19 is for local disease and has no row for bilateral disease; the guideline's Stratum C approach (page 28) says to transfer bilateral disease to stratum D. Added at the request of the content expert (30 December 2026: bilateral or stage V missing from AHOPCA)."
+  },
+  {
+   "table": 20,
+   "page": 28,
+   "row": {
+    "TCS": "",
+    "SIOP Histology Classification": "",
+    "Stage": "V",
+    "Chemotherapy Regimen": "Transfer patients with bilateral WT and Wilms tumors with vascular extension to stratum D centers whenever feasible.",
+    "RT": ""
+   },
+   "why": "The same sentence, for the plans after the operation: stage V is bilateral tumors at diagnosis (guideline page 33)."
+  }
+ ],
+ "noSurgeryCardWhen": "(?i)^transfer patients with bilateral"
 }

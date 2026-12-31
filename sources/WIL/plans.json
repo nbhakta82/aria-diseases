@@ -90,6 +90,10 @@
    "patients": "Table 19 | >10 years | US, CXR, and CT required Variable MRI availability | Histologically confirmed WT"
   },
   {
+   "plan": "WIL-C-AHOPCA-10",
+   "patients": "Table 19 | All |  | Bilateral renal tumors"
+  },
+  {
    "plan": "WIL-C-AHOPCA-4",
    "patients": "Table 20 |  |  |  | G | No RT |  |  |  | I, II, III | Low-risk"
   },
@@ -112,6 +116,10 @@
   {
    "plan": "WIL-C-AHOPCA-9",
    "patients": "Table 20 |  |  |  | G | Flank or whole abdomen RT indicated |  |  |  | II, III | High-risk"
+  },
+  {
+   "plan": "WIL-C-AHOPCA-11",
+   "patients": "Table 20 |  |  |  |  |  |  |  |  | V"
   },
   {
    "plan": "WIL-C-SIOP-1",
